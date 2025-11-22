@@ -113,8 +113,8 @@ Early layers often form the **first step** of multi-layer circuits:
 
 ---
 
-## Other depths
+## Other Depths
 
-- [[Depth Model/Middle]]  
-- [[Depth Model/Late]]  
+- [[Depth Model/Middle]]
+- [[Depth Model/Late]]
 - [[Depth Model/Final]]
