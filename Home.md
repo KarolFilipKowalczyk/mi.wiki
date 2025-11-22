@@ -10,19 +10,6 @@ Think of it as:
 
 both at once.
 
----
-
-## What lives here?
-
-I aim to document, in a reusable and model-agnostic way:
-
-- **Mechanisms** – function-level descriptions of what the model is doing  
-  (e.g. induction, factual recall, schema retrieval, safety enforcement)
-- **Components** – attention head types, MLP behaviors, circuits, depth patterns
-- **Circuits** – multi-layer computations combining many heads + MLPs
-- **Methods** – practical workflows for MI research (activation patching, SAEs, causal scrubbing, etc.)
-- **Standards & naming** – shared vocabulary for mechanisms, heads, and circuits
-
 This wiki is tightly connected to the **mi-wiki.org** site, where the same content will be rendered as a public encyclopedia.
 
 ---
