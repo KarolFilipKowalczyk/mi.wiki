@@ -1,4 +1,4 @@
-# Home
+# Mechanistic Interpretability Wiki
 
 **mi wiki** is a community-driven encyclopedia of **Mechanistic Interpretability (MI)** – how transformer models *actually* implement capabilities like reasoning, memory, safety, and formatting.
 
