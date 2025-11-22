@@ -1,0 +1,129 @@
+The **Late** depth zone (0.52 → 0.88) spans the final semantic-integration region of a transformer.  
+This is where the model **selects, filters, routes, and structures** the representations created in Middle depth.
+
+Late layers consolidate information, move entities into output-relevant positions, enforce formatting expectations, apply safety steering, and resolve final ambiguities.
+
+They do not generate new semantic knowledge — they reorganize and prioritize what Middle depth produced.
+
+---
+
+## Functional Roles in the Late Zone
+
+### **1. Semantic integration & routing**
+- selecting which concepts matter for the output  
+- discarding irrelevant or harmful context  
+- routing information to the correct output pathways  
+
+### **2. Entity movement & answer assembly**
+- name-mover behaviors  
+- entity-copy or content-copy heads  
+- final consolidation of answers retrieved earlier  
+
+### **3. Safety steering (non-final)**
+- warning or risk amplification signals  
+- detecting unsafe transformation modes  
+- soft intervention before Final refusal heads  
+
+### **4. Output structuring**
+- JSON, XML, markdown, list, code structure heads  
+- sectioning and hierarchical formatting cues  
+- completion scaffolding  
+
+### **5. Persona & stylistic shaping**
+- narrative tone  
+- politeness  
+- explanation depth  
+- pedagogical vs. casual voice  
+
+Late layers decide *how* the model will say it.
+
+---
+
+## Relevant Mechanisms in Late Depth
+
+Mechanisms that frequently occur here include:
+
+- [[Mechanisms/Entity Movement]]  
+- [[Mechanisms/Name-Mover Mechanism]]  
+- [[Mechanisms/Semantic Routing]]  
+- [[Mechanisms/Semantic Inhibition]]  
+- [[Mechanisms/Output Schema Enforcement]]  
+- [[Mechanisms/Safety Steering]]  
+- [[Mechanisms/Persona Shaping]]  
+- [[Mechanisms/Explanation Shaping]]  
+- [[Mechanisms/Formatting Preparation]]  
+
+---
+
+## Typical Head Types in Late Depth
+
+Late depth contains several canonical and well-studied head types:
+
+- [[Head Types/Name-Mover Head]]  
+- [[Head Types/S-Inhibition Head]]  
+- [[Head Types/Router Head]]  
+- [[Head Types/Topic-Relevance Head]]  
+- [[Head Types/Output-Schema Head]]  
+- [[Head Types/Sectioning Head]]  
+- [[Head Types/Format-Consistency Head]]  
+- [[Head Types/Persona Head]]  
+- [[Head Types/Explanation Head]]  
+
+These heads often attend widely across the context and strongly influence the model’s final response style and content.
+
+---
+
+## MLP Behaviors in Late Depth
+
+MLPs here commonly perform:
+
+- safety-steering feature transformations  
+- output-structure feature enforcement  
+- polarity and sentiment adjustments  
+- high-level intent shaping  
+- persona vectors and tone-specific embeddings  
+- answer reinforcement / suppression signals  
+
+MLPs in Late depth are highly tuned by alignment, fine-tuning, and preference optimization.
+
+---
+
+## Circuit Patterns Involving Late Depth
+
+Late layers commonly form the **final routing and assembly** stages of important circuits:
+
+### **Induction Circuit (E → M → L)**
+- Late: moves the predicted entity into final output channels  
+- performs token copying or transformation  
+
+### **IOI Circuit**
+- Late: name-mover heads execute the final answer substitution  
+- resolves “who did what” ambiguity  
+
+### **Safety Pipeline (E → M → L → F)**
+- Late: modulates risk, adjusts tone, warns the model  
+- hands off to Final refusal/redirection mechanisms  
+
+### **Output Formatting Circuit**
+- Late: ensures JSON/list/code structure is maintained  
+- coordinates multi-head formatting alignment  
+
+### **Persona Circuit**
+- Late: adjusts voice to match intent (“helpful”, “teacher”, “formal”)  
+
+---
+
+## Notes
+
+- Late layers vary more across families than Early/Middle, especially after alignment.  
+- They strongly reflect RLHF, SFT, preference tuning, and model “personality.”  
+- Many stylistic or safety-related behaviors are concentrated here.  
+
+---
+
+## Other depths
+
+- [[Depth Model/Early]]  
+- [[Depth Model/Middle]]  
+- Depth Model/Late
+- [[Depth Model/Final]]
