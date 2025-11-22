@@ -1,5 +1,3 @@
-# How to Contribute
-
 The mi wiki is currently in its **initial population phase**.  
 Right now, the content is being filled in manually.
 
@@ -13,7 +11,7 @@ Once the initial structure is complete, the wiki will open for **community contr
 
 ---
 
-## When contributions will open
+# When contributions will open
 
 After the core layout is in place, we will invite:
 - mechanistic interpretability researchers,
@@ -25,7 +23,7 @@ A more formal contribution guide (templates, standards, evidence tiers, naming r
 
 ---
 
-## Contact
+# Contact
 
 If you have suggestions or want to coordinate early contributions, feel free to reach out:
 
