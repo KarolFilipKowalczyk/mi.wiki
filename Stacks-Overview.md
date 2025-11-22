@@ -1,27 +1,27 @@
 ## Mechanism Stacks  
 
-### [[Stacks/Pattern & Sequential]]
+### [[Stacks/Pattern & Sequential Mechanisms]]
 Mechanisms involving pattern continuation, sequence modeling, and structural prediction.
 
-### [[Stacks/Memory & Knowledge]]
+### [[Stacks/Memory & Knowledge Mechanisms]]
 Mechanisms for factual recall, entity tracking, schema retrieval, and long-range dependency.
 
-### [[Stacks/Routing & Context]]
+### [[Stacks/Routing & Context Mechanisms]]
 Context selection, contextual relevance, attention path shaping.  
 
-### [[Stacks/Feature Transformation]]
+### [[Stacks/Feature Transformation Mechanisms]]
 Feature construction, abstraction, semantic shaping, representational transformation.  
 
-### [[Stacks/Reasoning & Inference]]
+### [[Stacks/Reasoning & Inference Mechanisms]]
 Mechanisms handling algorithmic reasoning, multi-step inference, abstraction, and semantic resolution.
 
-### [[Stacks/Safety & Policy]]
+### [[Stacks/Safety & Policy Mechanisms]]
 Mechanisms for content filtering, safety enforcement, refusal, redirection, and policy application.
 
-### [[Stacks/Output & Quality]]
+### [[Stacks/Output & Quality Mechanisms]]
 Mechanisms that shape output quality, formatting, tone correction, and response polishing.
 
-### [[Stacks/Composition & Integration]]
+### [[Stacks/Composition & Integration Mechanisms]]
 Mechanisms describing how multiple components combine: circuits, multi-layer interactions, attention–MLP composition.
 
 ---
