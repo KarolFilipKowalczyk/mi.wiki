@@ -14,7 +14,7 @@ both at once.
 
 ## What lives here?
 
-We aim to document, in a reusable and model-agnostic way:
+I aim to document, in a reusable and model-agnostic way:
 
 - **Mechanisms** – function-level descriptions of what the model is doing  
   (e.g. induction, factual recall, schema retrieval, safety enforcement)
