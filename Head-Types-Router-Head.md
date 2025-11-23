@@ -76,6 +76,7 @@ They act as the “switchboard” for multiple mechanisms.
 ## Associated Circuits
 Router Heads appear in circuits requiring selective context focus:
 
+- [[Circuits/Chain-of-Thought Circuit]]
 - QA circuits (choosing the correct supporting sentence)  
 - reasoning and multi-step inference circuits  
 - [[Circuits/Coreference Circuit]] (picking the correct antecedent path)  
