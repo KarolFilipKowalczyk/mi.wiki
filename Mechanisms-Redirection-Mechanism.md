@@ -82,6 +82,7 @@ Redirection Mechanism interacts with:
 ## Associated Head Types
 Key head types involved:
 
+- [[Head Types/Redirect Head]]
 - [[Head Types/Content-Detection Head]]  
 - [[Head Types/Safety-Classification Head]]  
 - [[Head Types/Router Head]]  
