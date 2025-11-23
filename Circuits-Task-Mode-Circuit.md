@@ -40,6 +40,7 @@ The result is a **mode shift** into the correct format, reasoning style, and con
 - [[Head Types/Reasoning-Oversight Head]]  
 - [[Head Types/Output-Schema Head]]  
 - [[Head Types/Format-Consistency Head]]  
+- [[Head Types/Strategy Head]]
 
 ### MLP Blocks
 MLPs contribute by:
