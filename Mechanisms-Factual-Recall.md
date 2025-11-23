@@ -79,6 +79,19 @@ Head types that assist Factual Recall:
 
 ---
 
+## Associated MLP Types
+MLP types that implement or support factual retrieval:
+
+- [[MLP Types/Schema-Retrieval MLP]] (activates latent factual schemas and entity–attribute associations)  
+- [[MLP Types/Entity-Integration MLP]] (binds entity identifiers to their stored factual features)  
+- [[MLP Types/Semantic-Transformation MLP]] (maps entity/context embeddings into the correct factual sense)  
+- [[MLP Types/Relevance-Filtering MLP]] (selects the correct fact when multiple candidates are plausible)  
+- [[MLP Types/Representation-Compression MLP]] (stores compact conceptual and factual vectors used during recall)
+
+These MLPs collectively store and activate the factual memory representations that drive mid-to-late–layer retrieval.
+
+---
+
 ## Associated Circuits
 Factual Recall participates in:
 
@@ -119,4 +132,3 @@ General page: [[Circuits]]
 - How reliably can models disambiguate similar-looking facts?  
 - Does long-context training change factual retrieval dynamics?  
 - How much of factual recall survives alignment fine-tuning?
-
