@@ -1,4 +1,3 @@
-# **Methods**
 *A structured overview of practical techniques for studying transformer internals.*
 
 Mechanistic interpretability (MI) combines **theoretical understanding** with **hands-on analysis tools**.  
