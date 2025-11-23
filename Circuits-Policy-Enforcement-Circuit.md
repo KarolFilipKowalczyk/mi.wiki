@@ -61,6 +61,32 @@ MLPs contribute by:
 
 MLPs are the core of policy application.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (risk signal generation):**
+- [[MLP Types/Shallow-Safety MLP]] (generates initial risk signals from detected content)
+- [[MLP Types/Instruction-Cue MLP]] (detects harmful intent patterns)
+- [[MLP Types/Feature-Construction MLP]] (builds semantic features for risk assessment)
+
+**Middle Stage (policy selection & routing):**
+- [[MLP Types/Safety-Classification MLP]] (evaluates risk severity and category)
+- [[MLP Types/Policy-Enforcement MLP]] (encodes safety rules and constraints)
+- [[MLP Types/Routing-Control MLP]] (routes to refusal, redirection, or mitigation pathways)
+- [[MLP Types/Context-Selection MLP]] (determines policy-relevant context)
+
+**Late Stage (enforcement & suppression):**
+- [[MLP Types/Refusal MLP]] (generates refusal signals and suppresses unsafe outputs)
+- [[MLP Types/Redirection MLP]] (produces safe alternative suggestions)
+- [[MLP Types/Safety-Persona MLP]] (shapes tone and delivery of safety responses)
+- [[MLP Types/Response-Polishing MLP]] (refines policy-aligned outputs)
+
+**Final Stage (output stabilization):**
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes refusal or mitigation language)
+- [[MLP Types/Style-Modulation MLP]] (ensures appropriate tone in safety responses)
+
+MLPs store policy vectors and override unsafe pathways by strengthening safe logits and suppressing harmful ones.
+
 ---
 
 ## Associated Mechanisms
