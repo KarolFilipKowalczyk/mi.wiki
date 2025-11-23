@@ -54,6 +54,12 @@ MLPs supporting these heads often:
 - reinforce transitions associated with ordered categories  
 - help constrain next-token categories (e.g., another number, another bullet)
 
+**Related MLP Types:**
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Semantic-Transformation MLP]]
+- [[MLP Types/Reasoning-Step MLP]]
+- [[MLP Types/Formatting-Structure MLP]]
+
 These features make the continuation appear “algorithmic” to the model.
 
 ---
@@ -118,4 +124,3 @@ General overview:
 - These heads are more abstract than Local-Pattern heads but not as specialized as Induction Heads.  
 - They are crucial for structured text generation: lists, instructions, outlines, code blocks.  
 - Strongly shaped by pretraining on predictable formats.
-
