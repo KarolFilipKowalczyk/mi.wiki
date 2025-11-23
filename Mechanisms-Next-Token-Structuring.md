@@ -63,6 +63,19 @@ More detail in:
 
 ---
 
+## Associated MLP Types
+MLP types that enforce or shape structural next-token expectations:
+
+- [[MLP Types/Formatting-Structure MLP]] (creates and reinforces formatting templates such as lists, brackets, or JSON schemas)  
+- [[MLP Types/Context-Selection MLP]] (selects which structural mode—list, dialogue, JSON—should constrain the next token)  
+- [[MLP Types/Routing-Control MLP]] (directs the model into the correct structural pathway based on preceding context)  
+- [[MLP Types/Boundary-Signal MLP]] (amplifies punctuation, delimiter, and structural boundary cues that constrain next-token choices)  
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes structured outputs and prevents drift from expected token categories)
+
+Together, these MLPs define the latent constraints and structural expectations that shape the model’s next-token distribution.
+
+---
+
 ## Associated Circuits
 Commonly participates in:
 - [[Circuits/Output Formatting Circuit]]  
@@ -78,12 +91,12 @@ General overview:
 
 **Structural expectation**
     
-    Input: "{"  
-    Model: strongly expects:  "   \"key\":"
+    Input: "{"
+    Model: strongly expects: "\"key\":"
 
 **Sentence continuation**
     
-    Input: "Because it rained,"  
+    Input: "Because it rained,"
     Model: expects a clause beginning with “we / they / the”
 
 **List or enumeration**
@@ -95,7 +108,7 @@ General overview:
 
 **Dialogue continuation**
     
-    Input: "User: Hello\nAssistant:"  
+    Input: "User: Hello\nAssistant:"
     Model: prepares logits consistent with an assistant response
 
 ---
