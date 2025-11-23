@@ -66,7 +66,7 @@ Semantic Disambiguation interacts with:
 - [[Mechanisms/Coreference]]  
 - [[Mechanisms/Entity Tracking]]  
 - [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Semantic Routing]] (if you later define it)  
+- [[Mechanisms/Semantic Routing]] 
 - [[Mechanisms/Sequential Continuation]] (in constrained interpretations)
 
 ---
