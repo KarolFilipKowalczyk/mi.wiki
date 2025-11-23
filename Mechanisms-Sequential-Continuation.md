@@ -55,11 +55,6 @@ See validation techniques under:
 - [[Multi-Layer Processing]]
 - [[Circuits]]
 
-## Associated Stacks
-- [[Stacks/Pattern & Sequential Mechanisms]]  
-Contributes also to:
-- [[Stacks/Output & Quality Mechanisms]] (for structured outputs)
-
 ## Associated Head Types
 Likely supported by:
 - [[Head Types/Local-Pattern Head]]  
