@@ -90,6 +90,7 @@ Cross-component mechanisms describing how attention, MLPs, layers, and circuits 
 - [[Mechanisms/Attention–MLP Composition]]
 - [[Mechanisms/Multi-Component Coupling]]
 - [[Mechanisms/Depth-Spanning Coordination]]
+- [[Mechanisms/Superposition]]
 
 ---
 
