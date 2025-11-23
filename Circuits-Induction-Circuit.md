@@ -44,6 +44,19 @@ MLPs contribute by:
 - propagating retrieved-B information  
 - stabilizing the multi-layer flow  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Pattern Detection & Reinforcement:**
+- [[MLP Types/Feature-Construction MLP]] (builds A-match pattern features)
+- [[MLP Types/Latent-Feature MLP]] (maintains pattern state across layers)
+
+**Token Propagation:**
+- [[MLP Types/Representation-Compression MLP]] (compresses A→B relationship)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes B-token retrieval)
+
+MLPs reinforce pattern matches and propagate retrieved information through the residual stream.
+
 ---
 
 ## Associated Mechanism
@@ -101,4 +114,4 @@ See: [[Multi-Layer Processing]]
 - [[Circuits]]  
 - [[Mechanisms/Induction]]  
 - [[Head Types/Induction Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
