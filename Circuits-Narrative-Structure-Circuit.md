@@ -67,6 +67,28 @@ Narrative MLPs contribute by:
 
 MLPs are the backbone of narrative memory and thematic consistency.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (structure detection):**
+- [[MLP Types/Boundary-Signal MLP]] (marks scene/chapter boundaries)
+- [[MLP Types/Feature-Construction MLP]] (builds character and setting features)
+- [[MLP Types/Lexical-Feature MLP]] (processes narrative markers)
+
+**Middle Stage (state tracking & coherence):**
+- [[MLP Types/Entity-Integration MLP]] (maintains character states and relationships)
+- [[MLP Types/Bridging-Inference MLP]] (links narrative elements across distance)
+- [[MLP Types/Context-Selection MLP]] (selects plot-relevant context)
+- [[MLP Types/Task-State MLP]] (tracks narrative mode and genre)
+- [[MLP Types/Latent-Feature MLP]] (encodes plot-state abstractions)
+
+**Late Stage (tone & pacing):**
+- [[MLP Types/Style-Modulation MLP]] (maintains consistent narrative voice)
+- [[MLP Types/Response-Polishing MLP]] (refines narrative flow)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes scene transitions)
+
+MLPs encode plot states, character memory, and thematic consistency across narrative depth.
+
 ---
 
 ## Associated Mechanisms
