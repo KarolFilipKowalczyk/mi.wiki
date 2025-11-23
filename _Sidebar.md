@@ -18,6 +18,7 @@
 ## Quick Navigation
 - [[Multi-Layer Processing]]
 - [[Glossary]]
+- [[Methods]]
 
 ---
 
