@@ -84,21 +84,21 @@ Knowledge-heavy features do **not** usually appear yet.
 
 Early layers often form the **first step** of multi-layer circuits:
 
-### **Induction Circuit (E → M → L)**
+### **[[Circuits/Induction-Circuit]] (E → M → L)**
 - Early: previous-token structure  
 - Middle: induction pattern detection  
 - Late: name movement / copying  
 
-### **Coreference Circuit (E → M)**
+### **[[Circuits/Coreference-Circuit]] (E → M)**
 - Early: candidate mention marking  
 - Middle: semantic resolution  
 
-### **Safety Pipeline (E → L → F)**
+### **[[Circuits/Safety-Pipeline]] (E → L → F)**
 - Early: keyword-risk detection  
 - Late: safety steering  
 - Final: refusal / redirection heads  
 
-### **Instruction Pipeline (E → M → F)**
+### **[[Circuits/Instruction-Following-Circuit]] (E → M → F)**
 - Early: detection of interrogatives & imperatives  
 - Middle: task-mode determination  
 - Final: output constraints / formatting  
