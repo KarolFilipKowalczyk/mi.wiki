@@ -68,7 +68,7 @@ Sequential Continuation can be a stage or component of:
 - list-formatting circuits  
 - instructional-structure circuits  
 
-Though not as rigid as the [[Induction Circuit]], it forms part of multi-layer processing workflows:
+Though not as rigid as the Induction Circuit, it forms part of multi-layer processing workflows:
 - see [[Circuits]]
 
 ## Examples
