@@ -113,6 +113,33 @@ All attention heads interact with MLPs through this mechanism.
 
 ---
 
+## Associated MLP Types
+This mechanism involves MLPs across all depth ranges:
+
+**Early-Stage MLPs:**
+- [[MLP Types/Lexical-Feature MLP]] (constructs basic lexical features from attention-selected tokens)
+- [[MLP Types/Boundary-Signal MLP]] (processes structural cues highlighted by attention)
+- [[MLP Types/Feature-Construction MLP]] (builds initial semantic features from attention context)
+
+**Middle-Stage MLPs:**
+- [[MLP Types/Semantic-Transformation MLP]] (refines meaning using attention-selected context)
+- [[MLP Types/Entity-Integration MLP]] (binds entity features from attention patterns)
+- [[MLP Types/Bridging-Inference MLP]] (creates relational connections from attention links)
+- [[MLP Types/Reasoning-Step MLP]] (transforms attention-identified patterns into reasoning states)
+
+**Late-Stage MLPs:**
+- [[MLP Types/Routing-Control MLP]] (processes routing signals from attention)
+- [[MLP Types/Style-Modulation MLP]] (applies tone/register based on attention-detected cues)
+- [[MLP Types/Response-Polishing MLP]] (refines outputs using attention-selected quality signals)
+
+**Cross-Depth MLPs:**
+- [[MLP Types/Latent-Feature MLP]] (supports feature persistence across attention layers)
+- [[MLP Types/Representation-Compression MLP]] (compacts attention-distributed information)
+
+The composition pattern is: attention selects → MLP transforms → residual accumulates → next layer repeats.
+
+---
+
 ## Associated Circuits
 Attention–MLP Composition is essential in:
 
@@ -157,4 +184,3 @@ General index: [[Circuits]]
 - It explains how transformers can implement multi-step algorithms despite being feed-forward.  
 - Understanding this mechanism is crucial for interpreting deep circuits and reasoning behavior.  
 - The interplay is often subtle—many layers perform *tiny* but coordinated attention→MLP steps.
-
