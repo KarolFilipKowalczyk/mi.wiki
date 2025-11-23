@@ -90,21 +90,21 @@ Final-depth MLPs are often **the most alignment-tuned components in the entire m
 
 Final layers often serve as the last phase of major circuits:
 
-### **Safety Pipeline (E → M → L → F)**
+### **[[Circuits/Safety-Pipeline]] (E → M → L → F)**
 - Final: applies hard refusals, redirections, or filtered completions  
 - overrides dangerous or disallowed continuations  
 
-### **Output Formatting Circuit**
+### **[[Circuits/Output-Formatting-Circuit]]**
 - Final: fixes malformed output  
 - ensures structural closure and consistency  
 
-### **Persona & Tone Circuit**
+### **[[Circuits/Dialogue-Coherence-Circuit]]**
 - Final: injects professional, friendly, neutral, or instructive voice tokens  
-- stabilizes stylistic coherence  
+- stabilizes stylistic and persona coherence  
 
-### **Reasoning-to-Output Circuit**
-- Final: chooses *one* of several competing interpretations produced earlier  
-- reinforces the selected continuation via logit shaping  
+### **[[Circuits/Reasoning-Circuit]]**
+- Final: selects among multiple earlier interpretations  
+- reinforces the chosen continuation through logit shaping
 
 ---
 
