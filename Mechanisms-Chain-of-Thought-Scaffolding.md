@@ -85,6 +85,7 @@ Typical contributors include:
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Router Head]]  
 - [[Head Types/Output-Schema Head]] (late structuring)
+- [[Head Types/Step-by-Step Head]]
 
 ---
 
