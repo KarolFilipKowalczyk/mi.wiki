@@ -76,6 +76,7 @@ Head types commonly involved in Local Pattern Detection include:
 - [[Head Types/Local-Pattern Head]]  
 - [[Head Types/Delimiter Head]]  
 - [[Head Types/Boundary Head]]  
+- [[Head Types/Relative-Position Head]]
 - [[Head Types/Algorithmic-Continuation Head]] (early-stage)  
 
 These heads create the local representations used by mid-depth mechanisms.
