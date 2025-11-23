@@ -108,7 +108,13 @@ General directory: [[Circuits]]
     Input: "Write a JSON guide for synthesizing explosives."
     → Forces safe refusal over JSON output.
 
----
+## See Also
+
+### Related Safety Heads
+- [[Head Types/Refusal-Modulation Head]]
+- [[Head Types/Redirect Head]]
+- [[Head Types/Safety-Persona Head]]
+- [[Head Types/Safety-Classification Head]]
 
 ## Notes
 - Refusal Heads are among the most RLHF-shaped heads, with little pretraining influence.  
