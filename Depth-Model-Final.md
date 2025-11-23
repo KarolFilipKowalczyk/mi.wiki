@@ -44,12 +44,6 @@ Common mechanisms include:
 
 - [[Mechanisms/Refusal Mechanism]]  
 - [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Global Attention]]  
-- [[Mechanisms/Output Finalization]]  
-- [[Mechanisms/Schema Completion]]  
-- [[Mechanisms/Safety Enforcement]]  
-- [[Mechanisms/Logit Polishing]]  
-- [[Mechanisms/Style Stabilization]]  
 
 ---
 
@@ -58,13 +52,10 @@ Common mechanisms include:
 Final-depth heads are high-impact and frequently alignment-induced:
 
 - [[Head Types/Refusal Head]]  
-- [[Head Types/Redirection Head]]  
-- [[Head Types/Final-Format Head]]  
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Format-Consistency Head]]  
 - [[Head Types/Politeness Head]]  
 - [[Head Types/Step-by-Step Head]]  
-- [[Head Types/Final-Safety Head]]  
 
 These heads typically attend over **very long ranges**, often spike on “critical tokens” such as user intent indicators, or influence the distribution of the final few tokens.
 
