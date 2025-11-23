@@ -45,6 +45,21 @@ Methods discussed in:
 - [[Head Types/Previous-Token Head]] (setup)
 - [[Head Types/Local-Pattern Head]]
 
+---
+
+## Associated MLP Types
+MLP types that implement or strengthen induction signals:
+
+- [[MLP Types/Feature-Construction MLP]] (builds match and adjacency features forming the basis of A→A detection)  
+- [[MLP Types/Latent-Feature MLP]] (creates abstract representations enabling mid-depth matching and retrieval)  
+- [[MLP Types/Bridging-Inference MLP]] (helps propagate retrieved B information across depth)  
+- [[MLP Types/Reasoning-Step MLP]] (supports multi-step continuation when induction participates in larger reasoning flows)  
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes the retrieved continuation and reduces drift during generation)
+
+Together these MLPs amplify the A-match, propagate the B-signal, and stabilize the overall induction computation across layers.
+
+---
+
 ## Associated Circuits
 - [[Circuits/Induction Circuit]]
 - [[Circuits/Structural Alignment Circuit]]
