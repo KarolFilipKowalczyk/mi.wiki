@@ -19,7 +19,6 @@ This wiki is tightly connected to the **mi-wiki.org** site, where the same conte
 These sections will gradually fill out as we port content and add new work:
 
 - [[Depth Model]] – Early / Middle / Late / Final layers as functional zones  
-- [[Stacks Overview]] – major functional stacks (reasoning, memory, routing, safety, output, etc.)
 - [[Mechanisms]] – mechanism-first taxonomy (pattern completion, factual recall, …)
 - [[Head Types]] – catalog of attention head types with canonical names
 - [[Circuits]] – IOI, induction, safety pipeline, formatting pipeline, and more
