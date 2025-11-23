@@ -58,6 +58,28 @@ MLPs encode:
 
 MLPs are crucial for stable instruction adherence.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (instruction detection):**
+- [[MLP Types/Instruction-Cue MLP]] (detects directive language and commands)
+- [[MLP Types/Boundary-Signal MLP]] (marks instruction boundaries)
+- [[MLP Types/Feature-Construction MLP]] (builds task-requirement features)
+
+**Middle Stage (task activation & routing):**
+- [[MLP Types/Task-State MLP]] (encodes task mode and constraints)
+- [[MLP Types/Routing-Control MLP]] (routes to task-appropriate pathways)
+- [[MLP Types/Context-Selection MLP]] (selects instruction-relevant content)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts processing to task requirements)
+
+**Late Stage (constraint enforcement):**
+- [[MLP Types/Formatting-Structure MLP]] (enforces output format from instructions)
+- [[MLP Types/Policy-Enforcement MLP]] (ensures instruction compliance)
+- [[MLP Types/Response-Polishing MLP]] (refines output to match instructions)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes instruction-aligned output)
+
+MLPs encode task constraints and gate behavior to ensure stable instruction adherence.
+
 ---
 
 ## Associated Mechanisms
@@ -132,4 +154,4 @@ See: [[Multi-Layer Processing]]
 - [[Circuits/Task-Mode Circuit]]  
 - [[Mechanisms/Semantic Routing]]  
 - [[Head Types/Instruction Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
