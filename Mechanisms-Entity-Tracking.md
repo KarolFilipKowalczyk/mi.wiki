@@ -81,6 +81,19 @@ Typical head types involved:
 
 ---
 
+## Associated MLP Types
+MLP types that implement or maintain persistent entity state:
+
+- [[MLP Types/Entity-Integration MLP]] (builds and updates entity-state vectors across mentions)  
+- [[MLP Types/Schema-Retrieval MLP]] (activates latent schemas that organize entity attributes and roles)  
+- [[MLP Types/Semantic-Transformation MLP]] (integrates new contextual information into an existing entity representation)  
+- [[MLP Types/Context-Selection MLP]] (selects the active entity when multiple entities compete for attention)  
+- [[MLP Types/Representation-Compression MLP]] (compresses long-range entity information into stable latent features)
+
+Together these MLPs form the memory-like substrate that stores and updates entity representations across depth and distance.
+
+---
+
 ## Associated Circuits
 Entity Tracking participates in:
 
@@ -121,4 +134,3 @@ More circuits: [[Circuits]]
 - How many entities can be tracked simultaneously?  
 - How does RLHF modify or bias entity tracking?  
 - How does long-context scaling change entity memory limits?
-
