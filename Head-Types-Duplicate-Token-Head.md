@@ -52,6 +52,11 @@ MLPs often:
 - create localized states used by Induction Heads  
 - assist in building the A-matching circuit
 
+**Related MLP Types:**
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Entity-Integration MLP]]
+- [[MLP Types/Latent-Feature MLP]]
+
 This head+MLP combination enables the A→A jumping mechanism to emerge.
 
 ---
@@ -106,4 +111,3 @@ Broader list: [[Circuits]]
 - Often co-located with Induction Heads in the same layers.  
 - One of the simplest yet most important pattern-recognition head types.  
 - Found in nearly all transformer families.
-
