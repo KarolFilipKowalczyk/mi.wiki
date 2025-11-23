@@ -83,6 +83,19 @@ These heads create the local representations used by mid-depth mechanisms.
 
 ---
 
+## Associated MLP Types
+MLP types that implement or reinforce micro-pattern and adjacency features:
+
+- [[MLP Types/Lexical-Feature MLP]] (encodes token-level and morphological cues for micro-pattern detection)  
+- [[MLP Types/Delimiter-Normalization MLP]] (stabilizes delimiter and punctuation structures across tokens)  
+- [[MLP Types/Boundary-Signal MLP]] (amplifies structural markers such as list dashes or tag brackets)  
+- [[MLP Types/Feature-Construction MLP]] (builds low-level adjacency and transition features used by downstream mechanisms)  
+- [[MLP Types/Representation-Compression MLP]] (compresses repeated surface patterns into compact local features)
+
+These MLPs supply the foundational lexical and structural features that deeper mechanisms rely on for pattern extension, induction setup, and structural reasoning.
+
+---
+
 ## Associated Circuits
 Local Pattern Detection contributes to the early stage of several circuits:
 
@@ -124,4 +137,3 @@ See overall circuit documentation in:
 - How does Local Pattern Detection bootstrap more abstract mechanisms like Induction?  
 - Are certain heads specialized exclusively in micro-patterns across architectures?  
 - To what extent is this mechanism tokenizer-dependent?
-
