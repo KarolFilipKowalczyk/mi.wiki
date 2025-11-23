@@ -62,6 +62,21 @@ Likely supported by:
 - [[Head Types/Reasoning-Oversight Head]]  
 - [[Head Types/Topic-Relevance Head]] (when sequence depends on context)
 
+---
+
+## Associated MLP Types
+MLP types that implement or support structural and semantic sequencing:
+
+- [[MLP Types/Task-State MLP]] (encodes step-stage or ordinal state across the sequence)  
+- [[MLP Types/Reasoning-Step MLP]] (supports systematic progression in procedural or enumerative text)  
+- [[MLP Types/Semantic-Transformation MLP]] (builds semantic relationships between ordered categories)  
+- [[MLP Types/Context-Selection MLP]] (selects the relevant semantic sequence when multiple are present)  
+- [[MLP Types/Formatting-Structure MLP]] (reinforces list and step-format patterns that accompany ordered sequences)
+
+Together, these MLPs help represent ordinal structure, semantic category progression, and the latent “next-step” state required for Sequential Continuation.
+
+---
+
 ## Associated Circuits
 Sequential Continuation can be a stage or component of:
 - procedural reasoning circuits (Middle → Late)  
@@ -95,4 +110,3 @@ Though not as rigid as the Induction Circuit, it forms part of multi-layer proce
 - To what extent does Sequential Continuation rely on semantic vs. symbolic pattern knowledge?  
 - How does it interact with deeper reasoning mechanisms that produce step-by-step logic?  
 - How well does it transfer across languages with different sequencing conventions?
-
