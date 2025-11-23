@@ -96,5 +96,6 @@ Cross-component mechanisms describing how attention, MLPs, layers, and circuits 
 
 ## Related pages
 
-- [[Head Types]]  
+- [[Head Types]]
+- [[MLP Types]]
 - [[Depth Model]]
