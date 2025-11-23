@@ -43,6 +43,26 @@ MLPs often:
 - propagate semantic-role information  
 - reinforce the selected antecedent  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (mention detection):**
+- [[MLP Types/Lexical-Feature MLP]] (processes entity mention tokens)
+- [[MLP Types/Feature-Construction MLP]] (builds entity-category features)
+- [[MLP Types/Boundary-Signal MLP]] (marks mention boundaries)
+
+**Middle Stage (semantic resolution):**
+- [[MLP Types/Entity-Integration MLP]] (maintains and links entity representations)
+- [[MLP Types/Bridging-Inference MLP]] (connects pronoun to antecedent semantically)
+- [[MLP Types/Context-Selection MLP]] (selects relevant candidate entities)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts mention representations)
+
+**Late Stage (entity insertion):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses incorrect entity candidates)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes resolved reference)
+
+MLPs encode entity identity and propagate semantic features that enable accurate coreference resolution.
+
 ---
 
 ## Associated Mechanisms
@@ -113,4 +133,4 @@ For methodology, see: [[Multi-Layer Processing]].
 - [[Mechanisms/Coreference]]  
 - [[Head Types/Coreference Head]]  
 - [[Head Types/Reference-Resolution Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
