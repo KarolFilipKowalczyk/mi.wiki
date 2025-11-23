@@ -51,6 +51,28 @@ MLPs contribute by:
 
 MLPs are central to long-range entity memory.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (entity detection & encoding):**
+- [[MLP Types/Lexical-Feature MLP]] (processes entity name tokens)
+- [[MLP Types/Feature-Construction MLP]] (builds initial entity-category features)
+- [[MLP Types/Boundary-Signal MLP]] (marks entity mention boundaries)
+
+**Middle Stage (identity propagation & state tracking):**
+- [[MLP Types/Entity-Integration MLP]] (stores and updates entity identity vectors)
+- [[MLP Types/Semantic-Transformation MLP]] (refines entity representations based on context)
+- [[MLP Types/Context-Selection MLP]] (selects entity-relevant context)
+- [[MLP Types/Bridging-Inference MLP]] (links entity mentions across sentences)
+- [[MLP Types/Latent-Feature MLP]] (maintains abstract entity state)
+
+**Late Stage (entity selection & output):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses distractor entities)
+- [[MLP Types/Representation-Compression MLP]] (compresses multi-mention entity information)
+- [[MLP Types/Response-Polishing MLP]] (refines entity-based outputs)
+
+MLPs propagate entity identity and attributes through the residual stream, creating persistent entity memory across depth.
+
 ---
 
 ## Associated Mechanisms
@@ -119,4 +141,4 @@ See: [[Multi-Layer Processing]]
 - [[Mechanisms/Coreference]]  
 - [[Mechanisms/Semantic Disambiguation]]  
 - [[Head Types/Coreference Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
