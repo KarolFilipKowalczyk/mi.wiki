@@ -56,6 +56,30 @@ MLPs contribute by:
 
 MLPs are crucial in enforcing type and slot consistency.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (template detection):**
+- [[MLP Types/Lexical-Feature MLP]] (processes template keywords and markers)
+- [[MLP Types/Delimiter-Normalization MLP]] (normalizes template delimiters)
+- [[MLP Types/Boundary-Signal MLP]] (marks template slot boundaries)
+- [[MLP Types/Instruction-Cue MLP]] (detects template-filling intent)
+
+**Middle Stage (schema activation & slot identification):**
+- [[MLP Types/Schema-Retrieval MLP]] (activates latent template schemas)
+- [[MLP Types/Feature-Construction MLP]] (builds slot-type features)
+- [[MLP Types/Context-Selection MLP]] (selects content for slot filling)
+- [[MLP Types/Routing-Control MLP]] (routes computation to appropriate slots)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts retrieved content to slot requirements)
+
+**Late Stage (content insertion & validation):**
+- [[MLP Types/Formatting-Structure MLP]] (enforces template structure)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes slot values)
+- [[MLP Types/Response-Polishing MLP]] (refines filled template)
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses invalid slot-fillers)
+
+MLPs store template schemas and enforce slot-type constraints, ensuring filled templates are structurally valid.
+
 ---
 
 ## Associated Mechanisms
