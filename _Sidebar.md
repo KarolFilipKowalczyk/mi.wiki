@@ -23,7 +23,7 @@
 
 ## Research Papers
 - [Transformer Mechanisms (PDF)](https://github.com/KarolFilipKowalczyk/mi/tree/main/papers/2025-mechanisms-taxonomy/Transformer_Mechanisms.pdf)
-- [Attention Head Naming Convention (PDF)](https://github.com/KarolFilipKowalczyk/mi/tree/main/papers/2025-attention-head-taxonomy/papers/Attention_Head_Naming_Convention.pdf)
+- [Attention Head Naming Convention (PDF)](https://github.com/KarolFilipKowalczyk/mi/tree/main/papers/2025-attention-head-taxonomy/Attention_Head_Naming_Convention.pdf)
 
 ---
 
