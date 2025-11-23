@@ -88,6 +88,7 @@ Head types that assist or depend on constructed features include:
 - [[Head Types/Focus Head]]  
 - [[Head Types/Long-Range-Dependency Head]]  
 - [[Head Types/Safety-Classification Head]]  
+- [[Head Types/Implicit-RAG-Routing Head]]
 
 ---
 
