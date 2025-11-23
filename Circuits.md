@@ -80,8 +80,8 @@ Circuits often span multiple stacks:
   - **supporting stacks** (Routing & Context, Output & Quality, Composition & Integration).
 
 The wiki uses:
-- mechanism stack pages (e.g., [[Stacks/Reasoning & Inference Mechanisms]])  
-- head stack pages (e.g., [[Stacks/Reasoning & Algorithmic Heads]])  
+- [[Mechanisms]] page
+- [[Head Types]] page
 
 to organize components that participate in circuits.
 
@@ -103,7 +103,4 @@ For a deeper discussion, see:
 
 ## Related pages
 
-- [[Mechanisms]]  
-- [[Head Types]]  
 - [[Depth Model]]  
-- [[Stacks Overview]]
