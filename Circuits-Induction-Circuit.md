@@ -32,6 +32,7 @@ The final output reflects B, enabling pattern reuse inside the prompt.
 
 ### Attention Heads
 - [[Head Types/Previous-Token Head]] — adjacency setup  
+- [[Head Types/Relative-Position Head]]
 - [[Head Types/Local-Pattern Head]] — early pattern cues  
 - [[Head Types/Duplicate-Token Head]] — strengthening A-match signals  
 - [[Head Types/Induction Head]] — core A→A matching  
