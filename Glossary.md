@@ -339,7 +339,6 @@ Key for:
 - name moving
 - entity recall
 - formatting
-See: [[Mechanisms/Attention-Value-Integration]]
 
 ### **Overshadowing**
 When strong late-layer features override earlier computations.
@@ -397,7 +396,6 @@ Important for:
 - attention pattern formation
 - focusing
 - routing
-See: [[Mechanisms/Attention-Score-Formation]]
 
 ### **Query (Attention)**
 Vector representing what information a token *seeks*.
