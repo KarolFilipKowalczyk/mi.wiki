@@ -77,10 +77,6 @@ Multi-layer processing can also be viewed as a **Stacks × Depth** grid:
 - each **stack** (e.g., Pattern & Sequential, Memory & Knowledge, Safety & Policy) has a characteristic depth distribution;
 - each **depth zone** has typical dominant stacks (e.g., Memory & Knowledge in Middle, Safety & Policy in Final).
 
-See:
-- [[Stacks Overview]]
-- stack-specific pages under `Stacks/...`
-
 ---
 
 ## Circuits as Multi-Layer Objects
@@ -116,4 +112,3 @@ This makes it easier to compare models and generalize findings.
 - [[Depth Model]]  
 - [[Circuits]]  
 - [[Mechanisms]]  
-- [[Stacks/Composition & Integration Mechanisms]]
