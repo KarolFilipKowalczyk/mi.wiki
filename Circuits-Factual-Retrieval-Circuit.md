@@ -55,6 +55,28 @@ MLPs contribute by:
 
 MLPs are the core of factual memory in modern LLMs.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (entity detection):**
+- [[MLP Types/Lexical-Feature MLP]] (processes entity tokens and question words)
+- [[MLP Types/Feature-Construction MLP]] (builds initial semantic features for entities)
+- [[MLP Types/Instruction-Cue MLP]] (detects question-asking intent)
+
+**Middle Stage (knowledge activation & routing):**
+- [[MLP Types/Entity-Integration MLP]] (activates entity-specific knowledge representations)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves fact schemas from latent memory)
+- [[MLP Types/Semantic-Transformation MLP]] (refines fact representations based on context)
+- [[MLP Types/Routing-Control MLP]] (directs computation to knowledge subspaces)
+- [[MLP Types/Context-Selection MLP]] (determines relevant context for retrieval)
+
+**Late Stage (fact selection & output):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses distractor facts)
+- [[MLP Types/Response-Polishing MLP]] (refines final fact representation)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes retrieved fact in output)
+
+MLPs store distributed factual knowledge and activate it based on attention-selected context.
+
 ---
 
 ## Associated Mechanisms
