@@ -76,7 +76,6 @@ These heads depend on coherent entity vectors for inference, reference resolutio
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Entity Integration]]  
 - [[Mechanisms/Semantic Disambiguation]]  
 - [[Mechanisms/Feature Construction]]  
 - [[Mechanisms/Bridging Inference]]  
