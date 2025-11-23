@@ -40,8 +40,7 @@ Middle layers “decide what the model is trying to do next.”
 These mechanisms frequently dominate Middle depth:
 
 - [[Mechanisms/Induction]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Reference Resolution]]  
+- [[Mechanisms/Pattern Completion]]   
 - [[Mechanisms/Entity Tracking]]  
 - [[Mechanisms/Bridging Inference]]  
 - [[Mechanisms/Schema Retrieval]]  
@@ -63,9 +62,7 @@ Common examples include:
 - [[Head Types/Coreference Head]]  
 - [[Head Types/Bridging Head]]  
 - [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/Early-Name-Mover Head]]  
-- [[Head Types/Reasoning-Primitive Head]]  
+- [[Head Types/Task-Mode Head]]   
 
 These heads often attend over medium-to-long-range spans and combine multiple input tokens into structured intermediate representations.
 
