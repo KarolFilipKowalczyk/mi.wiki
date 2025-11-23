@@ -78,16 +78,17 @@ These heads often attend over medium-to-long-range spans and combine multiple in
 
 ## MLP Behaviors in Middle Depth
 
-Middle-depth MLPs handle more abstract, knowledge-bearing transformations:
+Typical MLP roles include:
 
-- encoding semantic associations  
-- injecting domain knowledge  
-- feature construction for reasoning steps  
-- entity/role embeddings  
-- detecting latent tasks or modes  
-- preparing features for Late routing and selection  
+- [[MLP Types/Feature-Construction MLP]]  
+- [[MLP Types/Semantic-Transformation MLP]]  
+- [[MLP Types/Entity-Integration MLP]]  
+- [[MLP Types/Bridging-Inference MLP]]  
+- [[MLP Types/Schema-Retrieval MLP]]  
+- [[MLP Types/Task-State MLP]]  
+- [[MLP Types/Reasoning-Step MLP]]  
 
-MLPs here are significantly more influential than in Early depth.
+Middle layers construct deeper semantic features, integrate entity and context information, and begin multi-step reasoning.  
 
 ---
 
