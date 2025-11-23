@@ -41,6 +41,7 @@ This produces structured reasoning with logical progression and contextual groun
 - [[Head Types/Topic-Relevance Head]]  
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Router Head]]
+- [[Head Types/Strategy Head]]
 
 ### MLP Blocks
 MLPs contribute by:
