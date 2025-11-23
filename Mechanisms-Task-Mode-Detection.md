@@ -74,7 +74,6 @@ Task-Mode Detection interacts with:
 - [[Mechanisms/Routing Control]]  
 - [[Mechanisms/Semantic Routing]]  
 - [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Instruction Parsing]] (if added later)
 
 ---
 
