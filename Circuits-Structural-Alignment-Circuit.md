@@ -45,6 +45,22 @@ MLPs:
 - refine or maintain formatting choices  
 - suppress deviations from the inferred structure
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early/Middle Stage (template detection & activation):**
+- [[MLP Types/Delimiter-Normalization MLP]] (normalizes structural delimiters)
+- [[MLP Types/Boundary-Signal MLP]] (marks structural boundaries)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves structural templates)
+- [[MLP Types/Feature-Construction MLP]] (builds structure-type features)
+
+**Late Stage (alignment enforcement):**
+- [[MLP Types/Formatting-Structure MLP]] (enforces multi-line alignment)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes structural consistency)
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses structure-breaking tokens)
+
+MLPs encode structural templates and maintain formatting expectations across output depth.
+
 ---
 
 ## Associated Mechanisms
@@ -121,4 +137,4 @@ See: [[Multi-Layer Processing]]
 - [[Circuits]]  
 - [[Circuits/Output Formatting Circuit]]  
 - [[Mechanisms/Next-Token Structuring]]  
-- [[Depth Model]]  
+- [[Depth Model]]
