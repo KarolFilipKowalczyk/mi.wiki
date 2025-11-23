@@ -83,6 +83,7 @@ Typical contributors include:
 
 - [[Head Types/Policy-Enforcement Head]]  
 - [[Head Types/Refusal Head]]  
+- [[Head Types/Refusal-Modulation Head]]
 - [[Head Types/Content-Detection Head]]  
 - [[Head Types/Safety-Classification Head]]  
 - [[Head Types/Router Head]]  
