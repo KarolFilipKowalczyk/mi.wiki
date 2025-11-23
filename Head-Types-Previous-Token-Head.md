@@ -105,6 +105,14 @@ More circuit patterns can be found under:
 
 ---
 
+## See Also
+
+### Related Heads
+- [[Head Types/Relative-Position Head]]
+- [[Head Types/Induction Head]]
+
+---
+
 ## Notes
 - One of the most architecture-invariant head types.  
 - Often appears even in undertrained or very small models.  
