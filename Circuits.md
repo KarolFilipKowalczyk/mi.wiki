@@ -6,7 +6,8 @@ A circuit is not a single head or mechanism. It is a **concrete implementation**
 
 See also:  
 - [[Mechanisms]]  
-- [[Head Types]]  
+- [[Head Types]]
+- [[MLP Types]]
 - [[Multi-Layer Processing]]  
 - [[Depth Model]]
 
@@ -190,6 +191,7 @@ To add a new circuit:
 ## Related pages
 
 - [[Mechanisms]]  
-- [[Head Types]]  
+- [[Head Types]]
+- [[MLP Types]]
 - [[Depth Model]]  
 - [[Multi-Layer Processing]]
