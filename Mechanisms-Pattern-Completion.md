@@ -51,6 +51,21 @@ Common head types involved:
 
 These heads extract and extend short-range token patterns.
 
+---
+
+## Associated MLP Types
+MLP types that implement or support shallow pattern extension:
+
+- [[MLP Types/Lexical-Feature MLP]] (encodes token-level pattern cues and structural markers)  
+- [[MLP Types/Feature-Construction MLP]] (builds shallow transition and adjacency features)  
+- [[MLP Types/Boundary-Signal MLP]] (reinforces formatting and list-structure tokens)  
+- [[MLP Types/Reasoning-Step MLP]] (supports weak algorithmic continuation of predictable patterns)  
+- [[MLP Types/Formatting-Structure MLP]] (extends structural frames such as lists, bullets, and simple schemas)
+
+These MLPs collectively reinforce short-range regularities and help propagate predictable continuation signals across Early → Middle depth.
+
+---
+
 ## Associated Circuits
 Pattern Completion often serves as an early or supporting stage in several circuits:
 
