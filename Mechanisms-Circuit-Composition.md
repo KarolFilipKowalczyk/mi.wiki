@@ -107,6 +107,34 @@ Any component type can be involved, depending on the circuit.
 
 ---
 
+## Associated MLP Types
+MLP types that frequently participate in multi-component circuits:
+
+**Early-Stage Circuit Components:**
+- [[MLP Types/Lexical-Feature MLP]] (provides lexical features for circuit detection)
+- [[MLP Types/Boundary-Signal MLP]] (marks structural boundaries for circuit flow)
+- [[MLP Types/Instruction-Cue MLP]] (detects task mode for circuit routing)
+
+**Middle-Stage Circuit Components:**
+- [[MLP Types/Feature-Construction MLP]] (builds semantic features within circuits)
+- [[MLP Types/Semantic-Transformation MLP]] (transforms features between circuit stages)
+- [[MLP Types/Entity-Integration MLP]] (binds entity information in multi-step circuits)
+- [[MLP Types/Reasoning-Step MLP]] (implements reasoning transformations in inference circuits)
+- [[MLP Types/Schema-Retrieval MLP]] (provides knowledge retrieval in factual circuits)
+
+**Late-Stage Circuit Components:**
+- [[MLP Types/Routing-Control MLP]] (directs circuit flow in final stages)
+- [[MLP Types/Response-Polishing MLP]] (refines circuit outputs)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final circuit outputs)
+
+**Safety & Policy Circuit Components:**
+- [[MLP Types/Safety-Classification MLP]] (classifies risk in safety circuits)
+- [[MLP Types/Refusal MLP]] (generates refusal signals in policy circuits)
+
+Circuits integrate attention heads and MLPs in coordinated multi-layer pathways.
+
+---
+
 ## Associated Circuits
 Circuit Composition is present in *all* transformer circuits, including:
 
@@ -151,5 +179,4 @@ General list: [[Circuits]]
 - Circuit Composition is the transformer’s analogue of **function composition** in classical computation.  
 - It explains why transformers can implement multi-step algorithms despite having no explicit loops.  
 - Understanding circuit composition is essential for reverse-engineering model behavior.  
-- Composition is often *distributed*, not localized — many small components collaborating.  
-
+- Composition is often *distributed*, not localized — many small components collaborating.
