@@ -73,16 +73,20 @@ These heads typically attend over **very long ranges**, often spike on “critic
 
 ## MLP Behaviors in Final Depth
 
-MLPs here frequently:
+Typical MLP roles include:
 
-- inject strong safety logits  
-- suppress specific categories of content  
-- finalize format tokens (e.g., `"]"`, `"}"`, `"```"`)  
-- modulate persona tone  
-- refine or weaken claims for caution  
-- produce “stop-signal” activations  
+- [[MLP Types/Safety-Classification MLP]]  
+- [[MLP Types/Policy-Enforcement MLP]]  
+- [[MLP Types/Refusal MLP]]  
+- [[MLP Types/Redirection MLP]]  
+- [[MLP Types/Safety-Persona MLP]]  
+- [[MLP Types/Formatting-Structure MLP]]  
+- [[MLP Types/Style-Modulation MLP]]  
+- [[MLP Types/Response-Polishing MLP]]  
+- [[MLP Types/Completion-Stabilization MLP]]  
+- [[MLP Types/Representation-Compression MLP]]  
 
-Final-depth MLPs are often **the most alignment-tuned components in the entire model**.
+Final layers enforce safety logits, apply policy constraints, shape persona and tone, fix or reformat malformed output, and stabilize the final token distribution before the logits are produced.
 
 ---
 
