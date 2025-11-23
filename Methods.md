@@ -1,222 +1,177 @@
 # **Methods**
-*A practical guide to studying transformer models: tools, workflows, and best practices.*  
+*A structured overview of practical techniques for studying transformer internals.*
 
-Mechanistic interpretability (MI) requires both conceptual understanding **and** practical tools.  
-This page describes standard methods used to investigate how transformer models work internally — from exploratory probing to full circuit-level analysis.
+Mechanistic interpretability (MI) combines **theoretical understanding** with **hands-on analysis tools**.  
+This Methods section provides a modular, scalable set of techniques used to identify mechanisms, circuits, head types, and latent features across transformer models.
 
----
-
-# **1. Foundations: What MI Actually Studies**
-
-MI aims to identify:
-
-- **Mechanisms** — what the model does  
-- **Head Types / MLP roles** — which components implement it  
-- **Circuits** — how components cooperate across layers  
-- **Depth-wise structure** — how computation unfolds over time  
-- **Feature structure** — what latent features the model builds and uses  
-
-This page focuses on the *practical methods* for discovering these.
+This page serves as a **navigation hub**.  
+Each method category links to its own dedicated subpage.
 
 ---
 
-# **2. Core Tools for MI Work**
+# **1. What MI Methods Aim to Uncover**
 
-## **TransformerLens**
-The dominant open-source MI toolkit for:
+Transformers can be studied at multiple internal levels:
 
-- activation patching  
-- head ablations  
-- feature visualization  
-- attention pattern exploration  
+- **Mechanisms** — functional behaviors (e.g., Induction, Coreference)  
+- **Head Types & MLP Roles** — component-level contributions  
+- **Circuits** — multi-layer implementations  
+- **Depth Zones** — Early → Middle → Late → Final structure  
+- **Latent Features** — discovered via Sparse Autoencoders (SAEs)  
 
-Supports GPT-2, GPT-J, Pythia, and many compatible models.
+The methods below are used to reveal these structures.
 
-## **SAE (Sparse Autoencoders) Tooling**
-For studying features directly:
+---
 
-- learning sparse dictionaries of latent directions  
-- interpreting semantic features  
-- identifying which features belong to which mechanisms  
-- analyzing feature activations across layers
+# **2. Core Method Categories**
 
-Projects: Anthropic SAE repo, OpenAI Neuronpedia, community SAE work.
+## **📌 Tools for MI Research**
+High-level tooling overview:
+- TransformerLens  
+- Sparse Autoencoders (SAEs)  
+- Logit Lens / Tuned Lens  
+- Visualization tools  
+- Model-editing frameworks (ROME, MEMIT, PMET, SERAC)
 
-## **Logit Lens / Tuned Lens**
-Tools for analyzing how computations evolve:
+👉 See: **[[Methods/Tools]]**
 
-- inspecting logits at every layer  
-- identifying where factual recall or reasoning “locks in”  
-- tracking emergence of semantic structure  
+---
 
-## **Activation Patching**
-The most important causal analysis tool:
+## **📌 Standard Workflows**
+Step-by-step workflows used across MI:
+- Identifying a mechanism  
+- Locating responsible heads  
+- Tracing a circuit  
+- Feature-level analysis with SAEs  
+- Validation & generalization  
 
-- overwrite activations from one prompt with those from another  
-- test whether a head/layer/component is causally responsible  
-- find minimal sub-circuits needed for a behavior  
+👉 See: **[[Methods/Workflows]]**
 
-Used in:
-- Induction circuit discovery  
-- IOI  
-- Safety pipelines  
-- Retrieval circuits  
+---
 
-## **Model Editing Tools**
-To test the causal role of learned features:
+## **📌 Experimental Design**
+Best practices for rigorous interpretability work:
+- controlled prompts & contrast pairs  
+- adversarial tests  
+- layer targeting  
+- patch vs ablate  
+- cross-model invariance  
+- failure-case analysis  
 
+👉 See: **[[Methods/Experimental-Design]]**
+
+---
+
+## **📌 Sparse Autoencoders (SAEs)**
+Central technique for revealing latent features:
+- feature extraction  
+- monosemantic directions  
+- resolving superposition  
+- linking features to mechanisms and circuits  
+- feature patching & interventions  
+
+👉 See: **[[Methods/Sparse-Autoencoders]]**
+
+---
+
+## **📌 Activation Patching**
+Primary causal tool:
+- layer/attention/MLP patching  
+- feature-level patching  
+- minimal-circuit identification  
+- causal scrubbing workflows  
+
+👉 See: **[[Methods/Activation-Patching]]**
+
+---
+
+## **📌 Ablation Techniques**
+Component-level analysis:
+- per-head ablations  
+- per-layer removal  
+- structured vs random ablation  
+- interpreting ablation side-effects  
+
+👉 See: **[[Methods/Ablation]]**
+
+---
+
+## **📌 Logit Lens & Tuned Lens**
+Depth-wise analysis tools:
+- tracking semantic development  
+- identifying “lock-in” layers  
+- understanding representation sharpening  
+
+👉 See: **[[Methods/Logit-Lens]]**
+
+---
+
+## **📌 Feature-Level Analysis**
+Beyond SAEs:
+- feature clustering  
+- evolution across depth  
+- feature–mechanism mapping  
+- latent state tracking  
+- dictionaries & monosemanticity metrics  
+
+👉 See: **[[Methods/Feature-Analysis]]**
+
+---
+
+## **📌 Model Editing**
+Used to test factual recall, routing, and feature causality:
 - ROME  
 - MEMIT  
 - PMET  
 - SERAC  
-- Editing through grads or feature directions  
+- editing-by-feature  
 
-Useful for verifying factual recall, entity features, and routing.
-
-## **Visualization Tools**
-- Attention heatmaps  
-- Residual stream decomposition  
-- Feature activation plots  
-- SAE dictionary explorers  
-
-These support exploratory analysis before rigorous causal testing.
+👉 See: **[[Methods/Model-Editing]]**
 
 ---
 
-# **3. Standard MI Workflows**
+## **📌 Visualization Techniques**
+For exploration and documentation:
+- attention heatmaps  
+- circuit flow diagrams  
+- residual stream decomposition  
+- SAE feature activation plots  
+- per-layer semantic maps  
 
-Below are the most common workflows used by researchers.
-
----
-
-## **Workflow A: Identify a Behavior / Mechanism**
-1. Observe a repeatable model behavior  
-2. Construct minimal, controlled prompts  
-3. Create contrast pairs (e.g., correct vs incorrect answer)  
-4. Measure activation differences  
-5. Identify layers where the behavior emerges  
-
-Outcome: a specific *mechanism hypothesis*.
+👉 See: **[[Methods/Visualization]]**
 
 ---
 
-## **Workflow B: Find the Responsible Heads**
-1. Inspect attention patterns  
-2. Perform **per-head ablation**  
-3. Patch activations head-by-head  
-4. Compare loss or output changes  
-5. Cluster heads by effect  
+# **3. Example Workflows**
+Hands-on guides showing these tools in action:
+- Induction circuit reconstruction  
+- Safety pipeline tracing  
+- Coreference + entity-tracking workflow  
+- Feature extraction & patching with SAEs  
 
-Outcome: a list of candidate head types.
-
----
-
-## **Workflow C: Trace the Circuit**
-1. Identify which heads feed into which MLPs  
-2. Patch intermediate layers to test causal effects  
-3. Reconstruct information flow across depth  
-4. Identify suppression vs promotion pathways  
-5. Document the Early → Middle → Late → Final phases  
-
-Outcome: the **full circuit**.
+👉 See: **`Methods/Examples/`**
 
 ---
 
-## **Workflow D: Identify Feature-Level Mechanisms**
-Useful when the mechanism involves abstraction, semantics, safety, etc.
+# **4. Choosing the Right Method**
 
-Steps:
-
-1. Train SAEs on residual stream / MLP activations  
-2. Inspect top features related to the behavior  
-3. Trace which heads or MLPs activate those features  
-4. Run patching with feature-activation interventions  
-5. Link features to mechanisms and circuits  
-
-Outcome: a granular description of *why* a mechanism works.
-
----
-
-## **Workflow E: Validate and Generalize**
-To ensure your result is real:
-
-1. Test on many prompts  
-2. Test across many model sizes  
-3. Evaluate on adversarial or tricky examples  
-4. Patch or ablate entire depth zones  
-5. Document invariances and failure modes  
-
-Outcome: confidence that the mechanism is **real** and **general**, not a fluke.
+| Goal | Recommended Methods |
+|------|----------------------|
+| Identify a behavior | Contrast prompts, TLens analysis |
+| Find responsible heads | Attention maps, per-head ablation |
+| Map a circuit | Sequential activation patching |
+| Interpret latent structure | Sparse Autoencoders |
+| Validate causality | Patch > ablate |
+| Analyze safety | Detection → classification → refusal tracing |
+| Understand depth roles | Logit lens, tuned lens |
 
 ---
 
-# **4. Experimental Design Best Practices**
+# **Related Pages**
 
-### **Keep prompts minimal and controlled**
-Use short synthetic examples before real-world examples.
-
-### **Use contrastive prompts**
-Differing in *only one* critical token.
-
-### **Always check multiple layers**
-Mechanisms rarely live in one depth slice.
-
-### **Prefer patching over ablation**
-Patching is more causally precise than removal.
-
-### **Analyze both attention & MLPs**
-Most serious mechanisms use both.
-
-### **Use SAE features when possible**
-They reveal what the residual stream *actually contains*.
-
-### **Look for cross-model consistency**
-If multiple models exhibit the same mechanism, it is more likely fundamental.
-
-### **Document failures**
-Mechanisms often fail in revealing ways.
-
----
-
-# **5. Levels of MI Analysis**
-
-### **Component-level**
-Study individual heads or MLP neurons.
-
-### **Feature-level**
-Study latent semantic or structural features using SAEs.
-
-### **Circuit-level**
-Trace multi-layer, multi-component pathways.
-
-### **Mechanism-level**
-Map functional behaviors and abstractions.
-
-### **Model-level**
-Relate depth structure and global computations.
-
-All levels reinforce and explain each other.
-
----
-
-# **6. When to Use Each Method**
-
-| Goal | Best Method(s) |
-|------|----------------|
-| Identify a head’s function | Head ablations, attention maps |
-| Discover a mechanism | Contrast prompts, patching |
-| Map a circuit | Sequential patching across depth |
-| Interpret features | Sparse Autoencoders |
-| Verify causality | Patching > ablation |
-| Understand depth zones | Logit lens, tuned lens |
-| Analyze safety | Risk probes + refusal/redirect tracing |
-
----
-
-## **Related pages**
-
-- [[Circuits]]  
 - [[Mechanisms]]  
+- [[Circuits]]  
 - [[Head Types]]  
 - [[Depth Model]]  
-- [[Multi-Layer Processing]]  
+- [[Glossary]]  
+- [[Spec]]  
