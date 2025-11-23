@@ -110,6 +110,36 @@ Any head that exposes information to MLPs influences Layer Integration.
 
 ---
 
+## Associated MLP Types
+MLP types that contribute to layer-to-layer integration:
+
+**Early-Layer Integrators:**
+- [[MLP Types/Lexical-Feature MLP]] (provides foundational features for later layers)
+- [[MLP Types/Boundary-Signal MLP]] (marks structure that persists through depth)
+- [[MLP Types/Feature-Construction MLP]] (builds initial features that accumulate across layers)
+
+**Middle-Layer Integrators:**
+- [[MLP Types/Semantic-Transformation MLP]] (refines features passed from early layers)
+- [[MLP Types/Entity-Integration MLP]] (maintains entity state across depth)
+- [[MLP Types/Bridging-Inference MLP]] (connects information across layer boundaries)
+- [[MLP Types/Reasoning-Step MLP]] (implements multi-step reasoning across layers)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves and passes knowledge forward)
+
+**Late-Layer Integrators:**
+- [[MLP Types/Routing-Control MLP]] (coordinates final routing decisions)
+- [[MLP Types/Style-Modulation MLP]] (applies accumulated style signals)
+- [[MLP Types/Response-Polishing MLP]] (refines accumulated content)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final integrated output)
+
+**Cross-Layer Integrators:**
+- [[MLP Types/Latent-Feature MLP]] (maintains abstract features across all depths)
+- [[MLP Types/Representation-Compression MLP]] (compresses accumulated information)
+- [[MLP Types/Context-Selection MLP]] (determines what persists layer-to-layer)
+
+The residual stream accumulates MLP contributions from all layers into unified representations.
+
+---
+
 ## Associated Circuits
 Layer Integration is essential in:
 
@@ -161,4 +191,3 @@ General list: [[Circuits]]
 - It enables emergent phenomena such as multi-step reasoning and long-context memory.  
 - It explains why transformers behave like **implicit algorithms**, not shallow pattern matchers.  
 - Without Layer Integration, circuits would not span multiple layers and mechanisms would not compose.
-
