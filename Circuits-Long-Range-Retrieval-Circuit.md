@@ -60,6 +60,29 @@ MLPs contribute by:
 
 MLPs provide the semantic glue that lets attention hops become meaningful retrieval.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (cue detection):**
+- [[MLP Types/Instruction-Cue MLP]] (detects retrieval intent and query framing)
+- [[MLP Types/Feature-Construction MLP]] (builds query-term semantic features)
+- [[MLP Types/Lexical-Feature MLP]] (processes key terms defining retrieval targets)
+
+**Middle Stage (semantic anchoring & scanning):**
+- [[MLP Types/Context-Selection MLP]] (scores and selects relevant distant segments)
+- [[MLP Types/Entity-Integration MLP]] (maintains entity identity across long spans)
+- [[MLP Types/Bridging-Inference MLP]] (connects query to distant context semantically)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts distant content to current query)
+- [[MLP Types/Representation-Compression MLP]] (compresses long-range information)
+- [[MLP Types/Routing-Control MLP]] (directs attention to relevant context regions)
+
+**Late Stage (output integration):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses distractors from other segments)
+- [[MLP Types/Response-Polishing MLP]] (refines retrieved content for output)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final retrieval)
+
+MLPs create semantic anchors that map queries to distant context, enabling long-range attention to find the right information.
+
 ---
 
 ## Associated Mechanisms
