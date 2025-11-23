@@ -141,17 +141,6 @@ For exploration and documentation:
 
 ---
 
-# **3. Example Workflows**
-Hands-on guides showing these tools in action:
-- Induction circuit reconstruction  
-- Safety pipeline tracing  
-- Coreference + entity-tracking workflow  
-- Feature extraction & patching with SAEs  
-
-👉 See: **`Methods/Examples/`**
-
----
-
 # **4. Choosing the Right Method**
 
 | Goal | Recommended Methods |
