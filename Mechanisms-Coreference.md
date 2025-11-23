@@ -79,6 +79,19 @@ Coreference is implemented primarily by:
 
 ---
 
+## Associated MLP Types
+MLP types that implement or support entity linking and antecedent selection:
+
+- [[MLP Types/Entity-Integration MLP]] (binds mentions to persistent entity-state vectors across depth)  
+- [[MLP Types/Semantic-Transformation MLP]] (aligns pronoun/reference embeddings with the target entity’s semantic features)  
+- [[MLP Types/Context-Selection MLP]] (selects the correct antecedent when multiple candidate entities compete)  
+- [[MLP Types/Bridging-Inference MLP]] (propagates relational or role-based cues needed to choose the right entity)  
+- [[MLP Types/Representation-Compression MLP]] (compresses accumulated entity information into stable latent states used for linking)
+
+These MLPs collectively provide the semantic-role features, entity-state vectors, and selection signals required for accurate coreference resolution.
+
+---
+
 ## Associated Circuits
 This mechanism is realized across depth via the:
 
@@ -120,4 +133,3 @@ More circuits: [[Circuits]]
 - How well does coreference emerge in smaller vs. larger models?  
 - How do models resolve ambiguity when multiple entities are plausible?  
 - How does RLHF affect pronoun interpretation biases?
-
