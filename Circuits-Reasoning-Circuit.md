@@ -51,6 +51,30 @@ MLPs contribute by:
 - reinforcing explanation structure or step counts  
 - integrating multi-step context into final answers  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (scaffolding & task detection):**
+- [[MLP Types/Instruction-Cue MLP]] (detects reasoning task intent)
+- [[MLP Types/Boundary-Signal MLP]] (marks step/list boundaries)
+- [[MLP Types/Feature-Construction MLP]] (builds problem-defining semantic features)
+
+**Middle Stage (inference & step construction):**
+- [[MLP Types/Reasoning-Step MLP]] (core implementation of step-by-step inference)
+- [[MLP Types/Bridging-Inference MLP]] (links premises to conclusions)
+- [[MLP Types/Semantic-Transformation MLP]] (transforms representations for logical operations)
+- [[MLP Types/Feature-Construction MLP]] (constructs relational and causal features)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves reasoning templates and patterns)
+- [[MLP Types/Task-State MLP]] (maintains reasoning mode state)
+
+**Late Stage (explanation shaping & output):**
+- [[MLP Types/Formatting-Structure MLP]] (structures step-by-step explanations)
+- [[MLP Types/Response-Polishing MLP]] (refines reasoning clarity)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final reasoning output)
+- [[MLP Types/Style-Modulation MLP]] (shapes explanation tone)
+
+MLPs encode causal, logical, and relational features that accumulate across layers to produce coherent reasoning chains.
+
 ---
 
 ## Associated Mechanisms
@@ -124,4 +148,4 @@ See: [[Multi-Layer Processing]]
 - [[Mechanisms/Logical Inference]]  
 - [[Mechanisms/Chain-of-Thought Scaffolding]]  
 - [[Head Types/Reasoning-Oversight Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
