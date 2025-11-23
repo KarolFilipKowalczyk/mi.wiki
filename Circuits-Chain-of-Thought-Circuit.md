@@ -55,6 +55,29 @@ MLPs contribute by:
 - generating semantic “scaffolding vectors” for step boundaries  
 - refining the reasoning tone (clarity, explicitness, confidence)
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (reasoning mode activation):**
+- [[MLP Types/Instruction-Cue MLP]] (detects explanation/reasoning intent)
+- [[MLP Types/Boundary-Signal MLP]] (marks step boundaries)
+- [[MLP Types/Task-State MLP]] (activates reasoning/explanation mode)
+
+**Middle Stage (step generation & scaffolding):**
+- [[MLP Types/Reasoning-Step MLP]] (generates step-transition features)
+- [[MLP Types/Feature-Construction MLP]] (builds logical/causal features)
+- [[MLP Types/Bridging-Inference MLP]] (connects reasoning steps)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts reasoning for explanation)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves explanation templates)
+
+**Late Stage (linguistic articulation):**
+- [[MLP Types/Formatting-Structure MLP]] (structures step-by-step format)
+- [[MLP Types/Style-Modulation MLP]] (shapes explanation tone and clarity)
+- [[MLP Types/Response-Polishing MLP]] (refines reasoning language)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes multi-step output)
+
+MLPs store reasoning scaffolds and shape natural-language articulation of inference chains.
+
 ---
 
 ## Associated Mechanisms
