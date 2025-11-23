@@ -49,6 +49,12 @@ MLPs interacting with Induction Heads:
 - help stabilize the induction signal across layers  
 - support token identity and semantic reinforcement
 
+**Related MLP Types:**
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Latent-Feature MLP]]
+- [[MLP Types/Reasoning-Step MLP]]
+- [[MLP Types/Completion-Stabilization MLP]]
+
 In some architectures, Late-layer name-mover or copy heads rely on induction-driven signals.
 
 ---
@@ -107,4 +113,3 @@ All circuits:
 - One of the most thoroughly studied head types in mechanistic interpretability.  
 - Appears reliably in small and large transformers alike.  
 - Fundamental to in-context learning and structured pattern continuation.
-
