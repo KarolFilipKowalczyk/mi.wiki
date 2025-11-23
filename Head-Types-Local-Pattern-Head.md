@@ -49,7 +49,13 @@ MLPs often:
 - reinforce adjacency pattern detection  
 - supply shape cues to mid-depth mechanisms  
 
-Local-Pattern Heads + these MLP features form the foundation for pattern-based mechanisms.
+**Related MLP Types:**
+- [[MLP Types/Lexical-Feature MLP]]
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Boundary-Signal MLP]]
+- [[MLP Types/Representation-Compression MLP]]
+
+These MLP interactions help the head contribute to combined mechanisms.
 
 ---
 
@@ -107,4 +113,3 @@ More circuits:
 - Present in nearly all transformer models, even very small ones.  
 - Provide essential signals for mechanisms that require pattern similarity.  
 - Often co-occur with Previous-Token Heads in early layers.
-
