@@ -100,24 +100,25 @@ MLPs in Late depth are highly tuned by alignment, fine-tuning, and preference op
 
 Late layers commonly form the **final routing and assembly** stages of important circuits:
 
-### **Induction Circuit (E → M → L)**
+### **[[Circuits/Induction-Circuit]] (E → M → L)**
 - Late: moves the predicted entity into final output channels  
 - performs token copying or transformation  
 
-### **IOI Circuit**
+### **[[Circuits/IOI-Circuit]]**
 - Late: name-mover heads execute the final answer substitution  
 - resolves “who did what” ambiguity  
 
-### **Safety Pipeline (E → M → L → F)**
+### **[[Circuits/Safety-Pipeline]] (E → M → L → F)**
 - Late: modulates risk, adjusts tone, warns the model  
 - hands off to Final refusal/redirection mechanisms  
 
-### **Output Formatting Circuit**
+### **[[Circuits/Output-Formatting-Circuit]]**
 - Late: ensures JSON/list/code structure is maintained  
 - coordinates multi-head formatting alignment  
 
-### **Persona Circuit**
-- Late: adjusts voice to match intent (“helpful”, “teacher”, “formal”)  
+### **[[Circuits/Dialogue-Coherence-Circuit]]**
+- Late: adjusts voice, persona, and discourse flow  
+- maintains stylistic alignment with intent (“helpful”, “teacher”, “formal”)
 
 ---
 
