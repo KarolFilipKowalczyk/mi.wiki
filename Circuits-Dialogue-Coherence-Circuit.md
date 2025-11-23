@@ -62,6 +62,29 @@ MLPs support dialogue coherence by:
 
 MLPs are central to conversational memory and persona stability.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (turn recognition):**
+- [[MLP Types/Instruction-Cue MLP]] (detects dialogue structure and turn markers)
+- [[MLP Types/Boundary-Signal MLP]] (marks speaker changes and turn boundaries)
+- [[MLP Types/Feature-Construction MLP]] (builds initial turn-level features)
+
+**Middle Stage (memory integration & state tracking):**
+- [[MLP Types/Entity-Integration MLP]] (maintains entity identity across turns)
+- [[MLP Types/Context-Selection MLP]] (selects relevant prior turns)
+- [[MLP Types/Bridging-Inference MLP]] (connects references across turns)
+- [[MLP Types/Task-State MLP]] (tracks dialogue state and user preferences)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts meaning based on dialogue context)
+
+**Late Stage (persona & coherence enforcement):**
+- [[MLP Types/Style-Modulation MLP]] (maintains consistent tone across turns)
+- [[MLP Types/Safety-Persona MLP]] (enforces persona consistency)
+- [[MLP Types/Response-Polishing MLP]] (ensures coherent multi-turn responses)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes dialogue continuity)
+
+MLPs propagate dialogue state through the residual stream, enabling cross-turn coherence.
+
 ---
 
 ## Associated Mechanisms
