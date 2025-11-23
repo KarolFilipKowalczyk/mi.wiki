@@ -40,10 +40,20 @@ Final depth “commits” the model to an output.
 
 ## Relevant Mechanisms in Final Depth
 
-Common mechanisms include:
+Mechanisms commonly active in the Final depth zone include:
 
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
+- [[Mechanisms/Output Schema Enforcement]]
+- [[Mechanisms/Formatting Preparation]]
+- [[Mechanisms/Completion Stabilization]]
+- [[Mechanisms/Style Modulation]]
+- [[Mechanisms/Response Polishing]]
+- [[Mechanisms/Safety Classification]]
+- [[Mechanisms/Policy Enforcement]]
+- [[Mechanisms/Refusal Mechanism]]
+- [[Mechanisms/Redirection Mechanism]]
+- [[Mechanisms/Content Detection]]
+- [[Mechanisms/Global Attention Routing]]
+- [[Mechanisms/Representation Compression]]
 
 ---
 
