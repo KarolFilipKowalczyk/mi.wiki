@@ -55,6 +55,11 @@ MLPs associated with these heads often:
 - reinforce the “frame” of an explanation or argument  
 - suppress tokens that would violate the ongoing structure
 
+**Related MLP Types:**
+- [[MLP Types/Reasoning-Step MLP]]
+- [[MLP Types/Semantic-Transformation MLP]]
+- [[MLP Types/Task-State MLP]]
+
 This gives oversight heads their corrective and stabilizing behavior.
 
 ---
@@ -110,4 +115,3 @@ General overview:
 - Oversight heads are not reasoning engines — they ensure the *form* of reasoning is consistent.  
 - They contribute to the stability of step-by-step explanations even when deeper reasoning mechanisms supply the content.  
 - Frequently co-occur with Algorithmic-Continuation Heads in structured explanations.
-
