@@ -144,6 +144,33 @@ Any head can participate depending on the circuit.
 
 ---
 
+## Associated MLP Types
+MLP types that participate in multi-component coupling:
+
+**Feature Providers (shared by multiple heads):**
+- [[MLP Types/Feature-Construction MLP]] (builds features used by multiple heads)
+- [[MLP Types/Latent-Feature MLP]] (provides abstract features for parallel pathways)
+- [[MLP Types/Entity-Integration MLP]] (creates entity features for retrieval and tracking heads)
+
+**Signal Modulators (amplify/dampen parallel signals):**
+- [[MLP Types/Semantic-Transformation MLP]] (refines signals from multiple sources)
+- [[MLP Types/Context-Selection MLP]] (gates which parallel signals matter)
+- [[MLP Types/Relevance-Filtering MLP]] (strengthens or suppresses competing pathways)
+
+**Coupling Coordinators:**
+- [[MLP Types/Routing-Control MLP]] (coordinates parallel attention pathways)
+- [[MLP Types/Task-State MLP]] (unifies task-mode signals across components)
+- [[MLP Types/Representation-Compression MLP]] (blends distributed signals into compact representations)
+
+**Competitive/Cooperative MLPs:**
+- [[MLP Types/Safety-Classification MLP]] (works with safety heads in parallel)
+- [[MLP Types/Refusal MLP]] (coordinates with policy heads)
+- [[MLP Types/Response-Polishing MLP]] (integrates quality signals from multiple sources)
+
+MLPs act as semantic hubs that multiple attention heads read from and write to simultaneously.
+
+---
+
 ## Associated Circuits
 Multi-Component Coupling appears in:
 
@@ -193,4 +220,3 @@ General list: [[Circuits]]
 - It is why disabling a seemingly minor head can disrupt entire circuits.  
 - It demonstrates that transformer computation is **distributed**, not modular.  
 - Understanding coupling is key to editing or controlling model behavior safely.
-
