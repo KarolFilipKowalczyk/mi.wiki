@@ -208,7 +208,6 @@ To connect methods with theory:
 - [[Circuits]]  
 - [[Depth Model]]  
 - [[Multi-Layer Processing]]  
-- [[Composition & Integration Mechanisms]]  
 
 These pages define *what* we expect to find when applying these methods.
 
