@@ -50,6 +50,21 @@ MLPs contribute by:
 - suppressing wrong entities (anti-features)  
 - amplifying the correct indirect-object representation  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early/Middle Stage (role assignment & tracking):**
+- [[MLP Types/Feature-Construction MLP]] (builds entity-role features)
+- [[MLP Types/Entity-Integration MLP]] (maintains separate entity states)
+- [[MLP Types/Context-Selection MLP]] (selects role-relevant context)
+- [[MLP Types/Semantic-Transformation MLP]] (distinguishes direct vs indirect objects)
+
+**Late Stage (disambiguation & selection):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses incorrect entity)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes correct name selection)
+
+MLPs encode entity-role assignments and suppress competing candidates to enable correct indirect-object identification.
+
 ---
 
 ## Associated Mechanisms
@@ -122,4 +137,4 @@ See: [[Multi-Layer Processing]]
 - [[Mechanisms/Entity Tracking]]  
 - [[Mechanisms/Semantic Disambiguation]]  
 - [[Head Types/Name-Mover Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
