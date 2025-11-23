@@ -112,3 +112,4 @@ This makes it easier to compare models and generalize findings.
 - [[Depth Model]]  
 - [[Circuits]]  
 - [[Mechanisms]]  
+- [[Mechanisms/Attention–MLP Composition]]
