@@ -42,15 +42,9 @@ Late layers decide *how* the model will say it.
 ## Relevant Mechanisms in Late Depth
 
 Mechanisms that frequently occur here include:
-
-- [[Mechanisms/Entity Movement]]  
-- [[Mechanisms/Name-Mover Mechanism]]  
+ 
 - [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Semantic Inhibition]]  
 - [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Safety Steering]]  
-- [[Mechanisms/Persona Shaping]]  
-- [[Mechanisms/Explanation Shaping]]  
 - [[Mechanisms/Formatting Preparation]]  
 
 ---
