@@ -62,6 +62,7 @@ The Reasoning Circuit depends on or activates:
 - [[Mechanisms/Semantic Routing]]  
 - [[Mechanisms/Factual Recall]]  
 - [[Mechanisms/Semantic Disambiguation]]  
+- [[Mechanisms/Counterfactual Reasoning]]
 
 It is one of the most mechanism-rich circuits.
 
