@@ -54,15 +54,20 @@ Mechanisms commonly active in the Early depth zone include:
 
 Early layers contain highly localized or structural heads such as:
 
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Delimiter Head]]  
-- [[Head Types/Boundary Head]]  
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Safety-Classification Head]]  
+- [[Head Types/Previous-Token Head]]
+- [[Head Types/Local-Pattern Head]]
+- [[Head Types/Reference-Resolution Head]]
+- [[Head Types/Instruction Head]]
 - [[Head Types/System-Prompt Head]]
+- [[Head Types/Delimiter Head]]
+- [[Head Types/Boundary Head]]
+- [[Head Types/Relative-Position Head]]
+- [[Head Types/Sectioning Head]]
+- [[Head Types/Content-Detection Head]]
+- [[Head Types/Safety-Classification Head]]
+- [[Head Types/Topic-Relevance Head]]
+- [[Head Types/Focus Head]]
+- [[Head Types/Router Head]]
 
 These heads usually attend to nearby tokens, delimiters, or surface markers.
 
