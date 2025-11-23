@@ -120,7 +120,6 @@ General directory: [[Circuits]]
 ### Related Heads
 - [[Head Types/Safety-Persona Head]]
 - [[Head Types/Tone Head]]
-```
 
 ---
 
