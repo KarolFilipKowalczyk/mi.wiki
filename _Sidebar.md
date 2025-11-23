@@ -8,17 +8,16 @@
 ---
 
 ## Core Taxonomy
+- [[Depth Model]]
 - [[Mechanisms]]
 - [[Circuits]]
 - [[Head Types]]
-- [[Depth Model]]
 
 ---
 
 ## Quick Navigation
 - [[Multi-Layer Processing]]
-- [[Stacks Overview]]  <!-- If you removed this, delete this line -->
-- [[Glossary]]          <!-- Optional; remove if not yet created -->
+- [[Glossary]]
 
 ---
 
