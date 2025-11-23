@@ -37,18 +37,26 @@ Middle layers “decide what the model is trying to do next.”
 
 ## Relevant Mechanisms in Middle Depth
 
-These mechanisms frequently dominate Middle depth:
+Mechanisms commonly active in the Middle depth zone include:
 
-- [[Mechanisms/Induction]]  
-- [[Mechanisms/Pattern Completion]]   
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Task-Mode Detection]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Early Knowledge Activation]]  
-
-(These can be stubs until filled with proper definitions.)
+- [[Mechanisms/Induction]]
+- [[Mechanisms/Sequential Continuation]]
+- [[Mechanisms/Pattern Completion]]
+- [[Mechanisms/Entity Tracking]]
+- [[Mechanisms/Coreference]]
+- [[Mechanisms/Bridging Inference]]
+- [[Mechanisms/Schema Retrieval]]
+- [[Mechanisms/Long-Range Dependency]]
+- [[Mechanisms/Semantic Transformation]]
+- [[Mechanisms/Feature Construction]]
+- [[Mechanisms/Latent Feature Extraction]]
+- [[Mechanisms/Representation Compression]]
+- [[Mechanisms/Semantic Routing]]
+- [[Mechanisms/Relevance Filtering]]
+- [[Mechanisms/Context Selection]]
+- [[Mechanisms/Multi-Step Inference]]
+- [[Mechanisms/Logical Inference]]
+- [[Mechanisms/Semantic Disambiguation]]
 
 ---
 
