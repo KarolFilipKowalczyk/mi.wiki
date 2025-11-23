@@ -102,6 +102,5 @@ Each head type links to its own subpage (you can create stubs as needed).
 
 ## Related pages
 
-- [[Stacks Overview]]  
 - [[Mechanisms]]  
 - [[Depth Model]]
