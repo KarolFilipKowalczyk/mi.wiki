@@ -47,12 +47,17 @@ They frequently appear in the first few transformer layers.
 ---
 
 ## Implementation & MLP Interaction
-While the attention head performs the shift, MLPs often:
+Associated MLP roles:
 
 - reinforce adjacency features  
 - apply simple structural transformations  
 - support Pattern Completion when combined with other heads  
 - detect or sharpen local token identity cues  
+
+**Related MLP Types:**
+- [[MLP Types/Lexical-Feature MLP]]
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Representation-Compression MLP]]
 
 These MLP interactions help the head contribute to combined mechanisms.
 
@@ -117,4 +122,3 @@ More circuit patterns can be found under:
 - One of the most architecture-invariant head types.  
 - Often appears even in undertrained or very small models.  
 - Crucial for bootstrapping more complex mechanisms such as Induction and Sequential Continuation.
-
