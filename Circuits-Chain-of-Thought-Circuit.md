@@ -40,7 +40,9 @@ The result is a **natural-language chain of reasoning**, often multi-line and mu
 - [[Head Types/Algorithmic-Continuation Head]]  
 - [[Head Types/Topic-Relevance Head]]  
 - [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]  
+- [[Head Types/Router Head]]
+- [[Head Types/Strategy Head]]
+- [[Head Types/Step-by-Step Head]]  
 - [[Head Types/Output-Schema Head]]
 
 ### MLP Blocks
@@ -124,4 +126,4 @@ See: [[Multi-Layer Processing]]
 - [[Circuits/Reasoning Circuit]]  
 - [[Mechanisms/Chain-of-Thought Scaffolding]]  
 - [[Head Types/Reasoning-Oversight Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
