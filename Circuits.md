@@ -45,11 +45,9 @@ See:
 
 ---
 
-# Circuit Index (Full List)
+# Circuit Index
 
-All circuits currently defined in the wiki, plus additional circuits you will fill in later.
-
----
+All circuits currently defined in the wiki.
 
 ## **Core Algorithmic Circuits**
 
