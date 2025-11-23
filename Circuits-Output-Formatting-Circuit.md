@@ -39,7 +39,7 @@ The result: reliable, well-formatted output that adheres to an inferred schema.
 - [[Head Types/Algorithmic-Continuation Head]]  
 - [[Head Types/Reasoning-Oversight Head]]  
 - [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]] (if present in your taxonomy)
+- [[Head Types/Format-Consistency Head]]
 
 ### MLP Blocks
 MLPs contribute by:
