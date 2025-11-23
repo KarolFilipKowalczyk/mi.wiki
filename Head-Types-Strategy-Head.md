@@ -29,7 +29,7 @@ Strategy Heads often interact with Algorithmic-Continuation and Reasoning-Oversi
 Typical characteristics:
 
 - broad attention to earlier steps in a plan or argument  
-- emphasis on structural markers (“first”, “next”, “then”, “because”, “if”, “therefore”)  
+- emphasis on structural markers (“first”, “next”, “then”, “because”, “therefore”)  
 - spanning mid-range context rather than local patterns  
 - smooth, distributed attention rather than sharp peaks  
 
@@ -54,6 +54,12 @@ MLPs associated with these heads often encode:
 - roles within a reasoning chain  
 - abstract planning features  
 - signals indicating transitions between reasoning stages  
+
+**Related MLP Types:**
+- [[MLP Types/Reasoning-Step MLP]]
+- [[MLP Types/Semantic-Transformation MLP]]
+- [[MLP Types/Task-State MLP]]
+- [[MLP Types/Style-Modulation MLP]]
 
 These MLPs help connect earlier reasoning structures to ongoing output generation.
 
@@ -116,4 +122,3 @@ See:
 - Strategy Heads do *not* execute reasoning — they keep its *shape* consistent.  
 - They help long outputs maintain orderly structure even when other mechanisms produce the content.  
 - Often appear together with Reasoning-Oversight Heads.
-
