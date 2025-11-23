@@ -1,5 +1,3 @@
-# MLP Types (Grouped by Functional Stack)
-
 This page lists all MLP functional types in the wiki, organized by their functional stack.  
 Each MLP type can link to its own subpage.
 
