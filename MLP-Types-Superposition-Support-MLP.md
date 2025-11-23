@@ -64,7 +64,6 @@ Consumed by heads that rely on **dense, multi-feature representations**, includi
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Reasoning-Oversight Head]]  
 - [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Context-Selection Head]]
 
 These heads exploit the stabilized superposition to integrate information from many sources at once.
 
