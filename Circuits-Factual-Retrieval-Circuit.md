@@ -41,6 +41,8 @@ The result is accurate insertion of stored factual knowledge into the model’s 
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Router Head]]  
 - [[Head Types/Name-Mover Head]]
+- [[Head Types/Fact Head]]
+- [[Head Types/Implicit-RAG-Routing Head]]
 
 ### MLP Blocks
 MLPs contribute by:
