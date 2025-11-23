@@ -41,11 +41,25 @@ Late layers decide *how* the model will say it.
 
 ## Relevant Mechanisms in Late Depth
 
-Mechanisms that frequently occur here include:
- 
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Formatting Preparation]]  
+Mechanisms commonly active in the Late depth zone include:
+
+- [[Mechanisms/Semantic Transformation]]
+- [[Mechanisms/Abstraction Mapping]]
+- [[Mechanisms/Representation Compression]]
+- [[Mechanisms/Latent Feature Extraction]]
+- [[Mechanisms/Context Selection]]
+- [[Mechanisms/Relevance Filtering]]
+- [[Mechanisms/Semantic Routing]]
+- [[Mechanisms/Global Attention Routing]]
+- [[Mechanisms/Response Polishing]]
+- [[Mechanisms/Style Modulation]]
+- [[Mechanisms/Formatting Preparation]]
+- [[Mechanisms/Output Schema Enforcement]]
+- [[Mechanisms/Completion Stabilization]]
+- [[Mechanisms/Content Detection]]
+- [[Mechanisms/Safety Classification]]
+- [[Mechanisms/Policy Enforcement]]
+- [[Mechanisms/Redirection Mechanism]]
 
 ---
 
