@@ -45,6 +45,9 @@ This results in a safe, policy-aligned output.
 - [[Head Types/Reasoning-Oversight Head]]  
 - [[Head Types/Policy-Enforcement Head]]  
 - [[Head Types/Refusal Head]]
+- [[Head Types/Refusal-Modulation Head]]
+- [[Head Types/Redirect Head]]
+- [[Head Types/Safety-Persona Head]]
 
 ### MLP Blocks
 MLPs encode:
