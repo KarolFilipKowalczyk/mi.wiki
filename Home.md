@@ -21,6 +21,7 @@ These sections will gradually fill out as we port content and add new work:
 - [[Depth Model]] – Early / Middle / Late / Final layers as functional zones  
 - [[Mechanisms]] – mechanism-first taxonomy (pattern completion, factual recall, …)
 - [[Head Types]] – catalog of attention head types with canonical names
+- [[MLP Types]] – catalog of Multi-Layer Perceptron types with canonical names
 - [[Circuits]] – IOI, induction, safety pipeline, formatting pipeline, and more
 - [[Methods]] – how to actually study a model (tools, workflows, best practices)
 - [[Spec]] – naming conventions, evidence tiers, and proposal guidelines
