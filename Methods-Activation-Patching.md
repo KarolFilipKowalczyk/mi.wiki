@@ -290,7 +290,7 @@ Patch entity identity features:
 
 # **Related Pages**
 
-- [[Methods/Tools]]  
+- [[Methods/Workflows]]  
 - [[Methods/Ablation]]  
 - [[Methods/Sparse-Autoencoders]]  
 - [[Methods/Feature-Analysis]]  
