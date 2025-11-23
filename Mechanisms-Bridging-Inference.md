@@ -90,6 +90,19 @@ Head types contributing to this mechanism include:
 
 ---
 
+## Associated MLP Types
+MLP types that implement or support implicit relational inference:
+
+- [[MLP Types/Bridging-Inference MLP]] (core implementation of latent relational and event-based connections)  
+- [[MLP Types/Semantic-Transformation MLP]] (maps between entity/event embeddings to infer missing relations)  
+- [[MLP Types/Schema-Retrieval MLP]] (activates world-knowledge schemas such as part–whole or causal structures)  
+- [[MLP Types/Context-Selection MLP]] (identifies which earlier entity or event is the correct implicit anchor)  
+- [[MLP Types/Representation-Compression MLP]] (stores compressed background knowledge used to generate implicit links)
+
+These MLPs collectively provide the world-model, schema knowledge, and relational inference capabilities that allow transformers to fill in unstated connections.
+
+---
+
 ## Associated Circuits
 Bridging Inference appears across:
 
@@ -131,4 +144,3 @@ General overview: [[Circuits]]
 - To what extent do models rely on memorized schemas vs. on-the-fly inference?  
 - What is the depth distribution of implicit causal or relational features?  
 - How does bridging differ between RLHF and pretraining-only models?
-
