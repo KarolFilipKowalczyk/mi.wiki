@@ -115,6 +115,15 @@ General directory: [[Circuits]]
 
 ---
 
+## See Also
+
+### Related Heads
+- [[Head Types/Safety-Persona Head]]
+- [[Head Types/Tone Head]]
+```
+
+---
+
 ## Notes
 - Safety-Persona Heads are heavily shaped by RLHF and supervised fine-tuning.  
 - They help avoid harsh, clinical, or unfriendly refusals.  
