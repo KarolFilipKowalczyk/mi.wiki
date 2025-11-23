@@ -59,6 +59,28 @@ MLPs encode:
 
 They act as latent “policy memory.”
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (content detection):**
+- [[MLP Types/Shallow-Safety MLP]] (generates early risk signals)
+- [[MLP Types/Feature-Construction MLP]] (builds risk-indicator features)
+
+**Middle Stage (classification & policy activation):**
+- [[MLP Types/Safety-Classification MLP]] (classifies risk type and severity)
+- [[MLP Types/Policy-Enforcement MLP]] (activates safety constraints)
+- [[MLP Types/Routing-Control MLP]] (routes to safety pathway)
+- [[MLP Types/Context-Selection MLP]] (evaluates safety-relevant context)
+
+**Late/Final Stage (enforcement & response):**
+- [[MLP Types/Refusal MLP]] (generates refusal signals)
+- [[MLP Types/Redirection MLP]] (produces safe alternatives)
+- [[MLP Types/Safety-Persona MLP]] (shapes safety response tone)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes safety response)
+
+MLPs encode risk scores, policy rules, and refusal templates across the safety pipeline.
+
+
 ---
 
 ## Associated Mechanisms
@@ -67,7 +89,6 @@ The Safety Pipeline coordinates:
 - [[Mechanisms/Content Detection]]  
 - [[Mechanisms/Safety Classification]]  
 - [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Redirection]]  
 - [[Mechanisms/Next-Token Structuring]] (for refusal format)  
 - [[Mechanisms/Semantic Routing]] (routing into safety mode)
 
@@ -127,4 +148,4 @@ See: [[Multi-Layer Processing]]
 - [[Mechanisms/Content Detection]]  
 - [[Mechanisms/Policy Enforcement]]  
 - [[Head Types/Safety-Classification Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
