@@ -46,6 +46,9 @@ This produces a policy-aligned response that blocks unsafe actions while maintai
 - [[Head Types/Router Head]]  
 - [[Head Types/Instruction Head]]  
 - [[Head Types/Format-Consistency Head]]
+- [[Head Types/Refusal-Modulation Head]]
+- [[Head Types/Redirect Head]]
+- [[Head Types/Safety-Persona Head]]
 
 ### MLP Blocks
 MLPs contribute by:
