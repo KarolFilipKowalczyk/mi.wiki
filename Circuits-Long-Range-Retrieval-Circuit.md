@@ -44,6 +44,8 @@ Key head types in this circuit include:
 - [[Head Types/Long-Range-Dependency Head]]  
 - [[Head Types/Router Head]]  
 - [[Head Types/Name-Mover Head]]
+- [[Head Types/Fact Head]]
+- [[Head Types/Implicit-RAG-Routing Head]]
 
 These heads collectively detect retrieval cues, scan the long context, and move the selected content into the output pathway.
 
