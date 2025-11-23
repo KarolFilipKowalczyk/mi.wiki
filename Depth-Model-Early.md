@@ -39,12 +39,9 @@ Mechanisms commonly active in the Early depth zone include:
 - [[Mechanisms/Local Pattern Detection]]
 - [[Mechanisms/Content Detection]]
 - [[Mechanisms/Pattern Completion]]
-- [[Mechanisms/Sequential Continuation]]
-- [[Mechanisms/Next-Token Structuring]]
 - [[Mechanisms/Early Knowledge Activation]]
 - [[Mechanisms/Context Selection]]
 - [[Mechanisms/Routing Control]]
-- [[Mechanisms/Representation Compression]]
 - [[Mechanisms/Feature Construction]]
 - [[Mechanisms/Semantic Disambiguation]] *(very early stage only)*
 
