@@ -49,6 +49,27 @@ MLPs contribute by:
 - amplifying or suppressing different circuits  
 - integrating role and instruction signals into a persistent mode state  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early Stage (instruction detection):**
+- [[MLP Types/Instruction-Cue MLP]] (detects task-defining instructions)
+- [[MLP Types/Feature-Construction MLP]] (builds task-type features)
+
+**Middle Stage (mode activation & routing):**
+- [[MLP Types/Task-State MLP]] (core implementation - encodes task-mode embeddings)
+- [[MLP Types/Routing-Control MLP]] (gates different computational pathways by task)
+- [[MLP Types/Context-Selection MLP]] (selects task-relevant context)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts processing to task requirements)
+
+**Late Stage (task-consistent output):**
+- [[MLP Types/Formatting-Structure MLP]] (enforces task-appropriate format)
+- [[MLP Types/Schema-Retrieval MLP]] (retrieves task-specific schemas)
+- [[MLP Types/Response-Polishing MLP]] (refines output for task mode)
+- [[MLP Types/Completion-Stabilization MLP]] (maintains task consistency)
+
+MLPs encode persistent task-mode states that gate downstream mechanisms across many tokens.
+
 ---
 
 ## Associated Mechanisms
@@ -124,4 +145,4 @@ See: [[Multi-Layer Processing]]
 - [[Head Types/Instruction Head]]  
 - [[Head Types/Router Head]]  
 - [[Mechanisms/Semantic Routing]]  
-- [[Depth Model]]  
+- [[Depth Model]]
