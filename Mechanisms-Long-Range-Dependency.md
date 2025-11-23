@@ -99,6 +99,19 @@ Head types supporting Long-Range Dependency include:
 
 ---
 
+## Associated MLP Types
+MLP types that maintain or propagate long-range contextual state:
+
+- [[MLP Types/Entity-Integration MLP]] (maintains persistent entity or topic states when attention cannot span the entire context)  
+- [[MLP Types/Semantic-Transformation MLP]] (integrates distant semantic information into current-layer representations)  
+- [[MLP Types/Context-Selection MLP]] (selects which far-back segments are contextually relevant for the current token)  
+- [[MLP Types/Routing-Control MLP]] (gates long-range information flow between narrative segments or dialogue turns)  
+- [[MLP Types/Representation-Compression MLP]] (compresses long-range information into stable latent vectors carried across depth)
+
+These MLPs collectively provide the memory substrate that allows transformers to retain and integrate distant information.
+
+---
+
 ## Associated Circuits
 Long-Range Dependency is a foundational mechanism for:
 
@@ -146,4 +159,3 @@ General reference: [[Circuits]]
 - How do different attention patterns (dense, sparse, local+global) change long-range capacity?  
 - To what extent do MLPs vs. attention carry long-range memory?  
 - How do long-range dependencies interact with hallucination or contextual drift in large models?  
-
