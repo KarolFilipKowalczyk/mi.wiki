@@ -83,7 +83,7 @@ Typical head types involved:
 - [[Head Types/Topic-Relevance Head]]  
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Router Head]] (if you later define this type)  
+- [[Head Types/Router Head]]
 - [[Head Types/Instruction Head]] (task-mode switching)
 
 ---
