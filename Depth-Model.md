@@ -70,7 +70,6 @@ This allows researchers to generalize findings across architectures.
 
 ## Related pages
 
-- [[Stacks Overview]]  
 - [[Mechanisms]]  
 - [[Head Types]]  
 - [[Circuits]]
