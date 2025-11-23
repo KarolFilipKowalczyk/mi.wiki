@@ -76,10 +76,8 @@ These heads ensure the step structure is reflected in the output or internal rea
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Reasoning-Step Tracking]]  
+- [[Mechanisms/Multi-Step Inference]]   
 - [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Task-State Tracking]]  
 - [[Mechanisms/Abstraction Mapping]]
 
 ---
