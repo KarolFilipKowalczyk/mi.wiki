@@ -1,103 +1,113 @@
 ## Summary
-**Long-Range Dependency** is the mechanism by which a transformer maintains and uses information from **distant earlier tokens**, often spanning dozens or hundreds of positions.  
-It enables models to preserve coherence, track entities, resolve references across long spans, and answer questions based on remote context.
+**Long-Range Dependency** is the mechanism by which a transformer maintains, carries forward, and uses information that appears **far earlier in the context**, often across dozens or hundreds of tokens.  
+It provides the internal scaffolding that enables models to preserve coherence, retrieve remote details, maintain entity identity, and integrate distant context into reasoning.
 
-This mechanism underlies long-context QA, multi-paragraph understanding, narrative consistency, and multi-turn dialogue memory.
+This mechanism is essential for long-context QA, narrative coherence, document reasoning, and multi-turn conversational memory.
 
 ---
 
 ## Functional Description
 Long-Range Dependency enables the model to:
 
-- preserve entity identity and attributes across large distances  
-- integrate earlier facts or statements into later reasoning  
-- maintain topic coherence in long sequences  
-- reference details from previous paragraphs or turns  
-- connect distant causes and effects in narratives  
-- follow instructions or constraints stated far earlier in the input  
+- preserve semantic information from far-back context despite positional distance  
+- maintain entity identity, attributes, and relationships across long spans  
+- use earlier context as evidence for later inference or answering  
+- support narrative and dialogue coherence over extended sequences  
+- combine distant cause/effect or premise/conclusion relations  
+- survive interruptions, distractors, and topic shifts  
 
-It is foundational for long-context tasks where information is not locally available.
+It complements but is distinct from:
+
+- **Long-Range Retrieval** – *retrieving* distant content  
+- **Entity Tracking** – maintaining *entity identity*  
+- **Bridging Inference** – filling *implicit gaps* between distant segments  
+- **Factual Recall** – retrieving *internal* (non-contextual) knowledge
+
+Long-Range Dependency is the underlying memory *capability*; retrieval is the *application* of that capability.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Long-Range Dependency attention patterns typically show:
+Long-Range Dependency typically exhibits:
 
-- **global attention jumps** from later tokens to distant earlier segments  
-- alignment with earlier entity mentions or problem-defining parts of the input  
-- attention to question anchors or long-range contextual cues  
-- interaction with Topic-Relevance and Router Heads for relevance filtering  
-- decreased reliance on diagonal/near-diagonal attention  
+- **global attention jumps**: later tokens attend to earlier paragraphs or turns  
+- **semantic anchoring patterns**: attention to entity-defining or topic-defining earlier tokens  
+- **cross-span stitching**: attention linking multiple distant mentions  
+- **relevance filtering**: suppression of unrelated earlier context  
+- cooperation with Router, Topic-Relevance, and Long-Range-Dependency Heads  
 
-These patterns support scanning, anchoring, and retrieval across wide spans.
+These attention patterns distribute memory access across depth.
 
 ### MLPs
-MLPs contribute by:
+MLPs play a critical role by:
 
-- encoding **context-summary vectors** that carry condensed information forward  
-- maintaining latent representations of entities, facts, or topics across layers  
-- mapping queries (later tokens) to earlier semantic anchors  
-- suppressing irrelevant long-range context  
-- supporting disambiguation of multiple distant candidate references  
+- encoding **context-summary vectors** that survive across layers  
+- storing latent entity or topic states when explicit attention is not possible  
+- mapping query tokens to earlier semantic anchors  
+- helping disambiguate multiple distant candidate spans  
+- integrating earlier semantic context with new inputs  
 
-MLPs handle the indirect propagation of long-range information among layers.
+MLPs allow the model to carry forward long-range information even when not explicitly attended in every layer.
 
 ### Depth
-Long-Range Dependency emerges strongly in:
+Long-Range Dependency emerges primarily in:
 
-- [[Depth Model/Middle]] — formation of long-range anchors  
-- [[Depth Model/Late]] — resolving which distant information to use  
+- [[Depth Model/Middle]] — establishing semantic anchors and state propagation  
+- [[Depth Model/Late]] — resolving which distant information is required for the answer  
 
-Early layers handle only local cues.
+Early layers contribute only through local pattern recognition.
 
 ---
 
 ## Evidence
-Supported by:
+Evidence for Long-Range Dependency includes:
 
-- activation patching showing long-range behavior restored by middle layers  
-- ablation experiments where removing global-attention heads breaks long-context tasks  
-- SAE features encoding long-range entity/state vectors  
+- activation patching restoring long-span reasoning only when middle layers are preserved  
+- ablations of global-attention heads breaking long-context QA  
+- SAE features encoding multi-token entity or topic state vectors  
 - performance on long-context benchmarks (Needle-in-a-Haystack, L-Eval, LooGLE)  
-- analysis of cross-token attention maps revealing distant linking patterns  
+- clear cross-layer attention chains in long narrative or document reasoning tasks  
 
-See: [[Multi-Layer Processing]]
+See also: [[Multi-Layer Processing]]
 
 ---
 
 ## Related Mechanisms
-Long-Range Dependency interacts with:
+Long-Range Dependency interacts tightly with:
 
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Factual Recall]] (when combined with external or internal knowledge)  
+- [[Mechanisms/Entity Tracking]] — maintaining entity identity across spans  
+- [[Mechanisms/Bridging Inference]] — connecting distant implicit relations  
+- [[Mechanisms/Semantic Routing]] — selecting relevant long-range context  
+- [[Mechanisms/Sequential Continuation]] — preserving narrative or procedural flow  
+- [[Mechanisms/Factual Recall]] — combining context with internal knowledge  
+
+It underpins all long-context reasoning.
 
 ---
 
 ## Associated Head Types
-Typical contributors include:
+Head types supporting Long-Range Dependency include:
 
+- [[Head Types/Long-Range-Dependency Head]]  
 - [[Head Types/Global-Attention Head]]  
 - [[Head Types/Topic-Relevance Head]]  
 - [[Head Types/Router Head]]  
 - [[Head Types/Coreference Head]]  
-- [[Head Types/Name-Mover Head]] (late-stage retrieval)  
+- [[Head Types/Name-Mover Head]] (late retrieval)
 
 ---
 
 ## Associated Circuits
-Long-Range Dependency appears prominently in:
+Long-Range Dependency is a foundational mechanism for:
 
 - [[Circuits/Long-Range Retrieval Circuit]]  
 - [[Circuits/Entity Tracking Circuit]]  
 - [[Circuits/Semantic Disambiguation Circuit]]  
-- narrative and dialogue-coherence circuits  
+- narrative reasoning and dialogue coherence circuits
 
-General: [[Circuits]]
+General reference: [[Circuits]]
 
 ---
 
@@ -105,34 +115,35 @@ General: [[Circuits]]
 
 **Long-context QA**
     
-    "In the first paragraph, what was the main issue?"
-    → depends on recalling remote context.
+    “In the first paragraph, what city did Alice live in?”
+    → requires memory of a distant earlier statement.
 
-**Narrative coherence**
+**Narrative event linking**
     
-    "Later, she returned to the house she visited at the start."
-    → links narrative events separated by long spans.
+    “Later, she returned to the cabin she visited at the start.”
+    → preserves earlier narrative state.
 
-**Cross-turn memory**
+**Cross-turn conversation**
     
     User: “My dog’s name is Milo.”  
-    Later: “What is my dog’s name?”  
-    → retrieves earlier user statement.
+    …  
+    User: “What is my dog’s name?”  
+    → retrieves earlier conversational memory.
 
-**Procedural dependencies**
+**Procedural consistency**
     
-    "First preheat the oven. Later, bake the mixture."
-    → preserves earlier instructions.
+    “First mix the ingredients. Later, bake the mixture.”
+    → links earlier instructions to later actions.
 
-**Thematic consistency**
+**Topic continuity**
     
-    Long essays or dialogue requiring consistent tone, perspective, or topic.
+    Long essay or document where topic/theme must remain consistent.
 
 ---
 
 ## Open Questions
-- How far can long-range dependencies be preserved without specialized attention mechanisms?  
-- How do different architectures (dense-attention vs. sparse, vs. MoE) handle long-range behavior?  
-- To what extent do models maintain *semantic* vs. *lexical* long-range coherence?  
-- How does long-range dependency interact with hallucination or contextual forgetting?
+- How far can models maintain semantic long-range dependencies without explicit architectural support?  
+- How do different attention patterns (dense, sparse, local+global) change long-range capacity?  
+- To what extent do MLPs vs. attention carry long-range memory?  
+- How do long-range dependencies interact with hallucination or contextual drift in large models?  
 
