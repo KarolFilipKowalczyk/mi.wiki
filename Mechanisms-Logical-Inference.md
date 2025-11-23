@@ -75,6 +75,7 @@ Logical Inference interacts with:
 - [[Mechanisms/Semantic Disambiguation]]  
 - [[Mechanisms/Semantic Routing]]  
 - [[Mechanisms/Pattern Completion]] (weak shallow-logical patterns)
+- [[Mechanisms/Counterfactual Reasoning]]
 
 ---
 
