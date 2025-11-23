@@ -52,13 +52,11 @@ Common head types involved:
 These heads extract and extend short-range token patterns.
 
 ## Associated Circuits
-Pattern Completion may appear as part of lightweight or supporting circuits:
-- [[Circuits/Induction Circuit]] (as the setup phase)  
-- structural-alignment circuits  
-- list-formatting circuits  
+Pattern Completion often serves as an early or supporting stage in several circuits:
 
-See overview in:
-- [[Circuits]]
+- [[Circuits/Induction Circuit]] — Pattern Completion provides the shallow AB-like setup used by Induction heads.
+- [[Circuits/Structural Alignment Circuit]] — detects and maintains repeating structural tokens or delimiters across depth.
+- [[Circuits/Output Formatting Circuit]] — assists in continuing structural patterns needed for JSON, lists, and code blocks.
 
 ## Examples
 
