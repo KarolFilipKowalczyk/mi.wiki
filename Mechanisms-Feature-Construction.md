@@ -76,7 +76,7 @@ Feature Construction interacts with:
 - [[Mechanisms/Latent Feature Extraction]]  
 - [[Mechanisms/Early Knowledge Activation]]  
 - [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Attention-MLP Composition]]
+- [[Mechanisms/Attention–MLP Composition]]
 
 ---
 
