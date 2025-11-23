@@ -2,6 +2,7 @@
 
 ## Core Pages
 - [[Home]]
+- [[FAQ]]
 - [[About]]
 - [[How to Contribute]]
 
