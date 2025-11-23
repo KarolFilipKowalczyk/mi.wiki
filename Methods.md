@@ -199,21 +199,7 @@ All levels reinforce and explain each other.
 
 ---
 
-# **6. Reference Material in This Wiki**
-
-To connect methods with theory:
-
-- [[Mechanisms]]  
-- [[Head Types]]  
-- [[Circuits]]  
-- [[Depth Model]]  
-- [[Multi-Layer Processing]]  
-
-These pages define *what* we expect to find when applying these methods.
-
----
-
-# **7. When to Use Each Method**
+# **6. When to Use Each Method**
 
 | Goal | Best Method(s) |
 |------|----------------|
@@ -224,20 +210,6 @@ These pages define *what* we expect to find when applying these methods.
 | Verify causality | Patching > ablation |
 | Understand depth zones | Logit lens, tuned lens |
 | Analyze safety | Risk probes + refusal/redirect tracing |
-
----
-
-# **8. Future Work and Community Contributions**
-
-This page will expand with:
-
-- model-specific tutorials  
-- notebooks for common analyses  
-- template scripts for TLens / SAEs  
-- systematic case studies (IOI, induction, safety, etc.)  
-- benchmark prompts for each mechanism  
-
-Contributions will open once core structure stabilizes.
 
 ---
 
