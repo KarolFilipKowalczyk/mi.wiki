@@ -93,6 +93,28 @@ Head types that assist or depend on constructed features include:
 
 ---
 
+## Associated MLP Types
+MLP types that directly implement or support feature construction:
+
+**Primary Constructors:**
+- [[MLP Types/Feature-Construction MLP]] (core implementation of this mechanism)
+- [[MLP Types/Lexical-Feature MLP]] (builds initial lexical-level features)
+- [[MLP Types/Entity-Integration MLP]] (constructs entity-specific feature representations)
+
+**Feature Refiners:**
+- [[MLP Types/Semantic-Transformation MLP]] (refines and reshapes constructed features)
+- [[MLP Types/Bridging-Inference MLP]] (builds relational features connecting entities/concepts)
+- [[MLP Types/Latent-Feature MLP]] (constructs abstract, high-level feature dimensions)
+
+**Domain-Specific Constructors:**
+- [[MLP Types/Schema-Retrieval MLP]] (constructs schema-based feature structures)
+- [[MLP Types/Task-State MLP]] (builds task-mode and intent features)
+- [[MLP Types/Reasoning-Step MLP]] (constructs logical and reasoning-related features)
+
+These MLPs work together: early MLPs build basic features, middle MLPs refine them into complex semantic representations, and late MLPs stabilize them for downstream use.
+
+---
+
 ## Associated Circuits
 Feature Construction appears in nearly every major circuit, particularly:
 
@@ -140,5 +162,4 @@ General directory: [[Circuits]]
 - How modular or entangled are constructed features across depth?  
 - How do constructed features influence or constrain global routing?  
 - Which constructed features correspond to human-interpretable concepts vs. uninterpretable directions?  
-- How does feature construction evolve with scale (7B → 70B → 1T)?  
-
+- How does feature construction evolve with scale (7B → 70B → 1T)?
