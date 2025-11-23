@@ -70,11 +70,11 @@ These heads usually attend to nearby tokens, delimiters, or surface markers.
 
 Typical MLP roles include:
 
-- token-feature enrichment  
-- normalization of structural punctuation  
-- injecting “questionness” / “imperative” signals  
-- shallow safety scoring  
-- early formatting awareness (e.g., code blocks, lists)
+- [[MLP Types/Lexical-Feature MLP]]  
+- [[MLP Types/Delimiter-Normalization MLP]]  
+- [[MLP Types/Instruction-Cue MLP]]  
+- [[MLP Types/Shallow-Safety MLP]]  
+- [[MLP Types/Formatting-Structure MLP]]  
 
 Knowledge-heavy features do **not** usually appear yet.
 
