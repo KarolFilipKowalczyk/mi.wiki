@@ -6,10 +6,10 @@ This circuit underlies memory of what the user said earlier, stable persona expr
 
 ---
 
-## High-Level Flow (E â†’ M â†’ L)
+## High-Level Flow (E → M → L)
 
 1. **Early (role + turn recognition)**  
-   - [[Head Types/Instruction Head]] and [[Head Types/System-Prompt Head]] detect role markers (â€œUser:â€, â€œAssistant:â€).  
+   - [[Head Types/Instruction Head]] and [[Head Types/System-Prompt Head]] detect role markers (“User:”, “Assistant:”).  
    - [[Head Types/Local-Pattern Head]] detects dialogue structure (turn breaks, speaker changes).  
    - [[Head Types/Topic-Relevance Head]] highlights salient terms within the most recent user message.  
    See: [[Depth Model/Early]]
@@ -26,13 +26,12 @@ This circuit underlies memory of what the user said earlier, stable persona expr
    See: [[Depth Model/Middle]]
 
 3. **Late (persona shaping + coherence enforcement)**  
-   - [[Head Types/Tone Head]] and [[Head Types/Persona Head]]
-- [[Head Types/Safety-Persona Head]] ensure stylistic consistency.  
+   - [[Head Types/Tone Head]] and [[Head Types/Persona Head]] ensure stylistic consistency.  
    - [[Head Types/Format-Consistency Head]] maintain structural coherence across messages.  
    - Late MLPs stabilize the assistant persona and integrate current turn information with global conversation context.  
    See: [[Depth Model/Late]]
 
-The circuit produces answers that are context-aware, consistent across turns, and aligned with the assistantâ€™s persona and prior commitments.
+The circuit produces answers that are context-aware, consistent across turns, and aligned with the assistant’s persona and prior commitments.
 
 ---
 
@@ -47,8 +46,7 @@ The circuit produces answers that are context-aware, consistent across turns, an
 - [[Head Types/Coreference Head]]  
 - [[Head Types/Router Head]]  
 - [[Head Types/Tone Head]]  
-- [[Head Types/Persona Head]]
-- [[Head Types/Safety-Persona Head]]  
+- [[Head Types/Persona Head]]  
 - [[Head Types/Format-Consistency Head]]
 
 ### MLP Blocks
@@ -81,7 +79,7 @@ The Dialogue-Coherence Circuit relies on:
 
 ### Attention Signatures
 - long-range attention to earlier user turns  
-- selective referencing of assistantâ€™s own prior answers  
+- selective referencing of assistant’s own prior answers  
 - attention to user-defined preferences or constraints from earlier messages  
 - cross-turn coreference for pronouns and implicit references  
 - suppression of outdated or irrelevant earlier turns  
@@ -103,23 +101,23 @@ See: [[Multi-Layer Processing]]
     
     User: "My favorite drink is green tea."  
     Later: "Can you recommend a tea for me?"  
-    â†’ retrieves earlier preference.
+    → retrieves earlier preference.
 
 **Maintaining persona/voice**
     
-    Persona activated at start â†’ consistent tone through long conversation.
+    Persona activated at start → consistent tone through long conversation.
 
 **Cross-turn argument coherence**
     
-    User: â€œWhy do magnets attract?â€  
+    User: “Why do magnets attract?”  
     Assistant: gives explanation  
-    User: â€œAnd how does that relate to atomic structure?â€  
-    â†’ links the prior explanation to the new turn.
+    User: “And how does that relate to atomic structure?”  
+    → links the prior explanation to the new turn.
 
 **Dialogue-resolved references**
     
-    â€œThat place you mentioned earlierâ€”what was it?â€  
-    â†’ resolves cross-turn reference.
+    “That place you mentioned earlier—what was it?”  
+    → resolves cross-turn reference.
 
 **Managing multi-turn tasks**
     
