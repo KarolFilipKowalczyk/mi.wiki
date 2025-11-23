@@ -77,7 +77,6 @@ These heads translate the task-state vector into coherent continuation behavior.
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Task-State Tracking]]  
 - [[Mechanisms/Multi-Step Inference]]  
 - [[Mechanisms/Context Selection]]  
 - [[Mechanisms/Output Schema Enforcement]]  
