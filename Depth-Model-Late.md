@@ -83,16 +83,20 @@ These heads often attend widely across the context and strongly influence the mo
 
 ## MLP Behaviors in Late Depth
 
-MLPs here commonly perform:
+Typical MLP roles include:
 
-- safety-steering feature transformations  
-- output-structure feature enforcement  
-- polarity and sentiment adjustments  
-- high-level intent shaping  
-- persona vectors and tone-specific embeddings  
-- answer reinforcement / suppression signals  
+- [[MLP Types/Semantic-Transformation MLP]]  
+- [[MLP Types/Abstraction-Mapping MLP]]  
+- [[MLP Types/Relevance-Filtering MLP]]  
+- [[MLP Types/Routing-Control MLP]]  
+- [[MLP Types/Context-Selection MLP]]  
+- [[MLP Types/Topic-Mode MLP]]  
+- [[MLP Types/Style-Modulation MLP]]  
+- [[MLP Types/Response-Polishing MLP]]  
+- [[MLP Types/Formatting-Structure MLP]]  
+- [[MLP Types/Completion-Stabilization MLP]]  
 
-MLPs in Late depth are highly tuned by alignment, fine-tuning, and preference optimization.
+Late layers refine semantics, determine relevance and mode, shape tone or persona, and prepare the representation for final safety and formatting mechanisms.
 
 ---
 
