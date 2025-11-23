@@ -34,7 +34,7 @@ The result is a **mode shift** into the correct format, reasoning style, and con
 
 ### Attention Heads
 - [[Head Types/Instruction Head]]  
-- [[Head Types/Mode-Switch Head]] (if defined)  
+- [[Head Types/Mode-Switch Head]]
 - [[Head Types/Router Head]]  
 - [[Head Types/Topic-Relevance Head]]  
 - [[Head Types/Reasoning-Oversight Head]]  
