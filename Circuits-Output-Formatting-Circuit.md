@@ -48,6 +48,23 @@ MLPs contribute by:
 - reinforcing allowed token classes  
 - suppressing tokens that violate schema structure  
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early/Middle Stage (schema detection & activation):**
+- [[MLP Types/Delimiter-Normalization MLP]] (processes structural delimiters)
+- [[MLP Types/Boundary-Signal MLP]] (marks format boundaries)
+- [[MLP Types/Schema-Retrieval MLP]] (activates template schemas)
+- [[MLP Types/Feature-Construction MLP]] (builds format-type features)
+
+**Late Stage (format enforcement):**
+- [[MLP Types/Formatting-Structure MLP]] (enforces schema structure)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes multi-line formatting)
+- [[MLP Types/Response-Polishing MLP]] (refines format consistency)
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses schema-violating tokens)
+
+MLPs encode schema patterns and maintain formatting state to ensure valid structured output.
+
 ---
 
 ## Associated Mechanisms
@@ -121,4 +138,4 @@ See: [[Multi-Layer Processing]]
 - [[Circuits/Structural Alignment Circuit]]  
 - [[Mechanisms/Next-Token Structuring]]  
 - [[Head Types/Output-Schema Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
