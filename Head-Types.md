@@ -102,5 +102,6 @@ Each head type links to its own subpage (you can create stubs as needed).
 
 ## Related pages
 
-- [[Mechanisms]]  
+- [[Mechanisms]]
+- [[MLP Types]]
 - [[Depth Model]]
