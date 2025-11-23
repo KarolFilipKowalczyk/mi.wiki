@@ -49,6 +49,22 @@ MLPs contribute by:
 
 MLPs often carry the strongest semantic disambiguation representations.
 
+### Associated MLP Types
+Specific MLP types participating in this circuit:
+
+**Early/Middle Stage (sense clustering & selection):**
+- [[MLP Types/Feature-Construction MLP]] (builds sense-distinguishing features)
+- [[MLP Types/Semantic-Transformation MLP]] (adapts meanings based on context)
+- [[MLP Types/Context-Selection MLP]] (selects disambiguation-relevant context)
+- [[MLP Types/Bridging-Inference MLP]] (resolves ambiguity through inference)
+
+**Middle/Late Stage (meaning stabilization):**
+- [[MLP Types/Relevance-Filtering MLP]] (suppresses incorrect sense interpretations)
+- [[MLP Types/Entity-Integration MLP]] (maintains resolved entity meanings)
+- [[MLP Types/Completion-Stabilization MLP]] (stabilizes selected meaning)
+
+MLPs encode sense clusters and propagate resolved meanings through late layers.
+
 ---
 
 ## Associated Mechanisms
@@ -118,4 +134,4 @@ See also: [[Multi-Layer Processing]]
 - [[Mechanisms/Entity Tracking]]  
 - [[Head Types/Reference-Resolution Head]]  
 - [[Head Types/Coreference Head]]  
-- [[Depth Model]]  
+- [[Depth Model]]
