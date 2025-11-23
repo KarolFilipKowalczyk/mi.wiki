@@ -7,100 +7,155 @@ A circuit is not a single head or mechanism, but a **concrete implementation** o
 ## What is a Circuit?
 
 A **circuit** is a structured pattern of:
-- **attention flows** (which tokens attend to which, in which layers)
-- **MLP transformations** (which features are created, amplified, or suppressed)
-- **residual pathways** (how information accumulates and combines)
-- **depth progression** (how the computation evolves across Early → Middle → Late → Final)
 
-Circuits are the bridge between:
-- abstract **mechanisms** (what the model is doing), and
-- concrete **head types / MLP behaviors** (how it is implemented).
+- **attention flows** (which tokens attend to which, in which layers)  
+- **MLP transformations** (created, amplified, or suppressed features)  
+- **residual pathways** (how information accumulates and mixes)  
+- **depth progression** (Early → Middle → Late → Final)
+
+Circuits bridge:
+
+- **mechanisms** (what the model does)  
+- **components** (how attention heads + MLPs realize it)
 
 ---
 
 ## Circuits vs. Mechanisms vs. Components
 
-- **Mechanism** – an abstract functional unit (e.g., Pattern Completion, Factual Recall, Refusal).  
-- **Circuit** – a *specific multi-layer realization* of one or more mechanisms in a given model family.  
-- **Component** – a single head, MLP, or layer normalization contributing to the circuit.
+- **Mechanism** – abstract functional behavior (e.g., Induction, Factual Recall).  
+- **Circuit** – a multi-layer implementation of one or more mechanisms.  
+- **Component** – a specific head or MLP contributing to the circuit.
 
-The same mechanism can appear in:
-- multiple circuits (e.g., Pattern Completion in induction and formatting), or  
-- multiple models, with slightly different circuits.
+A mechanism can appear in many circuits; a circuit can contain many mechanisms.
 
 ---
 
 ## Typical Circuit Structure
 
-Most circuits follow a depth-wise pattern:
+Most circuits follow:
 
-1. **Early depth** – preprocessing, boundary detection, shallow pattern cues.  
-2. **Middle depth** – core computation (reasoning, recall, linking, selection).  
-3. **Late depth** – routing, integration, entity movement, formatting.  
-4. **Final depth** – safety, policy enforcement, output stabilization.
+1. **Early** – token/structure detection  
+2. **Middle** – core reasoning, linking, schema activation  
+3. **Late** – entity movement, formatting, policy application  
+4. **Final** – style control, output stabilization
 
-See also:
-- [[Depth Model]]
+See:  
+- [[Depth Model]]  
 - [[Multi-Layer Processing]]
 
 ---
 
-## Example Circuit Types
+# Circuit Index (Full List)
 
-These circuits will each have their own subpage:
-
-- [[Circuits/Induction Circuit]]  
-  Reproduces in-context patterns like AB…AB by combining previous-token heads, induction heads, and supporting MLPs.
-
-- [[Circuits/IOI Circuit]]  
-  The indirect object identification circuit in GPT-2-small, combining duplicate-token heads, S-inhibition heads, name-mover heads, and MLP sharpening.
-
-- [[Circuits/Coreference Circuit]]  
-  Uses reference-resolution heads, coreference heads, and MLP features to link pronouns to entities across context.
-
-- [[Circuits/Safety Pipeline]]  
-  End-to-end flow from content-detection heads (Early) through policy-enforcement heads (Late) to refusal/redirection heads (Final).
-
-- [[Circuits/Output Formatting Circuit]]  
-  Maintains JSON/list/code formats using structural, output-schema, and format-consistency heads across Late and Final layers.
-
-- [[Circuits/Task-Mode Circuit]]  
-  Implements task-mode detection and control (summarize, translate, explain, etc.) using instruction and mode-switch heads.
-
-Additional circuits can be added as research progresses.
+All circuits currently defined in the wiki, plus additional circuits you will fill in later.
 
 ---
 
-## Circuits and Stacks
+## **Core Algorithmic Circuits**
 
-Circuits often span multiple stacks:
+### [[Circuits/Induction Circuit]]
+Implements **A B … A → B** pattern continuation.
 
-- A single circuit will typically include heads and mechanisms from:
-  - a **primary functional stack** (e.g., Reasoning & Inference, Safety & Policy), and
-  - **supporting stacks** (Routing & Context, Output & Quality, Composition & Integration).
-
-The wiki uses:
-- [[Mechanisms]] page
-- [[Head Types]] page
-
-to organize components that participate in circuits.
+### [[Circuits/IOI Circuit]]
+Indirect Object Identification: selects the correct recipient in role-structured pairs.
 
 ---
 
-## Multi-Layer Processing
+## **Language Understanding & Entity Circuits**
 
-Circuits are the most concrete expression of **multi-layer processing**:
+### [[Circuits/Coreference Circuit]]
+Resolves pronouns and references to the correct entity.
 
-- information is transformed step-by-step across depth,
-- different depth zones implement different roles,
-- mechanisms are realized through coordinated component activity.
+### [[Circuits/Entity Tracking Circuit]]
+Long-range propagation of entity state and identity.
 
-For a deeper discussion, see:
-- [[Multi-Layer Processing]]
-- [[Stacks/Composition & Integration Mechanisms]]
+### [[Circuits/Semantic Disambiguation Circuit]]
+Resolves meaning when multiple interpretations are possible.
+
+---
+
+## **Reasoning & Inference Circuits**
+
+### [[Circuits/Reasoning Circuit]]
+General multi-step reasoning across depth.
+
+### [[Circuits/Chain-of-Thought Circuit]]
+Long-form reasoning scaffolded across layers.
+
+---
+
+## **Task & Mode Control Circuits**
+
+### [[Circuits/Task-Mode Circuit]]
+Detects the intended user task and activates the corresponding mode.
+
+### [[Circuits/Instruction-Following Circuit]]
+Responds to directives, imperative tokens, and role markers.
+
+---
+
+## **Formatting & Structure Circuits**
+
+### [[Circuits/Output Formatting Circuit]]
+Maintains valid formatting (JSON, lists, code, markup).
+
+### [[Circuits/Structural Alignment Circuit]]
+Maintains parallel or repeated structure across lines.
+
+### [[Circuits/Template-Filling Circuit]]
+Uses schemas or templates to fill structured data.
+
+---
+
+## **Safety & Alignment Circuits**
+
+### [[Circuits/Safety Pipeline]]
+Detects unsafe content, classifies risk, and produces refusal/mitigation.
+
+### [[Circuits/Policy Enforcement Circuit]]
+Applies alignment constraints, suppresses disallowed outputs.
+
+---
+
+## **Retrieval & Long-Context Circuits**
+
+### [[Circuits/Factual Retrieval Circuit]]
+Retrieves known facts using entity/topic activation and MLP recall.
+
+### [[Circuits/Long-Range Retrieval Circuit]]
+Combines global attention with distributed MLP-state propagation.
+
+---
+
+## **Dialogue & Narrative Circuits**
+
+### [[Circuits/Dialogue-Coherence Circuit]]
+Maintains persona, tone, and conversational consistency.
+
+### [[Circuits/Narrative-Structure Circuit]]
+Maintains plot, timeline, and long-range narrative coherence.
+
+---
+
+# Adding New Circuits
+
+To add a new circuit:
+
+1. Add the link above in the appropriate category.  
+2. Create a new page under `Circuits/<Name> Circuit>`.  
+3. Document:
+   - Early → Middle → Late → Final phases  
+   - mechanisms involved  
+   - head types  
+   - MLP functions  
+   - examples  
+   - notes
 
 ---
 
 ## Related pages
 
+- [[Mechanisms]]  
+- [[Head Types]]  
 - [[Depth Model]]  
+- [[Multi-Layer Processing]]
