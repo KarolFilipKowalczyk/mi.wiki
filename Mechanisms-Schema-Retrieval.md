@@ -79,6 +79,19 @@ Head types commonly supporting this mechanism:
 
 ---
 
+## Associated MLP Types
+MLP types that implement or activate latent schema structures:
+
+- [[MLP Types/Schema-Retrieval MLP]] (stores and triggers domain-specific templates, scripts, and structured frames)  
+- [[MLP Types/Semantic-Transformation MLP]] (maps contextual embeddings into the latent schema space)  
+- [[MLP Types/Context-Selection MLP]] (selects which schema should be activated from multiple candidates)  
+- [[MLP Types/Formatting-Structure MLP]] (reinforces the structural layout or template shape of the retrieved schema)  
+- [[MLP Types/Representation-Compression MLP]] (compresses large domain structures into reusable latent templates)
+
+These MLPs collectively serve as the template-activation subsystem, enabling structured domain knowledge retrieval.
+
+---
+
 ## Associated Circuits
 Schema Retrieval appears in:
 
@@ -122,4 +135,3 @@ Full list: [[Circuits]]
 - How stable are schemas across architectures and training scales?  
 - How does alignment modify, suppress, or reinforce specific schemas?  
 - Can models combine schemas or interpolate between them?
-
