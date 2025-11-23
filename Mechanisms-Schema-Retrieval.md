@@ -75,6 +75,7 @@ Head types commonly supporting this mechanism:
 - [[Head Types/Global-Attention Head]] (long-range schema activation)  
 - [[Head Types/Output-Schema Head]] (late structural enforcement)  
 - [[Head Types/Algorithmic-Continuation Head]] (schema sequencing)  
+- [[Head Types/Implicit-RAG-Routing Head]]
 
 ---
 
