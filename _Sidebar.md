@@ -13,6 +13,7 @@
 - [[Mechanisms]]
 - [[Circuits]]
 - [[Head Types]]
+- [[MLP Types]]
 
 ---
 
