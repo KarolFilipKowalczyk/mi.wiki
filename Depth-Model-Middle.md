@@ -95,26 +95,27 @@ MLPs here are significantly more influential than in Early depth.
 
 Middle layers often form the **central segment** of multi-layer circuits:
 
-### **Induction Circuit (E → M → L)**
-- Middle: detects the AB…A pattern  
+### **[[Circuits/Induction-Circuit]] (E → M → L)**
+- Middle: detects the AB…A induction pattern  
 - moves toward entity continuation  
 - produces highly structured next-token hints  
 
-### **IOI Circuit**
+### **[[Circuits/IOI-Circuit]]**
 - Middle: resolves subject/object disambiguation  
 - performs counterfactual linking  
 - sets up the Late name-mover operations  
 
-### **Coreference Circuit (E → M → L)**
+### **[[Circuits/Coreference-Circuit]] (E → M → L)**
 - Middle: semantic coreference resolution  
 - integrates local + global cues  
 
-### **Safety Pipeline (E → M → L → F)**
+### **[[Circuits/Safety-Pipeline]] (E → M → L → F)**
 - Middle: interprets intent  
 - determines whether question is harmful, allowed, or ambiguous  
 
-### **Task-Mode Circuit**
-- Middle: builds latent state such as “summarize,” “translate,” “explain,” “continue story,” etc.
+### **[[Circuits/Instruction-Following-Circuit]]**
+- Middle: builds latent task-state such as  
+  “summarize,” “translate,” “explain,” “continue story,” etc.
 
 Middle depth is where the model becomes *situated* in the task.
 
