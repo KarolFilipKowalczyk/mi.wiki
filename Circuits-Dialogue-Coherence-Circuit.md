@@ -47,6 +47,7 @@ The circuit produces answers that are context-aware, consistent across turns, an
 - [[Head Types/Router Head]]  
 - [[Head Types/Tone Head]]  
 - [[Head Types/Persona Head]]  
+- [[Head Types/Safety-Persona Head]]
 - [[Head Types/Format-Consistency Head]]
 
 ### MLP Blocks
