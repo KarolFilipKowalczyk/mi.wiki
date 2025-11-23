@@ -92,6 +92,19 @@ These heads help interpret which knowledge cluster to activate.
 
 ---
 
+## Associated MLP Types
+MLP types that implement or support early semantic priming:
+
+- [[MLP Types/Lexical-Feature MLP]] (encodes lexical-semantic cues that activate early factual clusters)  
+- [[MLP Types/Feature-Construction MLP]] (builds low-level proto-knowledge features used downstream)  
+- [[MLP Types/Semantic-Transformation MLP]] (maps tokens into the correct semantic domain before retrieval)  
+- [[MLP Types/Context-Selection MLP]] (biases the model toward the correct topic or knowledge cluster early on)  
+- [[MLP Types/Representation-Compression MLP]] (stores compressed semantic hints that propagate through depth)
+
+These MLPs form the early-stage substrate that primes later factual and schema mechanisms.
+
+---
+
 ## Associated Circuits
 Early Knowledge Activation appears at the front of:
 
@@ -138,4 +151,3 @@ General reference: [[Circuits]]
 - How do early semantic clusters interact with ambiguous or noisy prompts?  
 - Are early knowledge features more lexical or conceptual?  
 - How do multilingual models encode cross-language early knowledge activation?
-
