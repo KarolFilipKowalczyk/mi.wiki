@@ -44,6 +44,8 @@ The result is a **natural-language chain of reasoning**, often multi-line and mu
 - [[Head Types/Strategy Head]]
 - [[Head Types/Step-by-Step Head]]  
 - [[Head Types/Output-Schema Head]]
+- [[Head Types/Strategy Head]]
+- [[Head Types/Step-by-Step Head]]
 
 ### MLP Blocks
 MLPs contribute by:
