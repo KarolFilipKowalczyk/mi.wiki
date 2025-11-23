@@ -36,15 +36,8 @@ These cues are weak individually but accumulate across layers.
 
 Mechanisms commonly active here include:
 
-- [[Mechanisms/Delimiter Processing]]  
-- [[Mechanisms/Boundary Detection]]  
 - [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Previous Token Mechanism]]  
-- [[Mechanisms/Reference Initialization]]  
 - [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Shallow Instruction Detection]]
-
-(If these pages don't yet exist, they can be created as stubs.)
 
 ---
 
