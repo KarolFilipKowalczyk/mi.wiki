@@ -42,11 +42,6 @@ See evidence methodology in:
 
 This mechanism satisfies the “independence criteria” described in the taxonomy paper.
 
-## Associated Stacks
-- [[Stacks/Pattern & Sequential Mechanisms]]  
-Secondary interaction:
-- [[Stacks/Output & Quality Mechanisms]] (formatting continuation)
-
 ## Associated Head Types
 Common head types involved:
 - [[Head Types/Previous-Token Head]]  
