@@ -78,6 +78,7 @@ Latent Feature Extraction interacts with:
 - [[Mechanisms/Entity Tracking]]  
 - [[Mechanisms/Semantic Routing]]  
 - [[Mechanisms/Safety Classification]]
+- [[Mechanisms/Attention-MLP Composition]]
 
 ---
 
