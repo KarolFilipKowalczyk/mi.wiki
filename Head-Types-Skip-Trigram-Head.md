@@ -55,6 +55,12 @@ MLPs interacting with Skip-Trigram Heads often:
 - reinforce structural alternation or cadence  
 - assist in distinguishing near-match vs. skip-match patterns  
 
+**Related MLP Types:**
+- [[MLP Types/Lexical-Feature MLP]]
+- [[MLP Types/Feature-Construction MLP]]
+- [[MLP Types/Latent-Feature MLP]]
+- [[MLP Types/Representation-Compression MLP]]
+
 These contribute to more abstract pattern-recognition mechanisms.
 
 ---
@@ -118,4 +124,3 @@ Full list:
 - Skip-pattern behavior is surprisingly common in mid-sized models.  
 - Helps bootstrap Induction when repeated patterns are not adjacent.  
 - May contribute to stylistic or rhythmic text generation.
-
