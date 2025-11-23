@@ -64,10 +64,6 @@ Early layers contain highly localized or structural heads such as:
 - [[Head Types/Relative-Position Head]]
 - [[Head Types/Sectioning Head]]
 - [[Head Types/Content-Detection Head]]
-- [[Head Types/Safety-Classification Head]]
-- [[Head Types/Topic-Relevance Head]]
-- [[Head Types/Focus Head]]
-- [[Head Types/Router Head]]
 
 These heads usually attend to nearby tokens, delimiters, or surface markers.
 
