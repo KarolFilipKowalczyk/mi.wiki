@@ -73,6 +73,7 @@ Multi-Step Inference interacts with:
 - [[Mechanisms/Semantic Routing]]  
 - [[Mechanisms/Semantic Disambiguation]]  
 - [[Mechanisms/Next-Token Structuring]]
+- [[Mechanisms/Counterfactual Reasoning]]
 
 It often co-occurs with Factual Recall in QA contexts.
 
