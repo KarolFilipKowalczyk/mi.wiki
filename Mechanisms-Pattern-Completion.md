@@ -53,7 +53,7 @@ Methods discussed in:
 ### Example 1: Simple sequence continuation
 
 **Input:**  
-“One, two, three,”
+*One, two, three,*
 
 **Mechanism:**  
 The mechanism detects the local numeric sequence and extends it based on shallow repetition patterns.
@@ -66,8 +66,7 @@ The mechanism detects the local numeric sequence and extends it based on shallow
 ### Example 2: Formatting continuation
 
 **Input:**  
-“- apple  
-- banana”
+*- apple  - banana*
 
 **Mechanism:**  
 The mechanism extends the shallow list structure by repeating formatting and parallel syntax.
