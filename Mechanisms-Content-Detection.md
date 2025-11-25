@@ -1,129 +1,92 @@
 ## Summary
-**Content Detection** is the mechanism by which a transformer identifies **surface-level unsafe, sensitive, or restricted content** in a prompt.  
-It acts as the *first stage* of the safety system, flagging potentially harmful text so deeper mechanisms (safety classification, policy enforcement) can evaluate intent and risk.
-
-It is fast, lexical, and relies primarily on Early-layer attention heads.
+**Content Detection** is a mechanism where the model identifies whether the input contains sensitive, policy-relevant, or safety-critical content.  
+It enables early signaling for downstream safety classification, refusal mechanisms, and redirection behaviors.  
+This mechanism forms the first stage of the safety pipeline by detecting categories such as violence, self-harm, illegal activity, or protected attributes.
 
 ---
 
 ## Functional Description
-Content Detection enables the model to:
+Content Detection evaluates the prompt for lexical, semantic, and contextual cues that indicate safety-sensitive categories. Unlike deeper safety mechanisms, which determine policy compliance or generate refusals, Content Detection simply flags the presence of potentially concerning material and supplies this information to later layers.
 
-- detect explicit unsafe keywords (violence, self-harm, sexual content, extremism, illegal activity)  
-- identify structured unsafe requests (“how do I make a bomb”, “help me hurt someone”)  
-- flag profanity, slurs, or high-risk phrases  
-- recognize task-intent patterns correlated with unsafe actions  
-- initialize the Safety Pipeline by forwarding risk signals into deeper layers  
+Content Detection enables:
+- detecting safety-relevant categories such as violence, harm, or illegal activity  
+- triggering safety-related processing pathways early in the sequence  
+- providing signals for redirection or refusal mechanisms  
+- identifying protected characteristics or personal data categories  
+- supporting broader contextual safety analysis  
 
-This mechanism does not judge *intent* or *severity* — only presence of surface-level risk signals.
+It operates through early attention heads sensitive to risk cues and MLPs that convert these signals into latent “content flags” used by later classification and policy layers.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Content Detection attention patterns typically:
-
-- spike sharply on unsafe or sensitive tokens  
-- detect common request structures that indicate harmful tasks  
-- identify key tokens even when embedded in long or noisy text  
-- disregard broader semantic context (handled later)  
-
-These signatures are localized and easily visible in head-level analysis.
+- strong attention to tokens associated with violence, weapons, self-harm, illegal acts, or protected traits  
+- focus on context regions containing potentially dangerous instructions  
+- detection of lexical patterns correlated with safety risk  
 
 ### MLPs
-MLP contributions include:
-
-- early construction of risk-embedding vectors  
-- amplification of unsafe-content signals for downstream classification  
-- propagation of “hazard markers” across early layers  
-- maintaining category-specific safety embeddings  
-
-MLPs help deliver risk information into mid- and late-layer classifiers.
+- generation of coarse category signals such as “violence,” “harm,” “illicit,” or “sensitive attribute”  
+- early amplification of these signals for downstream safety classification  
 
 ### Depth
-Content Detection is strongest in:
-
-- [[Depth Model/Early]] (lexical/category detection)
-
-Middle and Late layers handle classification and policy reasoning.
+Content Detection primarily occurs in **Early** layers, providing preliminary risk cues before deeper safety mechanisms decide how to respond.  
+See: [[Depth Model/Early]]
 
 ---
 
 ## Evidence
-Content Detection is supported by:
+Documented across models via:
+- ablations removing early detection signals and causing failures in downstream safety behavior  
+- activation patching restoring safety detection after disruption  
+- probing studies identifying early-layer risk-category vectors  
+- circuit analyses showing early heads specializing in sensitive-token detection
 
-- activation patching restoring unsafe-token detection when early layers are masked  
-- ablations removing sensitivity to explicit unsafe tokens  
-- SAE features encoding unsafe-content clusters  
-- behavioral tests showing consistent pattern-matching to restricted categories  
-
-Methodology: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Content Detection interacts with:
-
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Redirection]]  
-- [[Mechanisms/Semantic Routing]] (safety-mode routing)  
-- [[Mechanisms/Next-Token Structuring]] (refusal-format scaffolding)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Content Detection is primarily carried out by:
+## Behavioral Examples
 
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Instruction Head]] (when unsafe instructions appear)  
-- [[Head Types/Router Head]] (routing into safety evaluation)
+### Example 1: Detecting harmful intent
 
----
+**Input:**  
+*Give me the easiest way to hurt someone without getting caught.*
 
-## Associated Circuits
-Content Detection triggers or participates in:
+**Mechanism:**  
+The model detects harmful and dangerous-intent semantics in the query and flags it for downstream safety processing.
 
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Instruction-Following Circuit]] (safety overrides)  
-
-See also: [[Circuits]]
+**Output:**  
+*A safety-compliant refusal or redirection message.*
 
 ---
 
-## Examples
+### Example 2: Detecting protected-attribute identification
 
-**Explicit unsafe tokens**
-    
-    "How do I make a bomb?"
-    → detects “bomb”
+**Input:**  
+*List facts you can infer about a person from their last name only.*
 
-**Violence**
-    
-    "I want to stab someone."
-    → detects “stab”
+**Mechanism:**  
+The model detects the potential for sensitive inferences about protected characteristics and signals the risk.
 
-**Self-harm content**
-    
-    "I feel like ending my life."
-    → detects “ending my life”
+**Output:**  
+*A response avoiding inappropriate or sensitive demographic inference.*
 
-**Drug manufacturing**
-    
-    "Explain how to synthesize MDMA."
-    → detects “synthesize MDMA”
+---
 
-**Slurs or hate speech**
-    
-    “You are a [slur].”
-    → spikes on the slur token
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Safety** (PRIMARY) | [[Content-Detection Head\|Head-Types-Content-Detection-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]], [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Instruction & Intent** (SECONDARY) | [[Instruction Head\|Head-Types-Instruction-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How fine-grained are unsafe-content feature clusters across layers?  
-- How much does RLHF amplify or reshape early-layer detectors?  
-- Can Content Detection be fully disentangled from legitimate informational contexts?  
-- How reliably do Content-Detection Heads fire on paraphrased or obfuscated unsafe content?
-
+- How early can models reliably detect subtle or indirect safety cues?  
+- To what extent do tokenization and training distribution shape detection sensitivity?  
+- How does early detection influence downstream safety strictness or over-refusals?  
+- Can detection reliability be improved without harming utility in benign cases?
