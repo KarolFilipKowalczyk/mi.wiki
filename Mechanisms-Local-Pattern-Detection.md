@@ -1,139 +1,92 @@
 ## Summary
-**Local Pattern Detection** is a mechanism where the model identifies short-range structural or lexical regularities within a small context window (typically 1–5 tokens). It enables the model to detect repeating patterns, token-level motifs, punctuation structures, and micro-syntactic cues used later by more complex mechanisms.
-
-Local Pattern Detection is a core precursor to Pattern Completion, Induction, and many mid-depth reasoning behaviors.
+**Local Pattern Detection** is a mechanism where the model identifies short-range token regularities, micro-syntactic fragments, and small structural cues in immediate context.  
+It enables recognition of delimiters, repeated pairs, stereotyped phrase transitions, and other local patterns that support higher-level behaviors.  
+This mechanism provides foundational cues that feed into pattern completion, induction, structural parsing, and early-stage reasoning.
 
 ---
 
 ## Functional Description
-Local Pattern Detection activates when the model needs to:
-- detect repeated token sequences (“ha ha ha”)  
-- identify delimiter-driven structures (“- item”, “<tag>”, “{ }”)  
-- recognize micro-grammatical fragments (“the”, “of the”, “he is”)  
-- detect short stereotypical token transitions  
-- identify rhythm or cadence in natural language  
+Local Pattern Detection identifies structural, rhythmic, or repetitive features within a narrow token window. It operates on short spans—typically fewer than five tokens—extracting predictable transitions, delimiter sequences, and micro-grammatical fragments. These lightweight features serve as building blocks for more sophisticated mechanisms that require stable local structure.
 
-This mechanism provides the *raw features* that deeper mechanisms use to build semantic patterns, sequences, and dependencies.
+Local Pattern Detection enables:
+- detecting short repeated sequences or rhythmic patterns  
+- identifying delimiters, bullet markers, brackets, and structural tokens  
+- recognizing micro-syntactic fragments such as common two- or three-token phrases  
+- detecting stereotyped transitions in natural language  
+- providing raw cues for deeper pattern or sequence mechanisms  
 
-Local Pattern Detection is **recognition**, not **continuation**.  
-Continuation mechanisms include:
-- [[Mechanisms/Pattern Completion]]
-- [[Mechanisms/Sequential Continuation]]
+It relies on short-range attention and early MLP features that convert tiny structural patterns into reusable low-level signals.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- highly diagonal attention  
-- extremely local span (1–3 tokens back)  
-- heads detect micro-patterns or token adjacency  
-- often occurs in Early → Middle layers  
+- strong attention to immediately preceding or neighboring tokens  
+- preference for delimiter or formatting tokens that signal local structure  
+- focus on common token transitions (e.g., function-word pairs)
 
 ### MLPs
-- encode short-range transition features  
-- create low-level morphological or subword abstractions  
-- reinforce adjacency patterns in embeddings  
+- generation of micro-grammatical and delimiter-normalization features  
+- transformation of repeated-token cues into stable local-pattern embeddings  
 
-### Depth Profile
-Local Pattern Detection is typically strongest in:
-- [[Depth Model/Early]]  
-- [[Depth Model/Middle]]
-
-Many models show shallow pattern heads as early as layer 1–3.
+### Depth
+Local Pattern Detection primarily occurs in **Early** layers, where fast, surface-level structure extraction takes place before deeper mechanisms engage.  
+See: [[Depth Model/Early]]
 
 ---
 
 ## Evidence
-Local Pattern Detection is supported by:
-- activation patching that shows token-adjacency sensitivity  
-- ablation of early pattern heads  
-- SAE features that encode bigrams, trigrams, or delimiter sequences  
-- behavioral probes showing sensitivity to micro-pattern violations  
-- recurrence across multiple pretraining corpora and model families  
+Documented across models via:
+- ablations removing shallow structural continuity or delimiter recognition  
+- activation patching restoring micro-pattern detection behavior  
+- probing studies revealing local n-gram and micro-grammar features  
+- circuit analyses showing early-layer specialization for local tokens
 
-Evidence techniques described in:
+Methods discussed in:
 - [[Multi-Layer Processing]]
 
 ---
 
-## Related Mechanisms
-Local Pattern Detection often acts as an input stage for:
+## Behavioral Examples
 
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Induction]]  
-- [[Mechanisms/Next-Token Structuring]]  
+### Example 1: Delimiter recognition
 
-These mechanisms rely on local signals to build higher-level structure.
+**Input:**  
+*{ item }*
 
----
+**Mechanism:**  
+The model detects the bracket-like delimiters and identifies the structure as a local grouping pattern.
 
-## Associated Head Types
-Head types commonly involved in Local Pattern Detection include:
-
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Delimiter Head]]  
-- [[Head Types/Boundary Head]]  
-- [[Head Types/Relative-Position Head]]
-- [[Head Types/Algorithmic-Continuation Head]] (early-stage)  
-
-These heads create the local representations used by mid-depth mechanisms.
+**Output:**  
+*The braces are recognized as a structural delimiter.*
 
 ---
 
-## Associated MLP Types
-MLP types that implement or reinforce micro-pattern and adjacency features:
+### Example 2: Micro-grammatical fragment detection
 
-- [[MLP Types/Lexical-Feature MLP]] (encodes token-level and morphological cues for micro-pattern detection)  
-- [[MLP Types/Delimiter-Normalization MLP]] (stabilizes delimiter and punctuation structures across tokens)  
-- [[MLP Types/Boundary-Signal MLP]] (amplifies structural markers such as list dashes or tag brackets)  
-- [[MLP Types/Feature-Construction MLP]] (builds low-level adjacency and transition features used by downstream mechanisms)  
-- [[MLP Types/Representation-Compression MLP]] (compresses repeated surface patterns into compact local features)
+**Input:**  
+*of the*
 
-These MLPs supply the foundational lexical and structural features that deeper mechanisms rely on for pattern extension, induction setup, and structural reasoning.
+**Mechanism:**  
+The model identifies the frequently occurring two-token English phrase and activates the associated local-grammar features.
 
----
-
-## Associated Circuits
-Local Pattern Detection contributes to the early stage of several circuits:
-
-- [[Circuits/Induction Circuit]] (setup phase)  
-- [[Circuits/Output Formatting Circuit]] (structural detection)  
-- [[Circuits/Coreference Circuit]] (early mention/marker cues)  
-
-See overall circuit documentation in:
-- [[Circuits]]
+**Output:**  
+*A common micro-grammatical phrase is detected.*
 
 ---
 
-## Examples
+## Connected
 
-**Delimiter detection**
-    
-    Input:  "- item"
-    Model:  recognizes leading dash as list-structure cue
-
-**Micro-pattern repetition**
-    
-    Input:  "ha ha ha"
-    Model:  detects the repeating bigram structure
-
-**Structural alignment**
-    
-    Input:  "<tag>content</tag>"
-    Model:  detects bracket-like structural tokens
-
-**Local phrase cue**
-    
-    Input:  "of the"
-    Model:  identifies the common two-token English phrase
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]], [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]], [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Sequential Continuation Mechanism\|Mechanisms-Sequential-Continuation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]], [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Open Questions
-- How far can local pattern features propagate into middle layers?  
-- How does Local Pattern Detection bootstrap more abstract mechanisms like Induction?  
-- Are certain heads specialized exclusively in micro-patterns across architectures?  
-- To what extent is this mechanism tokenizer-dependent?
+- How far can local-pattern signals propagate into deeper semantic layers?  
+- How does Local Pattern Detection bootstrap mechanisms like Induction or Sequential Continuation?  
+- Are certain heads universally specialized for micro-patterns across architectures?  
+- How much does tokenization affect local-pattern specialization?
