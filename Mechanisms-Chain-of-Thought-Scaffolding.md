@@ -84,8 +84,8 @@ The model scaffolds a chain of implications linking the premises to the conclusi
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Stylistic & Persona (PRIMARY)** | [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]], [[Brand-Compliance Head\|Head-Types-Brand-Compliance-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
-| **Reasoning & Algorithmic (SECONDARY)** | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Stylistic & Persona** (PRIMARY) | [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]], [[Brand-Compliance Head\|Head-Types-Brand-Compliance-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
