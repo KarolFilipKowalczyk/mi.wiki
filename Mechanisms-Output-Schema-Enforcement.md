@@ -87,7 +87,7 @@ The model enforces consistent bullet markers, indentation, and step separation.
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Structural & Formatting** (PRIMARY) | [[Formatting Head\|Head-Types-Formatting-Head]], [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Structural & Formatting** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
