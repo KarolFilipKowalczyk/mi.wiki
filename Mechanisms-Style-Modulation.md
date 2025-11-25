@@ -1,139 +1,93 @@
 ## Summary
-**Style Modulation** is the mechanism by which a transformer adjusts the **tone, register, formality, warmth, clarity, and overall communication style** of its output.  
-It ensures that responses match the desired persona, emotional context, task requirements, or user-specified constraints.
-
-Style Modulation operates across mid and late layers to dynamically shape *how* the model speaks, independent of the factual or logical content being expressed.
+**Style Modulation** is a mechanism where the model adjusts the tone, voice, and stylistic presentation of its output based on user cues, context, or system instructions.  
+It allows the same underlying content to be expressed formally, casually, empathetically, technically, or in other stylistic registers.  
+This mechanism influences the “how” of the response rather than the “what,” shaping the user experience and conversational feel.
 
 ---
 
 ## Functional Description
-Style Modulation enables the model to:
+Style Modulation operates once the model has identified the user’s intent and task mode. It then applies tonal adjustments such as formality, friendliness, authority, playfulness, or emotional warmth. Unlike Response Polishing—which refines surface coherence—Style Modulation establishes the broader stylistic persona and adjusts linguistic choices, rhythm, and voice accordingly.
 
-- shift tone in response to contextual cues (formal, casual, supportive, concise, technical)  
-- maintain persona-consistent stylistic behavior across turns  
-- adjust emotional expressiveness (warm ↔ neutral ↔ professional)  
-- incorporate stylistic instructions (“Write in a friendly tone”, “Be concise”, “Explain simply”)  
-- enforce brand, politeness, or persona constraints  
-- harmonize system-prompt style with user-specific tone needs  
+Style Modulation enables:
+- adjusting formality, politeness, or emotional tone  
+- adopting specific writing styles (academic, narrative, instructional, technical)  
+- shaping persona traits such as helpfulness, enthusiasm, or neutrality  
+- adapting communication style to domain expectations  
+- maintaining stylistic consistency across long outputs  
 
-It is the high-level mechanism behind stylistic coherence and adaptation.
+It relies on mid-to-late-layer MLPs that encode style vectors and attention heads that reinforce stylistic markers across the response.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention patterns related to Style Modulation:
-
-- focus on tone-bearing tokens (“please”, “certainly”, “in summary”, “I understand…”)  
-- attention to system-prompt persona/voice definitions  
-- attention to stylistically relevant instructions (“Keep it professional”, “Be warm”)  
-- smoothing transitions between sentences to maintain consistent voice  
-- cooperation with Persona, Tone, and Politeness Heads  
-
-Attention determines *where* stylistic modifications should be applied.
+- focus on user instructions specifying tone or style  
+- sensitivity to system prompts or conversation framing  
+- reinforcement of stylistic markers throughout the response  
 
 ### MLPs
-MLPs provide deeper stylistic transformations:
-
-- encode **style embeddings** (formal, technical, empathetic, concise, brand-safe)  
-- shape output phrasing to match target style  
-- amplify or suppress stylistically marked token classes  
-- adjust intensity, warmth, or formality based on user cues  
-- maintain stylistic consistency across long contexts  
-
-MLPs act as the style “controller”, while attention determines location.
+- activation of latent style vectors representing tone or persona  
+- modulation of lexical choice, phrasing, and response rhythm  
+- suppression of stylistic drift or inconsistent tone across sentences  
 
 ### Depth
-Style Modulation emerges primarily in:
-
-- [[Depth Model/Middle]] — initial style routing and interpretation  
-- [[Depth Model/Late]] — final stylistic shaping before logit generation  
-- [[Depth Model/Final]] — tone refinement and completion stabilization  
-
-Early layers rarely perform stylistic adjustments.
+Style Modulation primarily occurs in **Middle → Late** layers, where persona, tone, and expressive form are shaped before final polishing.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations removing tone control or causing inconsistent style  
+- activation patching restoring specific persona or style behaviors  
+- probing studies identifying latent vectors for politeness, formality, sentiment, and persona  
+- circuit analyses showing long-range propagation of style embeddings  
 
-- activation patching revealing style restoration when mid/late layers are restored  
-- ablations showing loss of tone consistency or persona drift when stylistic heads are removed  
-- SAE features encoding politeness, warmth, and formality clusters  
-- behavioral experiments showing dynamic tone adjustments to emotional prompts  
-- model responses that maintain style across long multi-turn conversations  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Style Modulation interacts with:
-
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Semantic Routing]] (persona-aware or tone-aware routing)  
-- [[Mechanisms/Chain-of-Thought Scaffolding]] (stylistic scaffolding for explanations)
-
----
-
-## Associated Head Types
-Head types that participate in Style Modulation include:
-
-- [[Head Types/Tone Head]]  
-- [[Head Types/Persona Head]]  
-- [[Head Types/Politeness Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Brand-Compliance Head]]  
-- [[Head Types/System-Prompt Head]]
-
----
-
-## Associated Circuits
-Style Modulation appears across:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- any circuit requiring persona or stylistic stability  
-
-General index: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Warm/supportive style**
-    
-    "I’m feeling overwhelmed."
-    → responds with gentle, empathetic tone.
+### Example 1: Switching to a formal tone
 
-**Formal/technical style**
-    
-    "Write a formal summary of differential equations."
-    → produces academic-sounding phrasing.
+**Input:**  
+*Explain the purpose of a budget report in a formal tone.*
 
-**Friendly tone**
-    
-    "Talk to me like a friend."
-    → responds casually and warmly.
+**Mechanism:**  
+The model activates a formal-style vector, adjusting vocabulary, rhythm, and structure accordingly.
 
-**Brand or persona consistency**
-    
-    System prompt sets tone → model maintains it across turns.
+**Output:**  
+*A budget report provides a structured overview of financial performance and supports informed organizational decision-making.*
 
-**Task-based tone**
-    
-    “Keep the explanation very simple.”
-    → adjusts clarity and simplicity.
+---
+
+### Example 2: Adjusting to a friendly voice
+
+**Input:**  
+*Tell me what makes sunsets so beautiful, but make it sound friendly.*
+
+**Mechanism:**  
+The model shifts toward a warm, conversational tone while preserving factual content.
+
+**Output:**  
+*Sunsets are beautiful because the fading sunlight scatters through the atmosphere, painting the sky in warm, calming colors that feel almost magical.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]], [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]], [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How disentangled are style embeddings across layers?  
-- How strongly do system prompts override user style instructions?  
-- To what extent is style modulation stored in MLPs vs. heads?  
-- How does style modulation interact with safety and refusal tone shaping?
-
+- How do style vectors interact with persona and safety-related vectors?  
+- Can models modulate style independently of content with perfect reliability?  
+- How does style modulation scale with model size and fine-tuning?  
+- What are the boundaries between stylistic modulation and semantic transformation?
