@@ -34,6 +34,8 @@ Mechanisms for processing user instructions, system prompts, and task specificat
 
 - **[[Mechanisms/Task Mode Detection]]** - Determine overall task type (QA, summarization, translation, coding, creative writing)
 - **[[Mechanisms/Local Pattern Detection]]** - Process immediate local context (1-5 tokens) for instruction markers and syntactic patterns
+- **[[Mechanisms/Semantic Routing]]** - Direct information flow based on semantic content and task requirements
+- **[[Mechanisms/Context Selection]]** - Select appropriate context portions for current processing step
 
 ---
 
@@ -76,6 +78,8 @@ Mechanisms for processing positional information, detecting boundaries, and trac
 
 - **[[Mechanisms/Local Pattern Detection]]** - Detect delimiters, boundaries, and local structural patterns
 - **[[Mechanisms/Next-Token Structuring]]** - Structure immediate next-token predictions within formatting constraints
+- **[[Mechanisms/Semantic Disambiguation]]** - Resolve ambiguity using structural and contextual cues
+- **[[Mechanisms/Feature Construction]]** - Build complex structural features through nonlinear composition
 
 ---
 
@@ -95,6 +99,9 @@ Mechanisms for enforcing output schemas, managing structure, and stabilizing com
 Mechanisms for modulating style, tone, and persona.
 
 - **[[Mechanisms/Style Modulation]]** - Modulate writing style, formality, emotional register, and narrative voice
+- **[[Mechanisms/Chain-of-Thought Scaffolding]]** - Structure explicit step-by-step reasoning and explanations
+- **[[Mechanisms/Semantic Transformation]]** - Transform semantic representations for appropriate expression
+- **[[Mechanisms/Abstraction Mapping]]** - Map between concrete and abstract conceptual levels
 
 ---
 
