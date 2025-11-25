@@ -53,7 +53,7 @@ Methods discussed in:
 ### Example 1: Category abstraction
 
 **Input:**  
-    The robin gathered twigs to build its nest.
+    *The robin gathered twigs to build its nest.*
 
 **Mechanism:**  
 The mechanism maps “robin” to the abstract category “bird” and maps the action to the concept “nest-building behavior”.
@@ -66,7 +66,7 @@ The model can generalize the event as a typical animal/nesting pattern for downs
 ### Example 2: Thematic abstraction
 
 **Input:**  
-    She bought flowers for her friend’s birthday.
+    *She bought flowers for her friend’s birthday.*
 
 **Mechanism:**  
 The mechanism maps the concrete action to abstract themes such as “gift-giving”, “celebration”, and “kindness”.
