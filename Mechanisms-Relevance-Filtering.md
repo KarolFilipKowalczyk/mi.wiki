@@ -80,7 +80,7 @@ The model filters out the irrelevant second sentence and focuses solely on the t
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Instruction & Intent** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Context Selection Mechanism\|Mechanisms-Context-Selection]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Context Selection Mechanism\|Mechanisms-Context-Selection]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 | **Reasoning & Algorithmic** (SECONDARY) | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
