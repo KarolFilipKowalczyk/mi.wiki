@@ -1,133 +1,96 @@
 ## Summary
-**Chain-of-Thought Scaffolding** is the mechanism by which a transformer constructs an internal **multi-step reasoning structure** that guides the generation of natural-language explanations, derivations, or multi-stage problem-solving steps.  
-It governs *how* reasoning is organized — not necessarily whether the reasoning is correct.
-
-This mechanism provides the internal “skeleton” or “frame” over which Chain-of-Thought text is generated.
+**Chain-of-Thought Scaffolding** is a mechanism where the model organizes reasoning into explicit, stepwise textual structure rather than producing an answer directly.  
+This enables complex multi-step inference, decomposition of subproblems, and transparent intermediate reasoning.  
+The mechanism aligns the model’s internal reasoning phases with a readable external format, producing structured explanations across multiple depths.
 
 ---
 
 ## Functional Description
-Chain-of-Thought Scaffolding allows the model to:
+Chain-of-Thought Scaffolding structures intermediate reasoning by breaking tasks into sequential textual steps, maintaining a coherent progression from premises to conclusions. It transforms internal reasoning representations into explicit statements that guide the unfolding computation, improving clarity, decomposability, and error recovery. The mechanism operates in concert with multi-step inference and stylistic control systems.
 
-- organize reasoning into sequential steps  
-- maintain an internal flow across “First… Next… Then…” reasoning  
-- preserve causal, logical, or temporal order  
-- create intermediate steps even when not explicitly provided  
-- prepare the structure for multi-line explanations or derivations  
-- support algorithmic or multi-step procedural reasoning  
+Chain-of-Thought Scaffolding enables:
+- producing explicit intermediate reasoning steps  
+- maintaining structured, multi-line explanations  
+- aligning internal inference phases with external text  
+- decomposing complex tasks into tractable substeps  
 
-It is distinct from **Multi-Step Inference** (which performs reasoning) and **Next-Token Structuring** (which shapes token-level format).  
-Scaffolding defines the *abstract reasoning template*.
+It coordinates with reasoning circuits and style-modulation pathways to maintain step ordering, coherence, and clarity across generation.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention patterns typically reveal:
-
-- step-to-step alignment (attention from later steps to earlier step markers)  
-- focus on causal or logical connectors (“because”, “therefore”, “so”, “thus”)  
-- selection of key evidence or premise sentences  
-- topic anchors driving reasoning structure  
-
-Scaffolding attention is more structural than semantic.
+- strong attention to previous reasoning steps to maintain sequence continuity  
+- focus on explicit markers such as numbering, line breaks, or step cues  
+- reinforcement of earlier conclusions to support downstream steps  
 
 ### MLPs
-MLPs contribute by:
-
-- storing latent “step transition” or “reasoning flow” features  
-- encoding causal or logical transition patterns  
-- maintaining a persistent reasoning-state vector across tokens  
-- injecting transition markers (e.g., connectors, structural cues) into the residual stream  
-
-MLPs play a major role in stabilizing multi-step structure over long spans.
+- generation of latent “reasoning-step” vectors supporting step-by-step structure  
+- transformation of inference signals into textual scaffolding elements  
 
 ### Depth
-Emerges predominantly in:
-- [[Depth Model/Middle]] (reasoning structure creation)  
-- [[Depth Model/Late]] (surface realization and refinement)
-
-Early layers participate only in task detection.
+Chain-of-Thought Scaffolding mainly occurs in **Middle → Late** layers, where reasoning features and stylistic modulation converge into structured explanatory output.  
+See: [[Depth Model/Middle]] and [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations disrupting internal step consistency and producing collapsed reasoning  
+- activation patching restoring coherent step-by-step generation  
+- probing work identifying latent vectors for step-scoping and explanation tone  
+- circuit analyses showing coordination between CoT scaffolding and multi-step inference  
 
-- activation patching showing restoration of multi-step structure  
-- ablations removing step-order stability or causing incoherent jumps  
-- SAE features encoding causal/temporal relations  
-- behavior across large models during “explain your answer” prompts  
-- systematic stepwise patterns in attention maps  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Chain-of-Thought Scaffolding interacts with:
-
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]] (step-format templates)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Typical contributors include:
+## Behavioral Examples
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Output-Schema Head]] (late structuring)
-- [[Head Types/Step-by-Step Head]]
+### Example 1: Multi-step arithmetic reasoning
 
----
+**Input:**  
+*The store sells pencils for $2 each. How much do 7 pencils cost?*
 
-## Associated Circuits
-Chain-of-Thought Scaffolding is realized through:
+**Mechanism:**  
+The model generates explicit reasoning steps that guide the calculation.
 
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- reasoning-focused long-range circuits
-
-General overview: [[Circuits]]
+**Output:**  
+*1. Each pencil costs $2.  
+2. There are 7 pencils.  
+3. 2 × 7 = 14.  
+Therefore, the total cost is $14.*
 
 ---
 
-## Examples
+### Example 2: Logical decomposition
 
-**Basic CoT structure**
-    
-    “Explain why the sky is blue.”
-    → produces multi-step reasoning using scattering + buildup:  
-      “First… Next… Finally…”
+**Input:**  
+*If all mammals breathe air and whales are mammals, do whales breathe air?*
 
-**Math derivation**
-    
-    “Compute 24 × 15.”
-    → “Break 24 into 20 and 4… multiply separately… add results…”
+**Mechanism:**  
+The model scaffolds a chain of implications linking the premises to the conclusion.
 
-**Causal explanation**
-    
-    “Why do volcanoes erupt?”
-    → structured chain: pressure buildup → magma movement → eruption
+**Output:**  
+*1. All mammals breathe air.  
+2. Whales are mammals.  
+3. Therefore, whales breathe air.*
 
-**Procedural scaffolding**
-    
-    “Describe how to change a tire.”
-    → multi-step procedure with ordered actions
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Stylistic & Persona (PRIMARY)** | [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]], [[Brand-Compliance Head\|Head-Types-Brand-Compliance-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| **Reasoning & Algorithmic (SECONDARY)** | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Open Questions
-- How strongly is scaffolding influenced by RLHF vs. pretraining?  
-- How abstract and reusable are scaffolding templates across tasks?  
-- How does scaffolding differ across architectures (LLaMA vs. Mistral vs. GPT)?  
-- How does CoT scaffolding interact with hallucination or over-explanation?
-
+- How much of CoT scaffolding reflects true internal reasoning versus stylistic patterning?  
+- To what extent can models maintain coherent stepwise reasoning under adversarial prompts?  
+- How does scaffolding interact with safety constraints that restrict long-form content?  
+- Can internal CoT scaffolding be reliably induced without producing verbose external reasoning?
