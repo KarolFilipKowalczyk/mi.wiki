@@ -1,138 +1,92 @@
 ## Summary
-**Global Attention Routing** is the mechanism by which a transformer performs **long-range, cross-context routing of information**, enabling the model to retrieve, integrate, or connect content across distant spans of the prompt.  
-It comes into play when the model must use **information far outside the local window**, particularly in long prompts, multi-turn dialogue, narrative tasks, or multi-step reasoning.
-
-This mechanism is the highest layer of the routing pipeline, sitting above **Semantic Routing** and leveraging specialized global-attention heads.
+**Global Attention Routing** is a mechanism where the model retrieves and integrates information from distant positions in the context to guide current processing.  
+It enables long-range reasoning, multi-turn dialogue coherence, document-level structure, and retrieval of instructions or facts introduced far earlier.  
+This mechanism represents the highest-level routing layer, built on top of Semantic Routing and Routing Control, and driven by specialized global-attention heads.
 
 ---
 
 ## Functional Description
-Global Attention Routing enables the model to:
+Global Attention Routing allows the model to identify which remote segments of the prompt—pages earlier, paragraphs earlier, or many conversation turns earlier—are semantically relevant to the current step. It retrieves these distant signals, integrates them with local context, and ensures continuity of reasoning, narrative structure, instruction following, and topic evolution over long spans.
 
-- retrieve semantically relevant information from **distant positions** in the context  
-- maintain global coherence across large documents or conversations  
-- integrate earlier concepts, definitions, instructions, or entities into current reasoning  
-- coordinate cross-paragraph or cross-message dependencies  
-- support long-range tasks like story continuation, narrative analysis, or extended reasoning proofs  
-- preserve high-level task framing and persona across long sequences  
+Global Attention Routing enables:
+- retrieving key information from far-away positions  
+- maintaining global topic and narrative coherence  
+- enforcing user instructions across long generations  
+- integrating earlier definitions, constraints, or entities  
+- supporting long-range reasoning and cross-paragraph logic  
 
-It is the backbone of long-context performance.
+It operates through global-attention heads that scan the entire context for high-value tokens, and MLPs that transform retrieved global features into stable long-range semantic vectors.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Global attention signatures include:
-
-- long-distance attention arcs that connect current tokens to far-away spans  
-- selective retrieval of distant facts, entities, or instructions  
-- strong participation of specialized heads: [[Head Types/Global-Attention Head]]  
-- cross-document section linking  
-- multi-block consistency (e.g., maintaining topic across several thousand tokens)  
-
-These heads operate at much larger receptive fields than typical local heads.
+- wide-span attention patterns targeting remote sentences or paragraphs  
+- strong attention to global anchors (topic headers, user instructions, named entities, definitions)  
+- selective retrieval of distant content even when separated by large volumes of irrelevant text  
 
 ### MLPs
-MLPs contribute:
-
-- **global-context vectors** encoding distant semantic content  
-- integration of long-range retrieval signals into local reasoning  
-- suppression of noise from irrelevant distant sections  
-- bridging of distinct sections of the context into coherent state representations  
-- alignment of global routing with task mode (reasoning, safety, formatting)  
-
-MLPs stabilize global-state carried across depth.
+- integration of distant retrieved features into ongoing computation  
+- construction of long-lived semantic vectors that maintain global context across layers  
 
 ### Depth
-Global Attention Routing peaks in:
-
-- [[Depth Model/Middle]] — establishing global routing  
-- [[Depth Model/Late]] — integrating retrieved distant content into output generation  
-
-Early layers lack the receptive field to perform global routing.
+Global Attention Routing primarily occurs in **Late** layers, where long-range structure and global semantic features converge before final generation.  
+See: [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations eliminating global consistency, long-range reasoning, or instruction persistence  
+- activation patching restoring global-context retrieval  
+- probing studies identifying long-range semantic vectors and global-attention subspaces  
+- circuit analyses showing specialized long-range heads coordinating with mid-depth routing layers
 
-- attention heatmaps showing long-range arcs linking distant paragraphs  
-- ablation experiments where disabling global-attention heads breaks long-range coherence  
-- SAE features encoding global-semantic cluster transitions  
-- behavioral evidence: models recall content from far earlier in the context  
-- cross-model convergence showing specialized global heads in large transformer families  
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Global Attention Routing interacts with:
-
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-
-It is the final routing stage before deeper reasoning or formatting.
-
----
-
-## Associated Head Types
-Head types participating include:
-
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Focus Head]]
-
----
-
-## Associated Circuits
-Global Attention Routing plays a key role in:
-
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]
-
-General index: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Long-range retrieval**
-    
-    Question at end of a 5k-token document → model retrieves definitions or claims from the beginning.
+### Example 1: Retrieving distant narrative information
 
-**Story continuation**
-    
-    Model maintains consistency with events or character traits introduced thousands of tokens earlier.
+**Input:**  
+*In the opening chapter, the wizard gave Aria a silver amulet. … (several paragraphs later) … Aria reached into her cloak, holding the object tightly.*
 
-**Long multi-turn dialogue**
-    
-    Tracks persona, commitments, and references across dozens of turns.
+**Mechanism:**  
+The model retrieves the earlier mention of the amulet across a long span and integrates that information when interpreting *the object*.
 
-**Cross-paragraph reasoning**
-    
-    Proof or argument spread across multiple sections remains coherent.
+**Output:**  
+*The object refers to the silver amulet.*
 
-**Retrieving far-away instructions**
-    
-    User instructions given early remain enforced even after long generation.
+---
+
+### Example 2: Preserving long-range instructions
+
+**Input:**  
+*At the start of this conversation, remember to answer in a formal tone regardless of topic. … (many turns later) … Can you describe the water cycle?*
+
+**Mechanism:**  
+The model retrieves the early instruction despite it being far away and routes its influence to maintain style consistency.
+
+**Output:**  
+*A formal, structured explanation of the water cycle.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How do global attention heads scale with longer context windows (≥100k tokens)?  
-- How stable are global-context vectors across depth and across model families?  
-- How do global routing failures cause hallucination or narrative drift?  
-- What is the division of labor between global attention heads and long-range MLP signals?
-
+- How do global-attention heads scale with extremely long contexts (100k+ tokens)?  
+- How stable are global-context vectors across depth and model families?  
+- When global retrieval and local cues conflict, which dominates and why?  
+- How do failures in global routing contribute to hallucination, narrative drift, or lost instructions?
