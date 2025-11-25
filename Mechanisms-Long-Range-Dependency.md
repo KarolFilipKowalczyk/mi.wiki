@@ -1,47 +1,47 @@
 ## Summary
-**Long-Range Dependency** is a mechanism where the model connects information across distant positions in the context, even when many unrelated tokens intervene.  
-It enables coherence in narratives, cross-sentence reasoning, long-distance entity tracking, and consistency across extended documents or conversations.  
-This mechanism allows the model to maintain relationships and constraints over spans far beyond the reach of shallow attention or local pattern detection.
+**Entity Tracking** is a mechanism where the model maintains evolving representations of entities across long stretches of text.  
+It enables consistent reasoning about identity, properties, states, and roles even when references are indirect or widely separated.  
+This mechanism underlies narrative coherence, multi-turn dialogue understanding, and long-context reasoning across complex documents.
 
 ---
 
 ## Functional Description
-Long-Range Dependency establishes connections between tokens or concepts separated by large spans of text. It retrieves relevant earlier information and integrates it with current context, allowing the model to maintain continuity of topics, entities, states, or arguments over long distances. Unlike short-range mechanisms, it relies on deep layers that combine broad-attention retrieval with semantic transformation.
+Entity Tracking assigns each entity a persistent latent representation and continuously updates it as the context provides new information. As the model processes more text, it integrates new attributes, actions, and states into these representations, enabling consistent reasoning even when explicit mentions are sparse or indirect.
 
-Long-Range Dependency enables:
-- maintaining topic or narrative continuity across long spans  
-- retrieving distant entity attributes or earlier discourse commitments  
-- linking far-apart premises for reasoning  
-- coordinating global formatting or structural consistency  
-- preserving conversational context across multiple turns  
+Entity Tracking enables:
+- maintaining identity across repeated, pronominal, or descriptive references  
+- updating entity properties and states over time  
+- integrating long-distance cues to preserve continuity  
+- supporting narrative, factual, and conversational coherence  
+- enabling reasoning that depends on stable entity-level memory  
 
-It operates through long-span attention heads and MLPs that stabilize retrieved information, propagating it forward through many layers and allowing deep circuits to build coherent long-context behavior.
+It operates through retrieval heads that gather prior mentions, MLPs that update entity-state features, and depth-spanning pathways that propagate the updated states forward.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- wide-span attention patterns that skip over large stretches of intervening text  
-- retrieval of earlier tokens carrying topic, entity, or structural information  
-- attention to global anchor tokens such as section headers or key entities  
+- backward attention linking current mentions to all earlier mentions of the same entity  
+- attention to descriptive or state-bearing tokens affecting the entity  
+- retrieval of non-adjacent attributes across long spans  
 
 ### MLPs
-- integration of distant retrieved signals into current semantic representations  
-- construction of stable long-lived features (entity state, global topics, discourse structure)  
+- constructing and updating entity-level latent states  
+- integrating new attributes, roles, or actions into stable representations  
 
 ### Depth
-Long-Range Dependency primarily occurs in **Middle → Late** layers, where deeper attention spans and global semantic features emerge.  
+Entity Tracking primarily occurs in **Middle → Late** layers, where models integrate semantic information and maintain long-lived latent structures.  
 See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
 Documented across models via:
-- ablations reducing coherence in long documents or multi-turn conversations  
-- activation patching restoring distant-dependency connections  
-- probing studies showing long-horizon entity-state representations  
-- circuit analyses identifying heads specialized for global attention ranges
+- ablations that break narrative or dialogue consistency  
+- activation patching restoring correct entity-state propagation  
+- probing studies identifying persistent identity and state vectors  
+- circuit analyses showing multi-layer entity propagation pathways
 
 Methods discussed in:
 - [[Multi-Layer Processing]]
@@ -50,29 +50,29 @@ Methods discussed in:
 
 ## Behavioral Examples
 
-### Example 1: Distant entity retrieval
+### Example 1: State maintenance over long context
 
 **Input:**  
-*Maria left her suitcase in the hallway before going to the kitchen. After making tea, she looked around wondering where she had put it.*
+*Liam placed his keys on the table before going outside. After returning from his walk, he looked for them again.*
 
 **Mechanism:**  
-The model retrieves the earlier reference to *suitcase* across many intervening tokens to resolve *it* correctly.
+The model retrieves the earlier event in which *keys* were placed on the table and maintains this state across the intervening narrative.
 
 **Output:**  
-*It refers to the suitcase.*
+*The keys are on the table.*
 
 ---
 
-### Example 2: Long-range topic maintenance
+### Example 2: Multi-turn dialogue entity consistency
 
 **Input:**  
-*This report analyzes coastal erosion patterns across multiple regions. … (several paragraphs later) … These trends suggest increased vulnerability over the next decade.*
+*I adopted a puppy last week. He keeps chewing on everything. Do you have advice for training him?*
 
 **Mechanism:**  
-The model links *these trends* back to the earlier discussion of *coastal erosion patterns* despite long separation.
+The model links *he* and *him* to *puppy* and tracks the developing context about behavior and training needs.
 
 **Output:**  
-*These trends refers to the erosion patterns.*
+*Advice appropriate for training a puppy.*
 
 ---
 
@@ -80,13 +80,13 @@ The model links *these trends* back to the earlier discussion of *coastal erosio
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Memory & Dependency** (PRIMARY) | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
-| **Routing & Relevance** (SECONDARY) | [[Global-Attention Head\|Head-Types-Global-Attention-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
+| **Memory & Dependency** (PRIMARY) | [[State-Tracking Head\|Head-Types-State-Tracking-Head]], [[Coreference Head\|Head-Types-Coreference-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Open Questions
-- How do models balance long-range retrieval with local context demands?  
-- How persistent are long-range features across extremely long prompts?  
-- How much does attention compression (e.g., KV cache strategies) affect long-range behavior?  
-- What failure modes arise when long-range dependencies conflict with local cues?
+- How stable are entity-state representations over extremely long contexts?  
+- How do models reconcile conflicting information about an entity across different spans?  
+- How does entity tracking interact with reasoning mechanisms that require abstract or hypothetical representations?  
+- To what extent does entity-state persistence depend on model size or training distribution?
