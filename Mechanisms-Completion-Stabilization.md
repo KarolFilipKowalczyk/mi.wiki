@@ -83,7 +83,7 @@ After generating the first bullet, the model reinforces list structure and preve
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Structural & Formatting** (PRIMARY) | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]], [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]], [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Reasoning & Discourse** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
 
 ---
