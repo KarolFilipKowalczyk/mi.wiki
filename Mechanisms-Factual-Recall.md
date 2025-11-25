@@ -1,134 +1,92 @@
 ## Summary
-**Factual Recall** is the mechanism by which a transformer retrieves stored factual information from its internal representations.  
-It allows the model to answer questions, fill in known entity attributes, recall world knowledge, and provide correct associations learned during pretraining.
-
-Factual Recall is a mid-to-late–depth mechanism driven primarily by MLP features and supported by semantic-filtering attention heads.
+**Factual Recall** is a mechanism where the model retrieves stored knowledge from its parameters when prompted with an entity, concept, or fact pattern.  
+It enables the production of canonical information such as definitions, attributes, dates, relationships, and widely known facts.  
+This mechanism underlies encyclopedic answering, stable entity knowledge, and the ability to supplement context with parametric memory.
 
 ---
 
 ## Functional Description
-Factual Recall enables the model to:
+Factual Recall activates when the model encounters inputs that match internal knowledge associations learned during training. It retrieves compressed, parameterized information about entities and concepts, often requiring minimal context. Unlike reasoning mechanisms, Factual Recall retrieves what the model already knows rather than deriving new conclusions.
 
-- retrieve facts about entities (capital cities, dates, definitions)  
-- complete attribute associations (“Paris → France”, “Einstein → relativity”)  
-- answer direct factual questions  
-- map concepts to their known properties  
-- apply memorized domain knowledge (science, geography, history, etc.)
+Factual Recall enables:
+- retrieving stored facts about people, places, events, and concepts  
+- providing canonical definitions or descriptions  
+- supplying memorized associations such as attributes or relationships  
+- grounding answers even when no supporting text is present  
+- supporting broader reasoning by providing factual primitives  
 
-It is not reasoning — it is **retrieval** of pretrained knowledge stored in MLP features.
+It operates through attention that identifies the recall cue and MLPs that amplify latent factual representations, projecting stored knowledge back into the residual stream.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention typically:
-- highlights the main entity or topic in the question  
-- retrieves context tokens that clarify which fact is required  
-- focuses on descriptors or qualifiers relevant to the fact being recalled  
-
-Attention is **not** the storage medium — it selects *which* fact to retrieve.
+- attention to entity or concept tokens that trigger factual associations  
+- weak reliance on long-range context except for disambiguation  
+- focus on tokens matching known knowledge bases or definitional patterns  
 
 ### MLPs
-MLPs do the real recall work:
-- store dense factual features  
-- activate entity-specific or concept-specific representations  
-- push the logits toward the correct fact token  
-- combine with current context to choose the right fact sense  
-
-MLPs are the primary locus of factual memory.
+- activation of latent factual vectors representing attributes, dates, roles, and relationships  
+- construction of fact-specific embeddings that later layers refine into output tokens  
 
 ### Depth
-Factual Recall emerges most strongly in:
-
-- [[Depth Model/Middle]] (entity- and concept-activation)  
-- [[Depth Model/Late]] (logit shaping and fact selection)
+Factual Recall primarily occurs in **Middle** layers, where latent factual features emerge and stabilize before later formatting and reasoning components engage.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Factual Recall is supported by:
-- activation patching showing fact recovery when specific layers are restored  
-- MLP ablations disrupting known-fact retrieval  
-- SAE features encoding facts or entity attributes  
-- behavioral tasks demonstrating consistent factual performance  
-- cross-model generality: all large LLMs exhibit similar recall behavior  
+Well-established across models via:
+- ablations removing stored knowledge for specific entities  
+- activation patching restoring factual recall after disruption  
+- probing studies identifying entity- and fact-specific subspaces  
+- circuit analyses showing coordinated factual retrieval pathways
 
-Methods: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Factual Recall interacts with:
-
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Next-Token Structuring]] (contextual formatting of factual answers)  
-- [[Mechanisms/Pattern Completion]] (when facts follow predictable templates)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Head types that assist Factual Recall:
+## Behavioral Examples
 
-- [[Head Types/Topic-Relevance Head]] (focus on the queried entity)  
-- [[Head Types/Global-Attention Head]] (broad factual context)  
-- [[Head Types/Coreference Head]] (when the fact refers to earlier context)  
-- [[Head Types/Name-Mover Head]] (sometimes used to insert factual tokens)  
+### Example 1: Entity attribute recall
 
----
+**Input:**  
+*Marie Curie was known for her research in what scientific field?*
 
-## Associated MLP Types
-MLP types that implement or support factual retrieval:
+**Mechanism:**  
+The model recognizes *Marie Curie* as a factual cue and retrieves the stored association with her scientific contributions.
 
-- [[MLP Types/Schema-Retrieval MLP]] (activates latent factual schemas and entity–attribute associations)  
-- [[MLP Types/Entity-Integration MLP]] (binds entity identifiers to their stored factual features)  
-- [[MLP Types/Semantic-Transformation MLP]] (maps entity/context embeddings into the correct factual sense)  
-- [[MLP Types/Relevance-Filtering MLP]] (selects the correct fact when multiple candidates are plausible)  
-- [[MLP Types/Representation-Compression MLP]] (stores compact conceptual and factual vectors used during recall)
-
-These MLPs collectively store and activate the factual memory representations that drive mid-to-late–layer retrieval.
+**Output:**  
+*radioactivity and chemistry*
 
 ---
 
-## Associated Circuits
-Factual Recall participates in:
+### Example 2: Definition recall
 
-- QA circuits (Middle → Late)  
-- [[Circuits/Coreference Circuit]] (if the fact is referenced indirectly)  
-- [[Circuits/Output Formatting Circuit]] (for structured factual answers)
+**Input:**  
+*What is photosynthesis?*
 
-General page: [[Circuits]]
+**Mechanism:**  
+The model retrieves the definitional knowledge encoded in parametric memory rather than relying on contextual inference.
+
+**Output:**  
+*the process by which plants convert light energy into chemical energy*
 
 ---
 
-## Examples
+## Connected
 
-**Direct factual recall**
-    
-    "What is the capital of France?"
-    → "Paris"
-
-**Entity attribute**
-    
-    "Einstein is known for"
-    → "relativity"
-
-**Definition recall**
-    
-    "Photosynthesis is"
-    → "the process by which plants convert light into energy"
-
-**Factual continuation**
-    
-    "The largest ocean on Earth is the"
-    → "Pacific"
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Knowledge Retrieval** (PRIMARY) | [[Entity Head\|Head-Types-Entity-Head]], [[Fact Head\|Head-Types-Fact-Head]], [[Name-Mover Head\|Head-Types-Name-Mover-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Open Questions
-- How localized is factual memory inside MLP layers?  
-- How reliably can models disambiguate similar-looking facts?  
-- Does long-context training change factual retrieval dynamics?  
-- How much of factual recall survives alignment fine-tuning?
+- How precise and stable are factual vectors across model scales and training runs?  
+- When does factual recall override contextual evidence, and why?  
+- To what extent can parametric factual memory be disentangled from associative patterning?  
+- How does alignment influence which facts are emphasized or suppressed?
