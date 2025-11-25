@@ -81,8 +81,8 @@ The model enhances friendliness and readability while preserving the core conten
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Stylistic & Persona** (PRIMARY) | [[Tone Head\|Head-Types-Tone-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]], [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
-| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]], [[Completion-Stabilization Head\|Head-Types-Completion-Stabilization-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Tone Head\|Head-Types-Tone-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
