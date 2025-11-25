@@ -1,165 +1,93 @@
 ## Summary
-**Feature Construction** is the mechanism by which a transformer **creates new internal features** from existing token embeddings and contextual signals.  
-These features are not present in the raw input; they emerge through **MLP transformations** that extract, refine, or compose semantic, syntactic, or task-specific patterns.
-
-Where attention selects or routes information, Feature Construction **builds new representational directions** that deeper layers use for reasoning, retrieval, formatting, or safety.
+**Feature Construction** is a mechanism where the model creates new latent features from existing token embeddings and contextual signals.  
+These features are not present in the raw input but emerge through nonlinear transformations applied by MLPs and refined across layers.  
+This mechanism produces semantic, syntactic, and task-specific representations that other mechanisms—such as reasoning, routing, retrieval, and safety—depend on.
 
 ---
 
 ## Functional Description
-Feature Construction enables the model to:
+Feature Construction synthesizes information from multiple tokens and context spans to build higher-level representations that cannot be derived from individual embeddings alone. These constructed features encode semantics (like sentiment, causality, or modality), structural cues (such as boundaries or delimiters), and task signals (like intent or instruction mode). Unlike attention—which routes information—Feature Construction transforms it into new representational forms.
 
-- create **new semantic features** (e.g., causality, sentiment, modality, named-entity attributes)  
-- detect emergent properties not present in single tokens  
-- combine multiple inputs into higher-level abstractions (e.g., “X is bigger than Y”)  
-- produce intermediate representations used for reasoning, formatting, or safety  
-- generate latent signals for routing (task mode, relevance, schema expectations)  
-- prepare deeper layers for domain-specific computations (math, code, biology, dialogue)
+Feature Construction enables:
+- generating new semantic features (causality, sentiment, modality, topic cues)  
+- detecting emergent properties requiring multi-token interpretation  
+- forming relational representations (comparisons, roles, logical predicates)  
+- creating latent signals for routing, relevance, or task mode  
+- producing intermediate states used by reasoning, formatting, safety, and retrieval  
 
-This mechanism is **constructive**: it *adds new latent knowledge* at each depth.
+It operates through MLP layers that mix local context with token embeddings to produce composite vectors, which later layers refine into stable semantic concepts.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention contributes by:
-
-- selecting which tokens or spans the MLP should build features from  
-- highlighting the correct lexical or structural anchors  
-- aligning multiple positions that together define a new feature  
-- providing patterns (e.g., subject–verb, argument structure, list items) that MLPs transform  
-
-Attention decides the **inputs** for construction; MLPs decide the **transformation**.
+- provides the contextual signals necessary for MLPs to build new features  
+- highlights the tokens that should contribute to feature synthesis  
+- routes constructed features into the residual stream for downstream mechanisms  
 
 ### MLPs
-MLPs are the core of Feature Construction:
-
-- they create **new basis directions** in the residual stream  
-- perform non-linear transformations to build composite semantic features  
-- bind multiple signals into a single feature vector  
-- strengthen early-layer feature hints into robust latent representations  
-- overwrite or refine weaker or incorrect features  
-- provide stable features for later mechanisms: retrieval, inference, formatting, safety
-
-Most feature construction is handled by mid-depth MLPs.
+- combine embeddings and contextual inputs to generate new semantic dimensions  
+- implement nonlinear feature detectors and high-level abstractions  
+- produce the latent feature vectors that encode emergent meaning  
 
 ### Depth
-Feature Construction peaks in:
-
-- [[Depth Model/Early]] — simple lexical and structural features  
-- [[Depth Model/Middle]] — complex semantic, relational, or domain-specific features  
-
-Late layers use constructed features rather than creating them.
+Feature Construction occurs across **Early → Middle → Late** layers, with early layers forming basic lexical or structural features, middle layers generating semantic and relational features, and late layers refining task-specific or safety-related features.  
+See: [[Depth Model/Early]], [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations removing specific constructed features (e.g., polarity, role, schema cues)  
+- activation patching restoring semantic or relational features disrupted by ablation  
+- probing studies identifying feature-specific latent vectors  
+- circuit analyses showing progressive refinement of constructed features across depth  
 
-- **SAEs**: sparsely-activated autoencoders reveal thousands of distinct constructed features  
-- **activation patching**: removing specific MLPs erases particular features (e.g., sentiment, safety cues)  
-- **logit lens**: features grow in strength across depth  
-- **linear probes**: middle-layer activations encode constructed attributes (genre, topic, roles, emotion)  
-- **cross-model convergence**: architectures independently construct similar latent features
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Feature Construction interacts with:
-
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Early Knowledge Activation]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Attention–MLP Composition]]
-
----
-
-## Associated Head Types
-Head types that assist or depend on constructed features include:
-
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Schema-Retriever Head]]  
-- [[Head Types/Focus Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Implicit-RAG-Routing Head]]
-
----
-
-## Associated MLP Types
-MLP types that directly implement or support feature construction:
-
-**Primary Constructors:**
-- [[MLP Types/Feature-Construction MLP]] (core implementation of this mechanism)
-- [[MLP Types/Lexical-Feature MLP]] (builds initial lexical-level features)
-- [[MLP Types/Entity-Integration MLP]] (constructs entity-specific feature representations)
-
-**Feature Refiners:**
-- [[MLP Types/Semantic-Transformation MLP]] (refines and reshapes constructed features)
-- [[MLP Types/Bridging-Inference MLP]] (builds relational features connecting entities/concepts)
-- [[MLP Types/Latent-Feature MLP]] (constructs abstract, high-level feature dimensions)
-
-**Domain-Specific Constructors:**
-- [[MLP Types/Schema-Retrieval MLP]] (constructs schema-based feature structures)
-- [[MLP Types/Task-State MLP]] (builds task-mode and intent features)
-- [[MLP Types/Reasoning-Step MLP]] (constructs logical and reasoning-related features)
-
-These MLPs work together: early MLPs build basic features, middle MLPs refine them into complex semantic representations, and late MLPs stabilize them for downstream use.
-
----
-
-## Associated Circuits
-Feature Construction appears in nearly every major circuit, particularly:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-
-General directory: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Constructing semantic attributes**
-    
-    “The angry customer shouted.”  
-    → mid-layer MLPs construct feature: *anger / negative sentiment*.
+### Example 1: Constructing a relational feature
 
-**Logical feature creation**
-    
-    “X is larger than Y.”  
-    → constructs relational features: *greater-than*, *ordering*.
+**Input:**  
+*X is larger than Y.*
 
-**Role / function features**
-    
-    “The surgeon prepared the instruments.”  
-    → constructs role features for “surgeon”.
+**Mechanism:**  
+The model constructs a relational feature encoding the comparison between X and Y, derived from the full phrase rather than individual tokens.
 
-**Task-mode features**
-    
-    “Summarize the following text.”  
-    → constructs a *summarization-mode* latent direction.
+**Output:**  
+*A latent representation capturing the “larger than” relation is formed.*
 
-**Formatting features**
-    
-    “Return the answer as JSON.”  
-    → constructs a *JSON-structure* latent feature that later layers enforce.
+---
+
+### Example 2: Constructing a sentiment feature
+
+**Input:**  
+*The atmosphere was pleasant and welcoming.*
+
+**Mechanism:**  
+The model synthesizes a positive sentiment feature from the combination of contextual cues rather than any single token.
+
+**Output:**  
+*A positive-sentiment embedding is activated for downstream use.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Semantic Processing** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Semantic-Disambiguation Head\|Head-Types-Semantic-Disambiguation-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Task & Routing** (SECONDARY) | [[Instruction Head\|Head-Types-Instruction-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]], [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
 
 ---
 
 ## Open Questions
-- How modular or entangled are constructed features across depth?  
-- How do constructed features influence or constrain global routing?  
-- Which constructed features correspond to human-interpretable concepts vs. uninterpretable directions?  
-- How does feature construction evolve with scale (7B → 70B → 1T)?
+- How many distinct constructed features exist in large models, and how are they organized?  
+- How do constructed features interact—cooperatively or competitively—across depth?  
+- How stable are constructed features across architectures and training runs?  
+- Can constructed features be cleanly disentangled from associative or distributional artifacts?
