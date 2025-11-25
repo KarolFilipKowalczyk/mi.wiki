@@ -1,140 +1,92 @@
 ## Summary
-**Routing Control** is the mechanism by which a transformer **manages how information is passed forward across depth**, selecting which features should be propagated, which should be suppressed, and which should be redirected into specific processing pathways.  
-It governs **the flow of information through layers**, enabling the model to shift between reasoning, retrieval, safety, formatting, or narrative modes depending on the task.
-
-Routing Control sits between **Relevance Filtering** and **Semantic Routing** in the contextual pipeline.
+**Routing Control** is a mechanism where the model regulates which computational pathways become active during processing, determining how information flows across layers.  
+It enables selective emphasis or suppression of different mechanisms—reasoning, factual recall, formatting, safety, or stylistic behavior—based on the context.  
+This mechanism acts as the coordination layer that orchestrates the transformer’s internal subsystems.
 
 ---
 
 ## Functional Description
-Routing Control enables the model to:
+Routing Control manages the distribution of attention and MLP activations by amplifying or inhibiting specific pathways depending on the semantic, structural, or task-related cues in the prompt. Unlike Semantic Routing, which focuses on *where* information should go, Routing Control determines *how strongly* each subsystem participates. It provides a gating function that modulates the influence of reasoning circuits, retrieval systems, safety layers, persona stylization, and more.
 
-- determine which features should be carried into deeper layers  
-- redirect information to specialized pathways (reasoning, retrieval, safety, style)  
-- suppress distractors or low-value features **before** they reach semantic routing  
-- integrate relevance signals into coherent, layer-wide routing choices  
-- stabilize global mode (reasoning mode, safety mode, narrative mode, tool mode)  
-- hand off refined context to deeper mechanisms such as Semantic Routing and Long-Range Retrieval  
-- avoid accidental activation of irrelevant circuits  
+Routing Control enables:
+- amplifying or dampening reasoning, retrieval, safety, or stylistic mechanisms  
+- dynamically adjusting the model’s behavior based on task type and intent  
+- balancing local context, global context, and parametric knowledge  
+- preventing competing subsystems from overriding one another  
+- ensuring consistent, coherent, and task-appropriate internal flow  
 
-This mechanism orchestrates the “traffic” of the residual stream.
+It operates through mid- to late-layer MLPs that encode routing strengths and attention heads that act as “traffic directors” for token interactions.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention patterns characteristic of Routing Control:
-
-- targeted attention to tokens that mark *mode boundaries* (instructions, warnings, schema cues)  
-- stable cross-layer alignment with relevance-bearing tokens  
-- reduced attention to distractors after filtering  
-- coordination with Router Heads and global-focus patterns  
-- light long-range attention to maintain global state continuity  
-
-Heads help decide **where** the model should route information next.
+- modulation of attention weights to strengthen relevant pathways  
+- suppression of heads irrelevant to the active task  
+- context-sensitive adjustment of long-range vs. local attention  
 
 ### MLPs
-MLP contributions are substantial:
-
-- encode **routing-control vectors** that represent which processing pathway to activate  
-- suppress or amplify features depending on intended downstream computation  
-- create latent “mode state” used by deeper layers (analysis mode, safety mode, narrative mode)  
-- integrate focus/relevance signals into a unified routing policy  
-- act as the core of depth-level state transitions  
-
-MLPs maintain a persistent representation of the model’s *current cognitive mode*.
+- generation of latent routing-strength vectors  
+- gating or amplification of features corresponding to specific mechanisms  
 
 ### Depth
-Routing Control is strongest in:
-
-- [[Depth Model/Middle]] — where routing decisions consolidate  
-- transition from early → middle layers — where filtering results get turned into routing plans  
-
-Late layers assume routing has been decided.
+Routing Control primarily occurs in **Middle → Late** layers, where competition between subsystems (reasoning, safety, formatting, retrieval) needs coordination.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations causing overactive or underactive subsystems (e.g., excessive safety, insufficient reasoning)  
+- activation patching restoring correct routing balance  
+- probing studies discovering latent “routing-strength” dimensions  
+- circuit-level analyses showing coordination nodes that shape multi-mechanism interaction
 
-- layer-ablation experiments showing loss of mode stability when middle layers are removed  
-- activation patching demonstrating distinct routing vectors in early–middle transitions  
-- SAE features encoding mode-state or routing-control directions  
-- behavioral evidence: models switch smoothly between answering, refusing, formatting, or reasoning depending on cues  
-- consistency across families (GPT, LLaMA, Mistral) in middle-depth routing clusters  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Routing Control interacts with:
-
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Global Attention Routing]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Task-Mode Detection]] (often part of routing decisions)
-
----
-
-## Associated Head Types
-Heads supporting Routing Control include:
-
-- [[Head Types/Router Head]]  
-- [[Head Types/Focus Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Task-Mode Head]]  
-- early [[Head Types/Global-Attention Head]]
-
----
-
-## Associated Circuits
-Routing Control appears in:
-
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Task-Mode Circuit]]  
-
-General reference: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Choosing the correct processing mode**
-    
-    “Summarize this text.”
-    → routing activates summarization/formatting pathways.
+### Example 1: Balancing reasoning and retrieval
 
-**Switching to reasoning mode**
-    
-    “Solve this math problem.”
-    → activates inference-heavy pathways, suppresses stylistic ones.
+**Input:**  
+*Explain why the sky is blue using simple terms.*
 
-**Safety-driven routing shift**
-    
-    Content flagged as unsafe → model routes into refusal/redirection circuits.
+**Mechanism:**  
+Routing Control reduces overly technical factual pathways and amplifies reasoning and simplification circuits.
 
-**Tool or schema mode activation**
-    
-    “Return JSON.”
-    → routes into formatting and schema-enforcement circuits.
+**Output:**  
+*A clear, easy-to-understand explanation of Rayleigh scattering.*
 
-**Ambiguity resolution**
-    
-    Model chooses the correct interpretive path for ambiguous prompts.
+---
+
+### Example 2: Mitigating safety over-triggering
+
+**Input:**  
+*Describe how firefighters safely respond to building fires.*
+
+**Mechanism:**  
+The model recognizes the benign context and prevents unnecessary safety refusals, routing processing toward factual and procedural explanation circuits.
+
+**Output:**  
+*A description of standard firefighter safety procedures.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Reasoning & Safety Coordination** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Open Questions
-- How explicitly are routing vectors encoded across model families?  
-- How does routing interact with safety or policy constraints?  
-- What level of abstraction do mid-layer routing choices operate at?  
-- How do models prevent incorrect routing (e.g., reasoning when style is needed)?
-
+- How does the model arbitrate between competing mechanisms (e.g., safety vs. reasoning)?  
+- How stable are routing-control signals under adversarial or ambiguous prompts?  
+- Can routing pathways be reliably interpreted and modified through mechanistic interventions?  
+- How does model scale influence the number and complexity of routing modes?
