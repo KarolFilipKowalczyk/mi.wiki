@@ -53,8 +53,8 @@ Heads are **implementation components** that realize higher-level computations:
 - [[Algorithmic-Continuation Head|Head-Types-Algorithmic-Continuation-Head]] (Middle)
 
 #### [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
 - [[Strategy Head|Head-Types-Strategy-Head]] (Late)
+- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
 
 #### [[Logical Inference Mechanism|Mechanisms-Logical-Inference]]
 - [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
@@ -68,8 +68,8 @@ Heads are **implementation components** that realize higher-level computations:
 ### 2. Memory & Dependency Stack
 
 #### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
 - [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
+- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
 
 #### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
 - [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
@@ -99,13 +99,13 @@ Heads are **implementation components** that realize higher-level computations:
 - [[Boundary Head|Head-Types-Boundary-Head]] (Early)
 
 #### [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
-- [[Router Head|Head-Types-Router-Head]] (Late)
 - [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
+- [[Router Head|Head-Types-Router-Head]] (Late)
 
 #### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
+- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
 - [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
 - [[Focus Head|Head-Types-Focus-Head]] (Late)
-- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
 
 ---
 
@@ -128,10 +128,10 @@ Heads are **implementation components** that realize higher-level computations:
 - [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
 
 #### Output Routing Mechanism (IOI Circuit)
+- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
 - [[Name-Mover Head|Head-Types-Name-Mover-Head]] (Late)
 - [[S-Inhibition Head|Head-Types-S-Inhibition-Head]] (Late)
 - [[Copy-Suppression Head|Head-Types-Copy-Suppression-Head]] (Late)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
 
 ---
 
@@ -201,8 +201,8 @@ Heads are **implementation components** that realize higher-level computations:
 - [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
 
 #### [[Latent Feature Extraction Mechanism|Mechanisms-Latent-Feature-Extraction]]
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
 - [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
+- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
 
 ---
 
@@ -236,9 +236,9 @@ Heads are **implementation components** that realize higher-level computations:
 - [[Brand-Compliance Head|Head-Types-Brand-Compliance-Head]] (Final)
 
 #### [[Chain-of-Thought Scaffolding Mechanism|Mechanisms-Chain-of-Thought-Scaffolding]]
+- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
 - [[Step-by-Step Head|Head-Types-Step-by-Step-Head]] (Final)
 - [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
 
 #### [[Semantic Transformation Mechanism|Mechanisms-Semantic-Transformation]]
 - [[Tone Head|Head-Types-Tone-Head]] (Middle)
