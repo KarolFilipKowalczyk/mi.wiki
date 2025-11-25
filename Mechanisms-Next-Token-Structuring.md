@@ -84,7 +84,7 @@ The model activates dialogue-role structuring pathways, preparing the next token
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Structural & Boundary** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Local Pattern Head\|Head-Types-Local-Pattern-Head]], [[Formatting Head\|Head-Types-Formatting-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Structural & Boundary** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
