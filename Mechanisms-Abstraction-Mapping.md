@@ -80,8 +80,8 @@ The model identifies underlying themes such as celebration, gift-giving, and soc
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Stylistic & Persona (PRIMARY)** | [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
-| **Knowledge Retrieval (SECONDARY)** | [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Stylistic & Persona** (PRIMARY) | [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
 
 ---
 
