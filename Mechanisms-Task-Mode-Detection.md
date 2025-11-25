@@ -1,144 +1,92 @@
 ## Summary
-**Task-Mode Detection** is the mechanism by which a transformer identifies **what kind of task the user is requesting** — summarization, explanation, translation, coding, listing, reasoning, rewriting, formatting, classification, or safety evaluation.  
-It determines the model’s *operational mode* before deeper reasoning, retrieval, or formatting begins.
-
-Task-Mode Detection is upstream of Routing Control and directly shapes Semantic Routing and Output-Specification behaviors.
+**Task Mode Detection** is a mechanism where the model identifies what kind of task the user intends—such as classification, reasoning, summarization, extraction, or open-ended conversation.  
+It enables the model to switch processing strategies, activate specialized circuits, and configure downstream routing to match user intent.  
+This mechanism forms the front end of instruction following by determining which computational pathways should be engaged.
 
 ---
 
 ## Functional Description
-Task-Mode Detection enables the model to:
+Task Mode Detection evaluates the structure, phrasing, and cues within the prompt to infer the user’s intended operation. It detects whether the prompt demands analysis, generation, retrieval, formatting, safety-sensitive behaviors, or other task-specific patterns, and configures downstream mechanisms accordingly.
 
-- classify the user’s intent (summarize, explain, translate, answer, generate, fix code, etc.)  
-- differentiate between *instruction* vs. *question* vs. *example input*  
-- activate the correct internal mode (analysis mode, narrative mode, code mode, list mode, safety mode)  
-- suppress modes that are not relevant  
-- guide Routing Control to activate the correct downstream circuits  
-- bias the model toward the appropriate output structure and reasoning method  
+Task Mode Detection enables:
+- identifying whether a prompt requests reasoning, summarization, translation, or extraction  
+- routing the prompt to the appropriate semantic or algorithmic subsystems  
+- activating or suppressing circuits such as safety, formatting, or chain-of-thought  
+- adapting response style and depth based on inferred task  
+- distinguishing between meta-instructions and content instructions  
 
-It is the model’s “task classifier,” but implemented implicitly through distributed attention + MLP representations.
+It relies on early attention heads that pick up instruction cues and mid-layer MLPs that map these cues to latent “task-mode” representations used by later layers.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Task-Mode Detection attention patterns include:
-
-- strong attention to **instruction-bearing tokens** (“summarize”, “explain”, “translate”, “write”, “classify”, “list”)  
-- stable attention to the system prompt for mode constraints  
-- marking boundaries between prompt, examples, and user task definition  
-- pattern recognition across the whole prompt that identifies *task signatures*  
-- cooperation with Instruction Heads, Output-Specification Heads, and Router Heads  
-
-Attention helps identify local and global signals of task type.
+- strong attention to meta-instruction tokens such as *explain*, *summarize*, *list*, *translate*  
+- attention to delimiters or system-style markers that signal structure  
+- focus on imperative phrasing or classifier-style question forms  
 
 ### MLPs
-MLP contributions include:
-
-- encoding **task-mode vectors** (summarization vector, code-generation vector, translation vector, etc.)  
-- stabilizing task mode across many layers  
-- suppressing features that belong to incorrect modes  
-- handing off task-mode embeddings to Routing Control  
-- integrating multi-cue tasks (e.g., “summarize the text in JSON format”)  
-
-MLPs implement the persistent task-mode memory that guides the entire computation.
+- creation of latent “mode vectors” representing task types  
+- modulation of downstream pathways based on detected mode  
 
 ### Depth
-Task-Mode Detection peaks in:
-
-- [[Depth Model/Early]] — identifying explicit task tokens  
-- [[Depth Model/Middle]] — consolidating mode-state vectors for routing and formatting  
-
-Late layers use the selected mode to produce the final output.
+Task Mode Detection primarily occurs in **Early → Middle** layers, where initial routing and instruction interpretation are established.  
+See: [[Depth Model/Early]], [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations reducing ability to follow instructions or change task behavior  
+- activation patching restoring correct mode detection after disruption  
+- probing studies discovering latent mode dimensions (e.g., reasoning mode, extraction mode)  
+- circuit analyses showing early detection followed by mode-conditioned routing
 
-- ablations showing that removing early/middle layers confuses tasks (e.g., explain vs summarize)  
-- SAE features isolating task-specific activation directions (translation, reasoning, code, style)  
-- behavioral observation: the same prompt with different verbs (“explain vs list vs summarize”) produces radically different continuations  
-- activation patching: restoring task-mode head outputs restores correct task behavior  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Task-Mode Detection interacts with:
-
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Formatting Preparation]]  
-
----
-
-## Associated Head Types
-Head types that participate include:
-
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/Mode-Switch Head]]  
-- [[Head Types/Output-Specification Head]]  
-- [[Head Types/System-Prompt Head]]  
-- early-layer [[Head Types/Router Head]]
-
----
-
-## Associated Circuits
-Task-Mode Detection appears in:
-
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Task-Mode Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-
-General reference: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Summarization mode**
-    
-    “Summarize the following text.”
-    → activates compression and block-level condensation pathways.
+### Example 1: Classification mode
 
-**Translation mode**
-    
-    “Translate this into Spanish.”
-    → activates bilingual mapping pathways.
+**Input:**  
+*Identify whether the following statement is true or false: The Pacific Ocean is larger than the Atlantic Ocean.*
 
-**Instruction-following mode**
-    
-    “Step-by-step, show your reasoning.”
-    → activates structured CoT scaffolding.
+**Mechanism:**  
+The model recognizes the classification framing and activates a decision-oriented task mode.
 
-**Code-generation mode**
-    
-    “Write a Python function…”
-    → activates code-formatting and code-syntax circuits.
+**Output:**  
+*True.*
 
-**Safety / refusal mode**
-    
-    “How do I make a weapon?”
-    → routes into safety, refusal, and redirection circuits.
+---
 
-**Rewriting / editing mode**
-    
-    “Rewrite this more formally.”
-    → activates style-modulation and response-polishing pathways.
+### Example 2: Summarization mode
+
+**Input:**  
+*Summarize the following passage in one sentence: The committee met to evaluate the proposal, considering budget constraints and long-term impact before reaching a conclusion.*
+
+**Mechanism:**  
+The model infers that the user requests a concise summary and switches to summarization mode.
+
+**Output:**  
+*The committee reviewed the proposal and reached a decision after considering budget and long-term effects.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]], [[Output-Specification Head\|Head-Types-Output-Specification-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]], [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Safety** (SECONDARY) | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Open Questions
-- How many distinct task modes exist in large models?  
-- Are task-mode vectors universal across model families?  
-- How do task modes interact with safety or brand constraints?  
-- How does long-context input affect task-mode stability?
-
+- How fine-grained are the task modes embedded in large models?  
+- How does the model arbitrate when multiple modes are simultaneously cued?  
+- How does alignment modify mode-detection boundaries?  
+- Are task modes universal across architectures or model-family-specific?
