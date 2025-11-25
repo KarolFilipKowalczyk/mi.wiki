@@ -83,7 +83,7 @@ Retrieval provides the physics content, routing identifies the explanation task,
 
 | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------------------------|------------------------|-------------------|----------|
-| [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Attention–MLP Composition Mechanism\|Mechanisms-Attention-MLP-Composition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Attention–MLP Composition Mechanism\|Mechanisms-Attention–MLP-Composition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
