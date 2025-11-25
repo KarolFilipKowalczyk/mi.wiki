@@ -1,47 +1,47 @@
 ## Summary
-**Abstraction Mapping** is a mechanism where the model transforms concrete, surface-level representations into higher-level conceptual meanings.  
-It enables generalization, thematic interpretation, and the ability to treat specific examples as instances of broader categories or relations.  
-This mechanism defines how the model moves from literal text toward abstract semantic structure across middle and late layers.
+**Abstraction Mapping** is a mechanism where the model transforms concrete linguistic expressions into higher-level conceptual representations.  
+It enables recognition of categories, roles, themes, and relationships that go beyond the literal surface form.  
+This mechanism provides a bridge between raw text and the abstract semantic structures used in reasoning, routing, and interpretation.
 
 ---
 
 ## Functional Description
-Abstraction Mapping performs nonlinear transformations that convert lexical, syntactic, and situational features into increasingly abstract semantic representations. It identifies conceptual patterns underlying concrete expressions and organizes them into generalizable structures used for reasoning, categorization, and schema alignment.
+Abstraction Mapping converts specific textual features—such as entities, actions, or descriptions—into generalized conceptual structures. It identifies underlying patterns such as category membership, thematic framing, or relational meaning and maps them into latent semantic spaces. Unlike Semantic Transformation, which reorganizes meaning, Abstraction Mapping *generalizes* meaning, allowing the model to treat instances as members of broader conceptual classes.
 
 Abstraction Mapping enables:
 - mapping entities to categories and roles  
-- mapping actions to event types or social functions  
-- mapping specific examples to general rules or patterns  
-- mapping literal phrases to thematic or relational concepts  
-- integrating abstract meaning for downstream reasoning  
+- mapping actions to event types or general behavioral patterns  
+- mapping concrete situations into abstract themes  
+- enabling comparisons, generalizations, and schema-based reasoning  
 
-The mechanism coordinates with mid-level semantic MLPs and late-layer routing heads that propagate abstracted representations to reasoning, knowledge retrieval, and persona/intent components.
+It operates through mid-layer MLPs that construct generalized features and attention heads that gather cues from contextual tokens indicating conceptual structure.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- selective attention from concrete mentions to semantically related exemplars  
-- cross-sentence linking to concept-defining contexts  
-- attention to tokens carrying conceptual cues (e.g., purpose, relation, category)
+- attends to tokens that signal category, purpose, relation, or role  
+- retrieves earlier text that helps identify thematic or conceptual framing  
+- highlights contextual cues that differentiate generalizable patterns  
 
 ### MLPs
-- nonlinear feature construction that clusters examples into conceptual classes  
-- activation of abstract semantic dimensions (role, theme, relation)
+- activate latent category or theme vectors  
+- produce abstract semantic dimensions encoding roles, relations, or event types  
+- generalize local textual signals into higher-level meaning  
 
 ### Depth
-Abstraction Mapping mainly occurs in **Middle → Late** layers, with early semantic features provided by construction-oriented MLPs and refinement in late conceptual integration layers.  
+Abstraction Mapping primarily occurs in **Middle → Late** layers, where conceptual structure becomes stable and useful for reasoning.  
 See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
 Documented across models via:
-- activation patching showing concept-level changes when abstract features are restored  
-- sparse autoencoder features representing category, theme, and relation abstractions  
-- ablation studies reducing generalization and thematic coherence  
-- probing experiments identifying abstract semantic subspaces
+- probing studies identifying category, role, and theme vectors  
+- ablations reducing conceptual generalization and thematic coherence  
+- activation patching restoring abstract-meaning signals  
+- circuit-level analyses showing transitions from concrete to abstract representation
 
 Methods discussed in:
 - [[Multi-Layer Processing]]
@@ -53,26 +53,26 @@ Methods discussed in:
 ### Example 1: Category abstraction
 
 **Input:**  
-    *The robin gathered twigs to build its nest.*
+*The robin gathered twigs to build its nest.*
 
 **Mechanism:**  
-The mechanism maps “robin” to the abstract category “bird” and maps the action to the concept “nest-building behavior”.
+The model maps *robin* to the abstract category “bird” and interprets the event through typical nesting behavior.
 
 **Output:**  
-The model can generalize the event as a typical animal/nesting pattern for downstream reasoning.
+*The model generalizes the event as a bird engaging in nest-building.*
 
 ---
 
 ### Example 2: Thematic abstraction
 
 **Input:**  
-    *She bought flowers for her friend’s birthday.*
+*She bought flowers for her friend’s birthday.*
 
 **Mechanism:**  
-The mechanism maps the concrete action to abstract themes such as “gift-giving”, “celebration”, and “kindness”.
+The model identifies underlying themes such as celebration, gift-giving, and social bonding.
 
 **Output:**  
-The model interprets the sentence in terms of social and emotional concepts rather than only literal actions.
+*The model interprets the action as part of a broader gift-giving and celebration theme.*
 
 ---
 
@@ -80,13 +80,13 @@ The model interprets the sentence in terms of social and emotional concepts rath
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Stylistic & Persona** (PRIMARY) | [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
-| **Knowledge Retrieval** (SECONDARY) | [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Stylistic & Persona (PRIMARY)** | [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Knowledge Retrieval (SECONDARY)** | [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
 
 ---
 
 ## Open Questions
-- How deeply can abstraction layers generalize when trained only from next-token prediction?  
-- Are abstraction pathways shared globally or specialized across domains?  
-- How do abstraction layers interact with multi-step reasoning and factual retrieval?  
-- Can failures in abstraction explain classes of hallucination involving incorrect generalization?
+- How abstract can these mappings become before losing fidelity to the original text?  
+- How do abstraction layers interact with induction and analogy mechanisms?  
+- Are abstraction pathways global across domains or specialized per topic?  
+- How do failures in abstraction contribute to hallucinations or overgeneralization?
