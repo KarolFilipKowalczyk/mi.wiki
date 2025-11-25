@@ -84,7 +84,7 @@ The model prepares indentation, code-block markers, and language-specific syntax
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Structural & Formatting** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
