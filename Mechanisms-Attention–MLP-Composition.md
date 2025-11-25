@@ -1,92 +1,95 @@
 ## Summary
-**Attention–MLP Composition** is a mechanism where attention selectively routes information and MLPs transform that information into new semantic features.  
-It enables multi-stage computation by chaining routing and transformation steps across layers.  
-This mechanism defines how transformers build complex reasoning, retrieval, and control pipelines through iterative attention→MLP interactions.
+**Attention–MLP Composition** is a mechanism where attention outputs and MLP outputs combine to form unified representations that neither subsystem could produce alone.  
+It enables the model to blend relational information (from attention) with nonlinear feature construction (from MLPs) into cohesive semantic, structural, and reasoning signals.  
+This mechanism underpins virtually every complex behavior in transformers, from coreference resolution to reasoning to safety enforcement.
 
 ---
 
 ## Functional Description
-Attention–MLP Composition coordinates two complementary operations: attention retrieves or highlights relevant contextual information, and MLPs apply nonlinear transformations that reshape or integrate that information. Each layer performs a small routing→transformation step, and across many layers these accumulate into multi-step algorithms, reasoning chains, and structured processing pipelines.
+Attention–MLP Composition describes how attention layers retrieve or route information, which is then transformed or enriched by MLPs before being fed into the next layer’s residual stream. Attention supplies context, relations, dependencies, and token-to-token interactions; MLPs synthesize these signals into new features, abstractions, or constraints. Their outputs are added together, allowing the model to combine structural, semantic, and task-specific cues into progressively richer representations.
 
-This mechanism enables:
-- iterative information refinement through alternating routing and transformation  
-- multi-hop reasoning via chained attention–MLP steps  
-- context-dependent feature construction and reinterpretation  
-- propagation of transformed features to deeper layers  
-- coordinated retrieval → transformation → retrieval loops  
+The mechanism enables:
+- attention retrieving context that MLPs convert into semantic meaning  
+- MLPs constructing features that attention propagates across tokens  
+- combined relational + nonlinear transformations needed for reasoning  
+- multi-level synthesis of long-range dependencies with local features  
+- stable and expressive representations across depth  
 
-The mechanism operates continuously across the residual stream, where transformed features from each MLP become new substrates for later attention heads, forming depth-wide computational pipelines.
+It is inherently cross-cutting, appearing in every layer and supporting every major circuit family.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- selective focusing on context needed for the next transformation  
-- retrieval of signals that MLPs later integrate into feature subspaces  
-- dependence on earlier MLP outputs to guide routing choices
+- retrieves relevant tokens whose features will be transformed by the MLP  
+- propagates MLP-generated features across positions  
+- selects context that shapes which MLP latent dimensions are activated  
 
 ### MLPs
-- transformation of attended features into higher-level semantic dimensions  
-- nonlinear mixing of retrieved context with local token features  
+- construct new features from attention-provided context  
+- inject nonlinear transformations into the residual stream  
+- amplify or suppress relational signals derived from attention  
 
 ### Depth
-Attention–MLP Composition spans **all depths**, with early layers performing shallow routing and feature extraction, middle layers performing semantic integration, and late layers coordinating reasoning, formatting, and safety behavior.  
+Present across **all layers**, with characteristic roles:  
+- Early: attention aligns tokens; MLPs create lexical and structural features  
+- Middle: attention links semantic cues; MLPs build abstract representations  
+- Late: attention maintains coherence; MLPs enforce formatting, safety, or style  
 See: [[Depth Model/Early]], [[Depth Model/Middle]], [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Well-established across models via:
-- activation patching showing multi-step attention→MLP→attention computation  
-- ablations breaking chained reasoning and multi-hop retrieval  
-- sparse autoencoder decomposition revealing alternating retrieval and transformation features  
-- circuit analyses showing layer-by-layer routing and transformation dependencies
+Demonstrated across models via:
+- ablations removing attention or MLP outputs showing mutual dependence  
+- activation patching restoring behaviors when one subsystem compensates for the other  
+- probing studies identifying features that emerge only in combined layers  
+- circuit mappings showing alternating attention and MLP steps producing composite computation  
 
-Methods discussed in:
+Discussed in:  
 - [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-### Example 1: Multi-hop reasoning
+### Example 1: Attention retrieves → MLP interprets
 
 **Input:**  
-“If Alice is Bob’s sister and Bob is Carol’s father, who is Alice to Carol?”
+*Alice put the keys on the table. Later, she picked them up again. Where were the keys?*
 
 **Mechanism:**  
-Attention retrieves relational facts, and MLPs transform them into new intermediate roles for the next attention step.
+Attention retrieves the earlier location phrase, and the MLP transforms it into a stable semantic representation useful for reasoning.
 
 **Output:**  
-*Alice is Carol’s aunt.*
+*The keys were on the table.*
 
 ---
 
-### Example 2: Narrative-state propagation
+### Example 2: MLP constructs → Attention propagates
 
 **Input:**  
-“John grabbed his coat and walked outside. He shivered.”
+*Summarize the following text in a friendly tone: Renewable energy reduces emissions and promotes long-term sustainability.*
 
 **Mechanism:**  
-Attention links “He” to “John,” and the MLP transforms the combined features into a narrative-state update used by later attention steps.
+The MLP constructs tone features (friendliness) and summary features, while attention propagates them through the generated continuation.
 
 **Output:**  
-*Coherence that “He” refers to John, maintaining consistent narrative state.*
+*Renewable energy helps cut pollution and supports a healthier, more sustainable future.*
 
 ---
 
 ## Connected
 
-| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
-|-------|-------------------------|------------------------|-------------------|----------|
-| **Cross-Cutting** (PRIMARY) | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Depth-Spanning Coordination Mechanism\|Mechanisms-Depth-Spanning-Coordination]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
-| **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------------------------|------------------------|-------------------|----------|
+| [[Focus Head\|Head-Types-Focus-Head]], [[Strategy Head\|Head-Types-Strategy-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
-## Notes
-- Attention–MLP Composition is the fundamental computational primitive enabling depth-wise reasoning.  
-- It explains how transformers implement multi-step algorithms despite being feed-forward.  
-- Many layers perform extremely small but crucial routing→transformation steps.  
-- Understanding this mechanism is essential for analyzing large circuits.
+## Open Questions
+- To what extent are composite behaviors linear versus deeply nonlinear interactions?  
+- Can manipulable “composition vectors” be isolated to adjust reasoning or safety behavior?  
+- How do attention–MLP dynamics shift as models scale in depth and width?  
+- Is there a predictable division of labor between attention and MLPs across tasks?  
