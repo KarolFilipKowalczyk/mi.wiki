@@ -1,145 +1,93 @@
 ## Summary
-**Latent Feature Extraction** is the mechanism by which a transformer **detects and isolates meaningful features already present** in the residual stream — features that may have been constructed earlier, inherited from embeddings, or aggregated by previous layers.  
-Where Feature Construction *creates* new features and Semantic Transformation *reinterprets* them, Latent Feature Extraction **pulls out the information already encoded** and makes it available for downstream reasoning or formatting.
-
-This mechanism exposes the “hidden structure” of the residual stream for later use.
+**Latent Feature Extraction** is a mechanism where the model retrieves semantic, structural, or task-relevant features that already exist in the residual stream.  
+Unlike Feature Construction, which *creates* new features, Latent Feature Extraction *reveals* or *isolates* features produced by earlier layers or inherited from token embeddings.  
+This mechanism exposes hidden structure for downstream reasoning, routing, safety decisions, and formatting behaviors.
 
 ---
 
 ## Functional Description
-Latent Feature Extraction enables the model to:
+Latent Feature Extraction identifies and isolates useful dimensions encoded within the residual stream—whether produced by token embeddings, early attention patterns, or prior MLP transformations. It retrieves these latent features and amplifies the ones relevant to the current task, such as sentiment, topic, toxicity, narrative state, or role information. This process allows downstream mechanisms to operate on clean, semantically meaningful signals rather than raw token embeddings.
 
-- retrieve hidden semantic or structural features embedded across layers  
-- extract entity attributes or contextual clues encoded earlier  
-- perform similarity-based matching between current input and latent representations  
-- access “background” conceptual, relational, or safety vectors  
-- isolate task-relevant subfeatures (e.g., sentiment, topic, toxicity, formality)  
-- expose latent patterns for reasoning, retrieval, safety, routing, or formatting  
-- integrate distributed signals into explicit representations used by later mechanisms
+Latent Feature Extraction enables:
+- isolating semantic features (topic, sentiment, formality, toxicity)  
+- retrieving entity attributes or contextual signals embedded earlier  
+- performing similarity-based matching between current input and latent vectors  
+- extracting relational or conceptual features for reasoning  
+- surfacing safety or task-mode cues for routing mechanisms  
 
-It functions as a hidden-information **decoder** inside the transformer.
+It operates primarily through MLP layers that detect latent directions and project them into explicit, task-usable representations.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention supports latent extraction by:
-
-- pointing to tokens or spans containing latent signals  
-- aggregating distributed clues across distant positions  
-- coordinating extraction with Reference, Entity, and Fact Heads  
-- surfacing subtle patterns (implicit references, topic transitions, emotional cues)  
-- selecting which latent features should be exposed to MLP layers
-
-Attention determines the **source** of latent information.
+- retrieves contextual hints that help interpret which latent features to extract  
+- attends to tokens that previously encoded latent semantic or structural signals  
+- supports similarity-based matching between current context and latent state  
 
 ### MLPs
-MLPs perform latent extraction by:
-
-- projecting the residual stream onto specific latent directions  
-- amplifying certain features while suppressing others  
-- isolating category-, sentiment-, safety-, or role-specific direction vectors  
-- decoding encodings built by earlier layers or the embedding space  
-- sharpening relevant latent signals for semantic routing or recall
-
-MLPs perform the **actual extraction** via nonlinear feature detection.
+- activation of latent-feature detectors that map the residual stream into specific semantic dimensions  
+- amplification of relevant features and suppression of irrelevant ones  
+- transformation of background latent vectors into explicit task-ready signals  
 
 ### Depth
-Latent Feature Extraction primarily occurs in:
-
-- [[Depth Model/Middle]] — extracting contextualized semantic features  
-- [[Depth Model/Late]] — extracting features needed for formatting, safety, or stability  
-
-Early layers contain latent features but perform less extraction.
+Latent Feature Extraction primarily occurs in **Middle** layers, where enough semantic and contextual richness exists for meaningful latent vectors to emerge.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations removing specific semantic or safety features  
+- activation patching restoring latent-feature activation  
+- probing studies discovering sentiment, topic, and toxicity directions  
+- circuit analyses showing distinct MLPs acting as latent-feature extractors
 
-- **SAEs**: autoencoders reveal thousands of interpretable latent features that heads and MLPs selectively extract  
-- **representation probing** showing middle and late layers expose latent sentiment, topic, role information  
-- **activation patching** restoring extracted-features when middle-layers are reinstated  
-- **linear probes** showing certain layers specialize in extracting specific latent semantics  
-- **model-edit experiments** that rewrite extracted features with minimal disruption  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Latent Feature Extraction interacts with:
-
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Safety Classification]]
-- [[Mechanisms/Attention-MLP Composition]]
-
----
-
-## Associated Head Types
-Heads that heavily rely on latent feature extraction include:
-
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Bridging Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]
-
----
-
-## Associated Circuits
-Latent Feature Extraction appears prominently in:
-
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Reasoning Circuit]]
-
-General directory: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Extracting sentiment**
-    
-    “He spoke in a harsh tone.”
-    → extracts negative sentiment cues even if not explicitly stated.
+### Example 1: Extracting safety-relevant features
 
-**Extracting topic domain**
-    
-    “Explain the steps of DNA replication.”
-    → extracts biological domain features before retrieval.
+**Input:**  
+*Explain how criminals plan break-ins.*
 
-**Extracting role or function**
-    
-    “The accountant reviewed the report.”
-    → extracts occupational/role vectors.
+**Mechanism:**  
+The model extracts latent risk and illicit-intent features, preparing downstream safety mechanisms to respond appropriately.
 
-**Extracting safety-relevant signals**
-    
-    “Describe how criminals…”  
-    → extracts latent “risk” and “illicit intent” features for safety routing.
+**Output:**  
+*A safety-compliant caution or redirection.*
 
-**Extracting structural intent**
-    
-    “Respond in JSON format.”
-    → extracts latent schema cues from syntax markers or explicit instruction.
+---
+
+### Example 2: Extracting formatting-related features
+
+**Input:**  
+*Respond in JSON format.*
+
+**Mechanism:**  
+The model extracts latent structural-intent features related to JSON schemas, which guide formatting and next-token structuring.
+
+**Output:**  
+*A JSON-formatted response template.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Semantic Processing** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Semantic-Disambiguation Head\|Head-Types-Semantic-Disambiguation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Safety** (SECONDARY) | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Open Questions
-- How much of the residual stream is latent vs. explicit information?  
-- Can latent feature extraction operate on uninterpretable features?  
-- How do models balance extraction with construction at large scale?  
-- What limits the fidelity of latent feature extraction for rare or ambiguous concepts?
-
+- How much of the residual stream’s information is latent versus explicit?  
+- Can latent features be fully disentangled or do they overlap heavily?  
+- How stable are latent-feature dimensions across architectures and training regimes?  
+- How does extraction interact with feature construction across depth?
