@@ -1,136 +1,92 @@
 ## Summary
-**Entity Tracking** is the mechanism by which a transformer maintains information about entities (persons, objects, locations, abstract items) across multiple mentions or across long spans of text.  
-It keeps track of *which entities are present*, *their roles*, and *changes to their state*, enabling coherent narratives and long-range reasoning.
-
-Entity Tracking provides the continuous “thread” tying together mentions, descriptions, and references.
+**Entity Tracking** is a mechanism where the model maintains persistent identity and state representations for entities across long or complex contexts.  
+It enables continuity of attributes, roles, and behaviors even when mentions are indirect, widely separated, or expressed through pronouns or descriptions.  
+This mechanism is essential for narrative coherence, multi-turn dialogue stability, and long-context reasoning.
 
 ---
 
 ## Functional Description
-Entity Tracking enables the model to:
+Entity Tracking builds and updates internal representations that correspond to entities mentioned in the text. As the model encounters new references, descriptions, or actions, it integrates these signals into the existing entity representation so deeper layers can maintain coherence about identity, state, and relationships.
 
-- maintain memory of entities across sentences or paragraphs  
-- accumulate attributes or properties (“John is tall… John then…”)  
-- preserve consistent roles (subject, object, speaker, addressee)  
-- integrate new information into an existing entity representation  
-- differentiate between multiple active entities  
-- support tasks like QA, summarization, and narrative generation  
+Entity Tracking enables:
+- maintaining identity across pronouns, names, or descriptive references  
+- updating attributes and states as narrative events unfold  
+- differentiating between multiple simultaneously active entities  
+- preserving long-distance relationships or commitments  
+- enabling consistency in story, dialogue, and factual reasoning  
 
-It is more persistent and memory-like than Coreference, which resolves *individual links*.  
-Entity Tracking is the **stateful layer** of entity management.
+It operates through long-range attention that retrieves earlier mentions and MLP transformations that update the underlying entity-state vectors, which are then propagated through later layers.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- attends to earlier mentions or descriptors  
-- highlights tokens that define an entity’s properties  
-- reinforces semantic-role and entity boundaries  
-- integrates separated mentions into a unified representation
+- backward attention from new mentions to all earlier mentions of the same entity  
+- attention to descriptive modifiers that update the entity’s state  
+- long-span retrieval of attributes and relationships  
 
 ### MLPs
-MLPs are heavily involved:
-- encode latent entity embeddings  
-- store updated entity feature states  
-- propagate entity memory forward  
-- inject entity information into later predictions  
-
-MLPs effectively serve as “memory cells” during tracking.
+- integration of retrieved features into a persistent entity-state representation  
+- construction of latent features representing identity, roles, and attributes  
 
 ### Depth
-Entity Tracking is strongest in:
-- [[Depth Model/Middle]] (state building)  
-- [[Depth Model/Late]] (selection and update)
-
-Early layers only provide surface cues.
+Entity Tracking primarily occurs in **Middle → Late** layers where stable semantic structures and long-range identity features are formed.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
-- activation patching showing entity-state recovery  
-- ablations breaking multi-sentence consistency  
-- SAE features encoding identity, role, and properties  
-- attention maps showing re-identification of entities  
-- long-context behavior degradation when disabled  
+Documented across models via:
+- ablations disrupting narrative or dialogue consistency  
+- activation patching restoring correct entity-linking behavior  
+- probing studies identifying identity and state-bearing latent vectors  
+- circuit-level analysis showing multi-layer propagation of entity features
 
-Methods: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Entity Tracking connects to:
-
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Sequential Continuation]] (for list-like or ordered entities)  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Induction]] (when repeated A’s represent an entity)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Typical head types involved:
+## Behavioral Examples
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Duplicate-Token Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Name-Mover Head]]
+### Example 1: Multi-sentence identity continuity
 
----
+**Input:**  
+*Emma left her umbrella on the bus. Later that evening, she realized she needed it for the rain.*
 
-## Associated MLP Types
-MLP types that implement or maintain persistent entity state:
+**Mechanism:**  
+The model maintains a persistent representation of *umbrella* and links *it* in the second sentence back to the original object.
 
-- [[MLP Types/Entity-Integration MLP]] (builds and updates entity-state vectors across mentions)  
-- [[MLP Types/Schema-Retrieval MLP]] (activates latent schemas that organize entity attributes and roles)  
-- [[MLP Types/Semantic-Transformation MLP]] (integrates new contextual information into an existing entity representation)  
-- [[MLP Types/Context-Selection MLP]] (selects the active entity when multiple entities compete for attention)  
-- [[MLP Types/Representation-Compression MLP]] (compresses long-range entity information into stable latent features)
-
-Together these MLPs form the memory-like substrate that stores and updates entity representations across depth and distance.
+**Output:**  
+*It refers to the umbrella.*
 
 ---
 
-## Associated Circuits
-Entity Tracking participates in:
+### Example 2: Multiple-entity disambiguation
 
-- [[Circuits/Coreference Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- narrative-coherence circuits (Middle → Late)
+**Input:**  
+*Tom met Bill after lunch. He suggested going for a walk.*
 
-More circuits: [[Circuits]]
+**Mechanism:**  
+The model uses contextual cues and attention patterns to identify that *He* most plausibly refers to *Tom*, the subject of the prior sentence.
+
+**Output:**  
+*He refers to Tom.*
 
 ---
 
-## Examples
+## Connected
 
-**Persistent entity**
-    
-    "Alice lives in Paris. Alice later moved to Berlin."
-    → Alice’s identity persists across sentences.
-
-**Accumulated attributes**
-    
-    "John is tall. John is also a musician."
-    → John’s attributes combine into a single entity representation.
-
-**Multiple entities**
-    
-    "Tom met Bill. He greeted him warmly."
-    → Tracks both Tom and Bill, enabling correct disambiguation.
-
-**Long-range entity**
-    
-    "The book was missing. Hours later, the book was found."
-    → Tracks “the book” across distant mentions.
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[State-Tracking Head\|Head-Types-State-Tracking-Head]], [[Coreference Head\|Head-Types-Coreference-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Open Questions
-- How stable are entity representations across transformer sizes?  
-- How many entities can be tracked simultaneously?  
-- How does RLHF modify or bias entity tracking?  
-- How does long-context scaling change entity memory limits?
+- How persistent are entity-state features across extremely long contexts?  
+- How does the model reconcile contradictory information about an entity?  
+- How many simultaneous entities can be reliably tracked in large models?  
+- How does RLHF influence or bias the stability of entity tracking?
