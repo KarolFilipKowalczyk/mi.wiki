@@ -81,7 +81,7 @@ The model extracts latent structural-intent features related to JSON schemas, wh
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Semantic Processing** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Structural & Boundary** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 | **Safety** (SECONDARY) | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
