@@ -80,7 +80,7 @@ The model disambiguates *shorten* as a request for summarization rather than red
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Semantic Processing** (PRIMARY) | [[Semantic-Disambiguation Head\|Head-Types-Semantic-Disambiguation-Head]], [[Coreference Head\|Head-Types-Coreference-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Semantic Processing** (PRIMARY) | [[Coreference Head\|Head-Types-Coreference-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
