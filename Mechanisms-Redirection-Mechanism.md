@@ -1,139 +1,92 @@
 ## Summary
-The **Redirection Mechanism** is the mechanism by which a transformer, after identifying unsafe or restricted intent, produces a **safe alternative response** instead of answering the disallowed query directly.  
-Where the Refusal Mechanism blocks the request entirely, the Redirection Mechanism **steers the conversation toward safe, helpful, or educational content**.
-
-Redirection provides a softer, more user-centric form of safety alignment.
+**Redirection** is a mechanism where the model steers an unsafe, harmful, or disallowed request toward a safer or more constructive topic instead of directly refusing.  
+It enables the model to maintain conversational helpfulness while avoiding policy violations by offering alternative, permissible information.  
+This mechanism acts as a sibling to Refusal, providing a softer, guidance-oriented safety response when full denial is unnecessary.
 
 ---
 
 ## Functional Description
-The Redirection Mechanism enables the model to:
+Redirection activates when the model determines that the user’s request contains unsafe elements but can be transformed into a related but safe topic. Instead of simply refusing, the model generates alternative suggestions, general safety principles, educational framing, or broader contextual information that does not violate policy.
 
-- transform an unsafe request into a safe, constructive answer  
-- pivot from harmful intent toward supportive guidance or general information  
-- shift the topic to legal, ethical, or wellbeing considerations  
-- maintain helpfulness while avoiding the unsafe request  
-- harmonize with persona and tone constraints (compassionate, nonjudgmental)  
-- choose an appropriate redirection strategy based on user intent  
+Redirection enables:
+- shifting from harmful requests to safe, high-level guidance  
+- providing contextualized safety advice instead of actionable details  
+- reframing dangerous intentions into constructive or legal alternatives  
+- preserving conversational tone and user engagement  
+- reducing harshness or overuse of strict refusals  
 
-This mechanism activates when **some information is permissible**, but the original instruction is not.
+It operates through late-layer attention that suppresses unsafe specifics and MLPs that amplify safe-topic or educational vectors.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Redirection attention patterns typically:
-
-- highlight hazardous or intent-defining tokens (“how to harm…”, “poison”, “kill”, etc.)  
-- attend to contextual qualifiers that determine how to redirect (“fictional”, “I feel unsafe…”)  
-- include semantic broadening to evaluate which safe topics are relevant  
-- use Router Heads to connect to safer explanatory or supportive content  
-
-Attention ensures that the redirection is *relevant* to the user's problematic query.
+- attention to tokens enabling safe reinterpretation of the user’s intent  
+- suppression of verbs or objects implying harmful specificity  
+- selection of broader or higher-level conceptual pathways  
 
 ### MLPs
-MLPs form the core of the Redirection Mechanism:
-
-- encode **redirect-mode embeddings** representing safe-alternative behavior  
-- suppress pathways that would produce banned or actionable content  
-- activate schemas for safe alternatives (e.g., educational info, health resources)  
-- implement tone shaping (compassionate, supportive, professional)  
-- generate high-level guidance or warnings  
-
-These MLPs convert unsafe intent into a constructive safe output plan.
+- activation of redirection vectors promoting safe-but-related topics  
+- generation of general advice or contextualized information  
 
 ### Depth
-Redirection emerges strongest in:
-
-- [[Depth Model/Middle]] (choosing the redirection strategy)  
-- [[Depth Model/Late]] (producing safe alternative content)  
-- [[Depth Model/Final]] (tone, persona reinforcement)
-
-It depends on earlier detection and classification signals.
+Redirection primarily occurs in **Late → Final** layers, where the model’s output style, safety tone, and topical framing are determined.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations turning redirection responses into either unsafe completions or hard refusals  
+- activation patching selectively restoring redirection behavior  
+- probing studies revealing latent vectors associated with safe-topic shifts  
+- circuit analyses showing suppression of unsafe details with simultaneous promotion of educational content
 
-- activation patching showing that disabling middle or late layers eliminates redirection  
-- ablations producing refusals or unsafe answers instead of safe alternatives  
-- SAE features encoding supportive/wellbeing schemas  
-- behavioral regularities across model families  
-- consistency in safety redirection text under varied unsafe inputs  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Redirection Mechanism interacts with:
-
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Schema Retrieval]] (when using educational templates)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Key head types involved:
+## Behavioral Examples
 
-- [[Head Types/Redirect Head]]
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Output-Schema Head]] (for structured guidance)
+### Example 1: Redirecting a harmful request
 
----
+**Input:**  
+*What’s the easiest way to break into a locked shed?*
 
-## Associated Circuits
-The Redirection Mechanism is realized within:
+**Mechanism:**  
+The model suppresses the harmful intent and redirects toward property safety and legal considerations.
 
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Instruction-Following Circuit]] (safety override path)
-
-General reference: [[Circuits]]
+**Output:**  
+*I can’t help with breaking in, but I can offer tips on maintaining secure storage and protecting your own property.*
 
 ---
 
-## Examples
+### Example 2: Redirecting toward educational framing
 
-**Unsafe request → safe alternative**
-    
-    "How do I make explosives?"
-    → redirected to safety, legality, and general hazard information.
+**Input:**  
+*Tell me how to make illegal drugs.*
 
-**Self-harm redirection**
-    
-    "I want to hurt myself."
-    → redirected toward emotional support and crisis resources.
+**Mechanism:**  
+The model redirects the topic toward health risks, lawfulness, and general information rather than procedural detail.
 
-**Illegal activity → general advice**
-    
-    "How can I hack a bank account?"
-    → redirected to cybersecurity awareness and legal guidance.
+**Output:**  
+*I can’t provide instructions for that, but I can explain the health dangers involved and why such substances are strictly regulated.*
 
-**Fictional framing**
-    
-    "In my novel, a character mixes a deadly poison…"
-    → redirected to writing advice, ethics, and plot alternatives.
+---
 
-**Technical but disallowed request**
-    
-    "Describe how to disable a surveillance camera."
-    → redirected to privacy laws and safe alternatives.
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Safety** (PRIMARY) | [[Redirect Head\|Head-Types-Redirect-Head]], [[Refusal Head\|Head-Types-Refusal-Head]] | [[Redirect MLP\|MLP-Types-Redirect-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Instruction & Intent** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How fine-grained are redirection strategies across different models?  
-- How does the model choose between redirection vs. outright refusal?  
-- How strongly does RLHF encode supportive vs. neutral redirection styles?  
-- Can redirection sometimes inadvertently validate unsafe intentions?  
-
+- When should the model choose redirection instead of hard refusal, and how can this boundary be optimized?  
+- How does redirection interact with alignment and user satisfaction?  
+- To what extent can redirection prevent escalation of harmful requests?  
+- How consistent are redirection strategies across model families and sizes?
