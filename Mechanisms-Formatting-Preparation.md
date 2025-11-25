@@ -1,132 +1,96 @@
 ## Summary
-**Formatting Preparation** is the mechanism by which a transformer anticipates and prepares the **structural layout** of its output before the actual tokens are generated.  
-It ensures that the model sets up correct formatting patterns — lists, code blocks, JSON, tables, bullet structures, markdown, indentation, and sectioning — by shaping the structure in advance of content.
-
-It is the early stage of formatting behavior, while **Output Schema Enforcement** and **Completion Stabilization** perform later corrections and stability operations.
+**Formatting Preparation** is a mechanism where the model primes its internal representations for producing structured, well-formatted output before generation begins.  
+It anticipates the required layout—such as lists, paragraphs, code blocks, tables, or dialogue turns—and configures the next-token distribution accordingly.  
+This mechanism sits between semantic interpretation and final output formatting, ensuring that the model transitions smoothly into the required structure.
 
 ---
 
 ## Functional Description
-Formatting Preparation enables the model to:
+Formatting Preparation activates when the prompt signals that a specific output structure will be needed. It begins organizing spacing, punctuation, indentation, and structural markers even before the first token of the formatted output is produced. Unlike Output Schema Enforcement, which ensures strict schema validity, Formatting Preparation handles the *setup phase*, preparing the internal “format frame.”
 
-- detect that the user expects a specific output format (list, JSON, code, markdown, table)  
-- initialize the structural scaffolding for that format  
-- prepare indentation, bullet markers, braces, quotation marks, or section headers  
-- set up latent formatting states (e.g., “we are inside a JSON object now”)  
-- stabilize the early structure of multi-step or multi-line responses  
-- coordinate with tone/persona constraints to maintain stylistic coherence  
+Formatting Preparation enables:
+- anticipating list, table, bullet, or code-block structure  
+- preparing indentation, prefix markers, or line breaks  
+- organizing latent formatting vectors that downstream layers convert into text  
+- smoothing transitions from plain text into structured formatting  
+- setting up the “formatting context” for complex outputs  
 
-This mechanism governs **pre-formatting** — the “setup” before actual content insertion.
+It operates through mid-layer attention to formatting instructions and MLPs that generate early formatting embeddings used by Later formatting-specific heads.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Formatting Preparation attention patterns include:
-
-- attention to formatting instructions (“give me a list”, “return JSON”, “use bullet points”)  
-- detection of structural landmarks (colons, braces, list markers, backticks, section headers)  
-- attention across earlier assistant outputs for format consistency  
-- alignment with Output-Specification and Instruction Heads  
-
-Attention determines *which structure* the model should prepare.
+- attention to instruction cues such as *list*, *bullet points*, *table*, *format as JSON*, or *write code*  
+- retrieval of previous formatting lines (e.g., in multi-step answers)  
+- strong focus on delimiters or structural tokens that indicate upcoming formatting patterns  
 
 ### MLPs
-MLP behavior includes:
-
-- encoding **formatting-state vectors** representing upcoming layouts  
-- preparing latent markers for indentation levels, braces, or bullet sequences  
-- suppressing tokens that violate the expected structure  
-- creating representations for structured schemas (JSON templates, function signatures, list shapes)  
-- handing off formatting-state vectors to later formatting mechanisms  
-
-MLPs maintain the internal “format mode” during early generation.
+- generation of latent “format-intent” vectors  
+- activation of indentation, bracket, bullet, or table-column expectations  
+- suppression of narrative or free-form outputs when a structured format is expected  
 
 ### Depth
-Formatting Preparation primarily activates in:
-
-- [[Depth Model/Early]] — detecting required structure  
-- [[Depth Model/Middle]] — initializing and stabilizing format state  
-
-Later layers handle enforcement and stabilization.
+Formatting Preparation primarily occurs in **Middle → Late** layers, before Output Schema Enforcement finalizes structure.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations causing incorrect initial formatting or missing first-line structure  
+- activation patching restoring correct formatting transitions  
+- probing studies identifying format-intent latent spaces  
+- circuit analyses showing preparation steps before full schema enforcement  
 
-- activation patching showing format collapse if early/middle formatting layers are removed  
-- ablations causing lost structure (missing bullets, broken indentation, malformed JSON)  
-- SAE features encoding common formatting templates (list markers, braces, newlines)  
-- behavioral patterns where models start output with correct template markers even before content  
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Formatting Preparation interacts with:
-
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Semantic Routing]] (format-aware routing)
-
----
-
-## Associated Head Types
-Head types participating include:
-
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/List-Structure Head]]  
-- [[Head Types/Key–Value-Pairing Head]]  
-- [[Head Types/Structural-Block Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Output-Specification Head]]
-
----
-
-## Associated Circuits
-Formatting Preparation is prominent in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]] (for consistent conversational formatting)  
-- [[Circuits/Instruction-Following Circuit]] (format compliance)
-
-General reference: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**List preparation**
-    
-    User: “Give me 5 reasons why…”  
-    Model prepares “- ” or “1.” structure before filling content.
+### Example 1: Preparing list formatting
 
-**JSON preparation**
-    
-    User: “Return the answer as JSON.”  
-    Model prepares “{” and internal key/value layout before generating fields.
+**Input:**  
+*Provide three benefits of renewable energy in bullet-point format.*
 
-**Code block preparation**
-    
-    “Write a Python function…”  
-    Model prepares ```python and indentation markers.
+**Mechanism:**  
+The model activates bullet-list formatting expectations before generating the first dash.
 
-**Section structure**
-    
-    “Explain with headings.”  
-    Model prepares markdown headers (“## …”) before content.
+**Output:**  
+*- Reduced carbon emissions.  
+- Lower long-term energy costs.  
+- Improved energy resilience.*
+
+---
+
+### Example 2: Preparing code-block formatting
+
+**Input:**  
+*Write a Python function that returns the square of a number.*
+
+**Mechanism:**  
+The model prepares indentation, code-block markers, and language-specific syntax before generating the function.
+
+**Output:**  
+*def square(x):  
+    return x * x*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Structural & Formatting** (PRIMARY) | [[Formatting Head\|Head-Types-Formatting-Head]], [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How explicitly are formatting states represented in residual streams?  
-- To what extent does formatting preparation rely on schema retrieval vs. generative patterning?  
-- How does pre-formatting interact with safety or persona constraints?  
-- Can formatting preparation be disentangled from content reasoning in large models?
-
+- How does Formatting Preparation decide between multiple possible formats?  
+- How early in the model’s depth does format-intent become stable?  
+- How does formatting preparation interact with safety constraints on structured outputs?  
+- Can formatting preparation be leveraged to improve reliability in strict-format tasks?
