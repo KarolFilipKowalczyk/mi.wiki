@@ -1,135 +1,92 @@
 ## Summary
-**Coreference** is the mechanism by which a transformer links a pronoun or reference expression (e.g., *he*, *she*, *they*, *the man*, *the city*, *the vehicle*) to the correct earlier entity in the context.  
-It enables internal narrative coherence, consistent entity use, and grounded reference tracking.
-
-Coreference is a mid-depth, semantically informed mechanism that builds on earlier pattern and entity cues.
+**Coreference** is a mechanism where the model links pronouns, descriptions, or repeated mentions to the same underlying entity across a sequence.  
+It enables entity tracking, reference resolution, and coherence across discourse units by mapping mentions back to their antecedents.  
+This mechanism forms a foundation for narrative reasoning, dialogue understanding, and long-context identity maintenance.
 
 ---
 
 ## Functional Description
-The mechanism works in three conceptual steps:
+Coreference identifies when different expressions refer to the same entity and merges their representations so later layers can maintain continuity of identity. It uses contextual cues such as syntactic roles, semantic features, discourse structure, and proximity to infer which mentions align with the same referent.
 
-1. **Identify the reference** (pronoun or noun phrase).  
-2. **Locate candidate antecedents** earlier in the prompt.  
-3. **Select the correct entity** based on semantic, syntactic, or contextual clues.
+Coreference enables:
+- connecting pronouns to antecedents  
+- unifying repeated names, descriptions, or titles  
+- maintaining consistent entity state across long contexts  
+- resolving ambiguous references using semantic cues  
+- supporting narrative and dialogue coherence  
 
-Coreference allows models to:
-- maintain identity across mentions  
-- disambiguate between multiple entities  
-- answer questions referring to earlier text  
-- produce coherent narratives  
-
-It is more semantic than Induction and more abstract than simple pattern detection.
+It operates through attention heads that retrieve candidate antecedents and MLPs that integrate them into stable identity representations, enabling deeper mechanisms to perform entity-level reasoning.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- attention from pronouns/references → the correct antecedent  
-- weaker but visible attention to other mentions of the same entity  
-- attention to role markers (subject/object cues, clause boundaries)  
-- patterns depend on semantic similarity, not just lexical identity
+- backward attention from pronouns to candidate antecedent mentions  
+- preference for syntactically or semantically salient earlier tokens  
+- selective attention to noun phrases and entity markers  
 
 ### MLPs
-MLP contributions include:
-- latent entity embeddings  
-- entity-role tracking features  
-- propagation of semantic information  
-- suppression of incorrect entity candidates
-
-Together, attention and MLPs form entity-linking states used in later layers.
+- building entity-state representations from retrieved antecedents  
+- integrating multiple references into consistent identity subspaces  
 
 ### Depth
-Coreference is strongest in **Middle** layers, with Late layers performing final selection/insertion.  
-See: [[Depth Model/Middle]] and [[Depth Model/Late]]
+Coreference operates primarily in **Early → Middle** layers, where reference resolution and entity integration occur before higher-level reasoning.  
+See: [[Depth Model/Early]], [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Coreference is supported by:
-- attention probes showing pronoun → entity links  
-- activation patching restoring entity selection when disrupted  
-- ablation eliminating correct pronoun resolution  
-- SAE features encoding entity roles or identities  
-- cross-model consistency (LLaMA, GPT-J, GPT-2, Mistral, etc.)
+Documented across models via:
+- ablations that break pronoun resolution and narrative coherence  
+- activation patching restoring correct reference links  
+- probing studies revealing entity-tracking latent features  
+- circuit analyses showing coordinated antecedent-retrieval patterns
 
-Methodology: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Coreference interacts with:
-
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]] (early cues)  
-- [[Mechanisms/Induction]] (in certain structured cases)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Coreference is implemented primarily by:
+## Behavioral Examples
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Duplicate-Token Head]] (weak surface cues)  
-- [[Head Types/Name-Mover Head]] (final entity insertion)
+### Example 1: Pronoun resolution
 
----
+**Input:**  
+*Sarah met with Emily after work. She was excited to share the news.*
 
-## Associated MLP Types
-MLP types that implement or support entity linking and antecedent selection:
+**Mechanism:**  
+The model links *She* to *Sarah* using syntactic prominence and discourse cues.
 
-- [[MLP Types/Entity-Integration MLP]] (binds mentions to persistent entity-state vectors across depth)  
-- [[MLP Types/Semantic-Transformation MLP]] (aligns pronoun/reference embeddings with the target entity’s semantic features)  
-- [[MLP Types/Context-Selection MLP]] (selects the correct antecedent when multiple candidate entities compete)  
-- [[MLP Types/Bridging-Inference MLP]] (propagates relational or role-based cues needed to choose the right entity)  
-- [[MLP Types/Representation-Compression MLP]] (compresses accumulated entity information into stable latent states used for linking)
-
-These MLPs collectively provide the semantic-role features, entity-state vectors, and selection signals required for accurate coreference resolution.
+**Output:**  
+*She refers to Sarah.*
 
 ---
 
-## Associated Circuits
-This mechanism is realized across depth via the:
+### Example 2: Description-based reference
 
-- [[Circuits/Coreference Circuit]]
+**Input:**  
+*The scientist reviewed the data carefully. The researcher then updated the report.*
 
-with cooperation from:
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Output Formatting Circuit]] (narrative formatting)
+**Mechanism:**  
+The model maps *the researcher* to *the scientist* based on semantic role and contextual continuity.
 
-More circuits: [[Circuits]]
+**Output:**  
+*The researcher refers to the scientist.*
 
 ---
 
-## Examples
+## Connected
 
-**Simple pronoun resolution**
-    
-    "Alice met Bob. She smiled."
-    → “She” links to “Alice”
-
-**Semantic equivalence**
-    
-    "John bought a car. The vehicle was red."
-    → “vehicle” links to “car”
-
-**Role-sensitive resolution**
-    
-    "Tom told Bill that he should leave."
-    → ambiguous cases handled via role cues
-
-**Recurrent entity**
-    
-    "The city was quiet. The city"
-    → links to the earlier entity mention
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Reference Resolution Head\|Head-Types-Reference-Resolution-Head]], [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Coreference Circuit\|Circuits-Coreference-Circuit]], [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Open Questions
-- How well does coreference emerge in smaller vs. larger models?  
-- How do models resolve ambiguity when multiple entities are plausible?  
-- How does RLHF affect pronoun interpretation biases?
+- How do models decide among multiple plausible antecedents in ambiguous contexts?  
+- How persistent are entity-state features across extremely long contexts?  
+- How does coreference interact with alignment and safety-driven modifications of model behavior?  
+- Can failures in coreference explain narrative inconsistencies or hallucinated entities?
