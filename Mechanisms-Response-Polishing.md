@@ -1,138 +1,93 @@
 ## Summary
-**Response Polishing** is the mechanism by which a transformer refines the **clarity, fluency, tone, coherence, and final wording** of an output just before generation.  
-It operates in the late and final layers to smooth phrasing, fix small inconsistencies, maintain persona/tone alignment, and ensure the final message is clean and well-formed.
-
-This mechanism is the finishing stage of the model’s output pipeline — converting rough reasoning and content into polished, high-quality text.
+**Response Polishing** is a mechanism where the model refines the draft output—improving clarity, coherence, tone, and surface quality—before final generation.  
+It smooths wording, fixes minor inconsistencies, adjusts phrasing for style, and enhances readability without altering the underlying reasoning.  
+This mechanism is part of the final refinement stage, ensuring that answers feel fluent, complete, and conversationally appropriate.
 
 ---
 
 ## Functional Description
-Response Polishing enables the model to:
+Response Polishing operates after core reasoning, retrieval, or formatting steps have already determined the substance of the answer. It adjusts wording, transitions, and stylistic elements to produce a coherent and polished final form. Unlike Style Modulation, which sets the overarching persona or tone, Response Polishing performs fine-grained edits such as removing redundancies, improving flow, and ensuring consistent voice.
 
-- improve grammar, flow, and readability  
-- ensure stylistic consistency with persona and conversation tone  
-- resolve minor contradictions or redundant phrasing  
-- choose clearer or more natural wordings  
-- adjust the final voice (warm, neutral, formal, concise)  
-- align with brand or system-prompt style constraints  
-- integrate formatting and structural cues (lists, transitions, connective phrases)
+Response Polishing enables:
+- smoothing awkward phrasing or repetitive structures  
+- improving clarity and readability  
+- enhancing transitions between ideas  
+- adjusting tone for helpfulness, professionalism, or friendliness  
+- refining surface form without changing underlying content  
 
-It does **not** change the underlying reasoning — it refines the *presentation*.
+It operates through late-layer attention to the draft representation and MLPs that apply stylistic and fluency-oriented transformations.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Polishing-related attention patterns include:
-
-- attention to stylistically relevant phrases (transitions like “however”, “in summary”, “overall”)  
-- attention to earlier assistant outputs to maintain consistency  
-- attention to user tone or emotional cues  
-- attention to system-prompt constraints influencing final voice  
-
-These attention heads decide *which parts* of the evolving text require refinement.
+- attention to recent output tokens to maintain local coherence  
+- focus on stylistic markers such as adverbs, conjunctions, or politeness cues  
+- subtle cross-sentence attention to improve transitions  
 
 ### MLPs
-MLP contributions include:
-
-- encoding **style and polish vectors** representing clarity, naturalness, tone, and fluency  
-- suppressing awkward or overly literal phrasing  
-- selecting smoother alternative tokens during late decoding  
-- removing duplicates, hedges, or stumbles produced by middle-layer reasoning  
-- enforcing persona-consistent voice and safety-aligned tone  
-
-MLPs implement the final transformation from “raw output” → “polished output.”
+- activation of fluency- and tone-related latent vectors  
+- adjustments to lexical choice, sentence rhythm, and register  
+- suppression of redundant or low-quality phrasing  
 
 ### Depth
-Response Polishing is strongest in:
-
-- [[Depth Model/Late]] — stylistic refinement  
-- [[Depth Model/Final]] — final-wording smoothing and logit shaping
-
-Early and Middle layers mostly shape content and reasoning, not polish.
+Response Polishing primarily occurs in **Late → Final** layers, alongside formatting, safety behavior, and final-language modeling.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations producing choppier, less coherent sentences  
+- activation patching restoring fluid transitions and polished style  
+- probing studies identifying fluency and tone subspaces  
+- circuit analyses showing refinement heads operating after reasoning pathways  
 
-- activation patching: removing late layers makes responses more abrupt, unpolished, or inconsistent  
-- ablations: late heads/MLPs removal leads to repetitive or monotonic wording  
-- SAE features encoding clarity, transition markers, and stylistic smoothing  
-- behavioral observation: models naturally refine phrasing at the end of generation  
-- cross-model patterns: larger models show significantly stronger polishing abilities  
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Response Polishing interacts with:
-
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Semantic Routing]] (persona-aware refinement)
-
----
-
-## Associated Head Types
-Heads supporting Response Polishing include:
-
-- [[Head Types/Tone Head]]  
-- [[Head Types/Persona Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Politeness Head]]  
-- [[Head Types/Completion-Stabilization Head]]  
-- [[Head Types/Format-Consistency Head]]
-
----
-
-## Associated Circuits
-Response Polishing appears across:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Task-Mode Circuit]]  
-
-General index: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Clarity improvement**
-    
-    Raw reasoning → “The cause is kind of like… well… basically…”
-    Polished output → “The cause is essentially…”
+### Example 1: Polishing an explanatory answer
 
-**Tone smoothing**
-    
-    User tone: sad  
-    Model adjusts wording to be gentle and supportive.
+**Input:**  
+*Explain why oceans appear blue.*
 
-**Formal polishing**
-    
-    “Try to be more professional.”
-    → model replaces casual adjectives with more formal equivalents.
+**Mechanism:**  
+The model refines the underlying scientific explanation by smoothing phrasing and improving clarity.
 
-**Persona consistency**
-    
-    System defines a patient, calm persona → final output always sounds calm.  
+**Output:**  
+*Oceans look blue because water absorbs longer wavelengths of light more than shorter ones, allowing blue light to scatter back toward the observer.*
 
-**Removing awkward transitions**
-    
-    Raw: “And so, and so, the effect is…”  
-    Polished: “Therefore, the effect is…”
+---
+
+### Example 2: Polishing for politeness and tone
+
+**Input:**  
+*Give me a quick summary of the book’s main idea.*
+
+**Mechanism:**  
+The model enhances friendliness and readability while preserving the core content.
+
+**Output:**  
+*Here’s a brief overview: the book explores how small, consistent habits can lead to significant long-term change.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Tone Head\|Head-Types-Tone-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]], [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]], [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How disentangled is polishing from content reasoning in large models?  
-- To what extent do polishing mechanisms override raw reasoning artifacts?  
-- Does polishing ever introduce hallucination by over-smoothing content?  
-- How strongly does RLHF shape stylistic polishing templates?  
-
+- How does Response Polishing differ from persona shaping across architectures?  
+- Does polishing ever distort factual accuracy or reasoning chains?  
+- Can polishing be decoupled from stylistic modulation to provide more transparent model reasoning?  
+- How stable are polishing vectors across fine-tuned and base models?
