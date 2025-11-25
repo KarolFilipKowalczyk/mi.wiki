@@ -1,127 +1,92 @@
 ## Summary
-**Semantic Disambiguation** is the mechanism by which a transformer resolves ambiguity in meaning — choosing the correct interpretation when a token, phrase, pronoun, or structure has multiple plausible readings.  
-It integrates contextual, syntactic, and semantic cues to settle on the intended meaning before predicting the next token.
-
-This mechanism is essential for accurate reasoning, pronoun interpretation, question answering, and narrative coherence.
+**Semantic Disambiguation** is a mechanism where the model resolves ambiguous meanings, references, or interpretations by selecting the most contextually appropriate one.  
+It enables the model to handle polysemy, ambiguous pronouns, vague instructions, and underspecified event descriptions.  
+This mechanism is essential for accurate reasoning, entity tracking, instruction following, and coherent generation.
 
 ---
 
 ## Functional Description
-Semantic Disambiguation enables the model to:
+Semantic Disambiguation evaluates multiple competing interpretations of a token, phrase, or reference and selects the one that best fits the broader context. It integrates lexical cues, syntactic structure, discourse patterns, and world knowledge to eliminate unlikely meanings. Unlike Coreference (which focuses on linking mentions), this mechanism resolves *semantic* ambiguity including word sense, role interpretation, implied meaning, and conversational intent.
 
-- choose between multiple possible referents or meanings  
-- resolve ambiguous pronouns (“he”, “she”, “they”) when context allows  
-- interpret ambiguous words (“bank”, “bat”, “charge”, “lead”)  
-- pick the correct sense of an entity in complex sentences  
-- resolve syntactic ambiguity (attachment of clauses or prepositional phrases)  
-- preserve coherence across sentences and paragraphs  
+Semantic Disambiguation enables:
+- resolving polysemous words based on context  
+- interpreting ambiguous pronouns, roles, or referents  
+- distinguishing literal from figurative or idiomatic usage  
+- inferring user intent from underspecified instructions  
+- choosing between multiple plausible semantic frames  
 
-The mechanism operates on a mixture of semantic similarity, entity-role cues, syntactic hints, and broader contextual information.
+It works through attention patterns that collect relevant context and MLPs that construct latent disambiguation features representing the chosen interpretation.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- attends to semantically similar or defining tokens  
-- highlights contextual clues that favor one interpretation  
-- integrates information from multiple earlier locations  
-- sometimes re-checks earlier disambiguation-relevant phrases or clauses  
-
-Attention is rarely purely lexical — deeper meaning matters.
+- attention to surrounding context tokens providing clarifying signals  
+- increased focus on syntactic heads, role markers, and definitional cues  
+- suppression of contexts that would support incorrect interpretations  
 
 ### MLPs
-MLPs contribute by:
-- encoding latent sense/meaning distinctions  
-- maintaining semantic role features  
-- suppressing unused or incompatible interpretations  
-- propagating the selected meaning into subsequent layers  
-
-MLPs often finalize the disambiguation state.
+- construction of semantic-frame vectors encoding the chosen meaning  
+- integration of local lexical cues with global discourse context  
 
 ### Depth
-Semantic Disambiguation emerges mainly in:
-- [[Depth Model/Middle]]  
-- [[Depth Model/Late]]
-
-with early cues provided in Early layers.
+Semantic Disambiguation primarily occurs in **Middle → Late** layers, where semantic context is sufficiently rich to resolve ambiguity.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
-- activation patching on ambiguous tokens  
-- ablations that cause shifts in interpretation  
-- attention maps showing selective focus on meaning-relevant context  
-- SAE features encoding sense-specific representations  
-- behavioral tests with ambiguous prompts
+Documented across models via:
+- ablations causing incorrect word-sense selection or ambiguous pronoun interpretation  
+- activation patching restoring appropriate disambiguation  
+- probing studies identifying latent semantic-frame subspaces  
+- circuit analyses showing competing interpretations being suppressed as depth increases
 
-For methodology: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Semantic Disambiguation interacts with:
-
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Semantic Routing]] 
-- [[Mechanisms/Sequential Continuation]] (in constrained interpretations)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Common contributors include:
+## Behavioral Examples
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Global-Attention Head]] (Late)
+### Example 1: Word-sense disambiguation
 
-These heads combine semantic and contextual signals.
+**Input:**  
+*The bat flew across the cave.*
 
----
+**Mechanism:**  
+The model resolves *bat* as an animal rather than a sports tool based on surrounding context.
 
-## Associated Circuits
-Semantic Disambiguation appears in:
-
-- [[Circuits/Coreference Circuit]] (for pronoun disambiguation)  
-- reasoning or QA circuits (Middle → Late)  
-- long-range narrative consistency circuits  
-
-General reference: [[Circuits]]
+**Output:**  
+*The bat is interpreted as the flying mammal.*
 
 ---
 
-## Examples
+### Example 2: Ambiguous instruction interpretation
 
-**Ambiguous pronoun**
-    
-    "Tom thanked Bill because he was helpful."
-    → “he” interpreted based on context and role cues.
+**Input:**  
+*Please shorten the following text and make it clearer.*
 
-**Word-sense disambiguation**
-    
-    "The bat flew out of the cave."
-    → interprets “bat” as the animal.
+**Mechanism:**  
+The model disambiguates *shorten* as a request for summarization rather than reducing character count mechanically.
 
-**Attachment ambiguity**
-    
-    "She saw the man with the telescope."
-    → model selects the more plausible parse given context.
+**Output:**  
+*A clearer, shorter paraphrase of the input text.*
 
-**Entity meaning disambiguation**
-    
-    "The bank raised interest rates."
-    → selects “financial institution,” not “river bank.”
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Semantic Processing** (PRIMARY) | [[Semantic-Disambiguation Head\|Head-Types-Semantic-Disambiguation-Head]], [[Coreference Head\|Head-Types-Coreference-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How robust is disambiguation to adversarial phrasing?  
-- Are sense-specific features stable across architectures?  
-- How do larger models refine or sharpen ambiguous interpretations?  
-- To what extent does alignment alter default semantic preferences?
-
+- How do models choose between multiple subtly plausible interpretations?  
+- How sensitive is disambiguation to adversarial or misleading prompts?  
+- To what extent does world knowledge vs. linguistic structure drive disambiguation?  
+- How can disambiguation failures explain hallucinations or incorrect reasoning chains?
