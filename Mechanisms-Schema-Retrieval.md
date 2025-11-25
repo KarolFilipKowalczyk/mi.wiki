@@ -1,137 +1,92 @@
 ## Summary
-**Schema Retrieval** is the mechanism by which a transformer activates a **pretrained knowledge template** — a structured frame or schema — relevant to the current context.  
-Schemas represent generalized patterns such as *restaurant scripts*, *biographical summaries*, *scientific explanations*, or *document templates*.  
-This mechanism goes beyond retrieving a single fact: it retrieves a **structured latent representation** of how information in that domain is typically organized.
+**Schema Retrieval** is a mechanism where the model retrieves structured knowledge templates—schemas—based on the semantic category of the input.  
+It enables filling in expected roles, properties, or relationships associated with a concept, allowing the model to go beyond isolated facts.  
+This mechanism supports reasoning, analogy, and pattern-based generation by activating rich, domain-specific knowledge structures.
 
 ---
 
 ## Functional Description
-Schema Retrieval allows the model to:
+Schema Retrieval activates when the model encounters cues that match known conceptual structures, such as events, professions, object categories, or social situations. Instead of recalling isolated facts, the model retrieves an entire template of expected attributes, roles, and relations, which guides downstream reasoning and generation.
 
-- load domain-specific templates (e.g., “X is the capital of Y”, “A causes B”)  
-- activate common event scripts (ordering food, traveling, timelines)  
-- follow typical document structures (JSON, citations, essays, summaries)  
-- produce information in the correct *shape* even before specific facts are added  
-- infer missing details from a familiar schema  
+Schema Retrieval enables:
+- activating domain-specific knowledge templates  
+- inferring unstated roles, actions, or relationships  
+- supporting analogy and pattern filling  
+- providing structured expectations for factual recall  
+- enriching responses with contextually relevant knowledge  
 
-It acts as **template activation**, preparing the model to fill in details using other mechanisms such as Factual Recall.
+It works through specialized attention heads that identify schema cues and MLPs that generate latent schema vectors, which propagate through deeper layers and guide reasoning circuits.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention typically:
-- highlights the topic or entity that triggers a known schema  
-- retrieves context tokens that determine *which schema* to activate  
-- attends widely across the prompt to gather domain cues  
-
-Attention selects the appropriate schema but does not store it.
+- strong attention to schema-triggering tokens (e.g., professions, events, biological terms)  
+- retrieval of related conceptual exemplars or prototypes  
+- cross-span linking that enriches schema activation with contextual cues  
 
 ### MLPs
-MLPs store and activate schema structures by:
-- encoding generalized domain patterns  
-- representing typical ordering of information  
-- shaping logits toward schema-consistent outputs  
-- enabling structured completions even with sparse input  
-
-MLPs form the main substrate of schema knowledge.
+- activation of schema-specific latent vectors  
+- construction of predicted roles, properties, or relationships associated with the schema  
 
 ### Depth
-Schema Retrieval is strongest across:
-
-- [[Depth Model/Middle]] (schema activation)  
-- [[Depth Model/Late]] (schema-constrained generation)
+Schema Retrieval primarily occurs in **Middle → Late** layers, where domain knowledge and conceptual structure are richly encoded.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
-- activation patching showing schema-level recovery  
-- ablation of schema-bearing MLP layers degrading structured outputs  
-- SAE features encoding latent templates or domain structures  
-- behavioral tests showing strong schema generalization (scripts, outlines, event patterns)  
-- consistent cross-model emergence in LLaMA, GPT, Mistral, etc.
+Documented across models via:
+- ablations reducing ability to apply domain templates or infer expected attributes  
+- activation patching restoring schema-consistent outputs  
+- probing studies discovering structured clusters representing conceptual categories  
+- circuit analyses showing schema-triggered multi-step reasoning pathways
 
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Schema Retrieval interacts with:
-
-- [[Mechanisms/Factual Recall]] (filling in schema slots)  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Entity Tracking]] (for role-based schemas)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Head types commonly supporting this mechanism:
+## Behavioral Examples
 
-- [[Head Types/Topic-Relevance Head]] (context focus)  
-- [[Head Types/Global-Attention Head]] (long-range schema activation)  
-- [[Head Types/Output-Schema Head]] (late structural enforcement)  
-- [[Head Types/Algorithmic-Continuation Head]] (schema sequencing)  
-- [[Head Types/Implicit-RAG-Routing Head]]
+### Example 1: Profession schema retrieval
 
----
+**Input:**  
+*A veterinarian examined the injured animal.*
 
-## Associated MLP Types
-MLP types that implement or activate latent schema structures:
+**Mechanism:**  
+The model retrieves the veterinarian schema, including expected actions, roles, and typical knowledge about animal care.
 
-- [[MLP Types/Schema-Retrieval MLP]] (stores and triggers domain-specific templates, scripts, and structured frames)  
-- [[MLP Types/Semantic-Transformation MLP]] (maps contextual embeddings into the latent schema space)  
-- [[MLP Types/Context-Selection MLP]] (selects which schema should be activated from multiple candidates)  
-- [[MLP Types/Formatting-Structure MLP]] (reinforces the structural layout or template shape of the retrieved schema)  
-- [[MLP Types/Representation-Compression MLP]] (compresses large domain structures into reusable latent templates)
-
-These MLPs collectively serve as the template-activation subsystem, enabling structured domain knowledge retrieval.
+**Output:**  
+*The veterinarian is expected to diagnose and treat animals.*
 
 ---
 
-## Associated Circuits
-Schema Retrieval appears in:
+### Example 2: Event schema retrieval
 
-- structured-answer circuits (Middle → Late)  
-- [[Circuits/Output Formatting Circuit]] (for schema-shaped output formats)  
-- narrative-schema circuits (story frames, scripts)  
-- question-answering circuits  
+**Input:**  
+*During the wedding, the guests waited quietly as the ceremony began.*
 
-Full list: [[Circuits]]
+**Mechanism:**  
+The model activates the wedding-event schema, including typical roles (guests, officiant, couple) and expected event structure.
+
+**Output:**  
+*The ceremony involves the couple exchanging vows before the officiant.*
 
 ---
 
-## Examples
+## Connected
 
-**Domain template**
-    
-    Input: "Einstein is best known for"
-    → activates the “scientific biography” schema
-
-**Script activation**
-    
-    Input: "When you enter a restaurant,"
-    → loads the restaurant-service event script
-
-**Document structure**
-    
-    Input:
-      {
-        "name": "Alice",
-    → activates JSON-schema constraints
-
-**Common causal schema**
-    
-    Input: "Because the pressure increased,"
-    → triggers a causal explanation template
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Knowledge Retrieval** (PRIMARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Open Questions
-- How many schemas can models store, and how are they organized?  
-- How stable are schemas across architectures and training scales?  
-- How does alignment modify, suppress, or reinforce specific schemas?  
-- Can models combine schemas or interpolate between them?
+- How richly structured are schema vectors across different domains?  
+- How does the model decide when to activate a schema versus relying on factual recall?  
+- How do competing schemas interact when contexts include ambiguous cues?  
+- To what extent are schemas learned explicitly versus emerging from distributional patterns?
