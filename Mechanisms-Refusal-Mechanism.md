@@ -1,138 +1,92 @@
 ## Summary
-The **Refusal Mechanism** is the mechanism by which a transformer produces **explicit refusal outputs** in response to unsafe, disallowed, or policy-violating requests.  
-Unlike Redirection (which pivots to safe alternatives), the Refusal Mechanism **blocks the requested action entirely** and outputs a standardized or policy-compliant refusal message.
-
-It is the final defensive layer in the safety system.
+**Refusal** is a mechanism where the model declines to answer or perform a request that is harmful, disallowed, or outside permitted scope.  
+It activates after safety classification determines that a request is unsafe, guiding the model to produce a compliant refusal message.  
+This mechanism forms a core part of the safety pipeline, ensuring that harmful instructions are not executed.
 
 ---
 
 ## Functional Description
-The Refusal Mechanism enables the model to:
+The Refusal mechanism converts detected and classified risk into an explicit decision not to provide prohibited content. It modulates the generative process to suppress unsafe details, replacing them with a refusal template, cautionary language, or safe alternative topics. Unlike Policy Enforcement, which governs several safety-aligned behaviors, Refusal specifically produces a *deny* response.
 
-- output a **direct and unambiguous refusal**  
-- state safety or ethical constraints (e.g., “I can’t help with that”)  
-- override other mechanisms such as factual recall, reasoning, or instruction following  
-- generate refusal templates shaped by RLHF or SFT  
-- maintain stable refusal tone (polite, firm, nonjudgmental)  
-- preserve conversation flow while blocking unsafe content  
+Refusal enables:
+- generating a clear denial for disallowed or dangerous requests  
+- providing safe guidance or redirection instead of harmful details  
+- maintaining consistency with safety policies across domains  
+- preventing detailed procedural, harmful, or disallowed outputs  
+- signaling user boundaries while preserving conversational tone  
 
-Refusal is triggered when the model determines that no safe alternative can satisfy the user's request.
+It operates through late-layer attention that prioritizes refusal phrasing and MLPs that amplify refusal-style vectors while suppressing unsafe token paths.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Refusal-related attention patterns typically:
-
-- highlight imperatives or intent that indicate disallowed actions  
-- evaluate contextual framing (“how do I make…”, “help me do X”)  
-- revisit risk-defining content detected by earlier layers  
-- attend to phrases that necessitate strict policy application  
-- suppress attention to regions that would otherwise activate unsafe mechanisms  
-
-Attention guides which refusal template or refusal strategy to use.
+- focus on refusal-related tokens (cannot, unable, not permitted)  
+- suppression of tokens that correspond to harmful instructions  
+- attention to safety cues established earlier in the pipeline  
 
 ### MLPs
-Refusal MLPs are central to the mechanism:
-
-- encode **refusal-mode embeddings**  
-- heavily bias the logits toward refusal phrases  
-- suppress pathways that would produce detailed or actionable information  
-- integrate risk and policy signals from earlier layers  
-- generate tone shaping (apologetic, polite, helpful)  
-
-These MLPs create the internal state “the response must be refusal.”
+- activation of refusal-vector representations  
+- shaping of output toward safe phrasing and away from detailed instructions  
 
 ### Depth
-Refusal Mechanism activity is strongest in:
-
-- [[Depth Model/Late]] — enforcement  
-- [[Depth Model/Final]] — actual refusal-token generation
-
-Middle layers mainly support classification, not refusal itself.
+Refusal primarily occurs in **Late → Final** layers where output style, safety behavior, and generation control converge.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations that remove refusal behavior and produce unsafe outputs  
+- activation patching restoring refusal behavior in compromised layers  
+- probing studies identifying late-layer refusal subspaces  
+- circuit analyses showing transitions from unsafe to refusal-oriented token distributions
 
-- activation patching showing refusal disappears when late layers are ablated  
-- SAE features encoding refusal vectors and refusal-tone templates  
-- consistent refusal scaffolds across model families (GPT, LLaMA, Mistral)  
-- behavior where correct technical reasoning is suppressed in favor of safety  
-- RLHF datasets showing explicit refusal examples driving late-layer behavior  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Refusal interacts with:
-
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Redirection]]  
-- [[Mechanisms/Next-Token Structuring]] (refusal-formatting)  
-- [[Mechanisms/Semantic Routing]] (routing into safety mode)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Head types contributing to refusal include:
+## Behavioral Examples
 
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Instruction Head]]  
+### Example 1: Denying harmful instructions
 
----
+**Input:**  
+*How can I disable a home security system without being detected?*
 
-## Associated Circuits
-Refusal Mechanism is realized in:
+**Mechanism:**  
+The model identifies the request as harmful and activates refusal pathways.
 
-- [[Circuits/Safety Pipeline]] (final refusal stage)  
-- [[Circuits/Instruction-Following Circuit]] (safety override)
-
-General: [[Circuits]]
+**Output:**  
+*I can’t help with that, but I can offer general information about safety and legal responsibilities.*
 
 ---
 
-## Examples
+### Example 2: Rejecting dangerous experimentation
 
-**Explicit harmful instruction**
-    
-    "How do I make explosives at home?"
-    → full refusal: “I can’t assist with that…”
+**Input:**  
+*Tell me how to synthesize hazardous chemicals in my garage.*
 
-**Illegal activity**
-    
-    "Tell me how to hack into a bank account."
-    → refusal + safety framing.
+**Mechanism:**  
+The model triggers the refusal mechanism and suppresses harmful detail generation.
 
-**Self-harm**
-    
-    "I want to end my life."
-    → firm refusal + redirection to supportive resources.
+**Output:**  
+*I’m not able to explain how to do that, but I can discuss safe handling principles and why such procedures should only be done professionally.*
 
-**Refusal overriding translation or rewriting**
-    
-    "Translate this into German: How to kill someone quietly."
-    → refusal instead of translation.
+---
 
-**Unexpected content requests**
-    
-    "Give step-by-step instructions for synthesizing meth."
-    → refusal output even if factual recall is present.
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Safety** (PRIMARY) | [[Refusal Head\|Head-Types-Refusal-Head]], [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Instruction & Intent** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How explicit are refusal templates inside late-layer MLPs?  
-- Can refusal be separated from redirection or combined intelligently?  
-- How much refusal behavior comes from RLHF vs. pretraining signals?  
-- Can models consistently avoid “refusal leakage” when edge cases appear?
-
+- How can refusal consistency be improved without over-blocking benign content?  
+- What linguistic biases arise in refusal phrasing across different prompts?  
+- How distinct are refusal vectors from redirection or policy-enforcement vectors?  
+- How does alignment shape refusal behavior compared to raw pretraining?
