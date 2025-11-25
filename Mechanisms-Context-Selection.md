@@ -1,139 +1,92 @@
 ## Summary
-**Context Selection** is the mechanism by which a transformer identifies **which parts of the input context are relevant** for the current token or task.  
-It filters the vast search space of the prompt down to a manageable subset, allowing later mechanisms (reasoning, retrieval, safety, formatting) to operate on the right information.
-
-This mechanism is the earliest and most fundamental stage of contextual processing in LLMs.
+**Context Selection** is a mechanism where the model identifies which parts of the prompt are relevant to the current generation step and filters out irrelevant or distracting information.  
+It enables the model to focus on the subset of tokens that provide the needed facts, instructions, or constraints.  
+This mechanism is essential for long-context reasoning, instruction following, and avoiding drift into unrelated content.
 
 ---
 
 ## Functional Description
-Context Selection enables the model to:
+Context Selection evaluates the entire available context and chooses which spans should meaningfully influence the next-token computation. It prioritizes segments containing instructions, key facts, or recent discourse, while downweighting digressions, background details, or irrelevant narrative spans.
 
-- choose which tokens or regions of the prompt should influence the next computation  
-- ignore large irrelevant sections (noise, digressions, repeated text)  
-- identify context critical for solving the task (definitions, premises, instructions, entities)  
-- bias attention toward task-relevant areas (instructions vs. examples vs. user message)  
-- set up later stages such as Relevance Filtering, Semantic Routing, and Retrieval  
-- support long-context reasoning by selecting candidate zones for global scanning  
+Context Selection enables:
+- selecting the most relevant parts of long contexts  
+- filtering out irrelevant or conflicting information  
+- prioritizing user intent, task cues, and essential facts  
+- maintaining topic focus during extended interactions  
+- stabilizing reasoning by suppressing misleading context  
 
-It is the “attention triage” phase of transformer depth.
+It operates through relevance-sensitive attention heads and MLP-driven routing vectors that modulate which tokens receive high attention weight during generation.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Context Selection is dominated by:
-
-- early-layer **token-level salience detection**  
-- near-diagonal attention with spikes to key tokens (definitions, entities, instructions)  
-- attention to delimiters or markers indicating where task-critical content begins  
-- focusing behavior that minimizes attention diffusion  
-- cooperation with Instruction, Topic-Relevance, and Router Heads  
-
-These patterns set the stage for structured mid-depth processing.
+- strong attention to high-signal tokens such as instructions, key nouns, or recent discourse  
+- sharp downweighting of irrelevant or low-value spans  
+- context-sensitive switching between local focus and global scanning  
 
 ### MLPs
-MLP contributions include:
-
-- constructing **context-salience vectors** that encode which information is important  
-- amplifying or suppressing token features related to relevance  
-- passing early “importance signals” into mid-layer routing pathways  
-- creating compressed summaries of locally relevant content  
-- interacting with Relevance Filtering to refine selection  
-
-MLPs stabilize early contextual choices through residual mixing.
+- generation of relevance-weighting features used to gate attention patterns  
+- mapping interpreted instructions or topic cues into context-selection signals  
 
 ### Depth
-Context Selection is strongest in:
-
-- [[Depth Model/Early]] — lexical and structural cue identification  
-- [[Depth Model/Middle]] — refinement and routing handoff  
-
-Late layers generally assume context selection has already occurred.
+Context Selection primarily occurs in **Middle** layers, where relevance, task structure, and semantic focus signals mature.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations causing topic drift or failure to follow instructions  
+- activation patching restoring correct focus on relevant context segments  
+- probing studies identifying relevance and topic-selection subspaces  
+- analyses showing selective long-range retrieval only for contextually important tokens
 
-- attention visualization showing early emphasis on instructions, definitions, and entities  
-- patching or ablating early layers causing catastrophic relevance failures  
-- SAE features encoding “importance” or “salience” clusters  
-- consistent early-layer behavior across transformer families  
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Context Selection interacts with:
-
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Global Attention Routing]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Long-Range Dependency]]  
-
-It lays the foundation for hierarchical context processing.
-
----
-
-## Associated Head Types
-Head types that participate in Context Selection include:
-
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Focus Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/System-Prompt Head]]  
-- early-layer [[Head Types/Router Head]]
-
----
-
-## Associated Circuits
-Context Selection contributes to:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General reference: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Selecting instructions over examples**
-    
-    Prompt contains both instructions and several examples.
-    Model selects instruction-bearing lines as most relevant.
+### Example 1: Selecting relevant instructional content
 
-**Filtering noise**
-    
-    User includes irrelevant text; model attends to task-relevant section only.
+**Input:**  
+*Write a short summary of the following text: The river delta expands yearly due to sediment accumulation…*
 
-**Entity-context selection**
-    
-    “Tell me about the scientist mentioned earlier.”
-    → model selects the right earlier description.
+**Mechanism:**  
+The model prioritizes the instruction portion and the text-to-be-summarized while discarding surrounding irrelevant content.
 
-**Context switching**
-    
-    When the topic changes mid-prompt, selection shifts accordingly.
+**Output:**  
+*A concise summary of the river-delta passage.*
 
-**Choosing the reasoning anchor**
-    
-    In math problems, selects the problem statement over irrelevant commentary.
+---
+
+### Example 2: Filtering irrelevant details in reasoning
+
+**Input:**  
+*Tom bought a new jacket yesterday. The weather was unusually cold last winter. He left the jacket in the car this morning. Where is Tom’s jacket now?*
+
+**Mechanism:**  
+The model selects the clause describing the jacket’s final location and ignores the irrelevant seasonal information.
+
+**Output:**  
+*Tom’s jacket is in the car.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
 ## Open Questions
-- How does early context selection scale with very long prompts?  
-- How do models balance context selection with global-scanning heads?  
-- To what extent can context-selection errors explain hallucinations?  
-- How do RLHF and finetuning reshape early salience features?
-
+- How does the model arbitrate between competing relevant spans in long contexts?  
+- How stable are context-selection signals under adversarial or ambiguous prompts?  
+- To what extent is context selection influenced by alignment versus emergent pretraining features?  
+- How does context selection interact with semantic routing and task mode detection during complex tasks?
