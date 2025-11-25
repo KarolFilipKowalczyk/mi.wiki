@@ -1,133 +1,92 @@
 ## Summary
-**Multi-Step Inference** is the mechanism by which a transformer performs **sequential internal reasoning steps** to derive conclusions that are not available through a single-hop association.  
-It powers tasks like logical chains, mathematical derivations, causal reasoning, and multi-stage problem solving.
-
-Unlike **Chain-of-Thought Scaffolding** (which structures explanations), Multi-Step Inference concerns **the reasoning itself** — the underlying computation that precedes or supports a chain-of-thought output.
+**Multi-Step Inference** is a mechanism where the model performs sequential intermediate computations to derive conclusions that cannot be reached in a single step.  
+It enables logical chains, multi-hop reasoning, mathematical transformations, causal inference, and any task requiring layered deductions.  
+This mechanism defines how transformers carry out implicit multi-stage computation even without explicit chain-of-thought generation.
 
 ---
 
 ## Functional Description
-Multi-Step Inference enables the model to:
+Multi-Step Inference combines information across multiple layers, using intermediate representations as stepping stones toward a final conclusion. Instead of relying on direct associations, the mechanism builds partial inferences layer by layer, connecting earlier premises to later conclusions through coordinated transformations of the residual stream.
 
-- combine multiple premises into a derived conclusion  
-- perform stepwise logical or mathematical transformations  
-- connect intermediate results across multiple layers  
-- infer latent relations that span beyond local context  
-- update partial hypotheses as more context is processed  
-- break complex problems into substeps internally (even without explicit CoT output)
+Multi-Step Inference enables:
+- combining multiple premises into a derived conclusion  
+- performing logical or mathematical transformations step by step  
+- connecting intermediate results across depth  
+- inferring latent relations that span long context distances  
+- updating provisional hypotheses as more information is processed  
 
-This mechanism is often active *even when the model does not produce chain-of-thought text*.
+It operates through depth-spanning attention–MLP sequences: attention retrieves supporting evidence, MLPs transform and integrate it, and subsequent layers iteratively refine the intermediate inference state.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Typical patterns include:
-
-- attention linking premises to derived intermediate tokens  
-- “reasoning ladder” patterns between sequential steps  
-- focus on tokens defining logical/causal structure (“if”, “then”, “so”, “because”)  
-- cross-sentence jumps linking distributed evidence  
-- use of Router and Topic-Relevance heads to bring needed information together
+- linking separate premises or conditionally relevant facts  
+- attending to intermediate cues that guide later inference  
+- multi-hop retrieval patterns across distant context regions  
 
 ### MLPs
-MLPs play a central role by:
-
-- encoding causal, logical, or relational transformations  
-- storing intermediate inference states  
-- sharpening or revising partial conclusions  
-- combining distributed context into structured latent representations  
-- injecting derived features into downstream layers
-
-MLPs are often the main engine of multi-step internal computation.
+- nonlinear combination of multiple retrieved signals  
+- construction of intermediate latent features representing partial conclusions  
 
 ### Depth
-Multi-Step Inference emerges most strongly in:
-
-- [[Depth Model/Middle]] (core inference computation)  
-- [[Depth Model/Late]] (integration, decision refinement)
-
-Early layers only prepare structural cues.
+Multi-Step Inference primarily occurs in **Middle → Late** layers, where multi-stage computation and abstract relational processing dominate.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- activation patching revealing depth-localized intermediate inference steps  
+- ablations disrupting multi-hop logical and mathematical reasoning  
+- probes identifying latent “intermediate conclusion” features  
+- circuit analyses showing multi-layer retrieval → transformation → retrieval chains
 
-- activation patching restoring inference when specific middle layers are restored  
-- ablations causing reasoning errors or skipped steps  
-- SAE features encoding logical/causal relations  
-- behavior on multi-hop questions and logic puzzles  
-- contrast with short-chain reasoning tasks where only single-step inference is needed
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Multi-Step Inference interacts with:
-
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Next-Token Structuring]]
-- [[Mechanisms/Counterfactual Reasoning]]
-
-It often co-occurs with Factual Recall in QA contexts.
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Heads commonly involved:
+## Behavioral Examples
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]
+### Example 1: Logical linking
 
----
+**Input:**  
+*Alice is older than Bob. Bob is older than Carol. Who is the oldest?*
 
-## Associated Circuits
-Multi-Step Inference is central to:
+**Mechanism:**  
+The model constructs intermediate comparisons (Alice > Bob, Bob > Carol) and composes them to infer the global ordering.
 
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- inference-heavy long-range circuits
-
-See: [[Circuits]]
+**Output:**  
+*Alice*
 
 ---
 
-## Examples
+### Example 2: Evidence combination
 
-**Logical chain**
-    
-    "A implies B. B implies C. Does A imply C?"
-    → computed across middle layers.
+**Input:**  
+*The door was locked, the key is missing, and only Dana had access to the key. Who likely opened the door?*
 
-**Causal reasoning**
-    
-    "Why does heating air cause it to rise?"
-    → multi-step cause→effect chain internally.
+**Mechanism:**  
+The model aggregates multiple clues across the sequence to form an integrated inference about responsibility.
 
-**Mathematical derivation**
-    
-    "If x = 3 and y = 4, what is √(x² + y²)?"
-    → computes x², y², sum, square root across layers.
+**Output:**  
+*Dana*
 
-**Evidence combination**
-    
-    "Alice was seen at the station; the ticket was used; no one else had access."
-    → integrates evidence into inference.
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]], [[Counterfactual Reasoning Mechanism\|Mechanisms-Counterfactual-Reasoning]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Explanation Head\|Head-Types-Explanation-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
 
 ---
 
 ## Open Questions
-- How many inference steps can smaller vs. larger models reliably perform?  
-- How explicit is intermediate inference in the residual stream?  
-- How does alignment affect reasoning vs. explanation?  
-- How does Multi-Step Inference interact with depth scaling and layer specialization?  
-
+- How many inference steps can models of different sizes reliably perform?  
+- How explicit are intermediate inference states in the residual stream?  
+- How does alignment influence reasoning quality versus explanation quality?  
+- How does depth scaling affect layer specialization for multi-step reasoning?
