@@ -42,10 +42,10 @@ Attention heads are the fundamental computational units within transformer layer
 | **Memory & Dependency** | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Head\|Head-Types-Bridging-Head]] | Middle |
 | **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]] | Early |
 | **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | Early |
+| **Instruction & Intent** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | Early |
 | **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | Middle |
 | **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | Middle |
 | **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Output-Specification Head\|Head-Types-Output-Specification-Head]] | Final |
-| **Instruction & Intent** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | Early |
 | **Instruction & Intent** | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Router Head\|Head-Types-Router-Head]] | Late |
 | **Knowledge Retrieval** | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]] | [[Entity Head\|Head-Types-Entity-Head]] | Middle |
 | **Knowledge Retrieval** | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]] | [[Fact Head\|Head-Types-Fact-Head]] | Middle |
@@ -72,8 +72,8 @@ Attention heads are the fundamental computational units within transformer layer
 | **Structural & Boundary** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | Early |
 | **Structural & Boundary** | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | Early |
 | **Structural & Boundary** | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Coreference Head\|Head-Types-Coreference-Head]] | Middle |
-| **Structural & Boundary** | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | Middle |
 | **Structural & Boundary** | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | [[Boundary Head\|Head-Types-Boundary-Head]] | Early |
+| **Structural & Boundary** | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | Middle |
 | **Structural & Boundary** | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | Middle |
 | **Structural & Boundary** | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | [[Sectioning Head\|Head-Types-Sectioning-Head]] | Late |
 | **Output Formatting & Rewrite** | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output-Schema Head\|Head-Types-Output-Schema-Head]] | Late |
