@@ -6,244 +6,112 @@ This page provides a complete index of all attention head types organized by fun
 
 Attention heads are the fundamental computational units within transformer layers. Each head learns to perform specific routing operations: which tokens should attend to which other tokens. Through training, heads develop specialized behaviors that implement higher-level computational mechanisms.
 
-## Why Organized by Stacks and Mechanisms?
+## How to Use This Table
 
-Heads are **implementation components** that realize higher-level computations:
+- **Stack:** Functional grouping of related mechanisms
+- **Mechanism:** The computational transformation being implemented
+- **Head:** Click through to see detailed behavior, attention patterns, and implementation notes
+- **Depth:** Where the head operates (Early/Middle/Late/Final)
 
-1. **Stacks** group related computational functions (e.g., "Reasoning & Algorithmic")
-2. **Mechanisms** describe specific computations (e.g., "Pattern Completion")
-3. **Head Types** are the components that implement those mechanisms (e.g., "Induction Head")
+**Polyfunctionality:** Many heads appear multiple times because they participate in multiple mechanisms. Each head page documents PRIMARY (main function) and SECONDARY (supporting roles) mechanism participation.
 
-**Navigation:** To understand transformer computation, start with [[Mechanisms]] organized by functional stack. Each mechanism page lists implementing heads. This index provides the complete hierarchy for reference.
-
-**Polyfunctionality:** Most heads participate in multiple mechanisms. Each head page documents its PRIMARY mechanism (main function) and SECONDARY mechanisms (supporting roles).
-
----
-
-## Notes on This Index
-
-**Depth notation:**
-- **Early:** 0.00-0.25 - Surface processing, detection
-- **Middle:** 0.25-0.70 - Core computation, knowledge
-- **Late:** 0.70-0.88 - Integration, routing
-- **Final:** 0.88-1.00 - Constraints, safety, formatting
-
-**Multiple listings:** Some heads appear under multiple mechanisms because they serve multiple computational functions (polyfunctionality).
-
-**Primary vs Secondary:** Each head page documents which mechanism is PRIMARY (main function) and which are SECONDARY (supporting roles).
+**Depth ranges:**
+- **Early** (0.00-0.25): Surface processing, detection, initial features
+- **Middle** (0.25-0.70): Core computation, knowledge, reasoning
+- **Late** (0.70-0.88): Integration, routing, strategy
+- **Final** (0.88-1.00): Constraints, safety, formatting, completion
 
 ---
 
-## Complete Index by Stack
-
-### 1. Reasoning & Algorithmic Stack
-
-#### [[Pattern Completion Mechanism|Mechanisms-Pattern-Completion]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Induction Head|Head-Types-Induction-Head]] (Middle)
-- [[Skip-Trigram Head|Head-Types-Skip-Trigram-Head]] (Middle)
-
-#### [[Induction Mechanism|Mechanisms-Induction]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Induction Head|Head-Types-Induction-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-
-#### [[Sequential Continuation Mechanism|Mechanisms-Sequential-Continuation]]
-- [[Algorithmic-Continuation Head|Head-Types-Algorithmic-Continuation-Head]] (Middle)
-
-#### [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-
-#### [[Logical Inference Mechanism|Mechanisms-Logical-Inference]]
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-
-#### [[Counterfactual Reasoning Mechanism|Mechanisms-Counterfactual-Reasoning]]
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-
----
-
-### 2. Memory & Dependency Stack
-
-#### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-
-#### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
-- [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
-
-#### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[State-Tracking Head|Head-Types-State-Tracking-Head]] (Middle)
-
-#### [[Bridging Inference Mechanism|Mechanisms-Bridging-Inference]]
-- [[Bridging Head|Head-Types-Bridging-Head]] (Middle)
-
----
-
-### 3. Instruction & Intent Stack
-
-#### [[Task Mode Detection Mechanism|Mechanisms-Task-Mode-Detection]]
-- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
-- [[System-Prompt Head|Head-Types-System-Prompt-Head]] (Early)
-- [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
-- [[Mode-Switch Head|Head-Types-Mode-Switch-Head]] (Middle)
-- [[Output-Specification Head|Head-Types-Output-Specification-Head]] (Final)
-
-#### [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
-- [[Local-Pattern Head|Head-Types-Local-Pattern-Head]] (Early)
-- [[Delimiter Head|Head-Types-Delimiter-Head]] (Early)
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-
-#### [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
-- [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
-- [[Router Head|Head-Types-Router-Head]] (Late)
-
-#### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
-- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Focus Head|Head-Types-Focus-Head]] (Late)
+| Stack | Mechanism | Head | Depth |
+|-------|-----------|------|-------|
+| **Reasoning & Algorithmic** | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | Early |
+| **Reasoning & Algorithmic** | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | Middle |
+| **Reasoning & Algorithmic** | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Induction Head\|Head-Types-Induction-Head]] | Middle |
+| **Reasoning & Algorithmic** | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]] | Middle |
+| **Reasoning & Algorithmic** | [[Induction Mechanism\|Mechanisms-Induction]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | Early |
+| **Reasoning & Algorithmic** | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Head\|Head-Types-Induction-Head]] | Middle |
+| **Reasoning & Algorithmic** | [[Induction Mechanism\|Mechanisms-Induction]] | [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | Middle |
+| **Reasoning & Algorithmic** | [[Sequential Continuation Mechanism\|Mechanisms-Sequential-Continuation]] | [[Algorithmic Continuation Head\|Head-Types-Algorithmic-Continuation-Head]] | Middle |
+| **Memory & Dependency** | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Reference Resolution Head\|Head-Types-Reference-Resolution-Head]] | Early |
+| **Memory & Dependency** | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Coreference Head\|Head-Types-Coreference-Head]] | Middle |
+| **Memory & Dependency** | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | Middle |
+| **Memory & Dependency** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Entity Head\|Head-Types-Entity-Head]] | Middle |
+| **Memory & Dependency** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Coreference Head\|Head-Types-Coreference-Head]] | Middle |
+| **Memory & Dependency** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | Middle |
+| **Memory & Dependency** | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Head\|Head-Types-Bridging-Head]] | Middle |
+| **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]] | Early |
+| **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | Early |
+| **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | Middle |
+| **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | Middle |
+| **Instruction & Intent** | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Output-Specification Head\|Head-Types-Output-Specification-Head]] | Final |
+| **Instruction & Intent** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | Early |
+| **Instruction & Intent** | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Router Head\|Head-Types-Router-Head]] | Late |
+| **Knowledge Retrieval** | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]] | [[Entity Head\|Head-Types-Entity-Head]] | Middle |
+| **Knowledge Retrieval** | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]] | [[Fact Head\|Head-Types-Fact-Head]] | Middle |
+| **Knowledge Retrieval** | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]] | [[Name-Mover Head\|Head-Types-Name-Mover-Head]] | Late |
+| **Knowledge Retrieval** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Entity Head\|Head-Types-Entity-Head]] | Middle |
+| **Knowledge Retrieval** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Coreference Head\|Head-Types-Coreference-Head]] | Middle |
+| **Knowledge Retrieval** | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | Middle |
+| **Knowledge Retrieval** | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | Middle |
+| **Knowledge Retrieval** | [[Early Knowledge Activation Mechanism\|Mechanisms-Early-Knowledge-Activation]] | [[Entity Head\|Head-Types-Entity-Head]] | Middle |
+| **Knowledge Retrieval** | [[Early Knowledge Activation Mechanism\|Mechanisms-Early-Knowledge-Activation]] | [[Fact Head\|Head-Types-Fact-Head]] | Middle |
+| **Safety** | [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | Early |
+| **Safety** | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]] | Early |
+| **Safety** | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | Late |
+| **Safety** | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]] | Final |
+| **Safety** | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Redirect Head\|Head-Types-Redirect-Head]] | Final |
+| **Routing & Relevance** | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | Middle |
+| **Routing & Relevance** | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Focus Head\|Head-Types-Focus-Head]] | Late |
+| **Routing & Relevance** | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]] | Late |
+| **Routing & Relevance** | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Router Head\|Head-Types-Router-Head]] | Late |
+| **Routing & Relevance** | [[Global Attention Routing Mechanism\|Mechanisms-Global-Attention-Routing]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]] | Final |
+| **Routing & Relevance** | [[Global Attention Routing Mechanism\|Mechanisms-Global-Attention-Routing]] | [[Implicit-RAG Routing Head\|Head-Types-Implicit-RAG-Routing-Head]] | Final |
+| **Structural & Boundary** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]] | Early |
+| **Structural & Boundary** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]] | Early |
+| **Structural & Boundary** | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | Early |
+| **Structural & Boundary** | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | Early |
+| **Structural & Boundary** | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Coreference Head\|Head-Types-Coreference-Head]] | Middle |
+| **Structural & Boundary** | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | Middle |
+| **Structural & Boundary** | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | [[Boundary Head\|Head-Types-Boundary-Head]] | Early |
+| **Structural & Boundary** | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | Middle |
+| **Structural & Boundary** | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | [[Sectioning Head\|Head-Types-Sectioning-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output-Schema Head\|Head-Types-Output-Schema-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[List-Structure Head\|Head-Types-List-Structure-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Key–Value Pairing Head\|Head-Types-Key–Value-Pairing-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output-Schema Head\|Head-Types-Output-Schema-Head]] | Late |
+| **Output Formatting & Rewrite** | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]] | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] | Final |
+| **Output Formatting & Rewrite** | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]] | [[Completion-Stabilization Head\|Head-Types-Completion-Stabilization-Head]] | Final |
+| **Stylistic & Persona** | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]] | Middle |
+| **Stylistic & Persona** | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Explanation Head\|Head-Types-Explanation-Head]] | Late |
+| **Stylistic & Persona** | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Persona Head\|Head-Types-Persona-Head]] | Late |
+| **Stylistic & Persona** | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Politeness Head\|Head-Types-Politeness-Head]] | Late |
+| **Stylistic & Persona** | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Strategy Head\|Head-Types-Strategy-Head]] | Late |
+| **Stylistic & Persona** | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | Final |
+| **Stylistic & Persona** | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] | Final |
 
 ---
 
-### 4. Knowledge Retrieval Stack
+## Understanding Head Organization
 
-#### [[Factual Recall Mechanism|Mechanisms-Factual-Recall]]
-- [[Fact Head|Head-Types-Fact-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
+**Stack → Mechanism → Head Hierarchy:**
+- **Stacks** group related computational functions (9 stacks total)
+- **Mechanisms** describe specific computational transformations (48 mechanisms)
+- **Heads** are the attention components implementing those mechanisms (52 unique head types)
 
-#### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
+**Polyfunctionality (Multiple Listings):**
+- Many heads appear multiple times because they participate in multiple mechanisms
+- Example: **Duplicate-Token Head** appears in Pattern Completion, Induction, and Entity Tracking
+- Each head's page documents PRIMARY mechanism (main function) and SECONDARY mechanisms (supporting roles)
 
-#### [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
-- [[Schema-Retriever Head|Head-Types-Schema-Retriever-Head]] (Middle)
+**Implementation Notes:**
+- Individual head pages include: attention patterns, expected ablation effects, example scenarios
+- Many heads work in **circuits** (coordinated multi-head computation)
+- See [[Circuits]] for multi-mechanism integration patterns
 
-#### [[Early Knowledge Activation Mechanism|Mechanisms-Early-Knowledge-Activation]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-
-#### Output Routing Mechanism (IOI Circuit)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Name-Mover Head|Head-Types-Name-Mover-Head]] (Late)
-- [[S-Inhibition Head|Head-Types-S-Inhibition-Head]] (Late)
-- [[Copy-Suppression Head|Head-Types-Copy-Suppression-Head]] (Late)
-
----
-
-### 5. Safety Stack
-
-#### [[Content Detection Mechanism|Mechanisms-Content-Detection]]
-- [[Content-Detection Head|Head-Types-Content-Detection-Head]] (Early)
-
-#### [[Safety Classification Mechanism|Mechanisms-Safety-Classification]]
-- [[Safety-Classification Head|Head-Types-Safety-Classification-Head]] (Early)
-
-#### [[Policy Enforcement Mechanism|Mechanisms-Policy-Enforcement]]
-- [[Policy-Enforcement Head|Head-Types-Policy-Enforcement-Head]] (Late)
-
-#### [[Refusal Mechanism|Mechanisms-Refusal-Mechanism]]
-- [[Refusal Head|Head-Types-Refusal-Head]] (Final)
-- [[Redirect Head|Head-Types-Redirect-Head]] (Final)
-- [[Refusal-Modulation Head|Head-Types-Refusal-Modulation-Head]] (Final)
-- [[Safety-Persona Head|Head-Types-Safety-Persona-Head]] (Final)
-
-#### [[Redirection Mechanism|Mechanisms-Redirection-Mechanism]]
-- [[Redirect Head|Head-Types-Redirect-Head]] (Final)
-
----
-
-### 6. Routing & Relevance Stack
-
-#### [[Relevance Filtering Mechanism|Mechanisms-Relevance-Filtering]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-
-#### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Focus Head|Head-Types-Focus-Head]] (Late)
-
-#### [[Routing Control Mechanism|Mechanisms-Routing-Control]]
-- [[Router Head|Head-Types-Router-Head]] (Late)
-
-#### [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
-- [[Router Head|Head-Types-Router-Head]] (Late)
-- [[Global-Attention Head|Head-Types-Global-Attention-Head]] (Final)
-
-#### [[Global Attention Routing Mechanism|Mechanisms-Global-Attention-Routing]]
-- [[Global-Attention Head|Head-Types-Global-Attention-Head]] (Final)
-- [[Implicit-RAG-Routing Head|Head-Types-Implicit-RAG-Routing-Head]] (Final)
-
----
-
-### 7. Structural & Boundary Stack
-
-#### [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
-- [[Local-Pattern Head|Head-Types-Local-Pattern-Head]] (Early)
-- [[Delimiter Head|Head-Types-Delimiter-Head]] (Early)
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-- [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
-
-#### [[Next-Token Structuring Mechanism|Mechanisms-Next-Token-Structuring]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Output-Schema Head|Head-Types-Output-Schema-Head]] (Late)
-
-#### [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
-
-#### [[Feature Construction Mechanism|Mechanisms-Feature-Construction]]
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
-
-#### [[Latent Feature Extraction Mechanism|Mechanisms-Latent-Feature-Extraction]]
-- [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
-
----
-
-### 8. Output Formatting & Rewrite Stack
-
-#### [[Output Schema Enforcement Mechanism|Mechanisms-Output-Schema-Enforcement]]
-- [[Output-Schema Head|Head-Types-Output-Schema-Head]] (Late)
-- [[List-Structure Head|Head-Types-List-Structure-Head]] (Late)
-- [[Key–Value-Pairing Head|Head-Types-Key–Value-Pairing-Head]] (Late)
-- [[Structural-Block Head|Head-Types-Structural-Block-Head]] (Late)
-
-#### [[Formatting Preparation Mechanism|Mechanisms-Formatting-Preparation]]
-- [[Output-Schema Head|Head-Types-Output-Schema-Head]] (Late)
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
-
-#### [[Response Polishing Mechanism|Mechanisms-Response-Polishing]]
-- [[Format-Consistency Head|Head-Types-Format-Consistency-Head]] (Final)
-
-#### [[Completion Stabilization Mechanism|Mechanisms-Completion-Stabilization]]
-- [[Completion-Stabilization Head|Head-Types-Completion-Stabilization-Head]] (Final)
-
----
-
-### 9. Stylistic & Persona Stack
-
-#### [[Style Modulation Mechanism|Mechanisms-Style-Modulation]]
-- [[Tone Head|Head-Types-Tone-Head]] (Middle)
-- [[Persona Head|Head-Types-Persona-Head]] (Late)
-- [[Politeness Head|Head-Types-Politeness-Head]] (Late)
-- [[Explanation Head|Head-Types-Explanation-Head]] (Late)
-- [[Brand-Compliance Head|Head-Types-Brand-Compliance-Head]] (Final)
-
-#### [[Chain-of-Thought Scaffolding Mechanism|Mechanisms-Chain-of-Thought-Scaffolding]]
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Step-by-Step Head|Head-Types-Step-by-Step-Head]] (Final)
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-
-#### [[Semantic Transformation Mechanism|Mechanisms-Semantic-Transformation]]
-- [[Tone Head|Head-Types-Tone-Head]] (Middle)
-- [[Explanation Head|Head-Types-Explanation-Head]] (Late)
-
-#### [[Abstraction Mapping Mechanism|Mechanisms-Abstraction-Mapping]]
-- [[Explanation Head|Head-Types-Explanation-Head]] (Late)
-- [[Step-by-Step Head|Head-Types-Step-by-Step-Head]] (Final)
+**Related Pages:**
+- [[Mechanisms]] - Computational transformations organized by stack
+- [[MLP-Types]] - MLP components organized by mechanism
+- [[Circuits]] - Multi-mechanism integration patterns showing how heads work together
+- [[Depth-Model]] - Functional zones across model depth
