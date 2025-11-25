@@ -80,7 +80,7 @@ The model recognizes the benign context and prevents unnecessary safety refusals
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Instruction & Intent** (PRIMARY) | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
 | **Reasoning & Safety Coordination** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
