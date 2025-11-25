@@ -81,7 +81,7 @@ The model synthesizes a positive sentiment feature from the combination of conte
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Semantic Processing** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]], [[Semantic-Disambiguation Head\|Head-Types-Semantic-Disambiguation-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Semantic Processing** (PRIMARY) | [[Focus Head\|Head-Types-Focus-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 | **Task & Routing** (SECONDARY) | [[Instruction Head\|Head-Types-Instruction-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]], [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
 
 ---
