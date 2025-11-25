@@ -1,184 +1,99 @@
-# **Superposition**
-*Superposition is the phenomenon where multiple unrelated or partially related features share the same activation dimension, causing representations to overlap. This is a core challenge in mechanistic interpretability and a major reason why Sparse Autoencoders (SAEs) are essential.*
+## Summary
+**Superposition** is a mechanism where multiple distinct features share the same dimensions in the residual stream, overlapping in ways that allow the model to represent far more information than the vector size would normally permit.  
+Because features are stored in partially overlapping directions, the model relies on attention, MLP gating, and depth-dependent transformations to selectively retrieve or suppress specific components.  
+Superposition enables high expressive capacity but introduces interference, requiring careful disambiguation through downstream processing.
 
 ---
 
-## **Summary**
-**Superposition** is a representational mechanism in which a model encodes **multiple concepts in the same subspace**, often within the same neuron or activation direction.  
-This occurs because the dimensionality of the model's internal activations is insufficient relative to the number of features the model needs to represent simultaneously.
+## Functional Description
+Superposition arises because transformers must store vastly more contextual, semantic, and structural information than the residual stream can hold linearly. Instead of giving each feature its own dimension, the model packs multiple features into shared subspaces. Later layers then extract relevant signals via selective attention, nonlinear MLP transformations, and routing-based gating.
 
-Superposition enables compact, efficient representations — but also obscures the meaning of activations, making the underlying mechanisms difficult to interpret directly.
+Superposition enables:
+- encoding many semantic features in limited residual-space  
+- mixing thematic, syntactic, and relational cues without explicit separation  
+- compressing long-context information  
+- storing multiple candidate interpretations before disambiguation  
+- enabling efficient reuse of representational space across layers  
 
-Transformers rely heavily on superposition:
-- MLP neurons represent many unrelated features  
-- attention heads read/write from mixed latent directions  
-- residual stream vectors combine dozens of overlapping semantics  
-
-Understanding superposition is essential for MI work.
-
----
-
-## **Functional Description**
-
-Superposition arises because the model must:
-- represent **far more features** than the available dimensions  
-- encode features **conditionally** depending on context  
-- compress diverse information into shared latent spaces  
-- maintain multiple concept representations across depth  
-
-A single neuron or activation direction can represent:
-- *A when positive*, *B when negative*  
-- feature *X in one context*, *feature Y in another*  
-- a sparse combination of many weak features  
-
-### **Why this is useful**
-- allows models to support thousands of features with limited dimensionality  
-- improves parameter efficiency  
-- enables distributed representations that generalize well  
-- facilitates feature sharing across circuits and tasks  
-
-Superposition is not a flaw — it is a fundamental mechanism of representation in deep networks.
+It is cross-cutting because every mechanism—reasoning, safety, retrieval, formatting, persona—reads from and writes to overlapping feature directions.
 
 ---
 
-## **Implementation Signals**
+## Implementation Signals
 
-Superposition emerges in several components:
+### Attention
+- selectively retrieves features from superposed vectors  
+- uses contextual cues to extract the intended meaning  
+- suppresses interfering features when resolving ambiguity  
 
-### **Residual Stream**
-- stores many overlapping latent features simultaneously  
-- features interact additively, often nonlinearly downstream  
-- superposition becomes stronger in deeper layers  
+### MLPs
+- perform nonlinear separation of overlapping directions  
+- amplify desired features and diminish irrelevant ones  
+- construct new composite directions that themselves become superposed  
 
-### **MLP Layers**
-- neurons fire for multiple unrelated concepts  
-- dot products combine meaningfully or destructively  
-- highly polysemantic neuron behavior is typical without SAEs  
+### Depth
+Superposition occurs at **all depths**, but its forms change:  
+- Early layers: local lexical features are densely superposed  
+- Middle layers: semantic roles, relations, and latent cues overlap  
+- Late layers: safety, style, formatting, and routing signals compete for space  
 
-### **Attention Mechanisms**
-- heads read from mixed latent vectors  
-- heads output linear combinations of overlapping features  
-- certain heads specialize in *disentangling* superposed inputs  
-
-### **Depth**
-Superposition increases in:
-- **Middle** layers: semantic explosion  
-- **Late** layers: safety, tone, persona, formatting intermingle  
-- **Final** layers: strong mixing of persona, safety, and formatting features  
-
-See also: [[Depth Model]].
+See: [[Depth Model/Early]], [[Depth Model/Middle]], [[Depth Model/Late]].
 
 ---
 
-## **Evidence**
+## Evidence
+Supported by:
+- probing revealing many interpretable features share the same dimensional axes  
+- ablations showing interference when features cannot be separated cleanly  
+- activation patching restoring clean separation by forcing specific directions  
+- studies demonstrating exponential feature-count growth relative to vector dimensionality  
 
-Superposition is supported by:
-
-### **Feature-level evidence**
-- SAEs consistently reveal hundreds of latent directions that replace polysemantic neurons  
-- “unmixing” via sparse coding improves interpretability  
-- features become monosemantic when superposition is reduced artificially  
-
-### **Behavioral evidence**
-- neuron activations correlate with many unrelated concepts  
-- ablations affect multiple behaviors simultaneously  
-- editing a single neuron or feature changes multiple outputs  
-
-### **Theoretical evidence**
-- representational capacity arguments  
-- sparse coding theory  
-- Anthropic's *Toy Models of Superposition* validates core phenomena  
-
-### **Cross-model evidence**
-- present in GPT, LLaMA, Mistral, Claude, Phi, etc.  
-- intensity varies with scale, depth, and training objectives  
+Discussed further in:  
+- [[Multi-Layer Processing]]
 
 ---
 
-## **Related Mechanisms**
+## Behavioral Examples
 
-Superposition interacts with:
+### Example 1: Ambiguous wording resolved from superposed meaning
 
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Mechanisms/Depth-Spanning Coordination]]  
-- [[Mechanisms/Feature Construction]]  
+**Input:**  
+*The bank was closed because of the storm.*
 
-SAEs help disentangle these.
+**Mechanism:**  
+Early layers store both meanings of *bank* (financial vs. river edge) in superposed form; later layers use contextual cues (*closed*, *storm*) to decode the correct interpretation.
 
----
-
-## **Associated Head Types**
-
-Heads involved in interpreting or resolving superposed representations include:
-
-- [[Head Types/Entity Head]]  
-- [[Head Types/Bridging Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Focus Head]]  
-
-These heads frequently read from mixed residual-stream features and help separate or amplify the relevant components.
+**Output:**  
+*The model interprets “bank” as a financial institution.*
 
 ---
 
-## **Associated Circuits**
+### Example 2: List structure + tone + content coexisting in residual space
 
-Superposition is present in nearly all circuits but is especially critical in:
+**Input:**  
+*Give three friendly tips for staying productive.*
 
-- [[Circuits/Induction Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Reasoning Circuit]]  
+**Mechanism:**  
+List formatting, friendly tone, and productivity content all occupy overlapping feature directions; superposition allows them to coexist until late layers disentangle them for final generation.
 
-Most circuits depend on separating superposed features across depth.
-
----
-
-## **Behavioral Examples**
-
-### **1. Polysemantic neuron firing**
-A single neuron activates for:
-- “the Eiffel Tower”  
-- “the number 7”  
-- “angry tone”  
-(Observed in many MLP layers.)
-
-### **2. Feature fusion**
-A residual-stream vector encodes:
-- entity identity  
-- long-range dependency  
-- tone modulation  
-—all at once.
-
-### **3. Disentangling via SAEs**
-A polysemantic neuron splits into several monosemantic SAE features:
-- “person name feature”  
-- “capital city feature”  
-- “apology tone feature”  
-
-### **4. Safety entanglement**
-Safety signals and persona tone often overlap in Late → Final layers, requiring SAEs to isolate them.
+**Output:**  
+*1. Set small, achievable goals.  
+2. Take short breaks to recharge.  
+3. Keep your workspace organized and comfortable.*
 
 ---
 
-## **Notes**
+## Connected
 
-- Superposition is **not an error state** — it is a fundamental mechanism that allows transformers to represent vast numbers of features compactly.  
-- Sparse Autoencoders are currently the strongest tool for understanding and resolving superposition.  
-- Many mechanisms (e.g., Semantic Routing, Factual Recall, Safety Classification) depend on reading from mixed latent states.  
-- Understanding superposition is essential for model editing, safety analysis, and deep circuit discovery.
+| Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------------------------|------------------------|-------------------|----------|
+| [[Focus Head\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Attention–MLP Composition Mechanism\|Mechanisms-Attention–MLP-Composition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Multi-Component Coupling Mechanism\|Mechanisms-Multi-Component-Coupling]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
-## **Related Pages**
-- [[Methods/Sparse-Autoencoders]]  
-- [[Methods/Feature-Analysis]]  
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Glossary]]  
+## Open Questions
+- How do very large models avoid destructive interference in massively superposed spaces?  
+- Can superposition be controlled or reduced to improve interpretability?  
+- Are some dimensions more overloaded than others, and why?  
+- How does the model choose when to pack features together versus separating them across depth?  
+- Does excessive superposition contribute to hallucination or unstable reasoning?
