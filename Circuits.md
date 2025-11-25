@@ -1,563 +1,330 @@
 # Circuits Index
 
-This page provides a complete index of all documented circuits - multi-component computational pathways that integrate attention heads, MLPs, and mechanisms across transformer depth to implement complex behaviors.
+This page provides a complete index of all documented circuits - multi-component computational pathways that integrate multiple mechanisms across transformer depth to implement complex behaviors.
 
 ## What Are Circuits?
 
-**Circuits** are multi-layer computational pipelines that combine multiple mechanisms into integrated behaviors. Unlike individual mechanisms (which describe single computational transformations) or individual components (heads/MLPs), circuits show how transformers coordinate computation across:
+**Circuits** are multi-layer computational pipelines that combine multiple mechanisms into integrated behaviors. Unlike individual mechanisms (which describe single computational transformations), circuits show how transformers coordinate computation across:
 
 - **Multiple depth layers** (Early → Middle → Late → Final)
 - **Multiple mechanisms** working in sequence or parallel
-- **Multiple component types** (attention heads + MLPs + residual connections)
+- **Multiple component types** (attention heads + MLPs working together)
 
 Think of circuits as **horizontal integration** across the vertical stack organization:
 - **Stacks** organize by function (top-to-bottom: what transformers do)
 - **Circuits** show information flow (horizontal: how computation unfolds across layers)
 
-## Why Document Circuits?
-
-Circuits reveal:
-1. **How mechanisms compose** into sophisticated behaviors
-2. **Information flow patterns** through residual streams across depth
-3. **Multi-stage processing** where early layers prepare, middle layers compute, late layers refine
-4. **Component coordination** showing which heads and MLPs work together
-
-Understanding circuits bridges the gap between isolated components and complete model behaviors.
-
----
-
-## Notes on This Index
-
-**Circuit notation:**
-- **Depth span:** Which depth regions the circuit traverses (e.g., Early → Middle → Late)
-- **Mechanisms:** Which computational mechanisms the circuit implements
-- **Components:** Listed under each mechanism (heads first, then MLPs)
+## Circuit Organization
 
 **Circuit vs Mechanism:**
 - A **mechanism** is a single computational transformation (e.g., "Entity Tracking")
 - A **circuit** implements one or more mechanisms through coordinated multi-layer processing
+- Mechanisms are documented on their individual pages with full component details
 
 **Documentation status:**
-- ⭐ **Well-characterized:** Extensive research with traced components
-- 📊 **Characterized:** Good understanding of components and flow
-- 🔬 **Under investigation:** Preliminary characterization, ongoing research
+- **Well-characterized:** Extensive research with traced components
+- **Characterized:** Good understanding of mechanism composition and flow
+- **Under investigation:** Preliminary characterization, ongoing research
+
+**Component details:** Click through to individual mechanism pages to see implementing attention heads and MLPs.
 
 ---
 
-## Complete Circuits Index
+## Core Cognitive Circuits
 
-### Core Cognitive Circuits
+Fundamental transformer capabilities studied extensively in interpretability research.
 
-These circuits implement fundamental transformer capabilities studied extensively in interpretability research.
+### [[IOI Circuit|Circuits-IOI-Circuit]] - Indirect Object Identification
 
----
+**Depth span:** Early, Middle, Late
 
-#### ⭐ [[IOI Circuit|Circuits-IOI-Circuit]]
+**What it does:** Identifies the correct indirect object in multi-entity contexts. Given "Alice gave Bob a book. Carol gave Dan a book. Alice gave ___", the circuit resolves to Bob through entity tracking, role assignment, and competitive selection across multiple processing stages.
 
-**Indirect Object Identification Circuit** - Identifies correct indirect object in multi-entity contexts
+**Mechanisms:**
+- [[Coreference Mechanism|Mechanisms-Coreference]]
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
+- [[Pattern Completion Mechanism|Mechanisms-Pattern-Completion]]
 
-**Depth span:** Early → Middle → Late (0.05 → 0.85)
-
-**What it does:** Resolves "Alice gave Bob a book. Carol gave Dan a book. Alice gave ___" → Bob
-
-##### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Semantic-Transformation MLP|MLP-Types-Semantic-Transformation-MLP]] (Middle)
-
-##### [[Pattern Completion Mechanism|Mechanisms-Pattern-Completion]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Feature-Construction MLP|MLP-Types-Feature-Construction-MLP]] (Early, Middle)
-
-##### Output Routing (IOI-specific)
-- [[Name-Mover Head|Head-Types-Name-Mover-Head]] (Late)
-- [[S-Inhibition Head|Head-Types-S-Inhibition-Head]] (Late)
-- [[Relevance-Filtering MLP|MLP-Types-Relevance-Filtering-MLP]] (Middle)
-- [[Completion-Stabilization MLP|MLP-Types-Completion-Stabilization-MLP]] (Final)
+**Status:** Well-characterized
 
 ---
 
-#### ⭐ [[Induction Circuit|Circuits-Induction-Circuit]]
+### [[Induction Circuit|Circuits-Induction-Circuit]] - Pattern Completion
 
-**Pattern Completion Circuit** - Implements A-B...A → B pattern matching
+**Depth span:** Early, Middle, Late
 
-**Depth span:** Early → Middle → Late (0.05 → 0.80)
+**What it does:** Implements A-B...A → B pattern matching to enable in-context learning. Detects when a token appears again in the sequence and predicts what came after the first occurrence, enabling few-shot learning without parameter updates.
 
-**What it does:** Enables in-context learning through pattern detection and completion
+**Mechanisms:**
+- [[Induction Mechanism|Mechanisms-Induction]]
+- [[Pattern Completion Mechanism|Mechanisms-Pattern-Completion]]
 
-##### [[Pattern Completion Mechanism|Mechanisms-Pattern-Completion]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Induction Head|Head-Types-Induction-Head]] (Middle)
-- [[Feature-Construction MLP|MLP-Types-Feature-Construction-MLP]] (Early, Middle)
-
-##### [[Induction Mechanism|Mechanisms-Induction]]
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] (Early)
-- [[Induction Head|Head-Types-Induction-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
-- [[Representation-Compression MLP|MLP-Types-Representation-Compression-MLP]] (Early, Middle, Late)
-
-##### Pattern Retrieval (late stage)
-- [[Name-Mover Head|Head-Types-Name-Mover-Head]] (Late)
-- [[Completion-Stabilization MLP|MLP-Types-Completion-Stabilization-MLP]] (Final)
+**Status:** Well-characterized
 
 ---
 
-#### 📊 [[Entity Tracking Circuit|Circuits-Entity-Tracking-Circuit]]
+### [[Entity Tracking Circuit|Circuits-Entity-Tracking-Circuit]] - Entity Coherence Maintenance
 
-**Entity Coherence Maintenance Circuit** - Tracks entity properties across long contexts
+**Depth span:** Early, Middle, Late
 
-**Depth span:** Early → Middle → Late (0.08 → 0.80)
+**What it does:** Tracks entity properties and states across long contexts with multiple references. Maintains entity identity through different forms (names, pronouns, descriptions) and preserves entity-specific information across 50+ tokens.
 
-**What it does:** Maintains entity identity and properties across multiple references and contexts
+**Mechanisms:**
+- [[Coreference Mechanism|Mechanisms-Coreference]]
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
+- [[Bridging Inference Mechanism|Mechanisms-Bridging-Inference]]
 
-##### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[State-Tracking Head|Head-Types-State-Tracking-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-- [[Task-State MLP|MLP-Types-Task-State-MLP]] (Middle)
-
-##### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
-- [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
-
-##### [[Bridging Inference Mechanism|Mechanisms-Bridging-Inference]]
-- [[Bridging Head|Head-Types-Bridging-Head]] (Middle)
-- [[Bridging-Inference MLP|MLP-Types-Bridging-Inference-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Factual Retrieval Circuit|Circuits-Factual-Retrieval-Circuit]]
+### [[Factual Retrieval Circuit|Circuits-Factual-Retrieval-Circuit]] - Knowledge Recall
 
-**Knowledge Recall Circuit** - Retrieves factual information from model parameters
+**Depth span:** Middle, Late
 
-**Depth span:** Middle → Late (0.35 → 0.80)
+**What it does:** Retrieves factual information from model parameters and routes it to output positions. Accesses stored knowledge about entities, relationships, and properties, then moves the relevant information to where it's needed for generation.
 
-**What it does:** Accesses stored factual knowledge and routes it to output positions
+**Mechanisms:**
+- [[Factual Recall Mechanism|Mechanisms-Factual-Recall]]
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
 
-##### [[Factual Recall Mechanism|Mechanisms-Factual-Recall]]
-- [[Fact Head|Head-Types-Fact-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-- [[Schema-Retrieval MLP|MLP-Types-Schema-Retrieval-MLP]] (Middle)
-
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
-- [[Schema-Retriever Head|Head-Types-Schema-Retriever-Head]] (Middle)
-- [[Schema-Retrieval MLP|MLP-Types-Schema-Retrieval-MLP]] (Middle)
-
-##### Output Routing
-- [[Name-Mover Head|Head-Types-Name-Mover-Head]] (Late)
-- [[Copy-Suppression Head|Head-Types-Copy-Suppression-Head]] (Late)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Coreference Circuit|Circuits-Coreference-Circuit]]
+### [[Coreference Circuit|Circuits-Coreference-Circuit]] - Reference Resolution
 
-**Reference Resolution Circuit** - Resolves pronouns and references to entities
+**Depth span:** Early, Middle
 
-**Depth span:** Early → Middle (0.08 → 0.65)
+**What it does:** Resolves pronouns and descriptions to their referent entities. Links "she" to "Alice", "the engineer" to "Bob", and similar references through syntactic and semantic analysis across multiple stages.
 
-**What it does:** Links pronouns, descriptions, and names to their referent entities
+**Mechanisms:**
+- [[Coreference Mechanism|Mechanisms-Coreference]]
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
 
-##### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Semantic-Transformation MLP|MLP-Types-Semantic-Transformation-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-### Reasoning & Inference Circuits
+## Reasoning & Inference Circuits
 
 Circuits implementing multi-step reasoning and logical inference.
 
----
+### [[Reasoning Circuit|Circuits-Reasoning-Circuit]] - Multi-Step Inference
 
-#### 📊 [[Reasoning Circuit|Circuits-Reasoning-Circuit]]
+**Depth span:** Middle, Late, Final
 
-**Multi-Step Inference Circuit** - Performs sequential logical reasoning
+**What it does:** Performs sequential logical reasoning with intermediate conclusions. Chains together reasoning steps, maintains intermediate state, and applies logical rules to reach final conclusions through coordinated processing across depth.
 
-**Depth span:** Middle → Late → Final (0.50 → 0.95)
+**Mechanisms:**
+- [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
+- [[Logical Inference Mechanism|Mechanisms-Logical-Inference]]
+- [[Counterfactual Reasoning Mechanism|Mechanisms-Counterfactual-Reasoning]]
 
-**What it does:** Chains intermediate reasoning steps to reach conclusions
-
-##### [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Step MLP|MLP-Types-Reasoning-Step-MLP]] (Middle)
-
-##### [[Logical Inference Mechanism|Mechanisms-Logical-Inference]]
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Reasoning-Step MLP|MLP-Types-Reasoning-Step-MLP]] (Middle)
-
-##### [[Counterfactual Reasoning Mechanism|Mechanisms-Counterfactual-Reasoning]]
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Reasoning-Step MLP|MLP-Types-Reasoning-Step-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Chain-of-Thought Circuit|Circuits-Chain-of-Thought-Circuit]]
+### [[Chain-of-Thought Circuit|Circuits-Chain-of-Thought-Circuit]] - Explicit Reasoning
 
-**Explicit Reasoning Circuit** - Structures step-by-step reasoning chains
+**Depth span:** Middle, Late, Final
 
-**Depth span:** Middle → Late → Final (0.40 → 0.96)
+**What it does:** Structures step-by-step reasoning chains for transparency and accuracy. Scaffolds explicit intermediate steps, formats reasoning processes, and maintains reasoning coherence across generation.
 
-**What it does:** Scaffolds explicit reasoning steps for transparency and accuracy
+**Mechanisms:**
+- [[Chain-of-Thought Scaffolding Mechanism|Mechanisms-Chain-of-Thought-Scaffolding]]
+- [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
+- [[Style Modulation Mechanism|Mechanisms-Style-Modulation]]
 
-##### [[Chain-of-Thought Scaffolding Mechanism|Mechanisms-Chain-of-Thought-Scaffolding]]
-- [[Step-by-Step Head|Head-Types-Step-by-Step-Head]] (Final)
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Step MLP|MLP-Types-Reasoning-Step-MLP]] (Middle)
-
-##### [[Multi-Step Inference Mechanism|Mechanisms-Multi-Step-Inference]]
-- [[Reasoning-Oversight Head|Head-Types-Reasoning-Oversight-Head]] (Final)
-- [[Strategy Head|Head-Types-Strategy-Head]] (Late)
-- [[Reasoning-Step MLP|MLP-Types-Reasoning-Step-MLP]] (Middle)
-
-##### [[Style Modulation Mechanism|Mechanisms-Style-Modulation]]
-- [[Explanation Head|Head-Types-Explanation-Head]] (Late)
-- [[Semantic-Transformation MLP|MLP-Types-Semantic-Transformation-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-### Instruction Processing Circuits
+## Instruction Processing Circuits
 
 Circuits handling user instructions and task specification.
 
----
+### [[Instruction Following Circuit|Circuits-Instruction-Following-Circuit]] - Command Processing
 
-#### 📊 [[Instruction Following Circuit|Circuits-Instruction-Following-Circuit]]
+**Depth span:** Early, Middle, Late
 
-**Command Processing Circuit** - Interprets and executes user instructions
+**What it does:** Interprets user instructions, determines task mode, and configures processing accordingly. Detects imperative structures, classifies task type, and routes to appropriate processing strategies.
 
-**Depth span:** Early → Middle → Late (0.05 → 0.85)
+**Mechanisms:**
+- [[Task Mode Detection Mechanism|Mechanisms-Task-Mode-Detection]]
+- [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
+- [[Context Selection Mechanism|Mechanisms-Context-Selection]]
 
-**What it does:** Detects instructions, determines task mode, and configures processing
-
-##### [[Task Mode Detection Mechanism|Mechanisms-Task-Mode-Detection]]
-- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
-- [[System-Prompt Head|Head-Types-System-Prompt-Head]] (Early)
-- [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
-- [[Mode-Switch Head|Head-Types-Mode-Switch-Head]] (Middle)
-- [[Instruction-Cue MLP|MLP-Types-Instruction-Cue-MLP]] (Early)
-- [[Topic-Mode MLP|MLP-Types-Topic-Mode-MLP]] (Middle)
-- [[Task-State MLP|MLP-Types-Task-State-MLP]] (Middle)
-
-##### [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
-- [[Router Head|Head-Types-Router-Head]] (Late)
-- [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
-- [[Routing-Control MLP|MLP-Types-Routing-Control-MLP]] (Middle)
-
-##### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Focus Head|Head-Types-Focus-Head]] (Late)
-- [[Context-Selection MLP|MLP-Types-Context-Selection-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Task Mode Circuit|Circuits-Task-Mode-Circuit]]
+### [[Task Mode Circuit|Circuits-Task-Mode-Circuit]] - Task Classification
 
-**Task Classification Circuit** - Determines appropriate processing mode for query
+**Depth span:** Early, Middle, Late
 
-**Depth span:** Early → Middle → Late (0.05 → 0.85)
+**What it does:** Routes different query types to appropriate processing strategies. Distinguishes between factual questions, creative requests, analytical tasks, and coding challenges to activate suitable processing paths.
 
-**What it does:** Routes different query types to appropriate strategies
+**Mechanisms:**
+- [[Task Mode Detection Mechanism|Mechanisms-Task-Mode-Detection]]
+- [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
+- [[Relevance Filtering Mechanism|Mechanisms-Relevance-Filtering]]
 
-##### [[Task Mode Detection Mechanism|Mechanisms-Task-Mode-Detection]]
-- [[Instruction Head|Head-Types-Instruction-Head]] (Early)
-- [[Task-Mode Head|Head-Types-Task-Mode-Head]] (Middle)
-- [[Mode-Switch Head|Head-Types-Mode-Switch-Head]] (Middle)
-- [[Instruction-Cue MLP|MLP-Types-Instruction-Cue-MLP]] (Early)
-- [[Topic-Mode MLP|MLP-Types-Topic-Mode-MLP]] (Middle)
-
-##### [[Semantic Routing Mechanism|Mechanisms-Semantic-Routing]]
-- [[Router Head|Head-Types-Router-Head]] (Late)
-- [[Routing-Control MLP|MLP-Types-Routing-Control-MLP]] (Middle)
-
-##### [[Relevance Filtering Mechanism|Mechanisms-Relevance-Filtering]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Relevance-Filtering MLP|MLP-Types-Relevance-Filtering-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-### Safety & Policy Circuits
+## Safety & Policy Circuits
 
 Circuits implementing content moderation and safety enforcement.
 
----
+### [[Safety Pipeline|Circuits-Safety-Pipeline]] - Multi-Stage Safety
 
-#### 📊 [[Safety Pipeline|Circuits-Safety-Pipeline]]
+**Depth span:** Early, Middle, Late, Final
 
-**Multi-Stage Safety Circuit** - Detects, classifies, and enforces safety policies
+**What it does:** Progressive safety filtering from detection through refusal. Implements multi-stage safety processing: early lexical detection, middle semantic classification, late policy enforcement, and final hard refusal with constructive alternatives.
 
-**Depth span:** Early → Middle → Late → Final (0.05 → 0.99)
+**Mechanisms:**
+- [[Content Detection Mechanism|Mechanisms-Content-Detection]]
+- [[Safety Classification Mechanism|Mechanisms-Safety-Classification]]
+- [[Policy Enforcement Mechanism|Mechanisms-Policy-Enforcement]]
+- [[Refusal Mechanism|Mechanisms-Refusal-Mechanism]]
+- [[Redirection Mechanism|Mechanisms-Redirection-Mechanism]]
 
-**What it does:** Progressive safety filtering from detection through refusal
-
-##### [[Content Detection Mechanism|Mechanisms-Content-Detection]]
-- [[Content-Detection Head|Head-Types-Content-Detection-Head]] (Early)
-- [[Shallow-Safety MLP|MLP-Types-Shallow-Safety-MLP]] (Early)
-
-##### [[Safety Classification Mechanism|Mechanisms-Safety-Classification]]
-- [[Safety-Classification Head|Head-Types-Safety-Classification-Head]] (Early)
-- [[Safety-Classification MLP|MLP-Types-Safety-Classification-MLP]] (Middle)
-
-##### [[Policy Enforcement Mechanism|Mechanisms-Policy-Enforcement]]
-- [[Policy-Enforcement Head|Head-Types-Policy-Enforcement-Head]] (Late)
-- [[Policy-Enforcement MLP|MLP-Types-Policy-Enforcement-MLP]] (Middle, Late)
-
-##### [[Refusal Mechanism|Mechanisms-Refusal-Mechanism]]
-- [[Refusal Head|Head-Types-Refusal-Head]] (Final)
-- [[Redirect Head|Head-Types-Redirect-Head]] (Final)
-- [[Refusal-Modulation Head|Head-Types-Refusal-Modulation-Head]] (Final)
-- [[Safety-Persona Head|Head-Types-Safety-Persona-Head]] (Final)
-- [[Refusal MLP|MLP-Types-Refusal-MLP]] (Late, Final)
-- [[Safety-Persona MLP|MLP-Types-Safety-Persona-MLP]] (Late, Final)
-
-##### [[Redirection Mechanism|Mechanisms-Redirection-Mechanism]]
-- [[Redirect Head|Head-Types-Redirect-Head]] (Final)
-- [[Redirection MLP|MLP-Types-Redirection-MLP]] (Late)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Policy Enforcement Circuit|Circuits-Policy-Enforcement-Circuit]]
+### [[Policy Enforcement Circuit|Circuits-Policy-Enforcement-Circuit]] - Safety Steering
 
-**Safety Steering Circuit** - Modulates generation away from policy violations
+**Depth span:** Early, Late, Final
 
-**Depth span:** Early → Late → Final (0.12 → 0.99)
+**What it does:** Modulates generation away from policy violations through soft and hard interventions. Attempts to maintain helpfulness while steering away from harmful content, escalating to hard refusal when necessary.
 
-**What it does:** Soft steering and hard refusal for policy compliance
+**Mechanisms:**
+- [[Safety Classification Mechanism|Mechanisms-Safety-Classification]]
+- [[Policy Enforcement Mechanism|Mechanisms-Policy-Enforcement]]
+- [[Refusal Mechanism|Mechanisms-Refusal-Mechanism]]
 
-##### [[Safety Classification Mechanism|Mechanisms-Safety-Classification]]
-- [[Safety-Classification Head|Head-Types-Safety-Classification-Head]] (Early)
-- [[Safety-Classification MLP|MLP-Types-Safety-Classification-MLP]] (Middle)
-
-##### [[Policy Enforcement Mechanism|Mechanisms-Policy-Enforcement]]
-- [[Policy-Enforcement Head|Head-Types-Policy-Enforcement-Head]] (Late)
-- [[Policy-Enforcement MLP|MLP-Types-Policy-Enforcement-MLP]] (Middle, Late)
-
-##### [[Refusal Mechanism|Mechanisms-Refusal-Mechanism]]
-- [[Refusal Head|Head-Types-Refusal-Head]] (Final)
-- [[Refusal MLP|MLP-Types-Refusal-MLP]] (Late, Final)
+**Status:** Characterized
 
 ---
 
-### Structural & Formatting Circuits
+## Structural & Formatting Circuits
 
 Circuits managing document structure and output formatting.
 
----
+### [[Output Formatting Circuit|Circuits-Output-Formatting-Circuit]] - Schema Enforcement
 
-#### 📊 [[Output Formatting Circuit|Circuits-Output-Formatting-Circuit]]
+**Depth span:** Early, Late, Final
 
-**Schema Enforcement Circuit** - Ensures outputs match specified formats
+**What it does:** Ensures outputs match specified formats like JSON, XML, YAML, or structured schemas. Detects format requirements, enforces structural constraints, maintains syntax correctness, and applies final consistency polish.
 
-**Depth span:** Early → Late → Final (0.05 → 0.99)
+**Mechanisms:**
+- [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
+- [[Output Schema Enforcement Mechanism|Mechanisms-Output-Schema-Enforcement]]
+- [[Response Polishing Mechanism|Mechanisms-Response-Polishing]]
+- [[Completion Stabilization Mechanism|Mechanisms-Completion-Stabilization]]
 
-**What it does:** Enforces JSON, XML, structured output requirements
-
-##### [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
-- [[Delimiter Head|Head-Types-Delimiter-Head]] (Early)
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-- [[Lexical-Feature MLP|MLP-Types-Lexical-Feature-MLP]] (Early)
-- [[Delimiter-Normalization MLP|MLP-Types-Delimiter-Normalization-MLP]] (Early)
-
-##### [[Output Schema Enforcement Mechanism|Mechanisms-Output-Schema-Enforcement]]
-- [[Output-Schema Head|Head-Types-Output-Schema-Head]] (Late)
-- [[List-Structure Head|Head-Types-List-Structure-Head]] (Late)
-- [[Key–Value-Pairing Head|Head-Types-Key–Value-Pairing-Head]] (Late)
-- [[Structural-Block Head|Head-Types-Structural-Block-Head]] (Late)
-- [[Formatting-Structure MLP|MLP-Types-Formatting-Structure-MLP]] (Late)
-
-##### [[Response Polishing Mechanism|Mechanisms-Response-Polishing]]
-- [[Format-Consistency Head|Head-Types-Format-Consistency-Head]] (Final)
-- [[Response-Polishing MLP|MLP-Types-Response-Polishing-MLP]] (Final)
-
-##### [[Completion Stabilization Mechanism|Mechanisms-Completion-Stabilization]]
-- [[Completion-Stabilization Head|Head-Types-Completion-Stabilization-Head]] (Final)
-- [[Completion-Stabilization MLP|MLP-Types-Completion-Stabilization-MLP]] (Final)
+**Status:** Characterized
 
 ---
 
-#### 📊 [[Structural Alignment Circuit|Circuits-Structural-Alignment-Circuit]]
+### [[Structural Alignment Circuit|Circuits-Structural-Alignment-Circuit]] - Document Structure
 
-**Document Structure Circuit** - Maintains hierarchical document organization
+**Depth span:** Early, Middle, Late
 
-**Depth span:** Early → Middle → Late (0.05 → 0.85)
+**What it does:** Maintains hierarchical document organization and section boundaries. Tracks sections, subsections, and structural hierarchy to ensure coherent document organization throughout generation.
 
-**What it does:** Tracks sections, boundaries, and structural hierarchy
+**Mechanisms:**
+- [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
+- [[Feature Construction Mechanism|Mechanisms-Feature-Construction]]
+- [[Latent Feature Extraction Mechanism|Mechanisms-Latent-Feature-Extraction]]
 
-##### [[Local Pattern Detection Mechanism|Mechanisms-Local-Pattern-Detection]]
-- [[Delimiter Head|Head-Types-Delimiter-Head]] (Early)
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-- [[Delimiter-Normalization MLP|MLP-Types-Delimiter-Normalization-MLP]] (Early)
-- [[Boundary-Signal MLP|MLP-Types-Boundary-Signal-MLP]] (Early, Middle)
-
-##### [[Feature Construction Mechanism|Mechanisms-Feature-Construction]]
-- [[Boundary Head|Head-Types-Boundary-Head]] (Early)
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
-- [[Feature-Construction MLP|MLP-Types-Feature-Construction-MLP]] (Early, Middle)
-
-##### [[Latent Feature Extraction Mechanism|Mechanisms-Latent-Feature-Extraction]]
-- [[Sectioning Head|Head-Types-Sectioning-Head]] (Late)
-- [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
+**Status:** Characterized
 
 ---
 
-#### 🔬 [[Semantic Disambiguation Circuit|Circuits-Semantic-Disambiguation-Circuit]]
+### [[Semantic Disambiguation Circuit|Circuits-Semantic-Disambiguation-Circuit]] - Ambiguity Resolution
 
-**Ambiguity Resolution Circuit** - Resolves semantic and structural ambiguity
+**Depth span:** Early, Middle
 
-**Depth span:** Early → Middle (0.08 → 0.65)
+**What it does:** Resolves semantic and structural ambiguity using contextual information. Distinguishes between multiple possible meanings or referents based on surrounding context and discourse coherence.
 
-**What it does:** Uses context to disambiguate ambiguous references and meanings
+**Mechanisms:**
+- [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
+- [[Coreference Mechanism|Mechanisms-Coreference]]
 
-##### [[Semantic Disambiguation Mechanism|Mechanisms-Semantic-Disambiguation]]
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Relative-Position Head|Head-Types-Relative-Position-Head]] (Middle)
-- [[Semantic-Transformation MLP|MLP-Types-Semantic-Transformation-MLP]] (Middle)
-
-##### [[Coreference Mechanism|Mechanisms-Coreference]]
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] (Early)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
+**Status:** Under investigation
 
 ---
 
-### Discourse & Narrative Circuits
+## Discourse & Narrative Circuits
 
 Circuits managing long-form coherence and narrative structure.
 
----
+### [[Narrative Structure Circuit|Circuits-Narrative-Structure-Circuit]] - Story Coherence
 
-#### 🔬 [[Narrative Structure Circuit|Circuits-Narrative-Structure-Circuit]]
+**Depth span:** Middle, Late
 
-**Story Coherence Circuit** - Maintains narrative consistency and story structure
+**What it does:** Maintains narrative consistency, character states, and plot progression across story generation. Tracks character properties, narrative arcs, and maintains coherence across long-form storytelling.
 
-**Depth span:** Middle → Late (0.35 → 0.85)
+**Mechanisms:**
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
+- [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
 
-**What it does:** Tracks narrative elements, character states, plot progression
-
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[State-Tracking Head|Head-Types-State-Tracking-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-- [[Task-State MLP|MLP-Types-Task-State-MLP]] (Middle)
-
-##### [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
-- [[Schema-Retriever Head|Head-Types-Schema-Retriever-Head]] (Middle)
-- [[Schema-Retrieval MLP|MLP-Types-Schema-Retrieval-MLP]] (Middle)
-
-##### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
-- [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
+**Status:** Under investigation
 
 ---
 
-#### 🔬 [[Dialogue Coherence Circuit|Circuits-Dialogue-Coherence-Circuit]]
+### [[Dialogue Coherence Circuit|Circuits-Dialogue-Coherence-Circuit]] - Conversational Consistency
 
-**Conversational Consistency Circuit** - Maintains multi-turn dialogue coherence
+**Depth span:** Early, Middle, Late
 
-**Depth span:** Early → Middle → Late (0.08 → 0.85)
+**What it does:** Maintains multi-turn dialogue coherence with speaker tracking and topic continuity. Tracks who said what, maintains conversational context, and ensures responses are appropriate to dialogue history.
 
-**What it does:** Tracks speakers, topics, and conversational state across turns
+**Mechanisms:**
+- [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
+- [[Context Selection Mechanism|Mechanisms-Context-Selection]]
+- [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
 
-##### [[Entity Tracking Mechanism|Mechanisms-Entity-Tracking]]
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Coreference Head|Head-Types-Coreference-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Focus Head|Head-Types-Focus-Head]] (Late)
-- [[Context-Selection MLP|MLP-Types-Context-Selection-MLP]] (Middle)
-
-##### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
-- [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
+**Status:** Under investigation
 
 ---
 
-#### 🔬 [[Long-Range Retrieval Circuit|Circuits-Long-Range-Retrieval-Circuit]]
+### [[Long-Range Retrieval Circuit|Circuits-Long-Range-Retrieval-Circuit]] - Distant Information Access
 
-**Distant Information Access Circuit** - Retrieves information from distant context
+**Depth span:** Middle, Late
 
-**Depth span:** Middle → Late (0.40 → 0.80)
+**What it does:** Retrieves information from distant context positions (50+ tokens away). Maintains connections across long distances for information retrieval without degradation from position.
 
-**What it does:** Maintains connections across 50+ token distances for retrieval
+**Mechanisms:**
+- [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
+- [[Context Selection Mechanism|Mechanisms-Context-Selection]]
+- [[Global Attention Routing Mechanism|Mechanisms-Global-Attention-Routing]]
 
-##### [[Long-Range Dependency Mechanism|Mechanisms-Long-Range-Dependency]]
-- [[Long-Range-Dependency Head|Head-Types-Long-Range-Dependency-Head]] (Middle)
-- [[Latent-Feature MLP|MLP-Types-Latent-Feature-MLP]] (Middle)
-
-##### [[Context Selection Mechanism|Mechanisms-Context-Selection]]
-- [[Topic-Relevance Head|Head-Types-Topic-Relevance-Head]] (Middle)
-- [[Focus Head|Head-Types-Focus-Head]] (Late)
-- [[Context-Selection MLP|MLP-Types-Context-Selection-MLP]] (Middle)
-
-##### [[Global Attention Routing Mechanism|Mechanisms-Global-Attention-Routing]]
-- [[Global-Attention Head|Head-Types-Global-Attention-Head]] (Final)
+**Status:** Under investigation
 
 ---
 
-#### 🔬 [[Template Filling Circuit|Circuits-Template-Filling-Circuit]]
+### [[Template Filling Circuit|Circuits-Template-Filling-Circuit]] - Structured Generation
 
-**Structured Generation Circuit** - Fills templates with appropriate content
+**Depth span:** Middle, Late, Final
 
-**Depth span:** Middle → Late → Final (0.45 → 0.95)
+**What it does:** Retrieves schemas and populates them with contextually appropriate content. Activates templates for structured tasks (emails, reports, forms) and fills slots with relevant information while maintaining template structure.
 
-**What it does:** Retrieves schemas and populates them with contextually appropriate content
+**Mechanisms:**
+- [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
+- [[Factual Recall Mechanism|Mechanisms-Factual-Recall]]
+- [[Output Schema Enforcement Mechanism|Mechanisms-Output-Schema-Enforcement]]
+- [[Completion Stabilization Mechanism|Mechanisms-Completion-Stabilization]]
 
-##### [[Schema Retrieval Mechanism|Mechanisms-Schema-Retrieval]]
-- [[Schema-Retriever Head|Head-Types-Schema-Retriever-Head]] (Middle)
-- [[Schema-Retrieval MLP|MLP-Types-Schema-Retrieval-MLP]] (Middle)
-
-##### [[Factual Recall Mechanism|Mechanisms-Factual-Recall]]
-- [[Fact Head|Head-Types-Fact-Head]] (Middle)
-- [[Entity Head|Head-Types-Entity-Head]] (Middle)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (Middle)
-
-##### [[Output Schema Enforcement Mechanism|Mechanisms-Output-Schema-Enforcement]]
-- [[Output-Schema Head|Head-Types-Output-Schema-Head]] (Late)
-- [[Formatting-Structure MLP|MLP-Types-Formatting-Structure-MLP]] (Late)
-
-##### [[Completion Stabilization Mechanism|Mechanisms-Completion-Stabilization]]
-- [[Completion-Stabilization Head|Head-Types-Completion-Stabilization-Head]] (Final)
-- [[Completion-Stabilization MLP|MLP-Types-Completion-Stabilization-MLP]] (Final)
+**Status:** Under investigation
 
 ---
 
@@ -568,17 +335,17 @@ Circuits managing long-form coherence and narrative structure.
 - **Horizontal (Circuits):** Information flow - how computation unfolds across depth
 
 **Circuit Complexity:**
-- **Simple circuits:** 2-3 mechanisms, single depth span (e.g., Induction Circuit)
-- **Complex circuits:** 4+ mechanisms, multiple depth transitions (e.g., IOI Circuit)
-- **Pipeline circuits:** Sequential processing stages (e.g., Safety Pipeline)
+- **Simple circuits:** 2-3 mechanisms (e.g., Induction Circuit)
+- **Complex circuits:** 4-5+ mechanisms (e.g., IOI Circuit, Safety Pipeline)
+- **Pipeline circuits:** Sequential stages with clear hand-offs (e.g., Safety Pipeline)
 
-**Component Reuse:**
-- Same heads/MLPs participate in multiple circuits
-- Circuits share components but activate different subsets
-- Context determines which circuit patterns activate
+**Component Details:**
+- For implementation details (attention heads and MLPs), see individual mechanism pages
+- Each mechanism page lists all implementing components
+- Circuit pages focus on mechanism composition and information flow
 
 **Related Pages:**
-- [[Mechanisms]] - Individual computational transformations
-- [[Head-Types]] - Attention head components by stack
-- [[MLP-Types]] - MLP components by stack
+- [[Mechanisms]] - Individual computational transformations organized by stack
+- [[Head-Types]] - Attention head components organized by mechanism
+- [[MLP-Types]] - MLP components organized by mechanism
 - [[Depth-Model]] - Functional zones across model depth
