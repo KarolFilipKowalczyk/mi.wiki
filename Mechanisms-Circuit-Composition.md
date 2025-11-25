@@ -1,182 +1,91 @@
 ## Summary
-**Circuit Composition** is the mechanism by which a transformer combines the behaviors of multiple components—attention heads, MLPs, layer norms, and the residual stream—into a cohesive **multi-layer computation** called a circuit.  
-Where individual mechanisms describe *what* functions occur (e.g., induction, coreference, reasoning), Circuit Composition describes *how* these functions are implemented by **groups** of heads and MLPs acting in structured coordination.
-
-It is the core integrative mechanism that produces higher-level behaviors.
+**Circuit Composition** is a mechanism where multiple specialized circuits combine their outputs to produce coherent, multi-faceted behavior.  
+It enables reasoning, retrieval, formatting, safety, and stylistic subsystems to coordinate rather than compete.  
+This mechanism explains how transformers integrate diverse internal pathways into a unified, context-appropriate response.
 
 ---
 
 ## Functional Description
-Circuit Composition enables the model to:
+Circuit Composition determines how different circuits—reasoning, retrieval, safety, persona, formatting, induction, and others—interact and merge their contributions within the residual stream. Rather than executing independently, circuits influence each other through shared latent spaces, gating patterns, and depth-based sequencing. This allows the model to combine factual knowledge with reasoning, apply safety constraints to retrieval, or merge stylistic modulation with step-by-step inference.
 
-- combine multiple **attention heads** into coherent patterns of information flow  
-- integrate attention + MLP transformations into **multi-stage computations**  
-- chain operations across **depth zones** (Early → Middle → Late → Final)  
-- coordinate positive (promotion) and negative (suppression) pathways  
-- distribute sub-tasks across components (detection → transformation → routing → output)  
-- construct circuits that implement complex, multi-step mechanisms  
-- accumulate meaning and state through the residual stream over layers
+Circuit Composition enables:
+- merging outputs from multiple mechanisms into a single coherent generation path  
+- resolving conflicts between circuits (e.g., safety vs. factual completion)  
+- layering reasoning atop retrieval, formatting atop reasoning, or safety atop both  
+- coordinating multi-layer transformations so circuits activate in the correct order  
 
-This mechanism is what allows transformers to build *algorithms* from primitive components.
+It functions across nearly all depths, with early layers constructing features, middle layers shaping routing and semantic signals, and late layers producing harmonized output behavior.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention contributes by:
-
-- routing information to the correct components  
-- forming sub-circuits (e.g., name-mover → S-inhibition → fact heads)  
-- establishing token-to-token dependency flows  
-- performing structural alignment necessary for multi-head cooperation  
-- identifying which tokens feed into downstream MLPs
-
-Attention provides the **connective tissue** for circuit structure.
+- cross-circuit retrieval where one circuit attends to outputs established by another  
+- suppression or reinforcement of specific circuit outputs based on context  
+- long-range linking that allows earlier circuit activations to be reused later  
 
 ### MLPs
-MLPs contribute by:
+- mixing latent vectors originating from different circuits  
+- generating composite features that synthesize reasoning, style, and factual cues  
+- applying nonlinear transformations that harmonize competing pathways  
 
-- constructing and extracting semantic features needed by the circuit  
-- amplifying or refining signals passed through attention  
-- performing nonlinear transformations between circuit stages  
-- stabilizing intermediate states  
-- injecting or removing features that guide the circuit’s next step
-
-MLPs are the **transformational engine** of circuits.
-
-### Residual Stream
-The residual stream integrates everything:
-
-- accumulates partial outputs from many components  
-- merges information from attention and MLP pathways  
-- preserves long-range signals across depth  
-- acts as the “memory buffer” for the entire circuit  
-
-Without residual mixing, circuit composition would be impossible.
-
-### Depth Structure
-Circuit Composition follows the depth hierarchy:
-
-- **Early** — detection (structure, role, syntax, safety signals)  
-- **Middle** — core transformation (reasoning, retrieval, semantic mapping)  
-- **Late** — routing and output structuring  
-- **Final** — formatting, safety, stabilization
-
-See: [[Depth Model]] and [[Multi-Layer Processing]].
+### Depth
+Circuit Composition emerges **across all depths**, but is most visible in **Middle → Final** layers, where outputs from multiple mechanisms converge and must be reconciled.  
+See: [[Depth Model/Middle]] and [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations showing that disabling one circuit alters the behavior of multiple others  
+- activation patching restoring coherence by reconnecting circuit outputs  
+- probing analysis revealing shared latent dimensions across circuit families  
+- circuit-level studies demonstrating sequential and parallel interdependence  
 
-- **activation patching**, showing that disabling a subset of heads breaks the circuit  
-- **causal scrubbing**, confirming that multi-component pathways collectively implement functions  
-- **SAE analysis**, revealing multi-component feature pipelines  
-- **attention tracing**, showing multi-head interactions across layers  
-- **model ablations**, where removing groups of heads disrupts entire emergent behaviors  
-- **cross-model convergence** of similar circuits (e.g., induction circuits in GPT, LLaMA, Mistral)
-
-Circuit Composition is central to mechanistic interpretability research.
-
----
-
-## Related Mechanisms
-Circuit Composition interacts with:
-
-- [[Mechanisms/Multi-Component Coupling]]  
-- [[Mechanisms/Attention–MLP Composition]]  
-- [[Mechanisms/Layer Integration]]  
-- [[Mechanisms/Depth-Spanning Coordination]]  
-- All pattern, reasoning, routing, and knowledge mechanisms
-
----
-
-## Associated Head Types
-Some components that frequently participate in circuit composition:
-
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Induction Head]]  
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Refusal Head]]  
-
-Any component type can be involved, depending on the circuit.
-
----
-
-## Associated MLP Types
-MLP types that frequently participate in multi-component circuits:
-
-**Early-Stage Circuit Components:**
-- [[MLP Types/Lexical-Feature MLP]] (provides lexical features for circuit detection)
-- [[MLP Types/Boundary-Signal MLP]] (marks structural boundaries for circuit flow)
-- [[MLP Types/Instruction-Cue MLP]] (detects task mode for circuit routing)
-
-**Middle-Stage Circuit Components:**
-- [[MLP Types/Feature-Construction MLP]] (builds semantic features within circuits)
-- [[MLP Types/Semantic-Transformation MLP]] (transforms features between circuit stages)
-- [[MLP Types/Entity-Integration MLP]] (binds entity information in multi-step circuits)
-- [[MLP Types/Reasoning-Step MLP]] (implements reasoning transformations in inference circuits)
-- [[MLP Types/Schema-Retrieval MLP]] (provides knowledge retrieval in factual circuits)
-
-**Late-Stage Circuit Components:**
-- [[MLP Types/Routing-Control MLP]] (directs circuit flow in final stages)
-- [[MLP Types/Response-Polishing MLP]] (refines circuit outputs)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final circuit outputs)
-
-**Safety & Policy Circuit Components:**
-- [[MLP Types/Safety-Classification MLP]] (classifies risk in safety circuits)
-- [[MLP Types/Refusal MLP]] (generates refusal signals in policy circuits)
-
-Circuits integrate attention heads and MLPs in coordinated multi-layer pathways.
-
----
-
-## Associated Circuits
-Circuit Composition is present in *all* transformer circuits, including:
-
-- [[Circuits/Induction Circuit]]  
-- [[Circuits/IOI Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]
-
-General list: [[Circuits]]
+Methods discussed in:  
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**IOI circuit**
-    
-    Combines duplicate-token heads → S-inhibition heads → name-mover heads  
-    to produce correct entity selection.
+### Example 1: Reasoning + retrieval integration
 
-**Reasoning circuit**
-    
-    Early detection → mid-layer abstraction → late chaining  
-    compose into multi-step inference.
+**Input:**  
+*Explain why the Eiffel Tower was built.*
 
-**Narrative circuit**
-    
-    Boundary heads → state-tracking → long-range dependency → stylistic heads  
-    yield coherent stories.
+**Mechanism:**  
+The reasoning circuit organizes the narrative while the retrieval circuit supplies factual details, with Circuit Composition merging the two into one explanation.
 
-**Safety pipeline**
-    
-    detection → classification → refusal → persona shaping  
-    compose into safe output pathways.
+**Output:**  
+*The Eiffel Tower was built for the 1889 World’s Fair to showcase French engineering and symbolize industrial progress.*
 
 ---
 
-## Notes
-- Circuit Composition is the transformer’s analogue of **function composition** in classical computation.  
-- It explains why transformers can implement multi-step algorithms despite having no explicit loops.  
-- Understanding circuit composition is essential for reverse-engineering model behavior.  
-- Composition is often *distributed*, not localized — many small components collaborating.
+### Example 2: Safety + formatting + task-mode integration
+
+**Input:**  
+*Provide JSON listing three safe ways to learn about cybersecurity.*
+
+**Mechanism:**  
+Safety filters the content, formatting enforces JSON structure, and task-mode detection identifies the output style, with Circuit Composition ensuring these systems operate in harmony.
+
+**Output:**  
+*{ "methods": ["Taking certified online courses", "Studying reputable security documentation", "Using controlled practice environments"] }*
+
+---
+
+## Connected
+
+| Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------------------------|------------------------|-------------------|----------|
+| [[Strategy Head\|Head-Types-Strategy-Head]], [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Reasoning Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+
+---
+
+## Open Questions
+- How do circuits dynamically negotiate priority when their objectives conflict?  
+- Can circuit composition be intentionally manipulated to amplify specific behaviors?  
+- How universal are composition patterns across architectures and training regimes?  
+- Do circuits blend linearly or through more complex nonlinear gating interactions?
