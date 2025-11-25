@@ -1,139 +1,99 @@
 ## Summary
-**Output Schema Enforcement** is the mechanism by which a transformer ensures that its generated output conforms to a **specific structural schema**, such as JSON, XML, key–value formats, bullet lists, code blocks, or structured multi-step formats.  
-Where **Formatting Preparation** sets up the structure ahead of time, Output Schema Enforcement ensures **ongoing compliance**, correcting deviations and maintaining strict formatting rules during generation.
-
-This mechanism is essential for tool use, API responses, structured outputs, and consistent formatting across long generations.
+**Output Schema Enforcement** is a mechanism where the model ensures that its final response conforms to a requested structural schema, such as JSON, XML, tables, code blocks, lists, or formal response templates.  
+It constrains the next-token distribution to match required formatting rules, key ordering, indentation, and syntactic validity.  
+This mechanism acts in the final stages of generation to guarantee that the output adheres to a predictable, machine-readable or instruction-specified structure.
 
 ---
 
 ## Functional Description
-Output Schema Enforcement enables the model to:
+Output Schema Enforcement activates when the model identifies that the user expects a structured format. It applies formatting constraints—such as brackets, key–value pairs, indentation, punctuation, or itemized list forms—on the next-token distribution. Unlike Next-Token Structuring, which handles general syntax expectations, Output Schema Enforcement enforces *explicit schemas*, ensuring completeness, correctness, and structural fidelity.
 
-- enforce correctness of structured formats (JSON braces, brackets, quotes, indentation)  
-- maintain schema integrity across multi-line and multi-step outputs  
-- correct or suppress tokens that would break the format  
-- track and enforce nested structures (objects, arrays, sections, lists)  
-- preserve order of fields or steps  
-- align output with formatting specifications requested in the prompt  
-- keep outputs stable even during long contextual or chain-of-thought generation  
+Output Schema Enforcement enables:
+- generating well-formed JSON, XML, YAML, code blocks, tables, and bullet lists  
+- maintaining indentation, bracket balance, closing tags, and key ordering  
+- enforcing strict structural templates in instruction-following tasks  
+- producing machine-readable or protocol-compliant output  
+- stabilizing schema validity even over long sequences  
 
-It is stricter and more stability-focused than **Formatting Preparation**.
+It operates through late-layer attention that tracks schema markers and MLPs that amplify token-type constraints necessary to preserve the required structure.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention patterns characteristic of schema enforcement include:
-
-- strong attention to preceding structural tokens ( `{`, `[`, `"`, `:`, `-`, `<tag>` )  
-- attention to earlier assistant tokens to maintain consistency of field names or list structure  
-- attention to user instructions specifying schema requirements  
-- cooperation with Structural & Boundary Heads to maintain section integrity  
-- prevention of unintended drift into natural language when schema is required  
-
-Attention ensures the correct *placement and sequence* of structural tokens.
+- strong attention to schema delimiters (braces, brackets, tags)  
+- focus on previously generated keys, structural markers, or formatting lines  
+- retrieval of earlier instructions specifying output format  
 
 ### MLPs
-MLP contributions are crucial:
-
-- store **schema vectors** encoding constraints for JSON, lists, code blocks, etc.  
-- amplify structural markers when needed (e.g., closing braces)  
-- suppress tokens violating schema (free text, inconsistent punctuation)  
-- maintain latent “inside/outside structure” state  
-- correct near-misses (comma placement, quoting, ordering)  
-
-MLPs carry the internal representation of “what format am I in right now?”.
+- production of token-type constraints (e.g., “must output a key,” “must close a bracket”)  
+- activation of schema-validity vectors that suppress illegal tokens  
+- reinforcement of indentation, list-item, or key–value structural patterns  
 
 ### Depth
-Output Schema Enforcement peaks in:
-
-- [[Depth Model/Late]] — schema consistency, suppression of invalid tokens  
-- [[Depth Model/Final]] — insert precise structural markers (braces, dashes, newlines)  
-
-Early layers only recognize the requested format; middle and late layers enforce it.
+Output Schema Enforcement primarily occurs in **Late → Final** layers, where formatting, task adherence, and generation control converge.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablations causing invalid JSON, unclosed brackets, or schema drift  
+- activation patching restoring structural validity  
+- probing studies identifying latent vectors encoding formatting constraints  
+- circuit analysis showing tight coupling between schema tokens and late-layer attention  
 
-- activation patching: removal of late layers yields malformed JSON or broken lists  
-- ablations: produce drift out of structured modes (unclosed braces, broken key order)  
-- SAE features: encode structural-schema clusters for JSON, lists, tables, code  
-- behavioral signatures: models self-correct schema errors during generation in real time  
-- consistent cross-model behavior in instruction-tuned systems  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Output Schema Enforcement interacts with:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Semantic Routing]] (schema-aware routing)
-
----
-
-## Associated Head Types
-Head types involved include:
-
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/List-Structure Head]]  
-- [[Head Types/Key–Value-Pairing Head]]  
-- [[Head Types/Structural-Block Head]]  
-- [[Head Types/Delimiter Head]]  
-
----
-
-## Associated Circuits
-Output Schema Enforcement appears across:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]] (format retention over turns)  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General overview: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Strict JSON**
-    
-    User: “Return your answer as JSON.”
-    → model maintains quoting, key ordering, and braces correctly.
+### Example 1: Enforcing JSON schema
 
-**Stable list structure**
-    
-    User: “Give the steps as numbered items.”
-    → maintains numbering and indentation.
+**Input:**  
+*Provide a JSON object with fields name, age, and hobbies.*
 
-**Code-block preservation**
-    
-    “Write a Python function…”
-    → includes ```python fencing and properly indented blocks.
+**Mechanism:**  
+The model enforces key ordering, quotation rules, brackets, and value placement to maintain valid JSON structure.
 
-**No drift into natural language**
-    
-    Even with long responses:
-    → model avoids inserting free-text outside the schema.
+**Output:**  
+*{  
+  "name": "Alice",  
+  "age": 30,  
+  "hobbies": ["reading", "cycling"]  
+}*
 
-**Schema correction**
-    
-    Model attempts a malformed brace → immediately corrects in next token.
+---
+
+### Example 2: Enforcing structured list output
+
+**Input:**  
+*List three steps for preparing a garden in bullet-point format.*
+
+**Mechanism:**  
+The model enforces consistent bullet markers, indentation, and step separation.
+
+**Output:**  
+*- Clear old plants and debris.  
+- Prepare the soil with compost.  
+- Plant seeds or seedlings.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Structural & Formatting** (PRIMARY) | [[Formatting Head\|Head-Types-Formatting-Head]], [[Delimiter Head\|Head-Types-Delimiter-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Next-Token Structuring Mechanism\|Mechanisms-Next-Token-Structuring]], [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How are schema vectors encoded in residual streams across different model families?  
-- Are schema enforcement behaviors modular or entangled with safety/persona constraints?  
-- How do large models maintain schema integrity across thousands of tokens?  
-- Can schema enforcement be reliably separated from natural language reasoning?
-
+- How reliably can models enforce strict schemas over long outputs (100+ lines)?  
+- How does schema enforcement interact with safety or refusal pathways during risky schema requests?  
+- Can schema enforcement be separated from stylistic formatting mechanisms?  
+- How do different tokenizers influence schema accuracy and bracket balance?
