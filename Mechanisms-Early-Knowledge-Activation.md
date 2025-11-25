@@ -1,153 +1,92 @@
 ## Summary
-**Early Knowledge Activation** is the mechanism by which a transformer **pre-activates latent factual or semantic features** in the earliest layers of the model — *before* explicit retrieval occurs in middle or late layers.  
-It primes later depth to recall the correct entity, fact, attribute, or schema by injecting **weak but directionally accurate knowledge signals** into the residual stream early on.
-
-This mechanism is distinct from full **Factual Recall**, which occurs later and much more strongly.
+**Early Knowledge Activation** is a mechanism where the model begins retrieving broad semantic or factual cues in the earliest layers before deeper reasoning occurs.  
+It enables rapid access to coarse-grained knowledge—such as category, domain, or high-level associations—that guides subsequent processing.  
+This mechanism provides the initial semantic scaffolding that later layers refine into detailed retrieval, reasoning, or task-specific behavior.
 
 ---
 
 ## Functional Description
-Early Knowledge Activation enables the model to:
+Early Knowledge Activation occurs when shallow features such as tokens, prefixes, or simple patterns trigger broad semantic representations very early in the computation. These early signals do not produce full factual recall but instead supply category labels, coarse attributes, and domain-level associations that steer attention and MLP processing in later layers.
 
-- activate **faint semantic or factual features** related to an entity or topic as soon as it is mentioned  
-- bias mid-layer routing toward the correct knowledge cluster  
-- pre-load partial information about expected answer types (location, person, definition, etc.)  
-- trigger early **semantic orientation** toward the domain of the question (biology, history, math)  
-- support disambiguation by preparing the correct sense of a word (“Apple” → company vs fruit)  
-- prepare latent pathways for later factual retrieval, schema loading, or induction
+Early Knowledge Activation enables:
+- retrieving coarse semantic categories (profession, place, object type)  
+- activating domain-level knowledge (legal, biological, technical)  
+- priming later layers with broad associative cues  
+- enabling fast disambiguation between major semantic classes  
+- supporting downstream recall and reasoning efficiency  
 
-It is the *initial spark* of knowledge processing.
+It operates through early attention heads that detect entity or category cues and early MLPs that map these signals into rough knowledge vectors propagated forward.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Early-layer attention signatures include:
-
-- light attention to semantically related tokens within the prompt  
-- attention to entity-defining words (“Einstein”, “Tokyo”, “DNA”, “C++”)  
-- pattern completion for entity prefixes (“micro…” → microbiology)  
-- local alignment with structural tokens that indicate upcoming knowledge retrieval (“what is”, “define”, “who is”)  
-
-These patterns do not retrieve facts but **prime** the later layers to pull the right ones.
+- early heads attending strongly to entity or category-defining tokens  
+- lexical or morphological cues triggering semantic lookup  
+- broad, low-specificity retrieval patterns without fine-grained detail  
 
 ### MLPs
-Early MLPs contribute by:
-
-- activating **feature clusters** associated with common facts or semantic domains  
-- generating low-magnitude **knowledge direction vectors**  
-- encoding early disambiguation cues for polysemous tokens  
-- creating shallow semantic embeddings that mid-depth routing can sharpen later  
-- passing forward weak knowledge hints that accumulate across depth
-
-MLPs are the core of early semantic activation.
+- production of coarse semantic or domain vectors  
+- amplification of weak signals that later layers refine into concrete knowledge  
 
 ### Depth
-Early Knowledge Activation is strongest in:
-
-- [[Depth Model/Early]] — feature priming and lexical-semantic cue activation  
-- transitions into [[Depth Model/Middle]] — where primed signals guide routing
-
-Later layers perform full recall and retrieval.
+Early Knowledge Activation primarily occurs in **Early** layers, providing foundational semantic signals before deeper MLPs perform full retrieval or reasoning.  
+See: [[Depth Model/Early]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- ablation of early layers reducing category awareness and domain-consistent responses  
+- activation patching restoring missing early semantic cues  
+- probing studies identifying early-layer domain and category dimensions  
+- circuit analyses showing layered refinement from early coarse knowledge to later specific facts
 
-- activation patching restoring weak early semantic features  
-- ablations showing degraded factual recall when early layers are removed  
-- SAE features capturing early-domain clusters (e.g., “chemical”, “city”, “historical figure”)  
-- behavioral evidence: responses show early bias toward correct semantic domains  
-- cross-model convergence: GPT, LLaMA, Mistral show similar early knowledge patterns
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Early Knowledge Activation interacts with:
-
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Sequential Continuation]] (when predicting next entities in pattern)
-
-It is the precursor to deeper knowledge mechanisms.
-
----
-
-## Associated Head Types
-Head types that contribute include:
-
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Instruction Head]]  
-- early [[Head Types/Router Head]]  
-
-These heads help interpret which knowledge cluster to activate.
-
----
-
-## Associated MLP Types
-MLP types that implement or support early semantic priming:
-
-- [[MLP Types/Lexical-Feature MLP]] (encodes lexical-semantic cues that activate early factual clusters)  
-- [[MLP Types/Feature-Construction MLP]] (builds low-level proto-knowledge features used downstream)  
-- [[MLP Types/Semantic-Transformation MLP]] (maps tokens into the correct semantic domain before retrieval)  
-- [[MLP Types/Context-Selection MLP]] (biases the model toward the correct topic or knowledge cluster early on)  
-- [[MLP Types/Representation-Compression MLP]] (stores compressed semantic hints that propagate through depth)
-
-These MLPs form the early-stage substrate that primes later factual and schema mechanisms.
-
----
-
-## Associated Circuits
-Early Knowledge Activation appears at the front of:
-
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-
-General reference: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Domain activation**
-    
-    “What is the capital of France?”
-    → Early layers activate “country/capital/geography” semantic cluster.
+### Example 1: Early category activation
 
-**Entity-type priming**
-    
-    “Who was Marie Curie?”
-    → Early activation of “person/scientist/chemistry/radiation” domain.
+**Input:**  
+*The archaeologist uncovered a set of ancient tools…*
 
-**Sense disambiguation**
-    
-    “Tell me about Apple stock prices.”
-    → Activates company sense of “Apple” in early layers.
+**Mechanism:**  
+The model activates broad “archaeology,” “history,” and “artifact” knowledge early, influencing downstream interpretation.
 
-**Definition priming**
-    
-    “Define osmosis.”
-    → Early activation of “biology/chemistry/process” clusters.
+**Output:**  
+*The text is understood as belonging to a historical–archaeological context.*
 
-**Query intent priming**
-    
-    “Explain the plot of…”
-    → Activates narrative schema before retrieval.
+---
+
+### Example 2: Early domain activation
+
+**Input:**  
+*During photosynthesis, plants convert light into chemical energy…*
+
+**Mechanism:**  
+The model quickly activates biological and biochemical domain knowledge before detailed recall.
+
+**Output:**  
+*Biology-related knowledge is primed for later reasoning steps.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Knowledge Retrieval** (PRIMARY) | [[Entity Head\|Head-Types-Entity-Head]], [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]], [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Instruction Head\|Head-Types-Instruction-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How much factual information is encoded in early layers vs. stored deeper?  
-- How do early semantic clusters interact with ambiguous or noisy prompts?  
-- Are early knowledge features more lexical or conceptual?  
-- How do multilingual models encode cross-language early knowledge activation?
+- How coarse or fine can early semantic activation become in very large models?  
+- How does early activation influence or bias later factual recall?  
+- To what extent is early knowledge activation shaped by tokenization?  
+- How does alignment alter or suppress early semantic cues?
