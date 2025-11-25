@@ -14,6 +14,8 @@ Mechanisms for pattern matching, sequence continuation, and algorithmic reasonin
 - **[[Mechanisms/Induction]]** - Multi-component pattern matching enabling few-shot learning  
 - **[[Mechanisms/Sequential Continuation]]** - Continue algorithmic sequences (counting, progressions, systematic rules)
 - **[[Mechanisms/Multi-Step Inference]]** - Perform sequential logical reasoning with intermediate conclusions
+- **[[Mechanisms/Logical Inference]]** - Apply deductive and inductive reasoning patterns
+- **[[Mechanisms/Counterfactual Reasoning]]** - Reason about alternative scenarios and hypotheticals
 
 ---
 
@@ -58,6 +60,7 @@ Mechanisms for detecting harmful content, enforcing policies, and generating ref
 - **[[Mechanisms/Safety Classification]]** - Perform multi-class categorization of safety violations
 - **[[Mechanisms/Policy Enforcement]]** - Integrate safety signals and steer generation away from violations
 - **[[Mechanisms/Refusal Mechanism]]** - Implement final decision to refuse harmful requests
+- **[[Mechanisms/Redirection Mechanism]]** - Generate constructive alternatives when refusing
 
 ---
 
@@ -69,6 +72,7 @@ Mechanisms for determining information relevance, routing attention, and managin
 - **[[Mechanisms/Context Selection]]** - Select appropriate context portions for current processing step
 - **[[Mechanisms/Routing Control]]** - Route query types to appropriate processing strategies
 - **[[Mechanisms/Semantic Routing]]** - Direct information flow based on semantic content
+- **[[Mechanisms/Global Attention Routing]]** - Maintain broad attention over entire context for global coherence
 
 ---
 
@@ -80,6 +84,7 @@ Mechanisms for processing positional information, detecting boundaries, and trac
 - **[[Mechanisms/Next-Token Structuring]]** - Structure immediate next-token predictions within formatting constraints
 - **[[Mechanisms/Semantic Disambiguation]]** - Resolve ambiguity using structural and contextual cues
 - **[[Mechanisms/Feature Construction]]** - Build complex structural features through nonlinear composition
+- **[[Mechanisms/Latent Feature Extraction]]** - Extract abstract features from structural patterns
 
 ---
 
@@ -112,7 +117,10 @@ System-level mechanisms describing architectural patterns:
 - **[[Mechanisms/Circuit Composition]]** - Multi-layer computational pipelines combining specialized mechanisms
 - **[[Mechanisms/Layer Integration]]** - Hierarchical depth organization with increasing abstraction
 - **[[Mechanisms/Attention–MLP Composition]]** - Coordination between attention routing and MLP transformation
+- **[[Mechanisms/Multi-Component Coupling]]** - Integration of attention heads, MLPs, and residual connections
+- **[[Mechanisms/Depth-Spanning Coordination]]** - Coordinate computation across multiple depth layers
 - **[[Mechanisms/Superposition]]** - Represent more features than available dimensions through sparse encoding
+- **[[Mechanisms/Representation Compression]]** - Compress and encode information efficiently in activation space
 
 ---
 
