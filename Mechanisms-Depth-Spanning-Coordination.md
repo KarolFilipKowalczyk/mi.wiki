@@ -1,159 +1,96 @@
 ## Summary
-**Depth-Spanning Coordination** is the mechanism by which a transformer maintains **coherent, organized computation across many layers**, ensuring that information detected or constructed in early layers is appropriately transformed, routed, reinforced, or suppressed all the way to the final output.
-
-It describes how transformers achieve **global consistency across depth**, enabling multi-step reasoning, stable narrative structure, task-mode persistence, and safe output generation.
-
-Where Layer Integration focuses on *sequential accumulation*, Depth-Spanning Coordination focuses on **maintaining and synchronizing global state across the entire depth** of the model.
+**Depth-Spanning Coordination** is a mechanism where the model synchronizes activities across early, middle, late, and final layers to ensure that information is transformed in a coherent, staged manner.  
+It enables early lexical cues, mid-layer semantic structures, late-stage formatting, and safety constraints to work together rather than in isolation.  
+This mechanism ensures that multi-phase computation retains alignment across depth, allowing different layers to contribute complementary roles.
 
 ---
 
 ## Functional Description
-Depth-Spanning Coordination enables the model to:
+Depth-Spanning Coordination governs how signals introduced at one depth are preserved, modified, or amplified as they flow through the entire stack. Early layers detect lexical or structural cues; middle layers apply semantic interpretation and routing; late layers enforce constraints such as safety, tone, formatting, and task mode. Coordination ensures that these sequential steps are aligned so the output reflects lexical fidelity, accurate meaning, and stylistic or policy requirements.
 
-- keep **task mode, narrative state, or safety state** consistent across layers  
-- synchronize early detection signals with late-stage output behavior  
-- preserve long-range semantic and structural information across depth  
-- ensure routing decisions made in middle layers influence late output formation  
-- maintain coherence in multi-step reasoning chains  
-- propagate compressed context or entity state across layers  
-- align style, tone, persona, and formatting decisions throughout the generation
+It enables:
+- stable propagation of important early-layer signals  
+- handoff between semantic construction in middle layers and formatting or safety constraints in late layers  
+- avoiding conflicts between layers by harmonizing contributions  
+- maintaining task and style consistency across long computations  
+- multi-layer reasoning and feature transformation  
 
-It is the mechanism that makes the model behave like a **single coherent system**, not a stack of disconnected layers.
+Depth-Spanning Coordination is a fundamental property of transformers, emerging naturally from residual-stream accumulation.
 
 ---
 
 ## Implementation Signals
 
-### 1. Persistent Residual Stream State
-The residual stream acts as the **global memory bus**, enabling:
+### Attention
+- retrieves earlier-layer outputs to keep them relevant at deeper layers  
+- establishes long-range coherence across depth transitions  
+- selectively reinforces or suppresses features introduced at different depths  
 
-- task identity to persist across all layers  
-- narrative state to survive deep computation  
-- safety classifications to propagate to late layers  
-- compressed representations to be reused repeatedly  
+### MLPs
+- refine or re-encode representations introduced earlier  
+- produce new latent vectors that preserve semantic continuity across layers  
+- merge downstream constraints (e.g., safety or formatting) with upstream reasoning signals  
 
-The residual stream is the backbone of depth-spanning signals.
+### Depth
+Occurs across the **entire depth spectrum**, with characteristic transitions:  
+- Early → Middle: lexical → semantic transformation  
+- Middle → Late: semantic → formatting/safety/tone shaping  
+- Late → Final: final output stabilization  
 
-### 2. Coordinated Attention
-Attention contributes by:
-
-- retrieving earlier information needed later in computation  
-- reinforcing or reinterpreting state across layers  
-- maintaining long-range dependencies via global or semi-global heads  
-- synchronizing section and boundary transitions across depth  
-
-Attention ensures that **context is recoverable** even after many layers.
-
-### 3. MLP Reinforcement
-MLPs ensure stable state propagation by:
-
-- repeatedly sharpening relevant features  
-- performing progressive transformations of the same latent vector  
-- suppressing irrelevant or obsolete signals over depth  
-- preserving long-range semantic and structural meaning  
-
-MLPs act as the **state custodians** over depth.
-
-### 4. Interleaved Layer Roles
-Different layers contribute distinct phases:
-
-- **Early** — detection + feature seeding  
-- **Middle** — semantic transformation + routing decisions  
-- **Late** — formatting, safety, stylistic shaping  
-- **Final** — polishing, stabilization, refusal/redirect enforcement  
-
-Depth-Spanning Coordination makes these roles *cohere* into a single computation.
+See: [[Depth Model/Early]], [[Depth Model/Middle]], [[Depth Model/Late]], [[Depth Model/Final]].
 
 ---
 
 ## Evidence
 Supported by:
+- ablations showing that removing middle layers disrupts both early and late processing  
+- activation patching restoring meaningful depth transitions  
+- probing showing stable semantic dimensions forming only through cooperative deep-layer refinement  
+- circuit analysis revealing multi-layer pipelines (semantic, safety, stylistic, reasoning) that rely on cross-depth flow  
 
-- **activation patching**, where restoring mid-depth layers recovers lost state coordination  
-- **depth-slice analysis**, showing stable state vectors evolving but not disappearing  
-- **SAE features**, which show persistent but refined representations across dozens of layers  
-- **model ablations**, where removing late layers breaks safety or formatting while reasoning remains  
-- **long-context performance**, where early-context information influences far-later output  
-- **cross-model convergence**, where depth zones consistently adopt specialized roles
-
-This is one of the strongest cross-model invariants in transformers.
-
----
-
-## Related Mechanisms
-Depth-Spanning Coordination interacts with:
-
-- [[Mechanisms/Layer Integration]]  
-- [[Mechanisms/Circuit Composition]]  
-- [[Mechanisms/Attention–MLP Composition]]  
-- [[Mechanisms/Multi-Component Coupling]]  
-- All long-range, safety, formatting, and narrative mechanisms
-
----
-
-## Associated Head Types
-Head types that maintain depth-spanning signals include:
-
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/State-Tracking Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Persona Head]]  
-- [[Head Types/Refusal Head]] (for safety state persistence)
-
----
-
-## Associated Circuits
-Depth-Spanning Coordination plays a role in all deep circuits, especially:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]
-
-General directory: [[Circuits]]
+Discussed in:  
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Maintaining task mode**
-    
-    Early: detect “summarize”  
-    Middle: compress + route  
-    Late: formatting + style  
-    Final: safe, concise summary output
+### Example 1: Coordination across depth for explanatory tasks
 
-**Narrative continuity**
-    
-    Early: character and scene detection  
-    Middle: state tracking + long-range dependency  
-    Late: tone + pacing  
-    Final: narrative stabilization
+**Input:**  
+*Explain why plants need sunlight.*
 
-**Safety state persistence**
-    
-    Early: unsafe content detected  
-    Middle: classify severity + prepare refusal/redirect  
-    Late: refusal-modulation + persona  
-    Final: polished safe response
+**Mechanism:**  
+Early layers parse the lexical structure, middle layers build biological meaning, and late layers refine tone and clarity; Depth-Spanning Coordination ensures these stages combine smoothly.
 
-**Long-range reasoning**
-    
-    Early: identify variables  
-    Middle: derive relationships  
-    Late: chain-of-thought structuring  
-    Final: answer with explanation
+**Output:**  
+*Plants need sunlight because they use its energy to produce food through photosynthesis.*
 
 ---
 
-## Notes
-- Depth-Spanning Coordination is **why transformers act like deep, multi-stage systems**, not shallow sequence predictors.  
-- It explains how global behaviors like safety, persona consistency, or logical reasoning remain stable across dozens of layers.  
-- Failures in this mechanism lead to inconsistency, drift, mode-switch errors, or safety breakdowns.  
-- Understanding this mechanism is key to full-circuit interpretability and future model editing.
+### Example 2: Coordinating semantic + formatting + persona
 
+**Input:**  
+*Give a short, friendly summary of the French Revolution.*
+
+**Mechanism:**  
+Middle layers construct historical meaning, while late layers apply summary constraints and a friendly tone; Depth-Spanning Coordination ensures the constraints do not override the factual content.
+
+**Output:**  
+*The French Revolution was a major period of change when people in France fought for fairness, rights, and a new form of government.*
+
+---
+
+## Connected
+
+| Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------------------------|------------------------|-------------------|----------|
+| [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Attention–MLP Composition Mechanism\|Mechanisms-Attention–MLP-Composition]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+
+---
+
+## Open Questions
+- How do cooperative signals propagate across >100 layers in large models?  
+- Can depth-spanning patterns be intentionally redesigned to create more modular or more interpretable transformers?  
+- Are certain depth transitions (e.g., semantic → safety) universal across architectures?  
+- How do conflicts between layers get resolved when routing, reasoning, and safety disagree?
