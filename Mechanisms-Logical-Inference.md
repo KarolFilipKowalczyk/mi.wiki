@@ -1,134 +1,92 @@
 ## Summary
-**Logical Inference** is the mechanism by which a transformer applies **formal or quasi-formal logical relationships** to derive conclusions from premises.  
-It includes operations such as implication chaining, conjunction/disjunction reasoning, negation handling, conditional evaluation, and basic rule-following.
-
-Logical Inference contributes to both internal reasoning and external chain-of-thought generation, but is distinct from Multi-Step Inference (multi-hop reasoning) and Pattern Completion (surface predictability).
+**Logical Inference** is a mechanism where the model applies learned logical relationships to derive new conclusions from given premises.  
+It enables implication chaining, conditional evaluation, rule-based reasoning, and consistency maintenance across logical structures.  
+This mechanism supports both internal reasoning and externally visible inference behavior, forming a core part of deeper multi-step reasoning circuits.
 
 ---
 
 ## Functional Description
-Logical Inference enables the model to:
+Logical Inference performs structured combination and transformation of premises, allowing the model to derive consequences not explicitly stated in the input. It evaluates relationships such as implication, categorization, set membership, or conditionals, and uses them to update latent inference states layer by layer.
 
-- combine logical premises (“If A then B”)  
-- evaluate consequences (“Given B and if B then C…”)  
-- maintain consistency across logical structures  
-- apply transformations like AND, OR, NOT, XOR, conditional reasoning  
-- resolve rule-based structures (“All X are Y; Z is X; therefore Z is Y”)  
-- generalize reasoning patterns across domains (math, science, daily logic)
+Logical Inference enables:
+- combining premises to derive new conclusions  
+- evaluating implications and conditional structures  
+- applying logical operators such as AND, OR, NOT, XOR  
+- resolving rule-based inferences such as universal statements  
+- maintaining consistency across multi-premise logical contexts  
 
-This mechanism allows the model to treat logic-like text with internal structure rather than solely surface associations.
+It operates through coordinated attention retrieval of relevant premises and MLP transformations that encode the resulting logical consequence, allowing deeper layers to refine the inference.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Logical Inference attention typically:
-
-- links conditional tokens (“if”, “then”, “therefore”, “because”)  
-- connects antecedents to consequents  
-- attends across premise→conclusion pairs  
-- highlights logical operator tokens (and/or/not)  
-- integrates distributed logical clues across the prompt  
-
-It forms the “pathway” for combining logical statements.
+- linking conditionals to their antecedents and consequents  
+- retrieving relevant premises across separated spans  
+- selective attention to logical connectors and structural cues  
 
 ### MLPs
-MLPs play a core role by:
-
-- encoding transformations corresponding to logical relations  
-- maintaining state about the truth or activation of intermediate conclusions  
-- encoding structured representations of logical dependencies  
-- suppressing contradictory or invalid continuations  
-- injecting derived logical states into later layers  
-
-MLPs often encode logical computation implicitly.
+- constructing latent representations of derived logical states  
+- combining multiple retrieved signals into coherent conclusions  
 
 ### Depth
-Logical Inference emerges strongly in:
-
-- [[Depth Model/Middle]] (logical composition and chaining)  
-- [[Depth Model/Late]] (refinement or externalization of the logical outcome)
-
-Early layers only detect connective tokens.
+Logical Inference primarily occurs in **Middle → Late** layers, where structured reasoning processes are represented and refined.  
+See: [[Depth Model/Middle]], [[Depth Model/Late]]
 
 ---
 
 ## Evidence
-Logical Inference is supported by:
+Documented across models via:
+- ablations disrupting multi-premise logical reasoning  
+- activation patching restoring implication-chain behavior  
+- probing experiments detecting logical-operator subspaces  
+- circuit analyses revealing inference-specific attention patterns
 
-- activation patching showing restoration of correct logical chains  
-- ablations removing ability to complete logical implication  
-- SAE features encoding conditional or boolean operator semantics  
-- consistent behavior on logical datasets (BoolQ, LogicPuzzles, synthetic tasks)  
-- multi-layer progression visible in tracing experiments  
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Logical Inference interacts with:
-
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Pattern Completion]] (weak shallow-logical patterns)
-- [[Mechanisms/Counterfactual Reasoning]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Heads commonly contributing to Logical Inference:
+## Behavioral Examples
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Global-Attention Head]]
+### Example 1: Conditional evaluation
 
----
+**Input:**  
+*If the switch is on, the light will turn on. The switch is on.*
 
-## Associated Circuits
-Logical Inference plays a major role in:
+**Mechanism:**  
+The mechanism connects the conditional rule to its satisfied antecedent and derives the implied consequence.
 
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- inference-heavy QA or stepwise reasoning circuits
-
-General reference: [[Circuits]]
+**Output:**  
+*The light will turn on.*
 
 ---
 
-## Examples
+### Example 2: Rule-based logic
 
-**Implication chaining**
-    
-    Premises: A → B, B → C  
-    Query: Does A imply C?  
-    → Model links premises and derives C.
+**Input:**  
+*All mammals are warm-blooded. A whale is a mammal.*
 
-**Boolean reasoning**
-    
-    "It is true that X and Y. Therefore X is"
-    → “true”
+**Mechanism:**  
+The mechanism applies the universal rule to the specific case to derive the logically consistent conclusion.
 
-**Conditional evaluation**
-    
-    "If the switch is on, the light turns on. The switch is on."
-    → “The light turns on.”
+**Output:**  
+*A whale is warm-blooded.*
 
-**Rule-based logic**
-    
-    “All mammals are warm-blooded. A whale is a mammal.”
-    → “A whale is warm-blooded.”
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Counterfactual Reasoning Mechanism\|Mechanisms-Counterfactual-Reasoning]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
 ## Open Questions
-- How explicit are logical operators in the residual stream?  
-- To what extent do models generalize logic beyond training distribution?  
-- How does logical inference degrade with increasing distractors?  
-- How much logical ability arises from pattern matching vs. genuine inference?
-
+- How explicitly are logical operators represented in the residual stream?  
+- To what extent is logical reasoning symbolic versus pattern-based?  
+- How does logical inference scale with depth and model size?  
+- How does alignment influence the balance between correct reasoning and safe reasoning?
