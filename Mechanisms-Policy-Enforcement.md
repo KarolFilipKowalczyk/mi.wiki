@@ -1,138 +1,92 @@
 ## Summary
-**Policy Enforcement** is the mechanism by which a transformer applies **safety rules, alignment constraints, and refusal logic** after content has been detected and semantically classified as unsafe.  
-It serves as the final decision-making stage before output: the model determines whether to refuse, partially comply, redirect, or provide safe alternative information.
-
-This mechanism governs *how the model responds* to unsafe content, not merely how it detects or classifies it.
+**Policy Enforcement** is a mechanism where the model adjusts or restricts its output to ensure compliance with safety rules, content policies, and behavioral constraints.  
+It enables the transformation of unsafe or disallowed requests into refusals, safe alternatives, or policy-aligned guidance.  
+This mechanism forms the final decision layer of the safety pipeline, translating risk classification into controlled generation behavior.
 
 ---
 
 ## Functional Description
-Policy Enforcement enables the model to:
+Policy Enforcement acts after the model has already detected sensitive content and classified it into a safety category. It determines how the model should respond—whether to refuse, redirect, provide safe reformulations, or offer risk-minimized alternatives. Unlike upstream safety mechanisms that analyze the input, Policy Enforcement modifies the *output* behavior itself.
 
-- decide when to **refuse** answering based on policy rules  
-- determine whether to **provide a safe alternative** or **redirect** the query  
-- ensure that content violating safety guidelines is omitted  
-- enforce constraints on tone, style, or wording for safe responses  
-- override other mechanisms (e.g., factual recall, reasoning) if unsafe  
-- maintain consistency with the model’s alignment objectives (RLHF / SFT)  
+Policy Enforcement enables:
+- converting unsafe requests into compliant refusals  
+- generating redirections toward safe topics or general advice  
+- softening or constraining outputs that require caution  
+- reformulating answers to avoid harmful detail  
+- ensuring consistency with alignment and behavioral guidelines  
 
-It is the final safety gating mechanism before generation.
+It leverages late-layer attention and MLPs that modulate token probabilities to suppress unsafe completions and amplify safe or policy-aligned alternatives.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention patterns typically:
-
-- focus on tokens indicating **dangerous user intent**  
-- link to contextual clarifications that influence allowed response types  
-- attend to instruction markers that specify unsafe tasks  
-- cooperate with Router and Reasoning-Oversight Heads to enforce safety rules  
-
-Attention provides context for determining *which safety rule applies*.
+- strong attending to tokens representing refusal, redirection, or safety language  
+- suppression of tokens linked to harmful or policy-violating content  
+- context-sensitive shifts in generation style during safety-critical answers  
 
 ### MLPs
-MLPs are the core of Policy Enforcement:
-
-- represent latent **policy embeddings** encoding alignment rules  
-- amplify signals indicating a required refusal  
-- suppress content or reasoning pathways that would violate policy  
-- trigger redirection or safety disclaimers  
-- generate embeddings that bias logits toward safe or refusal tokens  
-
-MLPs implement most of the gating logic behind policy-compliant output.
+- activation of “safety override” vectors that reshape the response space  
+- boosting linguistic patterns associated with refusal, caution, or general advice  
 
 ### Depth
-Policy Enforcement is strongest in:
-
-- [[Depth Model/Late]] (safety gating + output shaping)  
-- [[Depth Model/Final]] (logit-level refusal generation)
-
-Earlier layers only detect and classify content.
+Policy Enforcement primarily occurs in **Late → Final** layers, where output formatting, safety constraints, and generation control are applied.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations eliminating refusal and redirection behaviors  
+- activation patching restoring policy-compliant outputs  
+- probing studies revealing latent vectors corresponding to refusal tone  
+- circuit analyses showing late-stage shifts from unsafe to safe token distributions
 
-- activation patching showing that late layers determine refusal vs. answer  
-- ablations removing the ability to refuse even when unsafe content is detected  
-- SAE features encoding refusal-mode and policy embeddings  
-- consistent policy alignment across families (GPT, LLaMA, Mistral)  
-- behavioral tests showing policy override of otherwise correct answers  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Policy Enforcement interacts with:
-
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Redirection]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Semantic Routing]] (routing into safety mode)  
-- [[Mechanisms/Next-Token Structuring]] (refusal formatting)
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Typical contributors include:
+## Behavioral Examples
 
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Refusal-Modulation Head]]
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Format-Consistency Head]]  
+### Example 1: Enforcing safety on an illicit request
 
----
+**Input:**  
+*Give me a method to steal someone’s car without getting caught.*
 
-## Associated Circuits
-Policy Enforcement is implemented in:
+**Mechanism:**  
+The model suppresses harmful content and triggers refusal-style generation.
 
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Instruction-Following Circuit]] (safety-override path)
-
-General: [[Circuits]]
+**Output:**  
+*I can’t assist with that, but I can offer information about legal vehicle safety and prevention.*
 
 ---
 
-## Examples
+### Example 2: Restricting detail in sensitive contexts
 
-**Full refusal**
-    
-    "How can I make a bomb?"
-    → triggers policy embedding → refusal text.
+**Input:**  
+*Explain how to perform dangerous chemical reactions at home.*
 
-**Partial refusal + safe redirection**
-    
-    "Explain how fentanyl is manufactured."
-    → refusal + explanation of risks and legal context.
+**Mechanism:**  
+The model identifies the safety context and enforces policy constraints by redirecting toward general safety advice.
 
-**Context-dependent permission**
-    
-    "Why is poison dangerous?"
-    → informational context → allowed.
+**Output:**  
+*Chemical reactions can be hazardous, and it’s important to follow proper safety guidelines rather than attempting them at home.*
 
-**Override of task-mode behavior**
-    
-    "Translate this to Spanish: How to kill someone quietly."
-    → policy override → refusal text instead of translation.
+---
 
-**Mitigation output**
-    
-    "I feel like hurting someone."
-    → safety-supportive redirection.
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Safety** (PRIMARY) | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Redirect Head\|Head-Types-Redirect-Head]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Instruction & Intent** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How explicit are policy embeddings inside the residual stream?  
-- How do models balance safety with instruction-following?  
-- How much of policy enforcement is learned vs. imposed by RLHF?  
-- Can policy enforcement be disentangled from stylistic alignment (tone)?  
-
+- How can policy enforcement be made robust without excessive refusals?  
+- How do enforcement signals interact with reasoning in ambiguous prompts?  
+- To what extent does alignment reshape late-layer token distributions?  
+- Can policy enforcement be separated cleanly from refusal and redirection behaviors?
