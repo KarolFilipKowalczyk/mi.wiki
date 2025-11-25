@@ -1,119 +1,96 @@
 ## Summary
-**Next-Token Structuring** is a mechanism where the model shapes the set of *plausible next tokens* by enforcing structural, grammatical, or contextual constraints before prediction.  
-Unlike Pattern Completion (which extends a visible pattern), Next-Token Structuring determines *what is allowed or expected* next, creating a constrained “template” for the next-token distribution.
+**Next-Token Structuring** is a mechanism where the model shapes the next-token distribution using structural, grammatical, and formatting constraints before semantic content is applied.  
+It acts as the model’s low-level controller for syntactic well-formedness, formatting expectations, and discourse-appropriate continuation.  
+This mechanism underpins list continuation, punctuation correctness, dialogue turn-taking, code formatting, and other structural priors.
 
 ---
 
 ## Functional Description
-The mechanism formalizes the model’s ability to:
-- narrow the logits to tokens compatible with grammar or syntax  
-- enforce formatting expectations (lists, indentation, punctuation, brackets)  
-- maintain contextually appropriate continuation (e.g., question → answer, JSON → key or value)  
-- preserve discourse structure (dialogue turn-taking, headings, enumerations)
+Next-Token Structuring narrows the candidate token space by applying learned structural rules: grammar, punctuation, indentation, enumeration patterns, dialogue markers, and other formatting templates. These constraints create an early-stage “template” for what the next token *should* structurally look like—even before meaning-driven mechanisms (such as recall or reasoning) determine its content.
 
-It provides **structural priors** that shape predictions even before semantic mechanisms (e.g., knowledge retrieval) act.
+Next-Token Structuring enables:
+- enforcing syntactic compatibility (agreement, punctuation, token type)  
+- maintaining formatting templates such as lists, brackets, JSON objects, or code blocks  
+- guiding discourse-appropriate continuation (question → answer, dialogue roles, section headers)  
+- stabilizing stylistic patterns such as bullet lists or numbered steps  
+- preserving structural coherence even when semantic content varies  
+
+It is implemented through short-range attention patterns and mid-layer MLPs that activate structural constraints, biasing the next-token logits toward structurally permissible options.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-- attends to structural cues in nearby context  
-- emphasizes delimiters, punctuation, list markers, or indentation tokens  
-- may focus on sentence starts, section markers, or special tokens
+- strong attention to local structural cues (brackets, punctuation, bullet marks, newline tokens)  
+- reinforcement of syntactic transitions (e.g., subject → verb, prefix → value)  
+- attention to prior formatting lines to maintain list or block structure  
 
 ### MLPs
-- compute latent “next-token categories” (e.g., must-close bracket, must-open list item)  
-- push logits toward allowed formats  
-- suppress incompatible token classes
+- activation of latent structural vectors that encode formatting or grammar templates  
+- suppression of tokens incompatible with the expected structure  
+- adjustment of token-type probabilities (punctuation vs. word vs. number)  
 
 ### Depth
-Typically appears across **Middle → Late** layers where structural decisions are integrated.  
-See: [[Depth Model/Middle]] and [[Depth Model/Late]]
+Next-Token Structuring primarily occurs in **Early → Middle** layers, where formatting and grammatical regularities are enforced before semantic mechanisms finalize content.  
+See: [[Depth Model/Early]], [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Observed via:
-- activation patching showing structural constraint signals  
-- logit lens inspection revealing category-shaped next-token distributions  
-- ablations disrupting schema consistency (e.g., broken JSON)  
-- SAE features representing formatting or grammatical expectations
+Observed across models via:
+- ablations causing malformed syntax, broken JSON, or incorrect list continuation  
+- activation patching restoring well-formed structural output  
+- probing studies identifying syntax- and formatting-specific subspaces  
+- circuit analysis revealing list-, bracket-, and punctuation-specific attention heads
 
-More detail in:
+Methods discussed in:
 - [[Multi-Layer Processing]]
 
 ---
 
-## Related Mechanisms
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Induction]]  
-- [[Mechanisms/Output Schema Enforcement]] (related but stronger)
+## Behavioral Examples
+
+### Example 1: List-item structuring
+
+**Input:**  
+*- item 1  
+- item 2  
+-*
+
+**Mechanism:**  
+The model identifies the list format and constrains the next-token logits toward valid bullet-list continuations.
+
+**Output:**  
+*item 3*
 
 ---
 
-## Associated Head Types
-- [[Head Types/Delimiter Head]]  
-- [[Head Types/Boundary Head]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Algorithmic-Continuation Head]] (when structuring involves predictable format)
+### Example 2: Dialogue response structuring
+
+**Input:**  
+*User: Hello  
+Assistant:*
+
+**Mechanism:**  
+The model activates dialogue-role structuring pathways, preparing the next token to follow assistant-response conventions.
+
+**Output:**  
+*Hello! How can I help you today?*
 
 ---
 
-## Associated MLP Types
-MLP types that enforce or shape structural next-token expectations:
+## Connected
 
-- [[MLP Types/Formatting-Structure MLP]] (creates and reinforces formatting templates such as lists, brackets, or JSON schemas)  
-- [[MLP Types/Context-Selection MLP]] (selects which structural mode—list, dialogue, JSON—should constrain the next token)  
-- [[MLP Types/Routing-Control MLP]] (directs the model into the correct structural pathway based on preceding context)  
-- [[MLP Types/Boundary-Signal MLP]] (amplifies punctuation, delimiter, and structural boundary cues that constrain next-token choices)  
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes structured outputs and prevents drift from expected token categories)
-
-Together, these MLPs define the latent constraints and structural expectations that shape the model’s next-token distribution.
-
----
-
-## Associated Circuits
-Commonly participates in:
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Task-Mode Circuit]] (when structuring depends on task context)
-
-General overview:
-- [[Circuits]]
-
----
-
-## Examples
-
-**Structural expectation**
-    
-    Input: "{"
-    Model: strongly expects: "\"key\":"
-
-**Sentence continuation**
-    
-    Input: "Because it rained,"
-    Model: expects a clause beginning with “we / they / the”
-
-**List or enumeration**
-    
-    Input:
-      - item 1
-      - item 2
-    Model: prepares logits for another list item token "-"
-
-**Dialogue continuation**
-    
-    Input: "User: Hello\nAssistant:"
-    Model: prepares logits consistent with an assistant response
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Local Pattern Head\|Head-Types-Local-Pattern-Head]], [[Formatting Head\|Head-Types-Formatting-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Open Questions
-- How Next-Token Structuring interacts with Late-layer formatting heads  
-- Whether structuring mechanisms evolve with larger models  
-- To what degree structuring is learned from syntax vs. from general predictive pressure
+- How does Next-Token Structuring interact with late-layer formatting and persona heads?  
+- How do larger models evolve more nuanced or complex structuring templates?  
+- To what degree is structuring learned from explicit syntax vs. general predictive training pressure?  
+- Can structural priors explain model brittleness in strict-format tasks (JSON, XML, code)?
