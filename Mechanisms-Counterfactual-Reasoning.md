@@ -1,137 +1,92 @@
 ## Summary
-**Counterfactual Reasoning** is the mechanism by which a transformer evaluates or constructs statements about **alternative possibilities**, **hypothetical scenarios**, or **what would occur if some condition were different from reality**.  
-This includes “what-if” reasoning, causal inversion, hypothetical substitution, and conditional-world simulation.
-
-It is one of the highest-level semantic mechanisms and depends heavily on inference, semantic routing, and abstract world modeling.
+**Counterfactual Reasoning** is a mechanism where the model evaluates what would occur under hypothetical or altered conditions that differ from reality.  
+It enables “what-if” reasoning, causal inversion, hypothetical substitution, and conditional-world simulation.  
+This mechanism relies on deep semantic modeling and multi-step inference to propagate imagined changes through coherent causal chains.
 
 ---
 
 ## Functional Description
-Counterfactual Reasoning enables the model to:
+Counterfactual Reasoning constructs an alternative version of the described situation by modifying key variables or premises and reasoning through the implications of these changes. Instead of relying on factual recall, it temporarily suspends actual-world truths to simulate how outcomes would differ if initial conditions were altered.
 
-- evaluate hypothetical events (“If X had happened, then Y would have followed”)  
-- imagine alternative scenarios by modifying key variables  
-- reason under false premises (“Suppose the moon were twice as massive…”)  
-- differentiate between actual facts and imagined conditions  
-- propagate hypothetical changes through causal chains  
-- answer counterfactual queries in QA or reasoning tasks  
-- simulate alternate states of entities, roles, or worlds  
+Counterfactual Reasoning enables:
+- evaluating hypothetical events and their consequences  
+- constructing alternative scenarios by modifying one or more variables  
+- reasoning under false premises or imaginary conditions  
+- distinguishing real facts from hypothetical constructs  
+- propagating imagined changes through causal or logical structures  
 
-This mechanism is distinct from **Logical Inference** (formal relationships) and **Factual Recall** (known facts).  
-It concerns *non-actual worlds* and causal imagination.
+It operates through coordinated retrieval of relevant world knowledge, transformation of imagined conditions by MLPs, and multi-step reasoning circuits that integrate hypothetical assumptions with causal relationships.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention behaviors commonly include:
-
-- focus on tokens such as “if”, “suppose”, “imagine”, “what if”, “had”, “were”  
-- strong attention to the clause introducing the hypothetical condition  
-- links between changed variables and their downstream consequences  
-- reduced attention to actual-world factual cues (suppressed facts)  
-- cross-sentence scanning for causal dependencies relevant to the hypothetical change  
-
-Attention distinguishes hypothetical vs. actual contexts.
+- linking hypothetical conditions to downstream causal consequences  
+- retrieving factual knowledge to reinterpret under altered assumptions  
+- attending to modified entities or variables across the counterfactual context  
 
 ### MLPs
-MLPs contribute by:
-
-- encoding latent causal relations among events or variables  
-- modifying entity or world-state representations under hypothetical changes  
-- generating inferred consequences of altered premises  
-- suppressing or overriding factual recall when it conflicts with counterfactual conditions  
-- storing “counterfactual mode” signals across layers  
-
-MLPs do much of the heavy lifting for causal/world-state manipulation.
+- generating altered causal or semantic representations under the hypothetical premise  
+- integrating conflicting world-states into stable counterfactual reasoning subspaces  
 
 ### Depth
-Counterfactual Reasoning typically emerges in:
-
-- [[Depth Model/Middle]] (hypothetical setup + causal propagation)  
-- [[Depth Model/Late]] (integration + output reasoning structure)
-
-Early layers provide structural cues only.
+Counterfactual Reasoning primarily occurs in **Late → Final** layers, where abstract scenario modeling and high-level inference dominate.  
+See: [[Depth Model/Late]], [[Depth Model/Final]]
 
 ---
 
 ## Evidence
-Supported by:
+Observed across models via:
+- activation patching showing altered reasoning paths under hypothetical inputs  
+- ablations disrupting consistent propagation of counterfactual consequences  
+- probing experiments identifying “imagined-state” latent features  
+- circuit analyses showing multi-step reasoning triggered by hypothetical cues
 
-- activation patching showing that middle layers drive hypothetical-world consistency  
-- ablations causing models to revert to factual recall instead of counterfactual interpretation  
-- SAE features reflecting causal or world-state representational changes  
-- behavioral experiments (e.g., “If gravity suddenly doubled…”) showing reasoning under altered rules  
-- multi-layer consistency in counterfactual QA tasks  
-
-Methodology: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Counterfactual Reasoning interacts with:
-
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Factual Recall]] (which must be suppressed or modified)  
-- [[Mechanisms/Semantic Disambiguation]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Common contributors:
+## Behavioral Examples
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Instruction Head]] (counterfactual prompts often include directive language)
+### Example 1: Physical counterfactual
 
----
+**Input:**  
+*If Earth had no atmosphere, what would happen to liquid water on the surface?*
 
-## Associated Circuits
-Counterfactual Reasoning is realized in:
+**Mechanism:**  
+The mechanism modifies the environmental conditions and applies physical reasoning to derive the consequence.
 
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- hypothetical or scenario-based QA circuits  
-- causal propagation circuits  
-
-See: [[Circuits]]
+**Output:**  
+*Liquid water would rapidly boil away or freeze due to the lack of pressure and temperature regulation.*
 
 ---
 
-## Examples
+### Example 2: Historical counterfactual
 
-**Simple counterfactual**
-    
-    "If the Earth were twice as large, gravity would…"
-    → reasoning about gravitational change, not the real Earth.
+**Input:**  
+*If the printing press had been invented 500 years earlier, how might knowledge have spread differently?*
 
-**Role-reversal counterfactual**
-    
-    "If Alice had taken Bob's place in the race..."
-    → projects alternate outcomes based on changed roles.
+**Mechanism:**  
+The mechanism constructs an alternate historical trajectory and propagates societal consequences based on earlier technological diffusion.
 
-**Causal inversion**
-    
-    "If the match had not been cancelled..."
-    → infers how downstream events change.
+**Output:**  
+*Knowledge would have spread far earlier and more widely, accelerating scientific, cultural, and political development.*
 
-**Physics/world-model modification**
-    
-    "Suppose water expanded when cooled instead of contracted."
-    → updates physical behavior hypothetical consequences.
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Global-Attention Head\|Head-Types-Global-Attention-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
 
 ---
 
 ## Open Questions
-- How robust are counterfactual representations to conflicting factual data?  
-- To what degree do models maintain consistent altered-world states?  
-- Are counterfactual causal chains stored persistently or recomputed each token?  
-- How does model scale influence counterfactual coherence?  
-
+- How explicitly are imagined states represented in the residual stream?  
+- To what extent does counterfactual reasoning rely on factual recall vs. abstraction?  
+- How stable are counterfactual inferences across long hypothetical chains?  
+- Can counterfactual pathways explain certain types of hallucinations or overgeneralization?
