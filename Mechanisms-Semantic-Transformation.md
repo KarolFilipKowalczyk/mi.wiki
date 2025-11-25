@@ -1,143 +1,93 @@
 ## Summary
-**Semantic Transformation** is the mechanism by which a transformer **modifies, enriches, or reinterprets** the meaning of tokens and features as they propagate through depth.  
-Where **Feature Construction** creates new features, Semantic Transformation **changes the semantic value** of existing ones — sharpening, contextualizing, or re-mapping them to better reflect the intended meaning.
-
-This mechanism turns shallow lexical signals into richer, context-aware semantic representations.
+**Semantic Transformation** is a mechanism where the model converts surface-level token representations into increasingly abstract semantic meaning.  
+It enables the shift from literal text to conceptual structures, supporting interpretation, paraphrasing, inference, and downstream reasoning.  
+This mechanism forms a bridge between lexical processing and high-level semantic operations, shaping how meaning is represented within the model.
 
 ---
 
 ## Functional Description
-Semantic Transformation enables the model to:
+Semantic Transformation takes raw input tokens—along with their contextual embeddings—and maps them into structured semantic representations. These transformations encode features such as roles, relationships, tone, modality, intent, and thematic content. Unlike Feature Construction, which creates new latent dimensions, Semantic Transformation reorganizes existing information into a more interpretable conceptual form.
 
-- contextualize word meanings based on surrounding sentences  
-- resolve polysemy (“bank” → riverbank vs. financial)  
-- convert literal signals into conceptual interpretations  
-- adjust meaning based on discourse cues (contrast, emphasis, modality)  
-- map low-level features into higher-level semantic structures  
-- blend multiple contextual signals into a unified meaning  
-- reinterpret ambiguous or metaphorical text  
-- sharpen signals for retrieval, reasoning, or safety
+Semantic Transformation enables:
+- deriving semantic roles and relationships from syntax  
+- interpreting modality, sentiment, or tone  
+- converting literal phrasing into conceptual meaning  
+- supporting paraphrasing, summarization, and inference  
+- preparing semantic signals for routing, reasoning, and style systems  
 
-It is the principal mechanism behind the **deepening semantic content** seen in middle layers.
+It relies on mid-layer MLPs and selective attention heads that identify and amplify conceptual dimensions derived from earlier lexical context.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention supports semantic transformation by:
-
-- emphasizing context-bearing tokens (modifiers, verbs, discourse markers)  
-- attending to long-range elements that clarify meaning  
-- aligning semantically related spans for integrated processing  
-- suppressing irrelevant or misleading contextual cues  
-- coordinating disambiguation with Bridging and Coreference Heads  
-
-Attention positions the correct “inputs” for semantic reinterpretation.
+- attends to syntactic anchors such as verbs, subjects, and modifiers  
+- identifies relational cues that drive conceptual interpretation  
+- retrieves contextual clues that shape meaning (location, intent, tone)  
 
 ### MLPs
-MLPs perform the actual transformation:
-
-- reshape semantic vectors to reflect context  
-- apply non-linear remapping of meaning (e.g., sentiment → intensity)  
-- integrate attributes, roles, and world knowledge into token meaning  
-- correct ambiguities (semantic, syntactic, contextual)  
-- transform literal forms into domain-specific meaning representations  
-- propagate context-adjusted semantics forward across depth
-
-MLPs are the core engines of semantic reinterpretation.
+- activate semantic vectors representing roles, attributes, modality, or sentiment  
+- transform earlier lexical signals into conceptual representations used by deeper mechanisms  
+- compress surface form into meaning-bearing dimensions  
 
 ### Depth
-Semantic Transformation peaks in:
-
-- [[Depth Model/Middle]] — deep contextual representation building  
-- smaller contributions in Early layers (lexical normalization)  
-- Late layers rely on transformed meaning rather than modifying it
+Semantic Transformation primarily occurs in **Middle** layers, where lexical cues become sufficiently organized for conceptual interpretation.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations removing semantic-role or sentiment understanding  
+- activation patching restoring meaning-based representations  
+- probing studies revealing semantic dimensions (role, tone, modality, attitude)  
+- circuit analyses showing mid-layer transitions from lexical to conceptual encoding
 
-- **SAEs** revealing semantic clusters (emotion, topic, role, stance) that sharpen across layers  
-- **activation patching** showing meaning shifts when restoring mid-layer MLPs  
-- **representation probing** demonstrating improved semantic separability in middle layers  
-- **logit lens analysis** showing progressive semantic refinement  
-- **polysemy resolution** improves strongly across depth
-
-See also: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Semantic Transformation interacts with:
-
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Mechanisms/Early Knowledge Activation]]  
-
----
-
-## Associated Head Types
-Head types participating include:
-
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Bridging Head]]  
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Focus Head]]  
-
----
-
-## Associated Circuits
-Semantic Transformation appears prominently in:
-
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-
-General index: [[Circuits]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Polysemy resolution**
-    
-    “The bank raised interest rates.”  
-    → transforms “bank” toward *financial institution* meaning.
+### Example 1: Role transformation
 
-**Contextual reinterpretation**
-    
-    “He spoke coldly.”  
-    → transforms lexical “cold” into emotional tone.
+**Input:**  
+*The cat chased the mouse.*
 
-**Role-based semantic shaping**
-    
-    “The surgeon prepared the instruments.”  
-    → transforms noun semantics into occupational schema.
+**Mechanism:**  
+The model transforms the sentence into semantic roles such as agent, action, and patient.
 
-**Negation handling**
-    
-    “This is not helpful.”  
-    → transforms underlying sentiment direction.
+**Output:**  
+*The model interprets the cat as the agent performing the chasing action on the mouse.*
 
-**Metaphorical transformation**
-    
-    “He carried the weight of responsibility.”  
-    → shifts from literal → abstract.
+---
+
+### Example 2: Modality transformation
+
+**Input:**  
+*She might attend the meeting later.*
+
+**Mechanism:**  
+The model converts the linguistic marker *might* into a conceptual representation of uncertain or possible future action.
+
+**Output:**  
+*The model encodes that her attendance is possible but not guaranteed.*
+
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Semantic Processing (PRIMARY)** | [[Focus Head\|Head-Types-Focus-Head]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Stylistic & Persona (SECONDARY)** | [[Tone Head\|Head-Types-Tone-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
 
 ## Open Questions
-- How interpretable are semantic transformations across depth?  
-- How do semantic shifts interact with long-range dependencies?  
-- To what extent is semantic transformation domain-specific vs. universal?  
-- How do these transformations scale with model size?  
-
+- How separable are semantic representations from stylistic or task-driven ones?  
+- To what extent is semantic meaning preserved across layers versus recomputed?  
+- How do semantic transformations interact with safety and factual-recall vectors?  
+- Can explicit interventions manipulate semantic representations without harming performance?
