@@ -22,8 +22,8 @@ Through training, MLPs develop specialized computational functions: storing fact
 
 ---
 
-| Stack | Primary Mechanism | MLP |
-|-------|-------------------|-----|
+| Stack | Primary Mechanism | Multi-Layer Perceptron |
+|-------|-------------------|------------------------|
 | **Reasoning & Algorithmic** | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] |
 | **Reasoning & Algorithmic** | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] |
 | **Memory & Dependency** | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] |
