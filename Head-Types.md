@@ -95,11 +95,6 @@ Attention heads are the fundamental computational units within transformer layer
 
 ## Understanding Head Organization
 
-**Stack → Mechanism → Head Hierarchy:**
-- **Stacks** group related computational functions (9 stacks total)
-- **Mechanisms** describe specific computational transformations (48 mechanisms)
-- **Heads** are the attention components implementing those mechanisms (52 unique head types)
-
 **Polyfunctionality (Multiple Listings):**
 - Many heads appear multiple times because they participate in multiple mechanisms
 - Example: **Duplicate-Token Head** appears in Pattern Completion, Induction, and Entity Tracking
