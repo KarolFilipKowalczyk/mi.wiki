@@ -1,146 +1,92 @@
 ## Summary
-**Bridging Inference** is the mechanism by which a transformer supplies **implicit connections** between two or more pieces of text that are not explicitly linked.  
-It fills in *unstated* or *background* relations — the “bridge” between concepts, events, or entities — using semantic knowledge, world models, and latent associations.
-
-Bridging Inference supports coherence, implicit reasoning, and interpretation of underspecified or elliptical language.
+**Bridging Inference** is a mechanism where the model fills in unstated connections between pieces of text by inferring the implicit relation that links them.  
+It enables understanding of implied causes, motivations, relationships, and event connections that are not explicitly stated.  
+This mechanism supports coherent narrative interpretation, contextual reasoning, and resolution of gaps in discourse structure.
 
 ---
 
 ## Functional Description
-Bridging Inference enables the model to:
+Bridging Inference identifies when two pieces of text imply an underlying relationship and constructs the missing connection. Unlike coreference or explicit logical inference, bridging deals with information that is not written but must be supplied by world knowledge, expectations, or discourse structure.
 
-- infer missing relations between entities (“John bought a car. The engine was loud.” → the engine belongs to the car)  
-- connect causes to unstated consequences  
-- fill in elided details based on world knowledge  
-- resolve implicit relations in narratives, QA, and reasoning tasks  
-- supply unstated premises when performing multi-hop or causal reasoning  
-- interpret underspecified instructions or partial descriptions  
+Bridging Inference enables:
+- inferring causal or temporal links between events  
+- identifying implicit relationships (owner, container, part–whole, motivation)  
+- resolving referents that require background knowledge  
+- filling gaps in narrative or dialogue coherence  
+- constructing missing premises needed for downstream reasoning  
 
-Bridging captures the model’s ability to infer what is *implied but not explicitly written*.
+It operates through attention that retrieves contextual hints and MLPs that generate the implicit relational or causal representation required to connect otherwise disjoint segments.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Attention typically reveals:
-
-- links between an unstated referent and its implied antecedent  
-- focus on tokens representing ownership, part-whole, or event-based relations  
-- jumps to earlier context needed to establish hidden connections  
-- cooperation with coreference heads when bridging involves entity relations  
-- interaction with topic-relevance heads for context anchoring  
-
-Bridging often appears as “semantic jumps” rather than syntactic alignment.
+- attention to context segments that provide implicit relational cues  
+- retrieval of earlier events or entities related by unstated links  
+- focus on tokens signaling causality, possession, or enabling conditions  
 
 ### MLPs
-MLPs provide the deeper semantic glue:
-
-- encode part-whole, cause-effect, and schema-based relations  
-- propagate entity or event states even when unstated  
-- inject latent knowledge necessary to fill in gaps  
-- suppress interpretations that violate world knowledge  
-- act as the model’s “background reasoning” engine in underspecified contexts  
-
-MLPs often carry the strongest cross-sentence implicit-relationship signals.
+- construction of latent relational features (cause, purpose, possession, part–whole)  
+- integration of inferred links into a coherent semantic representation  
 
 ### Depth
-Bridging Inference appears primarily in:
-
-- [[Depth Model/Middle]] (implicit relation resolution)  
-- [[Depth Model/Late]] (integration into final reasoning or text generation)
+Bridging Inference primarily occurs in **Middle** layers, where semantic relations and inferred connections are formed before higher-level reasoning.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Bridging Inference is supported by:
+Documented across models via:
+- ablations disrupting inference of implied causes or relations  
+- activation patching restoring correctly inferred connections  
+- probing studies identifying relational-inference subspaces  
+- circuit-level analyses showing multi-step retrieval and integration of unstated links
 
-- activation patching showing restoration of missing implicit links  
-- ablations degrading narrative coherence or QA with implicit steps  
-- SAE features encoding part-whole, causal, or event-schema structures  
-- behavioral tasks (Winograd schemas, implicit cause datasets)  
-- analysis of long-context reasoning revealing needed bridge steps  
-
-Methodology: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Bridging Inference interacts with:
-
-- [[Mechanisms/Coreference]] (when bridging refers to a prior entity)  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Schema Retrieval]]
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Head types contributing to this mechanism include:
+## Behavioral Examples
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Router Head]]
+### Example 1: Inferring ownership
 
----
+**Input:**  
+*Lena walked into the room. The keys were on the table.*
 
-## Associated MLP Types
-MLP types that implement or support implicit relational inference:
+**Mechanism:**  
+The model infers that the keys likely belong to Lena, even though the text does not state this explicitly.
 
-- [[MLP Types/Bridging-Inference MLP]] (core implementation of latent relational and event-based connections)  
-- [[MLP Types/Semantic-Transformation MLP]] (maps between entity/event embeddings to infer missing relations)  
-- [[MLP Types/Schema-Retrieval MLP]] (activates world-knowledge schemas such as part–whole or causal structures)  
-- [[MLP Types/Context-Selection MLP]] (identifies which earlier entity or event is the correct implicit anchor)  
-- [[MLP Types/Representation-Compression MLP]] (stores compressed background knowledge used to generate implicit links)
-
-These MLPs collectively provide the world-model, schema knowledge, and relational inference capabilities that allow transformers to fill in unstated connections.
+**Output:**  
+*The keys are Lena’s keys.*
 
 ---
 
-## Associated Circuits
-Bridging Inference appears across:
+### Example 2: Inferring causal connection
 
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
+**Input:**  
+*The power went out. The neighbors were using a chainsaw all afternoon.*
 
-General overview: [[Circuits]]
+**Mechanism:**  
+The model infers a plausible causal link between the chainsaw activity and the power outage.
+
+**Output:**  
+*The power outage was likely caused by the chainsaw activity.*
 
 ---
 
-## Examples
+## Connected
 
-**Part–whole bridging**
-    
-    "John bought a car. The engine was loud."
-    → engine inferred to be part of the car.
-
-**Implicit causal link**
-    
-    "The match was soaked. It didn’t light."
-    → infers the causal bridge.
-
-**Event-based bridging**
-    
-    "She opened the door. The room was dark."
-    → infers spatial continuity and implicit movement.
-
-**Semantic property bridging**
-    
-    "He ate the cake. It was too sweet."
-    → infers “it” refers to the eaten cake’s properties, not a new object.
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Bridging Head\|Head-Types-Bridging-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Coreference Mechanism\|Mechanisms-Coreference]], [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Open Questions
-- How stable are bridging representations across different model families?  
-- To what extent do models rely on memorized schemas vs. on-the-fly inference?  
-- What is the depth distribution of implicit causal or relational features?  
-- How does bridging differ between RLHF and pretraining-only models?
+- How does the model prioritize among multiple possible bridging inferences?  
+- How dependent is bridging on world knowledge versus statistical association?  
+- How are bridging representations maintained across long contexts?  
+- How does alignment influence the strength of bridging inferences?
