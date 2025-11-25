@@ -1,89 +1,92 @@
 ## Summary
-**Induction** is a mechanism where the model recognizes a repeated pattern of the form **A B … A → B**, allowing it to continue a sequence by predicting the same B after the second A. It is one of the clearest algorithmic behaviors discovered in transformers and supports in-context learning and structure continuation.
+**Induction** is a mechanism where the model detects a repeated pattern of the form A B … A and predicts B after the second A.  
+It enables in-context learning, pattern reuse, and continuation of structured associations provided earlier in the prompt.  
+This mechanism is a core driver of few-shot behavior and emerges reliably across transformer architectures.
+
+---
 
 ## Functional Description
-When a token appears twice in the prompt, the model can use the first occurrence to predict the token that followed it. Induction enables:
-- continuation of patterns (names, labels, sequences)
-- in-context reuse of earlier examples
-- simple one-shot learning inside a prompt
+Induction identifies when a token or short sequence reappears and retrieves what followed the earlier occurrence to guide the next prediction. It performs a pattern-matching transformation that links the second A to the first A and uses the stored context to infer B, enabling one-shot and few-shot learning within a single prompt.
 
-Induction relies on matching the current token to an earlier occurrence and retrieving what came next.
+Induction enables:
+- continuation of structured A→B associations  
+- reuse of earlier examples for in-context learning  
+- consistent key–value pattern retrieval  
+- template-like completion in repeated structures  
+- bridging between multiple repeated elements in longer prompts  
+
+It operates through coordination between attention heads that perform A→A matching and MLPs that reinforce the retrieved B signal and stabilize continuation across layers.
+
+---
 
 ## Implementation Signals
 
 ### Attention
-- heads attend from the *second A* back to the *first A*  
-- secondary attention to the token after the first A (the B to retrieve)
+- strong attention from the second A to the first A  
+- secondary attention to the token immediately following the first A  
+- diagonal “jump” attention pattern connecting repeated tokens  
 
 ### MLPs
-- strengthen match features between the two A tokens  
-- help propagate or sharpen the retrieved B signal
+- amplification of repeated-token match features  
+- strengthening of B’s representation during retrieval  
 
 ### Depth
-Induction mainly occurs in **Middle** layers, with setup from Early layers and retrieval assisted by Late layers.  
+Induction primarily occurs in **Middle** layers, with Early layers preparing shifted representations and Late layers refining retrieval signals.  
 See: [[Depth Model/Middle]]
+
+---
 
 ## Evidence
 Well-established across models via:
-- ablation of induction heads (breaks A→B continuation)
-- activation patching restoring A→A attention links
-- SAE features representing “repeated-token match”
-- recurrence in many architectures
+- ablations eliminating A→B continuation accuracy  
+- activation patching restoring A→A links and fixing performance  
+- sparse autoencoder features encoding repeated-token match signals  
+- cross-model reproducibility of the same head patterns
 
 Methods discussed in:
 - [[Multi-Layer Processing]]
 
-## Related Mechanisms
-- [[Mechanisms/Local Pattern Detection]]
-- [[Mechanisms/Pattern Completion]]
-- [[Mechanisms/Sequential Continuation]]
-- [[Mechanisms/Entity Tracking]]
+---
 
-## Associated Head Types
-- [[Head Types/Induction Head]]
-- [[Head Types/Duplicate-Token Head]]
-- [[Head Types/Previous-Token Head]] (setup)
-- [[Head Types/Local-Pattern Head]]
+## Behavioral Examples
+
+### Example 1: Name–attribute continuation
+
+**Input:**  
+*John likes apples. Mary likes oranges. John likes*
+
+**Mechanism:**  
+The mechanism detects the new “John” matches the earlier “John” and retrieves the token following the first one.
+
+**Output:**  
+*apples*
 
 ---
 
-## Associated MLP Types
-MLP types that implement or strengthen induction signals:
+### Example 2: Key–value pattern retrieval
 
-- [[MLP Types/Feature-Construction MLP]] (builds match and adjacency features forming the basis of A→A detection)  
-- [[MLP Types/Latent-Feature MLP]] (creates abstract representations enabling mid-depth matching and retrieval)  
-- [[MLP Types/Bridging-Inference MLP]] (helps propagate retrieved B information across depth)  
-- [[MLP Types/Reasoning-Step MLP]] (supports multi-step continuation when induction participates in larger reasoning flows)  
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes the retrieved continuation and reduces drift during generation)
+**Input:**  
+*A=B, C=D, A=*
 
-Together these MLPs amplify the A-match, propagate the B-signal, and stabilize the overall induction computation across layers.
+**Mechanism:**  
+The mechanism matches the second “A” to the first and retrieves the associated value from the earlier occurrence.
+
+**Output:**  
+*B*
 
 ---
 
-## Associated Circuits
-- [[Circuits/Induction Circuit]]
-- [[Circuits/Structural Alignment Circuit]]
+## Connected
 
-More circuits: [[Circuits]]
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Induction Head\|Head-Types-Induction-Head]], [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]], [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Sequential Continuation Mechanism\|Mechanisms-Sequential-Continuation]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Coreference Head\|Head-Types-Coreference-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
-## Examples
-
-**Basic induction**
-    
-    "John likes apples. Mary likes oranges. John likes"  
-    → "apples"
-
-**Repeated structure**
-    
-    "A=B, C=D, A="  
-    → "B"
-
-**Instruction-style induction**
-    
-    "User: Q   Assistant: A   User: Q"  
-    → "A"
+---
 
 ## Open Questions
-- How early in training induction emerges  
-- Interaction between induction and semantic retrieval  
-- Conditions under which induction is overridden or suppressed
+- How early in training induction emerges and what triggers phase transitions  
+- When and why semantic retrieval overrides induction signals  
+- How induction scales to longer contexts with multiple repeated patterns  
+- Whether induction can generalize beyond literal token identity
