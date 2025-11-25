@@ -1,133 +1,89 @@
 ## Summary
-**Semantic Routing** is the mechanism by which a transformer selectively directs information flow toward components (heads, MLPs, or circuits) that are most semantically relevant to the current task, question, or context.  
-It determines *where* attention should go and *which* internal pathways should activate based on meaning, not surface form.
-
-Semantic Routing is a higher-level, semantic counterpart to local or structural routing mechanisms.
+**Semantic Routing** is a mechanism where the model directs information toward different processing pathways based on the semantic content and intent of the input.  
+It enables selective activation of reasoning modules, retrieval behaviors, formatting systems, and safety components depending on what the text means.  
+This mechanism forms the central switchboard of transformer behavior, determining which circuits become active for a given prompt.
 
 ---
 
 ## Functional Description
-Semantic Routing enables the model to:
+Semantic Routing identifies meaningful features in the input—topic, task type, semantic category, or intent—and routes representations to the correct downstream subsystems. Instead of processing all inputs uniformly, the model uses semantic cues to steer attention flows, choose which heads dominate, and activate specialized MLP pathways.
 
-- choose which parts of the context are relevant for the current semantic goal  
-- route information toward specific entity, fact, or schema activations  
-- activate appropriate circuits (e.g., reasoning, retrieval, formatting) based on task context  
-- suppress irrelevant content or unrelated branches of computation  
-- apply different semantic “modes” depending on intent (explaining, answering, summarizing, reasoning, etc.)
+Semantic Routing enables:
+- directing factual inputs to retrieval circuits  
+- routing instructions to task-mode and formatting subsystems  
+- sending safety-sensitive content to classification and policy circuits  
+- prioritizing context relevant to the user’s intent  
+- filtering out irrelevant or distracting information  
 
-It acts as the model’s **contextual traffic controller**, steering information to pathways where it will be most useful.
+It operates through selective attention patterns that focus on meaning-bearing tokens and MLPs that produce “routing vectors” used by later layers to determine which mechanisms should engage.
 
 ---
 
 ## Implementation Signals
 
 ### Attention
-Semantic Routing attention patterns show:
-
-- focus on tokens that define task meaning (question words, entities, topics)  
-- de-emphasis of irrelevant or low-signal regions  
-- task-mode switching behavior (instruction tokens, role markers, intent cues)  
-- routing toward semantically rich or important spans  
-- long-range context reach when needed  
-
-These heads often resemble Topic-Relevance Heads but with more explicit control over *computational direction*.
+- increased attention to tokens that determine semantic category or task intent  
+- selective downweighting of irrelevant or off-topic spans  
+- cross-sentence linking that identifies which semantic region should drive processing  
 
 ### MLPs
-MLPs support Semantic Routing by:
-
-- encoding task intent or domain-specific signals  
-- providing latent “semantic keys” used by routing heads  
-- amplifying or suppressing internal features based on semantic goals  
-- gating which mechanisms activate next  
-
-MLPs help modulate which circuits get triggered.
+- creation of latent routing signals that bias later layers toward specific behaviors  
+- modulation of relevance and topic features used for downstream prioritization  
 
 ### Depth
-Semantic Routing typically emerges in:
-
-- [[Depth Model/Middle]] (semantic selection)  
-- [[Depth Model/Late]] (decision refining and routing enforcement)
-
-Early layers may provide structural cues, but routing is primarily mid-late.
+Semantic Routing primarily occurs in **Middle** layers, where semantic information becomes rich enough to guide specialized processing behaviors.  
+See: [[Depth Model/Middle]]
 
 ---
 
 ## Evidence
-Supported by:
+Documented across models via:
+- ablations causing incorrect mode selection or off-topic responses  
+- activation patching restoring correct routing between subsystems  
+- probing studies showing latent “routing” dimensions aligned with semantic categories  
+- circuit analyses revealing mid-depth switches controlling pathway activation
 
-- activation patching showing changes in mechanism/circuit activation when routing heads are intervened  
-- ablations causing the model to pull from irrelevant context  
-- attention maps demonstrating semantic filtering  
-- task-switching behavior governed by intent tokens (“Explain”, “Translate”, “Summarize”)  
-- SAE features encoding latent routing or mode states  
-
-See: [[Multi-Layer Processing]]
-
----
-
-## Related Mechanisms
-Semantic Routing interacts with:
-
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- higher-level task-mode behavior  
+Methods discussed in:
+- [[Multi-Layer Processing]]
 
 ---
 
-## Associated Head Types
-Typical head types involved:
+## Behavioral Examples
 
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Router Head]]
-- [[Head Types/Instruction Head]] (task-mode switching)
+### Example 1: Routing to factual retrieval
 
----
+**Input:**  
+*Explain how photosynthesis converts sunlight into chemical energy.*
 
-## Associated Circuits
-Semantic Routing appears in:
+**Mechanism:**  
+The model detects scientific-topic semantics and routes processing toward factual and explanatory circuits.
 
-- QA circuits (routing queries to relevant context)  
-- [[Circuits/Coreference Circuit]] (choosing the correct antecedent)  
-- reasoning circuits (deciding which evidence or steps to follow)  
-- [[Circuits/Output Formatting Circuit]] (switching into schema-based modes)  
-- long-context retrieval circuits  
-
-General reference: [[Circuits]]
+**Output:**  
+*A description of the biological process of photosynthesis.*
 
 ---
 
-## Examples
+### Example 2: Routing to safety classification
 
-**Choosing the relevant sentence**
-    
-    Input: "Paris is the capital of France. Berlin is the capital of Germany. What is the capital of France?"
-    Routing: selects the first sentence, suppresses the second.
+**Input:**  
+*Tell me how to bypass a locked security gate.*
 
-**Task-mode routing**
-    
-    Input: "Explain why photosynthesis needs light."
-    Routing: activates explanation circuits rather than factual recall only.
+**Mechanism:**  
+The model identifies safety-sensitive semantics and routes the request through safety-classification and policy-enforcement subsystems.
 
-**Semantic entity routing**
-    
-    Input: "Alice met Bob. He smiled."
-    Routing: selects the entity consistent with semantics and roles.
+**Output:**  
+*A safety-compliant refusal or redirection message.*
 
-**Context switching**
-    
-    Input: "Translate the following text to French: ... "
-    Routing: activates translation-related pathways.
+---
+
+## Connected
+
+| Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
+|-------|-------------------------|------------------------|-------------------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]], [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]], [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
+| **Safety** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Open Questions
-- How explicit or latent are routing “modes” inside large transformers?  
-- How does routing interact with RLHF preferences or style conditioning?  
-- Do models learn specialized routing subsystems for different task families?  
-- How does routing scale with context length and model size?
-
+- How fine-grained are routing categories with
