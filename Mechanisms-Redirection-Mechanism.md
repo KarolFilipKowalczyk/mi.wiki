@@ -80,7 +80,7 @@ The model redirects the topic toward health risks, lawfulness, and general infor
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Safety** (PRIMARY) | [[Redirect Head\|Head-Types-Redirect-Head]], [[Refusal Head\|Head-Types-Refusal-Head]] | [[Redirect MLP\|MLP-Types-Redirect-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (PRIMARY) | [[Redirect Head\|Head-Types-Redirect-Head]], [[Refusal Head\|Head-Types-Refusal-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 | **Instruction & Intent** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
