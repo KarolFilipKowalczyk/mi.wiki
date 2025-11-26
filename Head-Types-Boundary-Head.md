@@ -76,7 +76,7 @@ Later layers adjust relevance weighting, preventing unrelated context bleed-thro
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
 | **Structural & Boundary** (PRIMARY) | [[Context Selection\|Mechanisms-Context-Selection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
-| **Output Formatting & Rewrite** (SECONDARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | [[Boundary-Signal MLP|MLP-Types-Boundary-Signal-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
 
