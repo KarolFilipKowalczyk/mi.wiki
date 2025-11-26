@@ -73,8 +73,8 @@ The model maintains consistent naming across the ending.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Global Attention Routing\|Mechanisms-Global-Attention-Routing]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
-| **Output Formatting & Rewrite** (SECONDARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Completion-Stabilization Head\|Head-Types-Completion-Stabilization-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
+| **Routing & Relevance** (PRIMARY) | [[Global Attention Routing\|Mechanisms-Global-Attention-Routing]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Completion-Stabilization Head\|Head-Types-Completion-Stabilization-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
