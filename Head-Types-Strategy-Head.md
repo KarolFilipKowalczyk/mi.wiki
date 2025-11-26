@@ -75,8 +75,8 @@ The model first provides a short explanation, then transitions into a step-based
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
-| **Stylistic & Persona** (SECONDARY) | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
