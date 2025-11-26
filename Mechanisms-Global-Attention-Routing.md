@@ -80,7 +80,7 @@ The model retrieves the early instruction despite it being far away and routes i
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
