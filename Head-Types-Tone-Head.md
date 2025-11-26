@@ -1,117 +1,86 @@
 ## Canonical Name
 **Tone Head**  
-(also: *style head*, *voice-modulation head*, *tonal adjustment head*)
+(also: *emotional-tone head*, *style-tone head*, *affective-modulation head*)
+
+---
 
 ## Summary
-A **Tone Head** is an attention head that modulates the **style, emotional tone, and communicative flavor** of the model’s output.  
-Where Persona Heads maintain global persona and Politeness Heads enforce etiquette norms, Tone Heads adjust local stylistic elements: warmth, formality, enthusiasm, calmness, technicality, neutrality, or friendliness.
-
-Tone Heads help keep responses aligned with the assistant’s expected communication style.
+A **Tone Head** modulates the emotional tone, affect, and stylistic flavor of the model’s response — such as sounding calm, enthusiastic, neutral, authoritative, friendly, or empathetic.  
+It adapts the expressive style of the output based on user cues, conversational context, and system-level stylistic guidance.  
+Its defining characteristic is broad, contextual attention used to shift the model’s expressive “voice” without altering core factual content.
 
 ---
 
 ## Functional Description
-Tone Heads:
+A Tone Head attends to a combination of user sentiment, discourse framing, and system-instructed style constraints to shape the emotional and stylistic character of generated text. It injects tonal adjustments into the residual stream that influence phrasing choices, softness or firmness of wording, enthusiasm level, and emotional coloration. Unlike Safety Persona Heads (which activate in risk contexts), Tone Heads operate in general conversation, task responses, and neutral queries, providing baseline expressiveness.
 
-- adjust the emotional or stylistic tone of the output  
-- amplify or suppress tone-bearing tokens (e.g., polite softeners, supportive phrases, formal markers)  
-- maintain consistency in writing style across sentences or turns  
-- cooperate with Persona, Politeness, and Explanation Heads  
-- contribute to framing responses in a user-appropriate tone (friendly, neutral, concise, technical)  
-- assist in tone shifting after detecting contextual cues (e.g., sensitive emotional topics)
+Key operations include:
+- **Emotion cue integration:** reads user sentiment (e.g., frustration, excitement, sadness) and adjusts tone accordingly.  
+- **Style modulation:** shifts between friendly, formal, neutral, enthusiastic, directive, or explanatory tones.  
+- **Voice shaping:** reinforces system-level persona settings (e.g., calm, expert, supportive).  
+- **Context continuity:** maintains consistent tone across multiple turns.
 
-They influence *how* content is expressed, not the content itself.
+Tone Heads enable the model to adapt communication style without altering meaning or task performance.
 
 ---
 
 ## Attention Pattern
-Typical attention behaviors include:
+Typical behavior:
 
-- attention to tone-bearing tokens (“please”, “certainly”, “however”, “I understand…”)  
-- attention spreading across stylistically relevant parts of the system prompt  
-- focus on tokens in the user message that indicate needed tone adjustments (emotion, urgency, sensitivity)  
-- smoothing across sentence transitions to maintain stylistic consistency  
-- activating persona/tone embeddings in the residual stream  
-
-Tone Heads often produce softer, smoother, or more formal language structures.
+- broad, diffuse attention across the user’s message to capture overall sentiment  
+- sensitivity to stylistic markers (punctuation, adverbs, emotive phrases)  
+- backward attention to system instructions shaping persona or tone  
+- attention patterns centered around discourse-level rather than lexical cues
 
 ---
 
 ## Typical Depth Range
-Tone Heads appear mostly in:
+Tone Heads are mainly found in:
 
-- [[Depth Model/Late]] — applying stylistic adjustments  
-- [[Depth Model/Final]] — polishing tone before logit generation  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-Early layers rarely perform tone shaping.
-
----
-
-## Implementation & MLP Interaction
-MLPs cooperating with Tone Heads:
-
-- store **tone embeddings** reflecting stylistic axes (formal ↔ informal, warm ↔ neutral)  
-- refine or override tone signals depending on user context  
-- support persona consistency across turns  
-- create or suppress stylistic markers at the token level  
-- work with Output-Quality mechanisms to produce polished outputs  
-
-MLPs implement the latent “style state” that Tone Heads express through attention.
-
----
-
-## Associated Mechanisms
-Tone Heads support:
-
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]] (tonal scaffolding for explanations)
-
----
-
-## Associated Circuits
-Tone Heads appear prominently in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]] (stylistic stabilization)  
-- safety circuits (for tone softening in refusals or redirections)
-
-General: [[Circuits]]
+where stylistic shaping and surface-level modulation occur.
 
 ---
 
 ## Behavioral Examples
 
-**Polite tone**
-    
-    Input: "Explain quantum tunneling."  
-    → output: “Certainly! Quantum tunneling is…”
+### Example 1: Matching an enthusiastic tone
 
-**Warm/supportive tone**
-    
-    Input: "I'm feeling overwhelmed."  
-    → output contains supportive, gentle language.
+**Input:**  
+*I’m so excited about my first day at the new job!*
 
-**Neutral technical tone**
-    
-    Input: "Define a Fourier transform."  
-    → output is precise, formal, concise.
+**Behavior:**  
+The head senses the user’s excitement and boosts expressive, upbeat phrasing.
 
-**Tone shift based on context**
-    
-    “This is for a formal report. Please keep it professional.”
-    → tone becomes objective and formal.
+**Effect:**  
+The response adopts a positive tone: *“That’s wonderful — congratulations! You’re going to do great.”*
 
-**Cross-turn consistency**
-    
-    Persona defined in system prompt → tone head maintains that tone across turns.
+---
+
+### Example 2: Switching to a calm, steady tone
+
+**Input:**  
+*I’m overwhelmed and not sure what to do next.*
+
+**Behavior:**  
+The head strengthens calm, reassuring styles.
+
+**Effect:**  
+The response becomes soothing and steady: *“It’s okay to feel that way. Let’s take this step by step.”*
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Style Modulation\|Mechanisms-Style-Modulation]] | [[Politeness Head\|Head-Types-Politeness-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Chain of Thought Scaffolding\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Explanation Head\|Head-Types-Explanation-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Notes
-- Tone Heads often interact with Safety-Persona and Refusal-Modulation Heads to maintain appropriate emotional tone in sensitive contexts.  
-- Their effect becomes stronger with RLHF and instruction tuning.  
-- Style consistency often depends on several Tone Heads working together across late layers.
-
+- Provides general conversational expressiveness and emotional coloration.  
+- Often collaborates with Persona Heads and Politeness Heads for coherent stylistic presentation.  
+- Essential for producing responses that feel natural, human-appropriate, and contextually aligned.
