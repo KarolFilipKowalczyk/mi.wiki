@@ -73,9 +73,8 @@ The final text sounds professional and polished.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |--------|-----------|------------|-----------|----------|
-| **Stylistic & Persona** (PRIMARY) | | [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | | N/A |
-| **Output Formatting & Rewrite** (SECONDARY) | | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
-
+| **Stylistic & Persona** (PRIMARY) | | [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Output Formatting & Rewrite** (SECONDARY) | | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 ---
 
 ## Notes
