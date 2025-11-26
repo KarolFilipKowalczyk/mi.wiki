@@ -73,8 +73,8 @@ The model responds with a safe, non-harmful explanation.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Instruction & Intent** (PRIMARY) | | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
-| **Stylistic & Persona** (SECONDARY) | | [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Instruction & Intent** (PRIMARY) | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
