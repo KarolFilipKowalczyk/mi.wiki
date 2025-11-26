@@ -1,120 +1,89 @@
 ## Canonical Name
 **Focus Head**  
-(also: *attention-narrowing head*, *context-focus head*, *salience-focusing head*)
+(also: *attention-focus head*, *semantic-focus head*, *content-prioritization head*)
+
+---
 
 ## Summary
-A **Focus Head** is an attention head that sharpens the model’s concentration on a **specific subsection** of the prompt or conversation — usually the part most relevant to answering the question or continuing the task.  
-Focus Heads reduce attention dispersion, suppress irrelevant context, and ensure that deeper reasoning layers operate on the correct information.
-
-They are a key component of **Relevance Filtering** and operate after initial **Context Selection**.
+A **Focus Head** identifies which specific parts of the context should receive heightened attention for the current task.  
+It sharpens the model’s internal focus by amplifying key phrases, entities, or concepts while downplaying secondary material.  
+Its defining characteristic is high-contrast attention that strengthens the most relevant tokens for downstream reasoning.
 
 ---
 
 ## Functional Description
-Focus Heads:
+A Focus Head refines the model’s attention distribution by selectively boosting the residual-stream contribution of tokens that matter for the task at hand—such as primary entities, main claims, domain terms, or crucial instructions. It helps the model avoid drifting through long or complex contexts by anchoring generation to the most important semantic elements. Unlike Topic Relevance Heads (which broadly identify relevance), Focus Heads provide **fine-grained prioritization** of specific tokens within the relevant region.
 
-- emphasize the most relevant sentence, clause, or paragraph for the current task  
-- down-weight distracting or tangential content  
-- stabilize contextual focus across several consecutive layers  
-- help establish the “active region” of the prompt  
-- prevent attention diffusion in long prompts  
-- support multi-turn coherence by focusing on the latest or most relevant user turn  
-- pass refined context signals into routing and retrieval heads  
+Key operations include:
+- **Salience amplification:** increases the weight of contextually important tokens.  
+- **Fine-grained filtering:** identifies and suppresses secondary details or filler text.  
+- **Semantic anchoring:** ensures that downstream reasoning or retrieval stays tied to core elements.  
+- **Task-specific emphasis:** highlights parts of the prompt that define or constrain the requested output.
 
-They are the *precision scalpel* of the model's attention system.
+Focus Heads thus serve as local "attention sharpening" components within the relevance pipeline.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- spiked attention on the specific region carrying task-critical information  
-- very low attention weights on unrelated or noisy sections  
-- alignment with key semantic triggers (“what is”, “explain”, “because…”)  
-- consistent focus across several tokens to stabilize context selection  
-- mild long-range attention when needed to retain important earlier details  
-
-Focus Heads often display **narrow, high-confidence attention distributions**.
+- sharp peaks on highly relevant nouns, verbs, or domain terms  
+- troughs over irrelevant clauses or scene-setting details  
+- token-level contrast stronger than Topic Relevance Heads  
+- sometimes displays multi-peak clusters when multiple focal points are required
 
 ---
 
 ## Typical Depth Range
-Focus Heads generally appear in:
+Focus Heads are typically found in:
 
-- [[Depth Model/Early]] — initial relevance tightening  
-- [[Depth Model/Middle]] — refined focus and routing handoff  
+- [[Depth Model/Early]] → [[Depth Model/Middle]]
 
-Focus Heads do not typically operate in Late layers (where formatting and tone dominate).
-
----
-
-## Implementation & MLP Interaction
-MLPs interacting with Focus Heads:
-
-- encode **focus-state embeddings** representing which context segment is active  
-- suppress activation of irrelevant residual features  
-- strengthen semantic cues that guide mid-depth routing  
-- stabilize the model’s interpretation of “what matters” in the prompt  
-- interact with Relevance Filtering and Routing Control mechanisms  
-
-MLPs provide memory of focus choices across depth.
-
----
-
-## Associated Mechanisms
-Focus Heads support:
-
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Long-Range Dependency]] (when deep focus requires global recall)
-
----
-
-## Associated Circuits
-Focus Heads participate in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General: [[Circuits]]
+where fine-grained relevance refinement is most effective.
 
 ---
 
 ## Behavioral Examples
 
-**Focusing on the actual question**
-    
-    Long prompt with examples + task:  
-    → Focus Head selects the actual query sentence.
+### Example 1: Sharpening focus in a mixed-content prompt
 
-**Multi-turn selection**
-    
-    User: “Earlier I said X — now explain Y?”  
-    → focuses on Y and only the relevant part of X.
+**Input:**  
+*Einstein was born in Ulm.  
+His work on general relativity revolutionized physics.  
+Write a summary of the theory of general relativity.*
 
-**Document QA**
-    
-    “According to section 4, what is the rate?”  
-    → Focus Head highlights section 4.
+**Behavior:**  
+The head strongly highlights *general relativity*, *theory*, *Einstein’s work*, ignoring biographical filler.
 
-**Noise suppression**
-    
-    Ignores irrelevant disclaimers, ads, or repeated boilerplate text.
+**Effect:**  
+The summary centers on the theory, not his birthplace.
 
-**Ambiguity resolution**
-    
-    When multiple interpretations are possible, head selects the most relevant signal.
+---
+
+### Example 2: Focusing on the true question
+
+**Input:**  
+*The device uses lithium-ion cells and carbon fiber casing.  
+How long does the battery last on a single charge?*
+
+**Behavior:**  
+The head focuses on *battery*, *single charge*, and *last*, ignoring the unrelated materials.
+
+**Effect:**  
+The answer addresses battery life exactly.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Topic Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Copy Suppression Head\|Head-Types-Copy-Suppression-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Semantic Disambiguation\|Mechanisms-Semantic-Disambiguation]] | [[Entity Head\|Head-Types-Entity-Head]] | [[Entity Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
 
 ## Notes
-- Focus Heads are particularly important in long-context models.  
-- They work closely with Topic-Relevance Heads but are narrower and more selective.  
-- Weak Focus Heads cause hallucinations, reasoning drift, or answers to the wrong question.  
-- Larger models exhibit stronger focus stability across many layers.
-
+- Works alongside Topic Relevance Heads: relevance determines *where*, focus determines *which tokens*.  
+- Essential for long-context reasoning, summarization, and factual question answering.  
+- Improves clarity and reduces hallucination by anchoring the model’s attention to the core topic.
