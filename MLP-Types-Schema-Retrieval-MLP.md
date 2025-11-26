@@ -2,163 +2,131 @@
 **Schema-Retrieval Multi-Layer Perceptron (MLP)**  
 (also: *template-retrieval MLP*, *structured-knowledge MLP*, *schema-activation MLP*)
 
-## Summary
-The Schema-Retrieval MLP retrieves **template-like knowledge structures**—schemas—from the model’s internal representations.  
-Schemas are **abstract patterns** such as:  
-- event schemas (“X happened because Y”)  
-- procedural schemas (“step 1 → step 2 → step 3”)  
-- factual schemas (“country → capital”, “function → arguments → output”)  
-- narrative schemas (“setup → conflict → resolution”)  
+---
 
-This MLP activates the *appropriate schema class* based on context, allowing the model to quickly organize information and reason within known structures.
+## Summary
+The **Schema-Retrieval MLP** activates latent template-like knowledge structures—causal patterns, procedural templates, definitional frames, and narrative arcs—based on contextual and linguistic cues.  
+It provides mid-level “schema vectors” that guide downstream reasoning, formatting, and narrative modules toward coherent structural patterns.  
+This MLP enables the model to organize information using learned abstract frameworks, improving consistency in explanations, procedures, stories, and definitions.
 
 ---
 
 ## Functional Description
-- Detects cues that imply the use of a particular internal schema:  
-  - linguistic markers (“first”, “because”, “therefore”, “usually”, “in summary”)  
-  - topic/domain-specific patterns (“if… then…”, “input/output”, “before/after”)  
-  - narrative hints (characters, conflicts, goals, outcomes)  
-- Activates schema-class vectors that precondition downstream reasoning.  
-- Retrieves structured templates from long-term learned abstractions such as:  
-  - causal chains  
-  - procedures  
-  - decision trees  
-  - taxonomies  
-  - story arcs  
-  - scientific explanation patterns  
-- Helps maintain stable structure across long responses or multi-step reasoning.
+The Schema-Retrieval MLP fuses semantic, entity-level, and bridging cues into schema-activation vectors that represent abstract structural templates. It identifies linguistic and conceptual markers that indicate which schema class is appropriate for the current context.
 
-Schema-Retrieval MLP is a *structure-aware memory recall module*.
+- **Schema cue detection**, identifying markers such as *first*, *because*, *therefore*, *usually*, *in summary*  
+- **Activation of abstract schema classes**, such as:
+  - causal schemas  
+  - procedural schemas  
+  - hierarchical/taxonomic schemas  
+  - definitional schemas  
+  - narrative-phase schemas  
+- **Structured recall**, retrieving internal template-like patterns encoded in long-term weights  
+- **Discourse alignment**, aligning token-level semantics with global structural expectations  
+- **Cross-step stability**, maintaining schema consistency across long reasoning chains or narrative sequences  
+
+These schema vectors provide scaffolding for coherent high-level reasoning and structured text generation.
 
 ---
 
 ## Typical Depth Range
-- Primarily in **Middle → Late Middle** depth (see [[Depth Model/Middle]]).  
-- Often located slightly deeper than:  
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Semantic-Transformation MLP]]  
-- Works hand-in-hand with reasoning and output-structuring components.
+- Located primarily in **Middle → Late Middle** depth regions  
+  (see [[Depth Model/Middle]]).  
+- Typically deeper than feature-construction and entity-integration layers, but earlier than final formatting and safety components.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Semantic features from [[MLP Types/Semantic-Transformation MLP]].  
-- Entity-integrated signals from [[MLP Types/Entity-Integration MLP]].  
-- Latent abstractions from [[MLP Types/Latent-Feature MLP]].  
-- Schema-related cues extracted by:
-  - [[Head Types/Schema-Retriever Head]]  
-  - [[Head Types/Reasoning-Oversight Head]]  
-  - [[Head Types/Local-Pattern Head]]
+- Semantic features from:
+  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+- Entity and relational cues from:
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+  - [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]]  
+- Schema-related signals from:
+  - [[Schema-Retriever Heads\|Head-Types-Schema-Retriever-Head]]  
+  - [[Reasoning-Oversight Heads\|Head-Types-Reasoning-Oversight-Head]]  
+  - [[Local-Pattern Heads\|Head-Types-Local-Pattern-Head]]
 
 ### Outputs
-- **Schema-activation vectors**, encoding:  
-  - causal schema  
-  - procedural schema  
-  - hierarchical schema  
-  - narrative schema  
-  - definitional schema  
-  - comparative schema  
-  - analogical schema  
-- These vectors guide deeper reasoning and formatting pathways.
+- **Schema-activation vectors**, capturing:
+  - causal chain templates  
+  - procedural step structures  
+  - definitional or classificatory frames  
+  - hierarchical or taxonomic structures  
+  - narrative-phase schemas (setup → conflict → resolution)  
+  - comparative and analogical patterns  
+- **Structural guidance signals** for downstream reasoning and formatting modules.
 
 ---
 
 ## Interaction with Attention Heads
-Schema-retrieval outputs are consumed by:
+The outputs are crucial inputs for:
 
-- [[Head Types/Schema-Retriever Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Task-Mode Head]]
+- [[Schema-Retriever Heads\|Head-Types-Schema-Retriever-Head]]  
+- [[Reasoning-Oversight Heads\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Explanation Heads\|Head-Types-Explanation-Head]]  
+- [[Task-Mode Head\|Head-Types-Task-Mode-Head]]  
 
-These heads use schema signals to structure high-level reasoning and clarity.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Output Schema Enforcement]]
-
----
-
-## Associated Circuits
-Schema-Retrieval MLPs participate heavily in:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Output-Formatting Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]
-
-Schemas are essential for structured reasoning and communication.
+These heads use schema vectors to drive structure-aware reasoning, explanations, and discourse planning.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Activating a causal-explanation schema**
+### Example 1 — Activating a causal schema
 **Input:**  
-`"The bridge collapsed because the supports weakened."`
-
-**Behavior:**  
-- MLP retrieves a **cause → effect** schema.  
-
+*The bridge collapsed because the supports weakened.*  
+**MLP Operation:**  
+*Retrieves a causal chain schema linking cause → effect.*  
 **Effect:**  
-Downstream layers generate coherent causal reasoning or explanations.
+*Downstream reasoning produces coherent causal explanations.*
 
 ---
 
-### **Example 2 — Triggering a procedural schema**
+### Example 2 — Triggering a procedural schema
 **Input:**  
-`"To make tea, first boil water. Then..."`
-
-**Behavior:**  
-- Recognizes procedural pattern (step 1 → step 2 → …).  
-- Activates procedural template vectors.
-
+*To make tea, first boil water. Then…*  
+**MLP Operation:**  
+*Activates a procedural template (step 1 → step 2 → …).*  
 **Effect:**  
-Model continues with a structured list of steps.
+*Model continues with structured steps.*
 
 ---
 
-### **Example 3 — Using a definitional schema**
+### Example 3 — Definitional schema retrieval
 **Input:**  
-`"A photosynthetic organism is one that..."`
-
-**Behavior:**  
-- MLP recognizes definitional structure.  
-- Activates definitional schema.
-
+*A photosynthetic organism is one that…*  
+**MLP Operation:**  
+*Recognizes definitional structure and activates definitional schema vectors.*  
 **Effect:**  
-Output naturally follows definition format: category → property → examples.
+*Output follows category → property → example format.*
 
 ---
 
-### **Example 4 — Narrative-schema retrieval**
+### Example 4 — Narrative-phase schema activation
 **Input:**  
-`"The hero entered the cave, not knowing what awaited."`
-
-**Behavior:**  
-- Activates narrative schema (setup/ordeal/resolution arc).  
-
+*The hero entered the cave, not knowing what awaited.*  
+**MLP Operation:**  
+*Activates narrative-stage schema (setup → ordeal → resolution).*  
 **Effect:**  
-Subsequent storytelling follows coherent plot-phase structure.
+*Model generates story content aligned with narrative structure.*
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Schema-Retriever Heads\|Head-Types-Schema-Retriever-Head]], [[Reasoning-Oversight Heads\|Head-Types-Reasoning-Oversight-Head]], [[Local-Pattern Heads\|Head-Types-Local-Pattern-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Explanation Heads\|Head-Types-Explanation-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
 
 ## Notes
-- Often co-occurs with [[MLP Types/Reasoning-Step MLP]] and [[MLP Types/Task-State MLP]].  
-- Large models typically contain multiple specialized schema-retrieval MLPs for:  
-  - causal reasoning  
-  - procedural reasoning  
-  - classification/definition  
-  - analogy  
-  - narrative arcs  
-  - mathematical proof steps  
-- These modules support both *understanding* and *generating* structured content.
+- Provides structural scaffolds for reasoning, explanation, classification, and narrative generation.  
+- Often co-occurs with Reasoning-Step and Task-State MLPs to orchestrate multi-step structure.  
+- Larger models may feature specialized schema-retrieval MLPs for procedural, causal, hierarchical, definitional, and narrative reasoning.  
+- A critical component for generating coherent, structured answers across long contexts and complex prompts.  
