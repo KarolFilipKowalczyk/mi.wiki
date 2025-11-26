@@ -1,18 +1,18 @@
 ## Canonical Name
-**Key–Value-Pairing Head**  
+**Key-Value-Pairing Head**  
 (also: *kv-structure head*, *mapping head*, *field-alignment head*)
 
 ## Summary
-A **Key–Value-Pairing Head** is an attention head that enforces the structure, ordering, and boundary alignment of **key–value pairs** within structured outputs such as JSON, dictionaries, configuration blocks, metadata sections, YAML-like patterns, and attribute lists.
+A **Key-Value-Pairing Head** is an attention head that enforces the structure, ordering, and boundary alignment of **key-value pairs** within structured outputs such as JSON, dictionaries, configuration blocks, metadata sections, YAML-like patterns, and attribute lists.
 
 It ensures that key and value tokens appear in the correct sequence, with proper delimiters, spacing, and structural consistency.
 
 ---
 
 ## Functional Description
-Key–Value-Pairing Heads:
+Key-Value-Pairing Heads:
 
-- detect and maintain key–value schemas (e.g., `"key": value`, `key = value`)  
+- detect and maintain key-value schemas (e.g., `"key": value`, `key = value`)  
 - enforce ordering: key → delimiter → value  
 - maintain quoting or formatting requirements for keys  
 - stabilize indentation and linebreak patterns for multi-line KV structures  
@@ -30,7 +30,7 @@ Characteristic attention behaviors:
 - strong attention to **delimiter tokens** like `:`, `=`, or `=>`  
 - attention to recently produced key tokens to ensure the next token is a colon or appropriate boundary  
 - attention to structural markers (`{`, `"`, `,`, newline indentation)  
-- consistent reference to earlier key–value pairs to maintain formatting harmony  
+- consistent reference to earlier key-value pairs to maintain formatting harmony  
 - weak attention to natural-language context while inside KV mode (suppression of drift)  
 
 Attention often forms rhythmic patterns: *key → colon → value → comma → next key*.
@@ -40,7 +40,7 @@ Attention often forms rhythmic patterns: *key → colon → value → comma → 
 ## Typical Depth Range
 These heads are often found in:
 
-- [[Depth Model/Middle]] — identification and initialization of key–value structure  
+- [[Depth Model/Middle]] — identification and initialization of key-value structure  
 - [[Depth Model/Late]] — maintenance and enforcement during multi-line generation  
 
 Early layers detect prompt instructions; middle/late layers enforce KV rules.
@@ -61,7 +61,7 @@ MLPs carry the internal “KV-format state machine” across depth.
 ---
 
 ## Associated Mechanisms
-Key–Value-Pairing Heads support:
+Key-Value-Pairing Heads support:
 
 - [[Mechanisms/Formatting Preparation]]  
 - [[Mechanisms/Output Schema Enforcement]]  
@@ -85,7 +85,7 @@ General directory: [[Circuits]]
 
 ## Behavioral Examples
 
-**JSON key–value structure**
+**JSON key-value structure**
     
     {
       "name": "Alice",
@@ -115,7 +115,7 @@ General directory: [[Circuits]]
 ---
 
 ## Notes
-- Key–Value-Pairing Heads work closely with Delimiter, Structural-Block, and Output-Schema Heads.  
+- Key-Value-Pairing Heads work closely with Delimiter, Structural-Block, and Output-Schema Heads.  
 - They are essential for JSON generation, configuration files, tables, and structured tool responses.  
 - Weak KV heads lead to malformed objects, misplaced colons, and improper quoting.  
 - Larger models develop more specialized KV heads for different schemas.
