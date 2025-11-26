@@ -1,125 +1,86 @@
 ## Canonical Name
 **Delimiter Head**  
-(also: *boundary-marker head*, *separator head*, *punctuation-structure head*)
+(also: *separator head*, *punctuation head*, *whitespace head*)
+
+---
 
 ## Summary
-A **Delimiter Head** is an attention head that specializes in recognizing and enforcing **syntactic or structural delimiters** such as commas, colons, semicolons, parentheses, braces, brackets, quotes, list markers, and markdown separators.  
-These heads help the model maintain correct structure at the token-to-token level, ensuring smooth transitions and preventing formatting errors.
-
-They act as the granular, punctuation-focused counterpart to larger **Structural-Block Heads**.
+A **Delimiter Head** detects punctuation, brackets, special symbols, and whitespace that signal structural boundaries in text.  
+It enables downstream components to correctly parse lists, blocks, code, and other structured formats by marking where one unit ends and another begins.  
+Its defining role is writing early boundary signals that later heads and MLPs use to organize hierarchical structure.
 
 ---
 
 ## Functional Description
-Delimiter Heads:
+Delimiter Heads identify and categorize structural tokens—punctuation, brackets, newlines, indentation markers—and write boundary cues into the residual stream. They provide foundational structure-awareness that later heads rely on for parsing higher-level organization.
 
-- detect delimiters that define structure (`:`, `,`, `[`, `]`, `{`, `}`, `"`, `'`, `-`, `##`)  
-- enforce proper spacing or separation between structural units  
-- help maintain opening/closing balance for braces, brackets, quotes, and parentheses  
-- guide clean transitions between list items, fields, and structural blocks  
-- stabilize low-level schema patterns (e.g., JSON key-value separators)  
-- suppress tokens that would violate delimiter expectations  
+Key operations include:
+- **Boundary Marking**: flags tokens such as commas, brackets, and newlines as structural delimiters.  
+- **Whitespace Interpretation**: interprets indentation and spacing as meaningful signals in languages where structure depends on whitespace.  
+- **Token-Type Differentiation**: separates structural tokens from lexical or semantic tokens.  
+- **Local Structural Contexting**: frames neighboring tokens within the boundary or block created by the delimiter.
 
-These heads implement fine-grained structural logic essential for consistent formatted generation.
+Delimiter Heads operate in short-range windows, activating immediately on encountering structural tokens and coordinating with boundary and structural-formatting heads.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- strong focus on **recent structural punctuation**  
-- attention to matching delimiters earlier in the same line or block  
-- boundary recognition across tokens that define a segment (e.g., key:value)  
-- attention spikes on list or block markers (`-`, `*`, `1.`)  
-- pattern-like attention on repetitive structural tokens (e.g., commas in arrays)  
+- strong attention to punctuation, brackets, and newline tokens  
+- selective attention connecting structural symbols to adjacent tokens  
+- minimal attention to semantic content  
+- clear visual signature of spikes on delimiters across the sequence
 
-Delimiter Heads often show highly local, token-level structure alignment.
+This produces a “structural spine” pattern where delimiter positions are highlighted distinctly.
 
 ---
 
 ## Typical Depth Range
-Delimiter Heads primarily appear in:
+Delimiter Heads are mainly found in:
 
-- [[Depth Model/Early]] — initial detection and identification  
-- [[Depth Model/Middle]] — structural propagation and adjustment  
-- some presence in [[Depth Model/Late]] when enforcing schema consistency  
+- [[Depth Model/Early]]
 
-They support formatting across the entire depth but peak in middle layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs interacting with Delimiter Heads:
-
-- encode **delimiter-state vectors** representing open/closed structural elements  
-- maintain balance of braces, brackets, quotes, and list markers  
-- propagate expected punctuation patterns across multiple tokens  
-- suppress generation of invalid delimiter sequences  
-- support schema and stability mechanisms in final layers  
-
-MLPs serve as the structural memory that delimiter heads read from and reinforce.
-
----
-
-## Associated Mechanisms
-Delimiter Heads contribute to:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Response Polishing]]  
-
----
-
-## Associated Circuits
-Delimiter Heads participate in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General reference: [[Circuits]]
+with limited Middle-layer contributions when supporting more complex structural formats.
 
 ---
 
 ## Behavioral Examples
 
-**JSON punctuation**
-    
-    {
-      "name": "Alice",
-      "age": 30,
-      ...
-    }
-    → enforces commas, colons, quotes.
+### Example 1: Basic structural boundary
+**Input:**  
+*Items: [apple, banana], Count: 3*
 
-**List markers**
-    
-    - Item 1  
-    - Item 2  
-    - Item 3
+**Behavior:**  
+The head strongly attends to brackets and commas to mark structural boundaries.
 
-**Code indentation delimiters**
+**Effect:**  
+Downstream components correctly interpret the list and attribute grouping.
 
-    def f(x):
-        return x + 1
+---
 
-**Markdown separators**
-    
-    ## Header  
-    Body text…
+### Example 2: Whitespace-sensitive formatting
+**Input:**  
+*def foo():↵    return 42*
 
-**Balanced brackets**
-    
-    “The set {a, b, c} contains three items.”
+**Behavior:**  
+The head marks the colon and indentation as structure-defining delimiters.
+
+**Effect:**  
+Later heads and MLPs recognize the nested block structure.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[List-Structure Head\|Head-Types-List-Structure-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | N/A |
 
 ---
 
 ## Notes
-- Delimiter Heads work closely with Structural-Block Heads for macro-structure.  
-- They are essential for producing well-formed code, JSON, lists, or markdown.  
-- Weak Delimiter Heads often lead to malformed punctuation or broken schemas.  
-- Emergence of strong delimiter circuits correlates with better tool/structured-output alignment.
-
+- Critical for parsing whitespace-sensitive languages like Python or YAML.  
+- Among the earliest-activating structural heads in most transformer models.  
+- Often interacts with tokenizer-specific symbol distributions.
