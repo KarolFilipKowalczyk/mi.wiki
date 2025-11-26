@@ -1,115 +1,90 @@
+# Head-Types-Local-Pattern-Head.md
+
 ## Canonical Name
-**Local-Pattern Head**  
-(also: *n-gram head*, *micro-pattern head*, *short-range pattern head*)
+**Local Pattern Head**  
+(also: *char-level head*, *n-gram head*, *pattern head*)
+
+---
 
 ## Summary
-A **Local-Pattern Head** attends to a small window of nearby tokens (typically 1–5 positions back) to detect short, repeated, or structurally meaningful patterns.  
-Its job is *recognition*, not continuation: identifying token-level motifs that other mechanisms (Pattern Completion, Induction) build upon.
-
-Local-Pattern Heads are among the earliest and most consistent attention head types across models.
+A **Local Pattern Head** detects short-range character-level and subword patterns by attending to tokens within a narrow neighborhood.  
+It enables recognition of morphology, punctuation structure, casing, and repeated micro-patterns that support early linguistic processing.  
+Its defining characteristic is a tightly localized attention window focused on adjacent or near-adjacent positions.
 
 ---
 
 ## Functional Description
-These heads detect:
-- repeated micro-patterns (“ha ha ha”)  
-- delimiter-driven structures (“- item”, `<tag>`)  
-- common n-gram or subword sequences  
-- shallow stylistic fragments  
-- local syntactic cues (“of the”, “and the”, “he is”)  
+A Local Pattern Head identifies fine-grained structural regularities by attending primarily to nearby tokens and subword components. It extracts morphological and orthographic patterns that help the model understand spelling, capitalization, punctuation, and short symbolic sequences. These heads act early in the computation to supply foundational lexical signals.
 
-They provide the *input features* higher-level mechanisms rely on.
+Key operations include:
+- **Subword pattern detection**: identifies affixes, repeated character shapes, and multi-token word fragments.  
+- **Morphology extraction**: distinguishes forms such as *-ing*, *-ed*, or plural markers.  
+- **Punctuation structure reading**: interprets commas, parentheses, quotes, and local syntax markers.  
+- **Micro-pattern alignment**: highlights repeated or unusual local structures for downstream mechanisms.
+
+These heads operate over extremely short ranges—usually 1–3 tokens—and rely on dense local attention peaks rather than global patterns.
 
 ---
 
 ## Attention Pattern
-Local-Pattern Heads show:
-- diagonal attention, often softer than Previous-Token Heads  
-- attention spread over *multiple* recent tokens (1–5 positions)  
-- preference for tokens that share structure, casing, punctuation, or rhythm  
+Typical behavior:
 
-More diffuse than strict t−1 heads, but still highly local.
+- strong attention to the immediately adjacent tokens (±1 or ±2 positions)  
+- selective attention to subword boundaries and morphological markers  
+- negligible attention beyond a small neighborhood  
+- distinctive banded local patterns forming horizontal clusters in attention maps
+
+The signature is a compact, high-intensity window centered around the current token.
 
 ---
 
 ## Typical Depth Range
-Most commonly found in:
+Local Pattern Heads are mainly found in:
 
-- [[Depth Model/Early]]  
-- [[Depth Model/Middle]]
+- [[Depth Model/Early]]
 
-They are part of the earliest functional scaffolding of transformer computation.
-
----
-
-## Implementation & MLP Interaction
-MLPs often:
-- encode n-gram or delimiter features  
-- produce early structural embeddings  
-- reinforce adjacency pattern detection  
-- supply shape cues to mid-depth mechanisms  
-
-**Related MLP Types:**
-- [[MLP Types/Lexical-Feature MLP]]
-- [[MLP Types/Feature-Construction MLP]]
-- [[MLP Types/Boundary-Signal MLP]]
-- [[MLP Types/Representation-Compression MLP]]
-
-These MLP interactions help the head contribute to combined mechanisms.
-
----
-
-## Associated Mechanisms
-Local-Pattern Heads support or enable:
-
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Induction]] (setup cues)  
-- [[Mechanisms/Next-Token Structuring]]
-
----
-
-## Associated Circuits
-They appear early in circuits that depend on structural or repeated cues:
-
-- [[Circuits/Induction Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-
-Always in the **setup** or **input-signal** portion of a circuit, never the final stage.
-
-More circuits:  
-- [[Circuits]]
+with some presence in lower [[Depth Model/Middle]] layers when supporting induction or repetition-sensitive circuits.
 
 ---
 
 ## Behavioral Examples
 
-**Detecting repetition**
-    
-    Input: "ha ha ha"
-    Head:  attends to all previous "ha" tokens
+### Example 1: Morphological pattern detection
 
-**Detecting list patterns**
-    
-    Input:
-      - item
-    Head:  highlights the dash and whitespace structure
+**Input:**  
+*organizATION’s unusual casing pattern confused readers.*
 
-**Detecting n-grams**
-    
-    Input: "of the house"
-    Head:  attends strongly to "of" and "the"
+**Behavior:**  
+The head attends to adjacent subword pieces to identify the irregular capitalization and morphological boundaries.
 
-**Detecting structural tokens**
-    
-    Input: "<tag>value</tag>"
-    Head:  picks up the angled brackets as repeated structural cues
+**Effect:**  
+The model normalizes or interprets the casing correctly for downstream semantic processing.
+
+---
+
+### Example 2: Punctuation-driven structure cueing
+
+**Input:**  
+*He opened the door (quietly).*
+
+**Behavior:**  
+The head focuses on nearby parentheses and punctuation to mark the embedded clause.
+
+**Effect:**  
+Downstream heads receive clear structural cues that the phrase is parenthetical.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Coreference Head\|Head-Types-Coreference-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
 
 ## Notes
-- Present in nearly all transformer models, even very small ones.  
-- Provide essential signals for mechanisms that require pattern similarity.  
-- Often co-occur with Previous-Token Heads in early layers.
+- Supports induction by refining repeated-token signals at a subword level.  
+- Critical for handling noisy or non-standard text, code, and symbolic tokens.  
+- One of the earliest pattern-recognition heads to emerge during training.
