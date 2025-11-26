@@ -1,124 +1,84 @@
 ## Canonical Name
 **Structural-Block Head**  
-(also: *format-block head*, *structural-scaffold head*, *section-structure head*)
+(also: *block head*, *code-block head*, *fence head*)
+
+---
 
 ## Summary
-A **Structural-Block Head** is an attention head responsible for maintaining and enforcing the **boundaries, structure, and segmentation** of multi-line or multi-section outputs.  
-These heads govern units such as bullet blocks, paragraphs, JSON objects, code blocks, or structured explanations.
-
-They ensure that complex outputs remain properly divided into well-formed structural blocks.
+A **Structural-Block Head** identifies and maintains block-level units such as code blocks, quoted sections, paragraphs, and other delimited regions.  
+It enables the model to keep content grouped correctly by recognizing where a block begins, continues, and ends.  
+Its defining role is enforcing block boundaries that preserve structure across mixed-format outputs.
 
 ---
 
 ## Functional Description
-Structural-Block Heads:
+Structural-Block Heads detect block delimiters—such as backticks, quote markers, indentation changes, and paragraph cues—and convert these signals into explicit block-boundary embeddings. They help the model maintain separation between prose, code, lists, and other distinct content types, ensuring formatting and semantic isolation.
 
-- detect and maintain the boundaries of structural units (lists, numbered steps, paragraphs, code blocks, JSON objects)  
-- enforce indentation and block-level nesting  
-- preserve structural continuity across multiple lines or segments  
-- ensure segment-level coherence (e.g., each bullet is a complete idea)  
-- coordinate with schema and formatting heads to avoid malformed structures  
-- stabilize multi-block documents, preventing drift between formats  
+Key operations include:
+- **Block Boundary Detection**: recognizes start and end markers for code, quotes, or paragraphs.  
+- **Content-Type Scoping**: tags tokens as belonging to a specific block type.  
+- **Isolation Enforcement**: prevents accidental mixing of content across blocks.  
+- **Block Continuation Signals**: guides generation within an active block until closing markers appear.
 
-They act as high-level structural organizers in the output.
+These heads operate over local-to-mid context and integrate structural signals from delimiters and sectioning heads.
 
 ---
 
 ## Attention Pattern
-Common attention signatures include:
+Typical behavior:
 
-- strong attention to **block-initial tokens** (e.g., `-`, `1.`, `{`, `##`)  
-- attention across entire blocks to ensure internal coherence  
-- attention to block boundaries (linebreaks, indentation markers, braces)  
-- reference to earlier structural units to maintain consistent formatting  
-- suppression of irrelevant context that could break block structure  
-
-Structural-Block Heads often show multi-span attention across entire logical sections.
+- strong attention to block-opening and block-closing markers  
+- selective attention to previous block markers within the same region  
+- suppressed attention to content outside the active block  
+- clear vertical alignment at block boundaries in attention maps
 
 ---
 
 ## Typical Depth Range
-These heads primarily appear in:
+Structural-Block Heads are mainly found in:
 
-- [[Depth Model/Middle]] — establishing block boundaries  
-- [[Depth Model/Late]] — maintaining block structure during generation  
+- [[Depth Model/Late]]
 
-They are generally inactive in early layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs that interact with Structural-Block Heads:
-
-- store **block-state embeddings** representing which structural block the model is in  
-- propagate block and section boundaries forward across layers  
-- suppress tokens inconsistent with the active block  
-- maintain correct indentation, bullet patterns, and structural closure  
-- interact with Output-Schema and Completion-Stabilization MLPs  
-
-MLPs provide the latent state for “what block are we currently inside?”
-
----
-
-## Associated Mechanisms
-Structural-Block Heads support:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Response Polishing]]  
-
----
-
-## Associated Circuits
-Structural-Block Heads appear prominently in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General index: [[Circuits]]
+with support from [[Depth Model/Early]] delimiter signals.
 
 ---
 
 ## Behavioral Examples
 
-**Consistent bullet blocks**
-    
-    - First point
-    - Second point
-    - Third point
+### Example 1: Code block maintenance
+**Input:**  
+*Here is code: ```python↵print("hi")↵```*
 
-**Stable JSON blocks**
-    
-    {  
-      "key": "value",  
-      "nested": { "a": 1 }  
-    }
+**Behavior:**  
+The head marks the opening and closing backticks as block boundaries.
 
-**Heading + paragraph pairs**
-    
-    ## Section Title  
-    Explanation continues below…
+**Effect:**  
+The model keeps all intermediate tokens inside a coherent code block.
 
-**Code block stability**
-    
-    ```python
-    def f(x):
-        return x + 1
-    ```
+---
 
-**Nested structures**
-    
-    Lists within blocks, objects within arrays, multi-paragraph sections.
+### Example 2: Quoted section handling
+**Input:**  
+*She wrote: “I’m learning models.”*
+
+**Behavior:**  
+The head identifies opening and closing quotes as a structural region.
+
+**Effect:**  
+The model preserves quote integrity without leaking outside text.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Output Formatting & Rewrite** (PRIMARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[List-Structure Head\|Head-Types-List-Structure-Head]] | | N/A |
+| **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Structural-Block Heads work closely with Delimiter, Schema, and List-Structure Heads.  
-- They are crucial for models designed for code generation, tool use, and structured responses.  
-- Weak or misaligned Structural-Block Heads cause malformed JSON, broken lists, and output drift.  
-- Larger models develop more explicit block-state vectors, making structural failures rare.
-
+- Critical for mixed-format generation in Markdown or code-heavy documents.  
+- Prevents accidental leakage between structured blocks.  
+- Typically co-activates with output-schema and list-structure heads.
