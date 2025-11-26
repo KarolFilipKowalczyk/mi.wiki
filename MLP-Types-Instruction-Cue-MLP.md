@@ -2,153 +2,101 @@
 **Instruction-Cue Multi-Layer Perceptron (MLP)**  
 (also: *instruction-signal MLP*, *directive-cue MLP*, *command-intent MLP*)
 
-## Summary
-The Instruction-Cue MLP identifies early **instructional markers** in user text—imperatives, requests, question structures, explicit directives, and “do X”-style prompts—and converts them into stable instruction-feature directions in the residual stream.  
-These signals establish *“the user is asking for an action”*, enabling downstream task-mode, formatting, reasoning, and safety pathways to activate correctly.
+---
 
-It is the MLP analogue of early Instruction & Intent heads, complementing [[Head Types/Instruction Head]].
+## Summary
+The **Instruction-Cue MLP** extracts directive signals from user text by mapping imperative verbs, question markers, and format cues into stable instruction vectors.  
+These vectors indicate that the user is issuing a request rather than narrating or describing, enabling early activation of task-mode, formatting, and reasoning pathways.  
+It is the MLP analogue of early Instruction & Intent heads, complementing [[Instruction Head\|Head-Types-Instruction-Head]] in establishing task framing.
 
 ---
 
 ## Functional Description
-- Detects lexical and syntactic cues associated with instructions:
-  - imperative verbs (“list”, “describe”, “summarize”, “compare”)
-  - meta-directives (“explain”, “show”, “write”, “compute”)
-  - question markers (“?”, “how”, “why”)
-  - explicit operational triggers (“step-by-step”, “in JSON”, “as a table”)
-- Converts these cues into low-dimensional instruction features used across the stack.
-- Distinguishes between:
-  - *instruction* vs. *description*
-  - *query* vs. *statement*
-  - *directive* vs. *narration*
-- Normalizes instruction cues across styles:
-  “Explain recursion.”  
-  “Please explain recursion.”  
-  “Can you explain recursion?”  
-  → same instruction-activation pattern.
+The Instruction-Cue MLP converts lexical, syntactic, and structural indicators of user intent into compact instruction-state features that guide higher-level processing. It detects directive verbs, question structures, explicit format specifications, and polite or indirect phrasing variants and normalizes them into consistent activation patterns.
+
+- **Directive cue detection**, identifying request verbs and explicit commands  
+- **Question recognition**, encoding interrogative structures as instruction triggers  
+- **Format cue extraction**, marking JSON, table, list, or schema requests  
+- **Politeness normalization**, mapping indirect requests onto direct-instruction features  
+- **Instruction-type separation**, distinguishing description, narration, and task directives  
+
+These transformed features prepare downstream components to classify task type, adjust reasoning depth, and activate appropriate formatting or safety pathways.
 
 ---
 
 ## Typical Depth Range
-- Primarily **Early** depth, very similar to [[Depth Model/Early]].  
-- Often clustered just after lexical and delimiter MLPs.  
-- Provides inputs to Middle-layer [[Head Types/Task-Mode Head]].
+- Primarily active in **Early** depth layers  
+  (see [[Depth Model/Early]]).  
+- Typically positioned after lexical preprocessing and before task-mode classification heads.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Lexical cue refinements from [[MLP Types/Lexical-Feature MLP]].  
-- Structural signals from [[MLP Types/Delimiter-Normalization MLP]] and [[MLP Types/Boundary-Signal MLP]].  
+- Lexical surface cues from:
+  - [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]]  
+- Structural and delimiter cues from:
+  - [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]], [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
 - Early-attention signals from:
-  - [[Head Types/Instruction Head]]  
-  - [[Head Types/System-Prompt Head]]
+  - [[Instruction Head\|Head-Types-Instruction-Head]]  
+  - [[System-Prompt Head\|Head-Types-System-Prompt-Head]]
 
 ### Outputs
-- Stable **instruction-feature directions** such as:
-  - “imperative cue present”
-  - “explicit request”
-  - “question requiring answer”
-  - “format-specific directive”
-- Signal strength correlates with clarity of instruction.  
-- Provides these signals to task-mode MLPs and instruction-following circuits.
+- **Instruction-state vectors**, such as:  
+  - imperative markers  
+  - explicit request indicators  
+  - question-intent signals  
+  - format-specific directives  
+- **Instruction-strength signals**, used to activate task-mode and formatting pathways.
 
 ---
 
 ## Interaction with Attention Heads
+The outputs are crucial inputs for:
 
-Instruction-feature outputs are consumed by:
+- [[Instruction Head\|Head-Types-Instruction-Head]]  
+- [[System-Prompt Head\|Head-Types-System-Prompt-Head]]  
+- [[Task-Mode Head\|Head-Types-Task-Mode-Head]]  
+- [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]]  
 
-- [[Head Types/Instruction Head]]  
-- [[Head Types/System-Prompt Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/Mode-Switch Head]]
-
-These heads use the signal to classify request type, decide whether to adopt a task mode, and determine whether to switch from one mode to another.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Content Detection]] (instruction phrases often act as “safe request” markers)  
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Pattern Completion]] (task framing shapes expected continuation patterns)  
-- [[Mechanisms/Output Schema Enforcement]]
-
----
-
-## Associated Circuits
-Instruction-Cue MLPs appear early in circuits governing:
-
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Task-Mode Circuit]]  
-- [[Circuits/Reasoning Circuit]] (activates reasoning-mode transitions)  
-- [[Circuits/Output-Formatting Circuit]] (detects format requests early)
-
-They help direct computation toward the appropriate reasoning or formatting sub-path.
+These heads use instruction features to determine the user’s intended task, switch processing modes, and manage instruction unfolding.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Imperative command detection**
-
+### Example 1: Imperative command detection
 **Input:**  
-`"Summarize the following text."`
-
-**Behavior:**  
-- Strong activation of the “imperative instruction” feature direction.  
-
+*Summarize the following text.*  
+**MLP Operation:**  
+*Activates strong imperative instruction features derived from the verb “summarize”.*  
 **Effect:**  
-The model unambiguously treats this as a task directive, not narrative text.
+*Downstream systems classify this as a direct task directive rather than narrative content.*
 
 ---
 
-### **Example 2 — Polite phrasing normalized to same instruction**
-
+### Example 2: Polite phrasing normalized to a request
 **Input:**  
-`"Could you please explain how blockchains work?"`
-
-**Behavior:**  
-- Despite indirect phrasing, the MLP emits strong instruction signals (explain + question).
-
+*Could you please explain how blockchains work?*  
+**MLP Operation:**  
+*Maps polite or indirect phrasing onto the same instruction-state features as a direct request.*  
 **Effect:**  
-Downstream heads classify this as an instruction identical to “Explain how blockchains work.”
+*Task-mode heads treat it identically to “Explain how blockchains work.”*
 
 ---
 
-### **Example 3 — Format-specific instruction detection**
+## Connected
 
-**Input:**  
-`"Provide the answer in JSON with fields 'name' and 'value'."`
-
-**Behavior:**  
-- Detects the directive verbs (“provide”) plus format cue (“in JSON”).
-
-**Effect:**  
-Biases late formatting circuits:
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/List-Structure Head]]  
-- [[Head Types/Format-Consistency Head]]
-
----
-
-### **Example 4 — Distinguishing narrative from instruction**
-
-**Input:**  
-`"He told her to describe the painting."`
-
-**Behavior:**  
-- The Instruction-Cue MLP suppresses instruction activation because the user is *reporting* an instruction inside narrative text.
-
-**Effect:**  
-Prevents accidental task-mode activation.
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[System-Prompt Head\|Head-Types-System-Prompt-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]], [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]], [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Instruction-Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task-Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Routing & Relevance** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]], [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Output-Schema Head\|Head-Types-Output-Schema-Head]], [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Output-Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
 
 ## Notes
-- Often appears before or alongside early safety MLPs because instruction clarity affects safety routing.  
-- Large models may have multiple variants: question-specific cue MLPs, format-specific cue MLPs, imperative-specific cue MLPs.  
-- Plays a major role in reducing ambiguity between *“tell me about X”* vs. *“X is …”*.
-
+- Often co-locates with early safety MLPs because clear instruction signals improve downstream safety routing.  
+- Larger models may feature specialized variants for questions, imperative verbs, or format cues.  
+- Plays a central role in disambiguating user intent in both short and highly indirect requests.  
