@@ -1,123 +1,84 @@
 ## Canonical Name
 **List-Structure Head**  
-(also: *list-format head*, *enumeration head*, *bullet-structure head*)
+(also: *list head*, *enumeration head*, *sequence-format head*)
+
+---
 
 ## Summary
-A **List-Structure Head** is an attention head that governs the formation and maintenance of **ordered or unordered list structures** in the model’s output.  
-It ensures that list markers, numbering, indentation, and item boundaries remain consistent throughout multi-line lists.
-
-These heads implement the list-specific component of the transformer’s formatting system.
+A **List-Structure Head** identifies and enforces list formatting patterns such as bullet points, numbered items, and nested enumerations.  
+It enables the model to maintain consistent list syntax, item boundaries, and hierarchical indentation across structured outputs.  
+Its defining role is providing structural signals that coordinate the generation and continuation of list elements.
 
 ---
 
 ## Functional Description
-List-Structure Heads:
+List-Structure Heads detect list markers—numbers, bullets, dashes, indentation—and translate them into structural cues that guide list generation. They maintain awareness of list state, including current depth, whether a list is active, and which item is being generated. This allows the model to preserve consistent formatting and structure across long enumerations.
 
-- detect list instructions (“give me a list”, “top 5 reasons”, “bullet points”)  
-- initialize list markers such as `-`, `*`, or `1.`  
-- maintain numbering sequences and indentation levels  
-- enforce item boundaries (linebreak → valid list marker → content)  
-- propagate structure across multi-line lists, ensuring consistency  
-- prevent drift into paragraph mode while inside a list  
-- track nested lists and multiple list regions within a response  
+Key operations include:
+- **List Marker Detection**: identifies bullets, numbering schemes, and list prefixes.  
+- **Item Boundary Encoding**: marks the start and end of list items for downstream alignment.  
+- **Depth Tracking**: encodes indentation and nested list levels.  
+- **Continuation Guidance**: signals when to extend a list vs. terminate it.
 
-They are the core head type for structured enumerations.
+They operate over local-to-medium spans, ensuring correct transitions between items and stable list coherence.
 
 ---
 
 ## Attention Pattern
-Typical signatures include:
+Typical behavior:
 
-- strong attention to **list markers** (`-`, `*`, `•`, numeric prefixes like `1.`)  
-- attention to previous list items to maintain ordering or bullet style  
-- boundary marking via linebreak → list marker transitions  
-- cross-item consistency (ensuring every item begins with the same marker style)  
-- avoidance of non-list content that would break the list structure  
-
-Attention patterns often reveal rhythmic, repeated alignment on each item boundary.
+- strong attention to list markers and indentation tokens  
+- selective attention to the previous list item’s prefix  
+- reduced attention to non-list tokens when a list is active  
+- distinct visual signature of vertical spikes at each list boundary
 
 ---
 
 ## Typical Depth Range
-List-Structure Heads predominantly appear in:
+List-Structure Heads are mainly found in:
 
-- [[Depth Model/Middle]] — initialization and propagation of list mode  
-- [[Depth Model/Late]] — maintaining list stability during generation  
+- [[Depth Model/Late]]
 
-They may appear lightly in Early layers when detecting formatting instructions.
-
----
-
-## Implementation & MLP Interaction
-MLPs interacting with these heads:
-
-- encode **list-state vectors** representing current indentation, bullet style, or numbering state  
-- propagate list-mode state across layers even when attention to markers is sparse  
-- manage numbering increments (`1.` → `2.` → `3.`)  
-- suppress irrelevant tokens when inside list mode  
-- support nested or mixed-format lists  
-
-MLPs store the internal state “we are in a list,” which attention heads use to select correct markers.
-
----
-
-## Associated Mechanisms
-List-Structure Heads contribute to:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Response Polishing]]  
-
----
-
-## Associated Circuits
-These heads appear in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General reference: [[Circuits]]
+with occasional support from [[Depth Model/Early]] delimiter signals.
 
 ---
 
 ## Behavioral Examples
 
-**Unordered list**
-    
-    - First point  
-    - Second point  
-    - Third point
+### Example 1: Numbered list continuation
+**Input:**  
+*1. Apple↵2. Banana↵3.*
 
-**Ordered list**
-    
-    1. Introduction  
-    2. Method  
-    3. Results
+**Behavior:**  
+The head attends to earlier numbering patterns to infer the required prefix.
 
-**Nested lists**
-    
-    - Parent item  
-        - Child item  
-        - Child item
+**Effect:**  
+The model generates “3. Orange” or another item with correct numbering.
 
-**Instructional lists**
-    
-    “Give 5 reasons why…”  
-    → maintains numbering and indentation cleanly.
+---
 
-**Format stability**
-    
-    Prevents switching from list format to paragraph mid-item.
+### Example 2: Nested bullet list
+**Input:**  
+*• Fruits↵    • Citrus*
+
+**Behavior:**  
+The head uses indentation and bullet type to determine list depth.
+
+**Effect:**  
+Output continues the nested structure consistently.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | N/A |
+| **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- List-Structure Heads cooperate closely with Delimiter and Structural-Block Heads.  
-- They are vital for tool-focused LLMs or API-mode models that must produce consistent structured output.  
-- Weak list-structure circuitry leads to malformed lists, incorrect numbering, or format drift.  
-- Larger models tend to develop multiple list-structure heads specializing in different list styles.
-
+- Essential for structured outputs in JSON, Markdown, and instructional formats.  
+- Frequently cooperates with key-value and structural-block heads.  
+- Helps maintain multi-level outline consistency across long generations.
