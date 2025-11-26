@@ -1,171 +1,191 @@
-## Summary
-The **Long-Range Retrieval Circuit** is the multi-layer computation that retrieves **information located far back in the context**, often spanning dozens or hundreds of tokens.  
-Unlike the [[Circuits/Factual Retrieval Circuit]] (which pulls knowledge from internal MLP memory), Long-Range Retrieval extracts **contextual information explicitly present earlier in the input**.
+# Long-Range Retrieval Circuit
 
-This circuit supports long-context QA, multi-paragraph understanding, narrative consistency, and multi-turn dialogue memory.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Long-Range Retrieval Circuit** is the multi-layer computation that retrieves **information located far back in the context window**, often dozens or hundreds of tokens away.  
+Unlike the [[Circuits-Factual-Retrieval-Circuit]], which draws on internal memory stored in MLP representations, Long-Range Retrieval extracts **explicit information** from earlier in the prompt.
+
+This circuit supports:
+- long-context question answering  
+- multi-paragraph reading comprehension  
+- multi-turn conversational memory  
+- narrative consistency  
+- cross-section referencing in documents  
+
+It is the backbone of context-window utilization in LLMs.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (cue detection & query framing)**  
-   - [[Head Types/Previous-Token Head]] and [[Head Types/Local-Pattern Head]] identify that the model is about to reference earlier text (questions, “as mentioned above”, “earlier you said…”).  
-   - [[Head Types/Instruction Head]] detects prompts like “Based on the text above…” or “From the previous section…”.  
-   - [[Head Types/Topic-Relevance Head]] highlight key terms that define what needs to be retrieved.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Cue Detection & Query Framing**
+Early layers detect that the model is about to reference earlier content.
 
-2. **Middle (global scanning & contextual anchoring)**  
-   - [[Head Types/Global-Attention Head]] and [[Head Types/Long-Range-Dependency Head]] scan far-back tokens for relevant information.  
-   - [[Head Types/Router Head]] choose which distant segments are relevant to the query.  
-   - MLPs encode **semantic anchors** that map query tokens to distant context spans, implementing [[Mechanisms/Long-Range Dependency]].  
-   - [[Mechanisms/Entity Tracking]] and [[Mechanisms/Bridging Inference]] maintain coherent entity and event links across spans.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+- [[Instruction Head\|Head-Types-Instruction-Head]]  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]]
 
-3. **Late (localization & output integration)**  
-   - [[Head Types/Name-Mover Head]] and related “context-mover” heads move retrieved information (tokens or short spans) into the output stream.  
-   - [[Head Types/Output-Schema Head]] and [[Head Types/Format-Consistency Head]] shape the extracted content into the desired format (short answer, explanation, list).  
-   - Late MLPs refine the retrieved content and suppress distractors before final generation.  
-   See: [[Depth Model/Late]]
+These heads identify signals like:
+- “as mentioned earlier”, “from the section above”, “earlier you said…”  
+- question formats that imply retrieval  
+- key terms defining what must be found in distant context
 
-The result is reliable retrieval of information from earlier in the prompt, even when it is far away in token space.
+MLPs:
+- [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] detects retrieval intent  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] builds semantic query features  
+- [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] processes query-specific keywords
+
+---
+
+### **2. Middle Phase — Global Scanning & Contextual Anchoring**
+Middle layers perform the core retrieval work.
+
+Heads:
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] scans the entire context  
+- [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]] retrieves distant relevant tokens  
+- [[Router Head\|Head-Types-Router-Head]] selects which distant spans are relevant
+
+MLPs:
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] scores and prioritizes relevant spans  
+- [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] maintains entities across long spans  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] links query semantics to distant content  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] adapts meaning across context distance  
+- [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] compresses far-back context into reactivatable vectors  
+- [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] directs the scanning process  
+
+Attribution graphs via CLTs typically show:
+*distant-span → anchor-feature → retrieval-pathway → output integration*
+
+---
+
+### **3. Late Phase — Localization & Output Integration**
+Late layers bring the retrieved information into the answer.
+
+Heads:
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] and similar context-mover heads copy or localize distant tokens  
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] shapes the answer format  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] ensures stylistic alignment
+
+MLPs:
+- [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] suppresses distractor spans  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] smooths the retrieved content  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes final output  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] ensures consistent retrieval-state propagation
+
+The result is the accurate extraction of far-back information and its integration into a coherent response.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-Key head types in this circuit include:
-
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Name-Mover Head]]
-- [[Head Types/Fact Head]]
-- [[Head Types/Implicit-RAG-Routing Head]]
-
-These heads collectively detect retrieval cues, scan the long context, and move the selected content into the output pathway.
+- [[Head-Types-Previous-Token-Head]]  
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Long-Range-Dependency-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Name-Mover-Head]]  
+- [[Head-Types-Fact-Head]]  
+- [[Head-Types-Implicit-RAG-Routing-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-
-- encoding **contextual anchor vectors** that connect query semantics to earlier spans  
-- storing compressed summaries of earlier segments that can be reactivated later  
-- scoring and selecting among multiple candidate regions in the long context  
-- suppressing irrelevant or distracting sections  
-- assisting with long-range [[Mechanisms/Entity Tracking]] and state maintenance  
-
-MLPs provide the semantic glue that lets attention hops become meaningful retrieval.
+MLPs enable:
+- semantic anchoring (mapping queries → relevant distant spans)  
+- long-range entity tracking  
+- suppressing noise from irrelevant earlier sections  
+- reactivating compressed long-context summaries  
+- gating which segments are retrieved
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (cue detection):**
-- [[MLP Types/Instruction-Cue MLP]] (detects retrieval intent and query framing)
-- [[MLP Types/Feature-Construction MLP]] (builds query-term semantic features)
-- [[MLP Types/Lexical-Feature MLP]] (processes key terms defining retrieval targets)
+**Early**
+- [[MLP-Types-Instruction-Cue-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Lexical-Feature-MLP]]
 
-**Middle Stage (semantic anchoring & scanning):**
-- [[MLP Types/Context-Selection MLP]] (scores and selects relevant distant segments)
-- [[MLP Types/Entity-Integration MLP]] (maintains entity identity across long spans)
-- [[MLP Types/Bridging-Inference MLP]] (connects query to distant context semantically)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts distant content to current query)
-- [[MLP Types/Representation-Compression MLP]] (compresses long-range information)
-- [[MLP Types/Routing-Control MLP]] (directs attention to relevant context regions)
+**Middle**
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Entity-Integration-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]  
+- [[MLP-Types-Representation-Compression-MLP]]  
+- [[MLP-Types-Routing-Control-MLP]]
 
-**Late Stage (output integration):**
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses distractors from other segments)
-- [[MLP Types/Response-Polishing MLP]] (refines retrieved content for output)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final retrieval)
-
-MLPs create semantic anchors that map queries to distant context, enabling long-range attention to find the right information.
+**Late**
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-Long-Range Retrieval relies on and instantiates:
+Long-Range Retrieval relies on:
 
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Sequential Continuation]] (in narrative settings)
+- [[Mechanisms-Long-Range-Dependency]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Bridging-Inference]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Sequential-Continuation]]
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-Characteristic signatures:
-
-- **long-distance peaks** from query tokens to earlier paragraphs or turns  
-- broad, global-attention scanning followed by narrowed focus on one segment  
-- repeated links to earlier entity or topic mentions across multiple layers  
-- reduced reliance on strictly diagonal (local) attention in relevant heads  
-- attention avoidance of irrelevant earlier sections once the correct span is found  
+- strong long-distance attention spikes from query tokens to earlier paragraphs  
+- broad global-attention “scan phase” followed by sharply localized focus  
+- repeated linking to earlier entity mentions or definitions  
+- reduced diagonal/self-attention patterns in retrieval-focused heads  
+- avoidance of irrelevant earlier spans once the correct one is identified
 
 ### Residual + MLP Flow
-- Early residual states encode local query structure and retrieval intent.  
-- Middle-layer MLPs compute semantic anchors and candidate relevance scores.  
-- Late-layer residual mixing injects the retrieved content into name-mover and schema heads, enabling direct copying or paraphrasing.
+- early residuals encode retrieval intent  
+- middle residuals represent candidate spans and semantic anchors  
+- late residuals propagate the final retrieved content into output-shaping pathways  
+
+CLTs show clear long-range attribution chains across many layers.
 
 ### Multi-Layer Processing
-Long-Range Retrieval is a canonical example of **attention-based scanning + MLP-based semantic anchoring** across depth.  
-See: [[Multi-Layer Processing]]
+Long-Range Retrieval exemplifies **attention-based scanning + MLP-based semantic anchoring**.  
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Long-context QA**
-    
-    Input:
-      (Paragraph 1) Alice grew up in Warsaw.
-      ...
-      (Paragraph 7) Where did Alice grow up?
-    Circuit: retrieves “Warsaw” from paragraph 1.
+*Retrieving “Warsaw” from paragraph 1 when asked about Alice’s hometown in paragraph 7.*
 
-**Multi-paragraph reference**
-    
-    “In the previous section we defined quantum entanglement. Using that definition, explain why…”
-    → retrieves the earlier definition to support the explanation.
+*Using a definition from “the previous section” when asked to apply it later.*
 
-**Narrative consistency**
-    
-    “At the start of the story, the hero lost a ring. Much later, where does she find it again?”
-    → retrieves early mention and maintains narrative-state coherence.
+*Maintaining narrative consistency by recalling an early plot detail.*
 
-**Cross-turn conversation**
-    
-    User: “My favorite color is blue.”  
-    ...  
-    User: “Remind me what my favorite color is?”
-    → retrieves “blue” from a previous turn.
+*Remembering a user preference (e.g., “My favorite color is blue”) many turns later.*
 
-**Multiple candidate spans**
-    
-    “Earlier, one of the cities mentioned had the largest population. Which one was it?”
-    → scans all earlier city mentions and selects the one with the relevant attribute.
+*Choosing the correct city from several earlier candidates when asked “Which had the largest population?”*
 
 ---
 
 ## Notes
-- Long-Range Retrieval capacity is heavily influenced by context window size, number of global-attention heads, and model scale.  
-- Failures often arise from **semantic routing errors** (wrong span) or **distractor overload** (too many similar candidates).  
-- This circuit interacts tightly with the [[Circuits/Factual Retrieval Circuit]] when answers combine contextual and stored knowledge.
+- Retrieval quality scales with context window size, number of global-attention heads, and model depth.  
+- Errors often arise from **semantic routing failures** or **distractor overload**.  
+- Interacts heavily with the [[Circuits-Factual-Retrieval-Circuit]] when answers combine retrieved context and internal knowledge.  
+- Larger models show more stable and explicit long-range anchor features.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Depth Model]]
+- [[Circuits-Factual-Retrieval-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
+- [[Mechanisms-Long-Range-Dependency]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Long-Range-Dependency-Head]]  
+- [[Depth-Model]]
