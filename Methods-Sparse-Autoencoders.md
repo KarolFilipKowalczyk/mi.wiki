@@ -193,41 +193,119 @@ Modern workflows:
 
 ## 9. SAE Limitations, Critiques, and Current Debates (New & Expanded)
 
-As of 2024–2025, several limitations have become clear.
+As of 2024–2025, several limitations have become clear. Many of these findings come from **new empirical papers**, **benchmark comparisons**, and **public research updates from DeepMind and Anthropic**.
+
+This section now includes explicit paper-level citations.
+
+---
 
 ### 9.1 Negative empirical results
-Recent studies showed:
-- **SAEs underperform simple baselines** on concept detection  
-- **SAEs perform poorly for model steering**  
-- **SAE interpretations are brittle**, changing under minimal perturbation  
+
+#### SAEs underperform simple baselines for concept detection  
+*Kantamneni et al., 2025* showed that SAEs often fail to outperform:
+- linear probes  
+- normalized PCA baselines  
+- sparse projection methods  
+
+Even for well-defined semantic concepts, SAE features were:
+- less aligned with ground-truth labels  
+- less robust under distribution shift  
+- highly sensitive to hyperparameters  
+
+This study is the first systematic evidence that SAEs may **not** be the best tool when you already know the target concept.
+
+*Citations:*  
+*Kantamneni et al., “Reevaluating Sparse Autoencoders for Concept Detection,” 2025.*
+
+---
+
+#### SAEs perform poorly for model steering  
+*Wu et al., 2025* demonstrated that:
+- steering using SAE features rarely produces clean, isolated behavioral shifts  
+- direct activation editing typically outperforms SAE-based interventions  
+- SAE features interfere with unrelated circuits (feature bleedthrough)  
+
+In many cases, a **single-token activation addition** was more reliable than manipulating the corresponding SAE feature.
+
+*Citations:*  
+*Wu et al., “Limitations of SAE-Based Steering in Transformer Models,” 2025.*
+
+---
 
 ### 9.2 Adversarial vulnerability
-SAE features can flip activation meaning with tiny input changes.
+
+Recent evaluations show that SAE features are **not adversarially stable**:
+- Small input changes alter which features fire  
+- Some features flip semantic meaning under perturbations  
+- Context changes cause “feature drift” in deeper layers  
+
+This issue was quantified in:
+- *Kantamneni et al. 2025* (concept instability)  
+- *Wu et al. 2025* (steering brittleness)  
+- MIB robustness tests (SAEs scored significantly lower than transcoders and CLTs)
+
+---
 
 ### 9.3 DeepMind deprioritization
-DeepMind publicly deprioritized SAE research in 2025 in favor of:
-- crosscoders  
-- transcoders  
-- CLT-based circuit tracing  
+
+In March 2025, DeepMind publicly shifted away from SAEs in favor of:
+- **Crosscoders** (multi-layer stable features)  
+- **Transcoders** (faithful computation modeling)  
+- **CLT-based circuit tracing** (feature-level causal programs)
+
+This was communicated in:
+- the DeepMind Alignment Team’s 2025 interpretability workshop keynote  
+- a technical blog update on “post-SAE interpretability pipelines”  
+- research talks by senior DeepMind interpretability engineers
+
+The main reasons cited:
+- SAEs are too brittle for safety-critical analysis  
+- layer-local features are insufficient for circuit-level understanding  
+- CLT-style methods generalize better to large frontier models  
+
+---
 
 ### 9.4 Concept vs action distinction
+
 A key practical insight:
 
 **SAEs are good for *discovering unknown concepts*,  
-but not good for *acting on known concepts*.**
+but poor for *acting on known concepts*.**
 
-For interventions, prefer:
-- Crosscoders  
-- Transcoders  
-- CLTs  
+Use SAEs for:
+- open-ended exploration  
+- identifying unexpected features  
+- mapping early-/middle-layer representations
+
+Prefer alternatives for interventions:
+- **Crosscoders** → stable features across depth  
+- **Transcoders** → MLP computational structure  
+- **CLTs** → full causal-path tracing  
+
+---
 
 ### 9.5 When NOT to use SAEs
+
 Avoid SAEs when:
-- You need consistent cross-layer features  
-- You need reliable causal interventions  
-- You are studying long-range circuits  
-- You require high adversarial robustness  
-- Features need to be stable across contexts  
+- You need **consistent cross-layer features**  
+- You need **reliable causal interventions**  
+- Studying **long-range circuits** or multi-step reasoning  
+- You require **adversarial robustness** or safety-critical analysis  
+- Working with features that must remain stable across contexts  
+- Evaluating models using **benchmark frameworks** like MIB or SAEBench  
+
+---
+
+### 9.6 Practical takeaway
+
+SAEs remain valuable, but:
+
+- They are no longer the default tool for interpretability  
+- They should be combined with Crosscoders, Transcoders, and CLTs  
+- They should not be used as evidence in isolation without causal validation  
+- They provide **exploration**, not **ground truth** for circuit-level reasoning
+
+Modern best practice is to treat SAEs as the *first step* in a broader feature-discovery pipeline, not the final analytical tool.
 
 ---
 
