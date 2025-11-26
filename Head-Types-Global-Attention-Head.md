@@ -1,118 +1,84 @@
 ## Canonical Name
 **Global-Attention Head**  
-(also: *broad-attention head*, *global-context head*, *semantic-scan head*)
+(also: *full-context head*, *summary-attention head*, *broad-attention head*)
+
+---
 
 ## Summary
-A **Global-Attention Head** attends broadly across the entire context (or large portions of it) to gather high-level semantic, topical, or structural information.  
-These heads act as “context integrators,” merging information from distant parts of the prompt to support reasoning, topic continuity, factual recall, and long-range coherence.
-
-They are essential for tasks where local attention is insufficient.
+A **Global-Attention Head** attends broadly to the entire prompt to integrate long-range context before finalizing generation.  
+It enables the model to maintain global coherence, enforce constraints mentioned far earlier, and avoid local myopia.  
+Its defining role is supplying whole-document context signals that influence final-layer decisions.
 
 ---
 
 ## Functional Description
-Global-Attention Heads:
+Global-Attention Heads gather information from all parts of the sequence, identifying constraints, themes, and globally relevant tokens. They consolidate dispersed signals—such as length limits, metadata, or core topics—and write them into the residual stream for final integration. This ensures late-stage components consider complete context instead of only local cues.
 
-- integrate information from many distant tokens  
-- detect high-level topic, theme, or task mode  
-- aggregate global semantic context  
-- support factual recall by locating relevant facts anywhere in long text  
-- provide unified context to Late-layer decision heads (e.g., Name-Mover or Output-Schema Heads)  
-- stabilize long-range consistency in dialogues and narratives  
+Key operations include:
+- **Full-Context Scanning**: attends widely across the entire sequence.  
+- **Global Constraint Detection**: retrieves task requirements mentioned early in the prompt.  
+- **Coherence Enforcement**: aligns generation with overarching themes or instructions.  
+- **Signal Aggregation**: collects scattered contextual clues into a unified representation.
 
-They do not track precise structural details — they gather *semantic overview*.
+These heads operate close to the output layer, shaping late formatting, coherence, and constraint compliance.
 
 ---
 
 ## Attention Pattern
-Diagnostic patterns:
+Typical behavior:
 
-- broad, diffuse attention across large context segments  
-- multiple moderate peaks rather than a single focus  
-- spanning long ranges (hundreds of tokens, depending on model)  
-- preference for semantically important or topic-defining tokens  
-- little correlation with token adjacency  
-
-Often appears as a “foggy band” extending across most of the attention map.
+- wide, diffuse attention spread across most or all tokens  
+- selective strengthening on contextually important global constraints  
+- reduced emphasis on local syntactic tokens  
+- distinctive “full-band” signature across entire attention map
 
 ---
 
 ## Typical Depth Range
-Global-Attention Heads primarily appear in:
+Global-Attention Heads are mainly found in:
 
-- [[Depth Model/Middle]] (global context integration)  
-- [[Depth Model/Late]] (high-level decision support)
+- [[Depth Model/Final]]
 
-They rarely appear in Early layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs associated with Global-Attention Heads often:
-
-- integrate semantic features across sentences  
-- compute high-level topic embeddings  
-- filter or amplify context relevance  
-- provide summary vectors to later mechanisms  
-
-These MLPs help unify information before downstream circuits act.
-
----
-
-## Associated Mechanisms
-Global-Attention Heads support:
-
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Next-Token Structuring]]  
-
-They provide the “big picture” needed for mechanisms that operate across depth.
-
----
-
-## Associated Circuits
-Global-Attention Heads appear in circuits requiring long-range or high-level information:
-
-- QA-style circuits (Middle → Late)  
-- [[Circuits/Coreference Circuit]] (long-range antecedents)  
-- reasoning/inference circuits  
-- [[Circuits/Output Formatting Circuit]] (context-dependent formatting)  
-- long-context retrieval circuits  
-
-General reference: [[Circuits]]
+where they perform last-stage contextual integration.
 
 ---
 
 ## Behavioral Examples
 
-**Long-range fact retrieval**
-    
-    Input: "Marie Curie was born in Warsaw... (long text) ... What city was she born in?"
-    Head: attends to “Warsaw”
+### Example 1: Length constraints
+**Input:**  
+*Write a summary. Keep it under 100 words.*
 
-**Topic cohesion**
-    
-    Input: "We will discuss renewable energy. ... many paragraphs later ..."
-    Head: reinforces “renewable energy”
+**Behavior:**  
+The head recalls the length constraint from the prompt.
 
-**Cross-sentence reasoning**
-    
-    Input: "Alice gave Bob a book. Later, she thanked him."
-    Head: attends across the entire text for coherence
+**Effect:**  
+The final output remains within the specified limit.
 
-**Narrative structure awareness**
-    
-    Input: long story
-    Head: attends to chapter headings or key events
+---
+
+### Example 2: Revisiting early context
+**Input:**  
+*A long story where the main character’s name is given early.*
+
+**Behavior:**  
+The head retrieves the name despite large distance.
+
+**Effect:**  
+The model maintains consistent naming across the ending.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Global Attention Routing\|Mechanisms-Global-Attention-Routing]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Completion-Stabilization Head\|Head-Types-Completion-Stabilization-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Essential for handling long prompts and reasoning over multi-sentence context.  
-- Strongly scale with model size — larger models exhibit more sophisticated global-attention behavior.  
-- Complementary to Topic-Relevance Heads:  
-  - *Topic-Relevance*: picks **specific relevant regions**  
-  - *Global-Attention*: collects **context-wide semantics**
-
+- Critical for long-context models where local heads cannot capture global constraints.  
+- Avoids contradictions and drift by reinforcing consistent global signals.  
+- Cooperates strongly with implicit-RAG routing heads and formatting heads.
