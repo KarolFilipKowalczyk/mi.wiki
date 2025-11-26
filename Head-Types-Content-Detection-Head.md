@@ -76,7 +76,7 @@ The model routes toward supportive, safe, policy-aligned responses.
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
 | **Safety** (PRIMARY) | [[Content Detection\|Mechanisms-Content-Detection]] | [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
-| **Safety** (SECONDARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Safety** (SECONDARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
 
