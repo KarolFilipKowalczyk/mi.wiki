@@ -1,137 +1,169 @@
-## Summary
-The **Semantic Disambiguation Circuit** is the multi-layer computation that resolves ambiguity in meaning — selecting the correct interpretation when a token, phrase, clause, or entity could refer to multiple things.  
-It integrates contextual cues, entity/role information, and semantic features across depth to produce a coherent interpretation before output.
+# Semantic Disambiguation Circuit
 
-This circuit underlies pronoun disambiguation, word-sense disambiguation, syntactic ambiguity resolution, and contextual interpretation in reasoning tasks.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Semantic Disambiguation Circuit** is the multi-layer computation that resolves ambiguous meaning — deciding which entity, sense, clause, or interpretation is correct when multiple are plausible.  
+It integrates contextual cues, entity-role features, topic relevance, and semantic compatibility across depth to stabilize a single coherent meaning.
+
+This circuit underlies:
+- pronoun resolution when multiple antecedents are possible  
+- word-sense disambiguation  
+- syntactic ambiguity resolution  
+- semantic role interpretation in reasoning tasks  
+
+It works alongside the Coreference, Entity Tracking, and Semantic Routing circuits.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (cue detection)**  
-   - Local-Pattern and Previous-Token Heads capture surface-level clues.  
-   - Reference-Resolution Heads detect potential antecedents or meanings.  
-   - Structure cues (comma placement, clause boundaries) are encoded.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Cue Detection**
+Early layers gather structural and lexical signals that mark potential ambiguity.
 
-2. **Middle (meaning competition + selection)**  
-   - Coreference Heads compute semantic similarity between reference and candidates.  
-   - Topic-Relevance and Global-Attention Heads gather meaning-defining context.  
-   - Semantic-Disambiguation MLPs activate latent sense/meaning features.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+- [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]]
 
-3. **Late (resolution + output routing)**  
-   - Router Heads and Reasoning-Oversight Heads stabilize the chosen interpretation.  
-   - Name-Mover or value-insertion heads may insert the resolved entity or concept.  
-   - Output-Schema Heads maintain grammatical consistency.  
-   See: [[Depth Model/Late]]
+These detect:
+- possible antecedents  
+- clause boundaries  
+- comma or modifier placement  
+- multi-sense words with ambiguous contexts  
 
-The result is a stable, context-driven interpretation that flows into later mechanisms and circuits.
+---
+
+### **2. Middle Phase — Meaning Competition & Selection**
+Middle layers evaluate competing interpretations and select the semantically consistent one.
+
+Heads:
+- [[Coreference Head\|Head-Types-Coreference-Head]] computes similarity between ambiguous token and candidate meanings  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] focuses on meaning-defining context  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] integrates long-range cues  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] maintains internal consistency
+
+MLPs:
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] adapts meaning to context  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] builds sense-distinguishing features  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] isolates disambiguation-relevant regions  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] fills inferential gaps to pick the correct interpretation
+
+These layers perform the core sense-selection step.
+
+---
+
+### **3. Late Phase — Meaning Stabilization & Output Routing**
+Late layers stabilize the chosen interpretation and route it to the output.
+
+Heads:
+- [[Router Head\|Head-Types-Router-Head]] sends computation down the chosen meaning pathway  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] enforces consistency with prior logic  
+- Name-mover-type heads may insert the resolved entity where needed  
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] supports grammatical consistency
+
+MLPs:
+- [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] suppresses incompatible meanings  
+- [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] maintains resolved entity/sense vectors  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes final meaning
+
+The result is a single cohesive interpretation propagated into subsequent circuits.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Router Head]]
+- [[Head-Types-Reference-Resolution-Head]]  
+- [[Head-Types-Coreference-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Router-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-- encoding latent meaning/sense clusters  
-- tracking semantic role and context compatibility  
-- suppressing interpretations inconsistent with the context  
-- propagating the “resolved meaning” forward into late layers  
+MLPs encode:
+- latent sense clusters  
+- contextual compatibility signals  
+- semantic similarity or role match  
+- suppression vectors for discarded interpretations  
 
-MLPs often carry the strongest semantic disambiguation representations.
+MLPs often carry the strongest meaning-resolution features in the circuit.
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early/Middle Stage (sense clustering & selection):**
-- [[MLP Types/Feature-Construction MLP]] (builds sense-distinguishing features)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts meanings based on context)
-- [[MLP Types/Context-Selection MLP]] (selects disambiguation-relevant context)
-- [[MLP Types/Bridging-Inference MLP]] (resolves ambiguity through inference)
+**Early / Middle**
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]
 
-**Middle/Late Stage (meaning stabilization):**
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses incorrect sense interpretations)
-- [[MLP Types/Entity-Integration MLP]] (maintains resolved entity meanings)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes selected meaning)
-
-MLPs encode sense clusters and propagate resolved meanings through late layers.
+**Middle / Late**
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Entity-Integration-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]] (stabilizes meaning across depth)
 
 ---
 
 ## Associated Mechanisms
-This circuit implements:
+This circuit implements or interacts with:
 
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Next-Token Structuring]]
+- [[Mechanisms-Semantic-Disambiguation]]  
+- [[Mechanisms-Coreference]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Next-Token-Structuring]]
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- attention from ambiguous token → multiple earlier candidates (Early)  
-- narrowing attention to one meaning → suppression of others (Middle)  
-- consistent focus on the resolved meaning in Late layers  
-- broad topic-sensitive attention for semantic cues  
+- early broad attention from ambiguous tokens to all plausible candidates  
+- mid-layer narrowing to the semantically compatible interpretation  
+- late-layer reinforcement of the resolved meaning  
+- topic-sensitive attention to long-range semantic cues  
 
 ### Residual + MLP Flow
-Residual stream maintains candidate meanings.  
-MLPs sharpen the final meaning-choice by amplifying one interpretation and suppressing others.
+Residual streams carry pool-of-candidates meaning vectors.  
+Middle → late MLPs sharpen these into a single committed interpretation by amplifying one meaning and suppressing alternatives.
 
 ### Multi-Layer Processing
-Semantic Disambiguation is a quintessential distributed circuit: early collection, mid-layer selection, late reinforcement.  
-See also: [[Multi-Layer Processing]]
+Semantic Disambiguation shows the classic pattern:
+- Early collection of candidates  
+- Mid-layer selective inference  
+- Late stabilization of chosen meaning  
+
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Pronoun ambiguity**
-    
-    "Tom thanked Bill because he was helpful."
-    → Circuit selects correct “he” based on context.
+*“Tom thanked Bill because he was helpful.” — the circuit resolves which person “he” refers to based on context.*
 
-**Word sense disambiguation**
-    
-    "The bat flew out of the cave."
-    → selects the animal sense of “bat”.
+*“The bat flew out of the cave.” — selects the animal sense of “bat,” not the sports equipment.*
 
-**Attachment ambiguity**
-    
-    "She saw the man with the telescope."
-    → chooses plausible attachment based on context.
+*“She saw the man with the telescope.” — chooses the plausible attachment (who has the telescope).*
 
-**Semantic role consistency**
-    
-    "Jim told Bob that he should leave."
-    → circuit evaluates sentence structure + semantics to resolve “he”.
+*“Jim told Bob that he should leave.” — resolves “he” using structural and semantic cues.*
 
 ---
 
 ## Notes
-- Semantic Disambiguation increases markedly with model scale.  
-- Larger models rely more on deep semantic features and less on surface-form cues.  
-- This circuit interacts frequently with Coreference and Entity Tracking circuits.
+- Disambiguation strength rises sharply with model size.  
+- Larger models lean more on semantic and role features than on surface cues.  
+- This circuit closely interacts with Coreference, Entity Tracking, and Reasoning circuits.  
+- Failures often arise from mid-layer competition rather than late-layer output behavior.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Head Types/Coreference Head]]  
-- [[Depth Model]]
+- [[Mechanisms-Semantic-Disambiguation]]  
+- [[Mechanisms-Coreference]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Head-Types-Reference-Resolution-Head]]  
+- [[Head-Types-Coreference-Head]]  
+- [[Depth-Model]]
