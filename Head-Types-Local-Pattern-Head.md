@@ -1,5 +1,3 @@
-# Head-Types-Local-Pattern-Head.md
-
 ## Canonical Name
 **Local Pattern Head**  
 (also: *char-level head*, *n-gram head*, *pattern head*)
