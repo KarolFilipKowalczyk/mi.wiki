@@ -37,7 +37,6 @@ These vectors help stabilize multi-sentence reasoning and retrieval patterns und
 - Semantic and conceptual signals from:
   - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
   - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
-  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
 - Entity and context cues from:
   - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
 - Instructional framing from:
@@ -94,7 +93,7 @@ These heads use topic-mode features to shape attention allocation, explanation s
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]], [[Router Heads\|Head-Types-Router-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]], [[Router Heads\|Head-Types-Router-Head]] | | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Global-Attention Heads\|Head-Types-Global-Attention-Head]], [[Explanation Heads\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
