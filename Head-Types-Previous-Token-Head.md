@@ -1,124 +1,90 @@
+# Head-Types-Previous-Token-Head.md
+
 ## Canonical Name
 **Previous-Token Head**  
-(also called *Prev-Token*, *t−1 Head*, or *Shift Head*)
+(also: *shift head*, *offset head*, *copy head*)
+
+---
 
 ## Summary
-A **Previous-Token Head** is an attention head that primarily attends to the **immediately preceding token**.  
-It provides the model with a clean, shifted representation of the last token, enabling short-range predictions, shallow pattern continuation, and the setup stages for deeper mechanisms such as Induction.
-
-This is one of the most universal and early-emerging head types across transformer models.
+A **Previous-Token Head** copies information from token *t* to position *t + 1* by attending strongly to the immediately preceding token.  
+This enables induction circuits by giving later heads access to “what came before” without backward attention.  
+Its defining characteristic is a sharp diagonal attention pattern that shifts representations forward across the sequence.
 
 ---
 
 ## Functional Description
-The primary functions of Previous-Token Heads include:
+A Previous-Token Head performs token-level forwarding by attending almost exclusively to the immediately preceding position. It writes a transformed but information-preserving version of token *t* into the residual stream at *t + 1*, ensuring that downstream heads can operate on context that has been aligned one step forward.
 
-- providing a shifted copy of the previous token’s embedding  
-- enabling simple token-to-token transitions  
-- supporting pattern detection (e.g., “A B C” → expect something similar next)  
-- enabling shallow next-token logic  
-- supplying early mechanisms with adjacency information  
-- providing input for Induction and Sequential Continuation mechanisms  
+Key operations include:
+- **Forward-shift copying**: transfers representational features from token *t* to *t + 1*.  
+- **Sequence-alignment support**: prepares structure for induction by aligning repeated tokens.  
+- **Context bridging**: maintains continuity between adjacent positions.  
+- **Boundary sensitivity**: adapts attention strength near delimiters and sentence boundaries.
 
-These heads operate primarily on **local context**, not long-range dependencies.
+The head uses extremely local attention, forming the earliest stage of the Induction Circuit and supplying prerequisites for [[Induction Head|Head-Types-Induction-Head]] and [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]].
 
 ---
 
 ## Attention Pattern
-Previous-Token Heads exhibit:
+Typical behavior:
 
-- a sharp diagonal attention peak at **position i − 1**  
-- occasionally softening over 1–3 previous tokens  
-- minimal long-range attention  
-- highly stable behavior across layers and models  
+- strong attention from position *i* to position *i – 1*  
+- minimal or zero attention to distant tokens  
+- suppressed attention to padding or boundary tokens  
+- clear diagonal backward-looking stripe across the attention map
 
-This pattern often appears as a strong diagonal line in attention heatmaps.
+This diagonal shift pattern is the primary diagnostic signature.
 
 ---
 
 ## Typical Depth Range
-Strongest in:
+Previous-Token Heads are mainly found in:
 
-- [[Depth Model/Early]]  
-- [[Depth Model/Middle]]
+- [[Depth Model/Early]]
 
-They frequently appear in the first few transformer layers.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP roles:
-
-- reinforce adjacency features  
-- apply simple structural transformations  
-- support Pattern Completion when combined with other heads  
-- detect or sharpen local token identity cues  
-
-**Related MLP Types:**
-- [[MLP Types/Lexical-Feature MLP]]
-- [[MLP Types/Feature-Construction MLP]]
-- [[MLP Types/Representation-Compression MLP]]
-
-These MLP interactions help the head contribute to combined mechanisms.
-
----
-
-## Associated Mechanisms
-
-Previous-Token Heads contribute to:
-
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Induction]] (setup stage)  
-- [[Mechanisms/Next-Token Structuring]]  
-
-They provide the **local predecessor information** required by many mechanisms.
-
----
-
-## Associated Circuits
-
-These heads commonly appear in the early stages of several circuits:
-
-- [[Circuits/Induction Circuit]] — sets up AB → AB completion cues  
-- [[Circuits/Structural Alignment Circuit]] — helps detect repeated structural fragments  
-- [[Circuits/Output Formatting Circuit]] — participates in shallow formatting continuation  
-
-More circuit patterns can be found under:
-- [[Circuits]]
+with small contributions into [[Depth Model/Middle]] for larger models where induction setup spans more layers.
 
 ---
 
 ## Behavioral Examples
 
-**Direct adjacency extraction**
-    
-    Input:  "x y"
-    Head:   attends from "y" → "x"
+### Example 1: Sequential forwarding
 
-**Pattern setup**
-    
-    Input:  "A B A"
-    Head:   captures the second "A" for later induction
+**Input:**  
+*The cat sat on the mat.*
 
-**Formatting consistency**
-    
-    Input:
-      - item
-    Head:   reinforces the dash as preceding structure
+**Behavior:**  
+The head attends from each token to the immediately preceding one, copying its representation forward.
+
+**Effect:**  
+Induction heads receive a shifted sequence that enables pattern-matching behavior.
 
 ---
 
-## See Also
+### Example 2: Induction setup in repeated patterns
 
-### Related Heads
-- [[Head Types/Relative-Position Head]]
-- [[Head Types/Induction Head]]
+**Input:**  
+*Alice laughed. Alice*
+
+**Behavior:**  
+The second *Alice* receives the forwarded representation of the first *Alice* from the previous-token shift.
+
+**Effect:**  
+Induction heads can identify the A→A structure and retrieve what followed the earlier occurrence.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Head\|Head-Types-Induction-Head]], [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
 ## Notes
-- One of the most architecture-invariant head types.  
-- Often appears even in undertrained or very small models.  
-- Crucial for bootstrapping more complex mechanisms such as Induction and Sequential Continuation.
+- Universally present in transformer models that exhibit induction behavior.  
+- Ablation severely breaks induction mechanisms and few-shot pattern recall.  
+- One of the clearest and most interpretable head types due to its simple local attention structure.
