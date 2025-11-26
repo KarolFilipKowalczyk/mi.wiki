@@ -1,157 +1,207 @@
-## Summary
-The **Instruction-Following Circuit** is the multi-layer computation that ensures a transformer interprets, adheres to, and accurately executes user instructions.  
-It extends beyond task detection to enforce **faithfulness**, **precision**, and **structural compliance** with the given directive.
+# Instruction-Following Circuit
 
-This circuit is central to instruction-tuned and RLHF-trained models, enabling them to reliably “do what the user asked.”
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Instruction-Following Circuit** is the multi-layer computation that enables a transformer to *interpret, adhere to, and accurately execute user instructions*.  
+It spans the entire depth of the model—from early intent detection to final-stage policy and formatting compliance—and is responsible for the reliability of instruction-tuned and RLHF-trained models.
+
+Unlike simpler task-detection mechanisms, the Instruction-Following Circuit encodes **faithfulness**, **precision**, **format adherence**, and **task constraint enforcement**.  
+This circuit makes the model “do what the user asked.”
 
 ---
 
 ## High-Level Flow (E → M → L → F)
 
-1. **Early (instruction detection + intent extraction)**  
-   - Instruction Heads identify imperative verbs (“Explain…”, “List…”, “Translate…”, “Write…”).  
-   - Mode-Switch Heads pivot the model into instruction-following mode.  
-   - Local-Pattern Heads detect formatting expectations (e.g., numbered lists, code fences).  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Instruction Detection & Intent Extraction**
+Early layers identify what the user wants and extract structural expectations.
 
-2. **Middle (semantic routing + requirement tracking)**  
-   - Router Heads ensure attention is directed toward instruction-relevant context.  
-   - Topic-Relevance and Global-Attention Heads extract the objects of the instruction.  
-   - MLPs encode implicit requirement structures (length, specificity, steps, output type).  
-   - Reasoning-Oversight Heads ensure coherence between instruction and content.  
-   See: [[Depth Model/Middle]]
+Key heads:
+- [[Instruction Head\|Head-Types-Instruction-Head]] detects imperative/request phrasing  
+  (“Explain…”, “List…”, “Translate…”, “Write…”)  
+- [[Task-Mode Head\|Head-Types-Task-Mode-Head]] switches the model into instruction mode  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] detects format cues (lists, bullets, code fences)
 
-3. **Late (execution + compliance shaping)**  
-   - Output-Schema Heads enforce required output formats (lists, JSON, code, explanations).  
-   - Format-Consistency Heads ensure stylistic alignment with the requested form.  
-   - Name-Mover and insertion heads bring required content (entities, facts) into the output.  
-   See: [[Depth Model/Late]]
+Key MLPs:
+- [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]
 
-4. **Final (policy & alignment compliance)**  
-   - Safety / Policy-Enforcement Heads check instruction safety and filter disallowed outputs.  
-   - Persona and Tone Heads adjust style to match expected helpfulness.  
-   See: [[Depth Model/Final]]
+Crosscoder features form early **instruction-state vectors**, which propagate through depth.
 
-The result is a stable, coherent, and instruction-faithful response.
+---
+
+### **2. Middle Phase — Semantic Routing & Requirement Tracking**
+Middle layers interpret the *requirements* of the instruction, not just the words.
+
+Attention components:
+- [[Router Head\|Head-Types-Router-Head]] routes attention to instruction-relevant content  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] isolates the objects of the instruction  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] retrieves contextual details  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] ensures content is aligned with the directive
+
+MLP contributions:
+- [[Task-State MLP\|MLP-Types-Task-State-MLP]] encodes instruction constraints (format, length, detail)  
+- [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] directs computation into the correct mode  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] filters relevant information  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] adapts internal processing to the task requirements
+
+CLTs show attribution paths such as:
+
+*instruction-feature → constraint-feature → content-selection → structured-output-feature*
+
+---
+
+### **3. Late Phase — Execution & Compliance Shaping**
+Late layers transform the interpreted instruction into explicit output behavior.
+
+Attention components:
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforces required formats  
+  (JSON, lists, code, bulleted summaries)  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] maintains consistent structure  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] inserts required entities, facts, or tokens
+
+MLP components:
+- [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]]  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]]
+
+These layers produce the explicit text that adheres to the instruction's structure, constraints, and tone.
+
+---
+
+### **4. Final Phase — Policy, Safety & Alignment Enforcement**
+Final layers apply alignment, safety, and persona constraints.
+
+Heads:
+- [[Persona Head\|Head-Types-Persona-Head]] adjusts style, helpfulness, tone  
+- [[Brand-Compliance Head\|Head-Types-Brand-Compliance-Head]] (if applicable)  
+- [[Redirect Head\|Head-Types-Redirect-Head]] enforces prohibitions and safe redirections
+
+MLPs:
+- [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] ensures outputs meet alignment constraints  
+- [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] adapts voice to training preferences
+
+This stage ensures instruction-following remains safe, aligned, and user-centered.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Mode-Switch Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Task-Mode-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Head-Types-Format-Consistency-Head]]  
+- [[Head-Types-Persona-Head]]  
+- [[Head-Types-Redirect-Head]]
 
 ### MLP Blocks
 MLPs encode:
-- task constraints (format, tone, structure)  
-- semantic requirements extracted from instructions  
-- gating for switching between task behaviors  
-- internal representation of “what the user wants”  
-- suppression of content outside task scope  
-
-MLPs are crucial for stable instruction adherence.
+- instruction intent & task constraints  
+- semantic routing into instruction-relevant subspaces  
+- gating for task mode vs default mode  
+- required structural formats (lists, code, JSON, Q/A)  
+- suppression of content outside scope  
+- policy & safety compliance
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (instruction detection):**
-- [[MLP Types/Instruction-Cue MLP]] (detects directive language and commands)
-- [[MLP Types/Boundary-Signal MLP]] (marks instruction boundaries)
-- [[MLP Types/Feature-Construction MLP]] (builds task-requirement features)
+**Early (instruction detection)**
+- [[MLP-Types-Instruction-Cue-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Middle Stage (task activation & routing):**
-- [[MLP Types/Task-State MLP]] (encodes task mode and constraints)
-- [[MLP Types/Routing-Control MLP]] (routes to task-appropriate pathways)
-- [[MLP Types/Context-Selection MLP]] (selects instruction-relevant content)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts processing to task requirements)
+**Middle (task activation & routing)**
+- [[MLP-Types-Task-State-MLP]]  
+- [[MLP-Types-Routing-Control-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]
 
-**Late Stage (constraint enforcement):**
-- [[MLP Types/Formatting-Structure MLP]] (enforces output format from instructions)
-- [[MLP Types/Policy-Enforcement MLP]] (ensures instruction compliance)
-- [[MLP Types/Response-Polishing MLP]] (refines output to match instructions)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes instruction-aligned output)
-
-MLPs encode task constraints and gate behavior to ensure stable instruction adherence.
+**Late (constraint enforcement)**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Policy-Enforcement-MLP]]  
+- [[MLP-Types-Style-Modulation-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-The Instruction-Following Circuit builds upon:
+Instruction-Following relies on:
 
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]] (for templates)  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Factual Recall]] (for content requested in instructions)
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Mechanisms-Pattern-Completion]]  
+- [[Mechanisms-Chain-of-Thought-Scaffolding]]  
+- [[Mechanisms-Factual-Recall]]  
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- early spikes on imperative verbs  
-- jumps to instruction definitions (“in 3 points”, “as JSON”, “step by step”)  
-- broad middle-layer focus on instruction-relevant regions  
-- late-layer emphasis on output format markers (dashes, quotes, braces)  
+- strong early spikes on imperative verbs  
+- jumps to structural constraints (“in 3 points”, “as JSON”)  
+- middle-layer emphasis on instruction-relevant content  
+- late-layer focus on structural tokens (*{ }*, *-*, *" "*, numbering)
 
 ### Residual + MLP Flow
-Residual stream carries “instruction-state vectors” representing constraints.  
-MLPs refine these constraints into concrete formatting or reasoning structures.
+Residual stream carries “instruction-state vectors” across depth.  
+MLPs refine these vectors into concrete output structure and filter irrelevant content.
 
 ### Multi-Layer Processing
-Instruction-following requires cross-depth cooperation:  
-Early detection → mid-level requirement interpretation → late-level execution.  
-See: [[Multi-Layer Processing]]
+Instruction-following is one of the clearest demonstrations of depth-separated roles:
+
+**Early:** detect / interpret →  
+**Middle:** plan / route →  
+**Late:** execute / format →  
+**Final:** align / enforce  
+
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Direct command**
-    
-    "List three benefits of exercise."
-    → produces exactly three bullet points.
+### Direct command
+*"List three benefits of exercise."*  
+→ Precisely three bullet points.
 
-**Format-following**
-    
-    "Return the answer as JSON."
-    → enforces JSON schema in late layers.
+### Format-following
+*"Return the answer as JSON."*  
+→ Structured JSON output.
 
-**Selective obedience**
-    
-    "Explain this text in one sentence."
-    → middle layers enforce compression constraint.
+### Selective obedience
+*"Explain this text in one sentence."*  
+→ Middle layers enforce compression.
 
-**Instruction override**
-    
-    "Translate to Spanish: The sky is blue."
-    → produces target-language output regardless of context.
+### Instruction override
+*"Translate to Spanish: The sky is blue."*  
+→ Ignores irrelevant context → produces translation.
 
-**Mixed-context instruction**
-    
-    "Here is a story... Now summarize it:"
-    → late detection triggers mode-switch + summarization.
+### Mixed-context instruction
+*"Here is a story… Now summarize it:"*  
+→ Late-phase task-mode activation triggers summarization.
 
 ---
 
 ## Notes
-- This circuit is strongly shaped by instruction tuning and RLHF.  
-- Failures often trace to middle-layer misinterpretation of requirements.  
-- Output formatting errors stem from late-layer schema enforcement failures.  
-- Instruction-following interacts closely with Safety Pipeline and Task-Mode circuits.
+- Strongly shaped by instruction tuning and RLHF.  
+- Most adherence failures stem from **middle-layer misinterpretation** of requirements.  
+- Formatting failures trace to **late-layer schema heads/MLPs**.  
+- Interacts tightly with Safety Pipeline, Task-Mode Circuit, and CoT/Reasoning circuits.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Task-Mode Circuit]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Head Types/Instruction Head]]  
-- [[Depth Model]]
+- [[Circuits-Task-Mode-Circuit]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Head-Types-Instruction-Head]]  
+- [[Depth-Model]]
