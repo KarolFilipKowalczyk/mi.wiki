@@ -1,121 +1,86 @@
 ## Canonical Name
 **Entity Head**  
-(also: *entity-recognition head*, *entity-feature head*, *entity-activation head*)
+(also: *entity-recognition head*, *noun-spotting head*, *entity-highlighting head*)
+
+---
 
 ## Summary
-An **Entity Head** is an attention head that specializes in detecting, highlighting, and semantically encoding **entities** in the input — such as people, locations, organizations, objects, and concepts.  
-It helps the model identify “what the sentence is about,” enabling downstream mechanisms like factual recall, schema retrieval, entity tracking, and coreference resolution.
-
-Entity Heads are the attention-level interface to **Early Knowledge Activation** and **Factual Recall**.
+An **Entity Head** detects, highlights, and semantically encodes entities—such as people, locations, organizations, objects, and abstract concepts—within the input text.  
+It provides early entity grounding that downstream mechanisms use for coreference, tracking, and factual retrieval.  
+Its defining characteristic is strong, selective attention to nouns and noun phrases that mark entity mentions.
 
 ---
 
 ## Functional Description
-Entity Heads:
+An Entity Head identifies tokens that represent entities by attending to noun phrases, proper names, and entity-rich fragments of text. It uses distributional and structural cues to highlight words carrying semantic identity, enabling the model to treat them as discrete objects in discourse. Once detected, the head injects entity-marking features into the residual stream, producing clean anchors for downstream systems such as coreference resolution, entity tracking, and factual recall.
 
-- recognize entity tokens (names, places, objects, domain-specific concepts)  
-- activate early semantic features tied to those entities  
-- disambiguate entity senses (e.g., “Apple” → fruit vs. company)  
-- help identify which part of a sentence is the entity anchor for retrieval  
-- highlight the parts of context that should feed into later knowledge mechanisms  
-- support entity-level routing into deeper memory circuits  
+Key operations include:
+- **Entity detection:** identifies names, noun phrases, and concept-bearing tokens.  
+- **Semantic marking:** highlights entities in the residual stream to establish referential anchors.  
+- **Discourse-salience weighting:** prioritizes entities crucial to the prompt’s context or task.  
+- **Feature propagation:** ensures entity identity survives across mid- and late-layer processing.
 
-These heads ensure that entities are recognized as *units of meaning*, not just tokens.
+These heads operate early in the model, forming the foundation for all entity-centric reasoning.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- sharp attention peaks on entity tokens, especially proper nouns  
-- attention to context around the entity (appositives, descriptors)  
-- linking entity mentions across a short distance  
-- increased attention to entity-bearing spans in queries (“Who is…”, “Where is…”)  
-- distributed attention to supporting context when the entity is implicit  
-
-These heads frequently show crisp, localized attention on noun phrases.
+- strong attention to nouns, proper names, and semantic anchors  
+- preference for capitalized tokens, named entities, and topical concepts  
+- minimal attention to function words or purely syntactic tokens  
+- localized peaks around entity-rich spans of text
 
 ---
 
 ## Typical Depth Range
-Entity Heads appear primarily in:
+Entity Heads are mainly found in:
 
-- [[Depth Model/Early]] — strong lexical-semantic entity recognition  
-- [[Depth Model/Middle]] — shaping entity embeddings for routing  
+- [[Depth Model/Early]]
 
-Late layers often use the embeddings but do not contribute to recognition.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP roles:
-
-- encode **entity-category embeddings** (person, location, organization, object, concept)  
-- support sense disambiguation for polysemous entities  
-- activate semantic clusters used later for factual recall  
-- propagate entity information into long-range tracking features  
-- prepare entity-state vectors for retrieval circuits  
-
-MLPs transform entity detection into semantic knowledge state.
-
----
-
-## Associated Mechanisms
-Entity Heads support:
-
-- [[Mechanisms/Early Knowledge Activation]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Semantic Disambiguation]]
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-
-General directory: [[Circuits]]
+with additional reinforcement in [[Depth Model/Middle]] when entity information becomes part of larger discourse structures.
 
 ---
 
 ## Behavioral Examples
 
-**Entity recognition**
-    
-    “Marie Curie discovered radium.”
-    → head highlights “Marie Curie” and “radium”.
+### Example 1: Highlighting named entities
 
-**Entity disambiguation**
-    
-    “Apple stock rose today.”
-    → attends to “Apple” and context → company sense.
+**Input:**  
+*Maria visited London last summer.*
 
-**Supporting factual retrieval**
-    
-    “Who is Ada Lovelace?”
-    → head focuses on entity tokens and primes deeper recall.
+**Behavior:**  
+The head attends strongly to *Maria* and *London*, marking both as salient entities.
 
-**Composite entity phrases**
-    
-    “The Grand Canyon National Park”
-    → highlights multi-token entity span.
+**Effect:**  
+Downstream systems treat these tokens as stable anchors for future reference or retrieval.
 
-**Implicit entities**
-    
-    “The inventor of the telephone…”
-    → head selects entity-defining phrase for later retrieval.
+---
+
+### Example 2: Detecting conceptual entities
+
+**Input:**  
+*Photosynthesis requires light, water, and carbon dioxide.*
+
+**Behavior:**  
+The head highlights *photosynthesis*, *light*, *water*, and *carbon dioxide* as semantically important entities.
+
+**Effect:**  
+The model builds a structured semantic map of the domain for reasoning or explanation.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Entity Tracking\|Mechanisms-Entity-Tracking]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Early Knowledge Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Fact Head\|Head-Types-Fact-Head]], [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]], [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
 
 ## Notes
-- Entity Heads are a core component of the model’s semantic foundation.  
-- They strongly shape what the model treats as “important information.”  
-- Errors in entity recognition lead to failures in retrieval, summarization, or narrative coherence.  
-- Larger models often develop dozens of Entity Heads specializing by domain (tech, chemistry, geography, etc.).
-
+- Serves as the first stage of all entity-level reasoning in the model.  
+- Creates the “entity slots” that coreference and state-tracking heads rely upon.  
+- Helps kick-start factual recall by surfacing entities early, enabling deeper knowledge activation.
