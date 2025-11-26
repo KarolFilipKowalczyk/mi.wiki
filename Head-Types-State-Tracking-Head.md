@@ -1,122 +1,86 @@
 ## Canonical Name
 **State-Tracking Head**  
-(also: *dialogue-state head*, *entity-state head*, *context-state head*)
+(also: *entity-state head*, *status-tracking head*, *property-tracking head*)
+
+---
 
 ## Summary
-A **State-Tracking Head** is an attention head that maintains **persistent state information** across multiple tokens, sentences, or turns.  
-Unlike Coreference Heads (explicit linking) or Bridging Heads (implicit linking), State-Tracking Heads follow the **ongoing state of entities, topics, goals, or scenarios** across depth and sequence length.
-
-They are central to maintaining **consistency** in reasoning, narrative structure, and multi-turn dialogues.
+A **State-Tracking Head** maintains and updates information about an entity’s properties, roles, or status as a sequence unfolds.  
+It enables coherent long-range reasoning by carrying forward changes to an entity—such as location, possession, emotional state, or narrative status—across multiple mentions.  
+Its defining characteristic is targeted attention to the most recent, state-relevant mention of an entity.
 
 ---
 
 ## Functional Description
-State-Tracking Heads:
+A State-Tracking Head preserves evolving attributes of an entity by attending to prior mentions that encode its most up-to-date state. It incorporates signals from coreference, bridging, and long-range dependency heads to identify which earlier mention contains the relevant state information. By injecting updated entity-state features into the residual stream, it allows the model to maintain continuity across scenes, actions, or narrative developments.
 
-- track **attributes** of entities (location, emotional state, role, status)  
-- preserve **topic state** across several sentences or turns  
-- carry forward **constraints** (“the container is empty”, “the door is locked”)  
-- maintain **dialogue state** (unfinished questions, prior commitments, preferences)  
-- help disambiguate references by using accumulated state information  
-- stabilize long-range meaning through continuity of context  
+Key operations include:
+- **State retrieval**: attends to the entity’s latest mention containing updated attributes.  
+- **Property propagation**: carries forward details such as location, status, or possession.  
+- **Change detection**: identifies when an entity undergoes a transition and updates the tracked representation.  
+- **Continuity maintenance**: ensures entity behavior and attributes remain coherent throughout discourse.
 
-They provide **temporal memory** for higher-level reasoning and narrative coherence.
+These heads operate over medium-to-long ranges and form a key part of the larger entity-tracking pathway.
 
 ---
 
 ## Attention Pattern
-Typical signatures include:
+Typical behavior:
 
-- attention to earlier tokens that encode evolving state (attributes, conditions, scenario markers)  
-- attention to the assistant’s *own earlier outputs* to maintain consistency  
-- long-range attention arcs connecting state-bearing tokens across scenes or turns  
-- distributed attention to multiple earlier locations storing partial state  
-- alignment with entity or scenario anchors  
-
-State-Tracking Heads often show **multi-span, low-entropy attention**—broad but purposeful.
+- strong attention to the most recent mention of an entity with updated state information  
+- secondary attention to earlier mentions when needed for stability or fallback  
+- weak attention to unrelated or stale entity mentions  
+- long but selective diagonals reflecting state transitions over time
 
 ---
 
 ## Typical Depth Range
-These heads appear mostly in:
+State-Tracking Heads are mainly found in:
 
-- [[Depth Model/Middle]] — integrating state over context  
-- [[Depth Model/Late]] — enforcing consistent behavior in outputs  
+- [[Depth Model/Middle]]
 
-They seldom appear in Early layers, which focus on lexical or structural cues.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with State-Tracking Heads:
-
-- encode **state vectors** representing entity attributes, topic information, or scenario context  
-- refine and propagate state across many layers  
-- integrate new observations into existing state (state update)  
-- support long-range memory by compressing earlier content into persistent representations  
-- stabilize state representation against drift or overwriting  
-
-MLPs provide the “state memory,” while attention heads retrieve and update it.
-
----
-
-## Associated Mechanisms
-State-Tracking Heads support:
-
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Context Selection]]
-
----
-
-## Associated Circuits
-State-Tracking Heads appear in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-
-General directory: [[Circuits]]
+with final consolidation occurring in [[Depth Model/Late]] for narrative or logical consistency.
 
 ---
 
 ## Behavioral Examples
 
-**Tracking an evolving scenario**
-    
-    “The bottle is empty. He fills it with water. Now it is heavy.”
-    → tracks state of “bottle”.
+### Example 1: Tracking location changes
 
-**Dialogue preference tracking**
-    
-    User: “My favorite drink is green tea.”  
-    Later: “Recommend a tea.”  
-    → uses stored preference.
+**Input:**  
+*Alice left the kitchen and walked into the garden. She sat down.*
 
-**Character attribute tracking**
-    
-    “The knight is wounded.”  
-    Later actions reflect injury.
+**Behavior:**  
+*She* attends to the mention of Alice entering *the garden*, retrieving the most recent state.
 
-**Logical state updates**
-    
-    “The door is locked.” → “He unlocks it.” → “He enters the room.”
-    → updates state vector.
+**Effect:**  
+The model correctly infers that she sat down *in the garden*.
 
-**Topic continuity**
-    
-    Maintains the topic of discussion across multi-paragraph explanations.
+---
+
+### Example 2: Tracking possession
+
+**Input:**  
+*Bob picked up the keys. Later, he dropped them.*
+
+**Behavior:**  
+*them* attends to *the keys* and to Bob’s earlier interaction indicating current possession.
+
+**Effect:**  
+The model interprets *them* as referring to the keys Bob was holding.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Memory & Dependency** (SECONDARY) | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Head\|Head-Types-Bridging-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- State-Tracking Heads are crucial for narrative consistency and multi-turn coherence.  
-- They work closely with Coreference, Bridging, Long-Range-Dependency, and Focus Heads.  
-- Weak or absent state-tracking leads to contradictions, forgotten details, or narrative drift.  
-- Larger models tend to develop several specialized state-tracking heads (objects, emotions, roles, tasks).
-
+- Essential for narrative tasks that require remembering changes in location, possession, or status.  
+- Works jointly with coreference and long-range dependency heads to maintain a coherent discourse model.  
+- One of the most important contributors to multi-sentence world-state consistency.
