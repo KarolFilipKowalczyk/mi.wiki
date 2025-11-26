@@ -91,7 +91,6 @@ These heads rely on compressed representations because they must combine many ty
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Representation Compression\|Mechanisms-Representation-Compression]]  
 - [[Mechanisms/Superposition\|Mechanisms-Superposition]]  
 - [[Mechanisms/Layer Integration\|Mechanisms-Layer-Integration]]  
 - [[Mechanisms/Depth-Spanning Coordination\|Mechanisms-Depth-Spanning-Coordination]]  
@@ -171,5 +170,5 @@ Model maintains long-range coherence without losing track.
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Representation & Abstraction** (PRIMARY) | [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]], [[Superposition Mechanism\|Mechanisms-Superposition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Representation & Abstraction** (PRIMARY) | [[Superposition Mechanism\|Mechanisms-Superposition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 | **Dialogue & Structure** (SECONDARY) | [[Depth-Spanning Coordination Mechanism\|Mechanisms-Depth-Spanning-Coordination]] | [[Bridging Head\|Head-Types-Bridging-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
