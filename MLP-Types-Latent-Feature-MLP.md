@@ -2,149 +2,119 @@
 **Latent-Feature Multi-Layer Perceptron (MLP)**  
 (also: *latent-structure MLP*, *hidden-feature MLP*, *abstract-representation MLP*)
 
-## Summary
-The Latent-Feature MLP constructs **abstract, high-level, often non-human-interpretable features** that support reasoning, semantic integration, memory, and superposition.  
-Unlike the more interpretable semantic or structural MLPs, this type specializes in **hidden latent factors** that the model repeatedly reuses across depths, often serving as internal “basis vectors” for complex behaviors.
+---
 
-These latent features may not correspond to any single concept, but they power the model’s ability to generalize, compose knowledge, and handle multi-domain tasks.
+## Summary
+The **Latent-Feature MLP** constructs **abstract, high-level internal representations** that support reasoning, semantic integration, topic adaptation, and long-range dependency handling.  
+Unlike interpretable semantic or structural MLPs, Latent-Feature MLPs specialize in **dense, multi-purpose latent factors** that the model reuses across domains and depths.
+
+These vectors often encode blended signals that cannot be mapped to a single human concept, but they form the internal “basis space” that powers flexible generalization.
 
 ---
 
 ## Functional Description
-- Creates **mid- to high-level latent embeddings** that encode a mixture of:
-  - semantic relationships  
-  - abstract roles  
-  - conceptual axes (e.g., concreteness, intentionality, temporal orientation)  
-  - multi-token dependencies  
-  - internal task-state markers  
-- These latent directions are often polysemantic:
-  - part entity-role signal  
-  - part discourse marker  
-  - part reasoning-state feature  
-- Supports **neural reuse**: the same latent basis is used by multiple mechanisms across depth.
+The Latent-Feature MLP generates mid- to high-level abstract embeddings by combining semantic, relational, and contextual cues. These latent features often encode:
 
-Latent-Feature MLPs are the building blocks of the transformer's “internal representational language.”
+- **Conceptual axes** (e.g., concreteness, agency, temporality, intentionality)  
+- **Abstract roles** relevant to reasoning and narrative structure  
+- **Cross-domain generalizations** useful for analogies and comparisons  
+- **Hidden discourse and progression markers**  
+- **Task-general reasoning scaffolding**  
+
+Latent-Feature MLPs are typically **polysemantic**—they encode multiple weakly entangled dimensions that the model reuses across many mechanisms (context tracking, inference, entity binding, narrative flow).
 
 ---
 
 ## Typical Depth Range
-- Predominantly in **Middle** depth (see [[Depth Model/Middle]]).  
+- Found primarily in **Middle** layers  
+  (see [[Depth Model/Middle]]).  
 - Often adjacent to:
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Semantic-Transformation MLP]]  
-  - [[MLP Types/Representation-Compression MLP]]
-
-These MLPs form the model’s internal mid-layer abstraction space.
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+  - [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]]  
+  - [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]]  
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Compressed vectors from [[MLP Types/Representation-Compression MLP]].  
-- Constructed semantic features from:
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Semantic-Transformation MLP]]
-- Long-range dependency signals from:
-  - [[Head Types/Bridging Head]]  
-  - [[Head Types/State-Tracking Head]]  
+- Compressed internal vectors from:
+  - [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]]  
+- Foundational meaning features from:
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+  - [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]]  
+- Dependency and contextual cues from:
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
+  - [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+  - [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
 
 ### Outputs
-- **Latent feature vectors**, typically:
-  - abstract conceptual axes  
-  - cross-domain embeddings  
-  - task-general reasoning signals  
-  - entity-role or discourse-state hints  
-- These latent vectors feed deeper semantic interpretation, reasoning, and routing.
+- **Latent feature vectors**, encoding:
+  - distributed abstract meaning  
+  - cross-domain relational structure  
+  - generalized reasoning cues  
+  - task/phase-sensitive internal markers  
+- These vectors become the substrate for deeper semantic interpretation, reasoning oversight, topic routing, and structured response generation.
 
 ---
 
 ## Interaction with Attention Heads
-Latent-feature outputs are used by:
+Latent features are consumed by:
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Task-Mode Head]]
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
 
-These heads interpret and redistribute latent features across the sequence.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Superposition]]  
-- [[Mechanisms/Multi-Step Inference]]
-
----
-
-## Associated Circuits
-Latent features appear throughout:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]
-
-They provide the “glue” for connecting information across different depths and domains.
+These heads reinterpret and propagate latent embeddings to guide reasoning and contextual alignment.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Abstract role encoding**
+### Example 1 — Abstract role encoding
 **Input:**  
-`"Alice gave Bob the key."`
-
+*“Alice gave Bob the key.”*  
 **Behavior:**  
-The MLP constructs abstract “giver/receiver/asset” latent roles—distinct from lexical semantics—used by mid-layer attention heads for coreference and logical inference.
-
-**Effect:**  
-Improves tracking of who did what, enabling deeper reasoning.
+Constructs latent signals for giver/receiver/asset roles—not tied to explicit semantics but enabling robust relational reasoning.
 
 ---
 
-### **Example 2 — Discourse-state latent construction**
+### Example 2 — Discourse-state latent construction
 **Input:**  
-`"However, the situation changed when..."`
-
+*“However, the situation changed when…”*  
 **Behavior:**  
-MLP produces latent markers for **contrast** or **discourse shift**, not tied to any single keyword.
-
-**Effect:**  
-Downstream layers adjust reasoning and narrative flow.
+Produces latent “contrast/transition” markers that guide narrative and explanatory shifts.
 
 ---
 
-### **Example 3 — Latent temporal or causal direction**
+### Example 3 — Latent temporal or causal direction
 **Input:**  
-`"Before starting the experiment, sterilize the equipment."`
-
+*“Before starting the experiment, sterilize the equipment.”*  
 **Behavior:**  
-MLP produces abstract latent signals for **temporal order** and **precondition-first** semantics.
-
-**Effect:**  
-Reasoning circuits identify the correct task sequence.
+Encodes temporal precedence and causal ordering in abstract latent space.
 
 ---
 
-### **Example 4 — Cross-domain conceptual embedding**
+### Example 4 — Cross-domain conceptual embedding
 **Input:**  
-`"Photosynthesis is to plants what respiration is to animals."`
-
+*“Photosynthesis is to plants what respiration is to animals.”*  
 **Behavior:**  
-MLP constructs analogical latent patterns, mixing biology, relational reasoning, and contrastive structure.
+Builds latent relational embeddings that support analogical reasoning.
 
-**Effect:**  
-Supports analogy resolution later in the stack.
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Abstraction & Semantics** (PRIMARY) | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]], [[Abstraction Mapping Mechanism\|Mechanisms-Abstraction-Mapping]], [[Superposition Mechanism\|Mechanisms-Superposition]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Bridging Head\|Head-Types-Bridging-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
+| **Narrative & Dialogue** (SECONDARY) | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[State-Tracking Head\|Head-Types-State-Tracking-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
 ## Notes
-- Often highly polysemantic and difficult to interpret—latent features may combine several conceptual axes.  
-- Provides the internal “language” that makes downstream reasoning efficient.  
-- Works symbiotically with [[MLP Types/Superposition-Support MLP]] to enable dense feature packing.  
-- Large models may contain dozens of latent-feature MLPs, each specializing in particular abstraction layers or conceptual clusters.
+- Latent-Feature MLPs are highly polysemantic and form the “internal language” of the model’s reasoning substrate.  
+- Provide reusable abstract structure for tasks ranging from narrative flow to multi-step inference.  
+- Closely tied to Representation-Compression MLPs, which make latent spaces more dense and efficient.  
+- Large models may have many such MLPs, each specializing in different abstraction gradients across the network.
