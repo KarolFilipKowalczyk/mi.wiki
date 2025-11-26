@@ -75,7 +75,7 @@ The response becomes firm and policy-focused without being hostile or overly emo
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 | **Stylistic & Persona** (SECONDARY) | [[Style Modulation\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
