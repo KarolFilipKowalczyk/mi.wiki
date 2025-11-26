@@ -73,7 +73,7 @@ Output appears clean and stylistically coherent.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Output Formatting & Rewrite** (PRIMARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Stylistic & Persona** (SECONDARY) | [[Response Polishing\|Mechanisms-Response-Polishing]] | [[Tone Head\|Head-Types-Tone-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
