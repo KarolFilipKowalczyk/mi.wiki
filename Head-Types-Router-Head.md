@@ -1,120 +1,84 @@
 ## Canonical Name
 **Router Head**  
-(also: *semantic router*, *attention router*, *path-selection head*)
+(also: *dispatch head*, *task-routing head*, *strategy-selection head*)
+
+---
 
 ## Summary
-A **Router Head** explicitly routes information within the model by directing attention toward the parts of the context that should influence downstream computation.  
-It serves as a control head for **which mechanisms activate next**, and **which parts of the prompt each layer should use**.
-
-Router Heads are a more explicit and often stronger form of Semantic Routing.
+A **Router Head** directs processing toward the appropriate reasoning path or knowledge domain based on the classified task.  
+It enables the model to activate specialized subsystems—such as mathematical reasoning, creative writing, or factual retrieval—by routing attention to relevant context.  
+Its defining role is dispatching queries to task-appropriate processing strategies.
 
 ---
 
 ## Functional Description
-Router Heads:
+Router Heads use the task-mode embedding and local context cues to decide which internal pathways should be prioritized. They compare query structure with known task archetypes and adjust attention patterns to emphasize relevant segments. This improves both efficiency and correctness by activating reasoning suited to the task.
 
-- choose which tokens or spans should influence later layers  
-- activate or suppress specific computational pathways  
-- help determine task mode (“explain”, “translate”, “summarize”, narrative, QA)  
-- route attention toward entities, facts, or schema-relevant tokens  
-- guide the model toward task-relevant regions in long contexts  
-- mediate transitions between structural, reasoning, or retrieval circuits  
+Key operations include:
+- **Strategy Selection**: identifies which domain-specific reasoning pattern to enable.  
+- **Dynamic Routing**: shifts attention between creative, analytical, factual, or procedural modes.  
+- **Context Prioritization**: elevates task-relevant parts of the prompt.  
+- **Mode Transition Support**: cooperates with mode-switch heads when tasks change mid-response.
 
-They act like *semantic dispatchers* that decide where computation should flow.
+These heads operate in late-middle to late layers, aligning deep reasoning with task needs.
 
 ---
 
 ## Attention Pattern
-Common properties:
+Typical behavior:
 
-- distinct high-confidence peaks on semantically important tokens  
-- suppression of irrelevant or misleading regions  
-- long-range jumps to meaning-defining positions  
-- multi-peak attention when multiple signals must be balanced  
-- sometimes attends to instruction tokens or role markers  
-
-Router Heads exhibit *semantic sharpness* rather than diffuse attention.
+- strong attention to task-mode and instruction tokens as routing anchors  
+- selective attention to query-specific indicators (e.g., formulas, dialogue cues, story prompts)  
+- reduced attention to irrelevant context  
+- wide routing-band signature with distributed focus over task-critical regions
 
 ---
 
 ## Typical Depth Range
-Router Heads primarily appear in:
+Router Heads are mainly found in:
 
-- [[Depth Model/Middle]] (task and context routing)  
-- [[Depth Model/Late]] (ensuring the correct circuit engages)
+- [[Depth Model/Late]]
 
-They rarely appear Early, but may use Early cues.
-
----
-
-## Implementation & MLP Interaction
-Associated MLPs:
-
-- encode task-mode embeddings  
-- store latent semantic “keys” that help routing decisions  
-- propagate routing signals forward to late layers  
-- amplify or suppress mechanisms based on routed context  
-
-The combination gives the model dynamic control over which internal pathways to activate.
-
----
-
-## Associated Mechanisms
-Router Heads support:
-
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Next-Token Structuring]]  
-
-They act as the “switchboard” for multiple mechanisms.
-
----
-
-## Associated Circuits
-Router Heads appear in circuits requiring selective context focus:
-
-- [[Circuits/Chain-of-Thought Circuit]]
-- QA circuits (choosing the correct supporting sentence)  
-- reasoning and multi-step inference circuits  
-- [[Circuits/Coreference Circuit]] (picking the correct antecedent path)  
-- [[Circuits/Output Formatting Circuit]] (routing into formatting mode)  
-- task-mode circuits (explanation, translation, code generation)
-
-General reference: [[Circuits]]
+where task-specialized processing becomes active.
 
 ---
 
 ## Behavioral Examples
 
-**Selecting relevant context**
-    
-    Input: "Paris is in France. Berlin is in Germany. Where is Paris?"
-    Router Head: jumps directly to “Paris” or “France” tokens.
+### Example 1: Mathematical routing
+**Input:**  
+*Compute the derivative of x² + 3x.*
 
-**Routing by task mode**
-    
-    Input: "Explain quantum entanglement."
-    Router Head: attends strongly to “Explain”.
+**Behavior:**  
+The head routes processing toward mathematical reasoning patterns.
 
-**Routing for schema selection**
-    
-    Input:
-      {
-        "name":
-    Router Head: activates schema-related regions of the prompt.
+**Effect:**  
+The model produces a symbolic or stepwise derivative.
 
-**Routing for entity tracking**
-    
-    Input: "Alice met Bob. She..."
-    Router Head: helps route to the correct antecedent based on context.
+---
+
+### Example 2: Creative writing routing
+**Input:**  
+*Write a short sci-fi story about Mars settlers.*
+
+**Behavior:**  
+The head routes attention away from analytic patterns and toward narrative-generation circuits.
+
+**Effect:**  
+The model outputs a coherent short story with creative structure.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
+| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Router Heads are a more specialized version of Topic-Relevance Heads.  
-- They play a major role in large-model reasoning behavior.  
-- Their influence often extends across many layers due to residual propagation.
-
+- Acts as a bridge between early task-detection heads and deep reasoning circuits.  
+- Reduces mode errors such as generating prose when code or math is required.  
+- Often co-activates with global-attention heads to integrate broader context.
