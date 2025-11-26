@@ -1,116 +1,84 @@
 ## Canonical Name
 **Brand-Compliance Head**  
-(also: *brand-voice head*, *style-guideline head*, *corporate-tone head*)
+(also: *guideline-enforcement head*, *style-guide head*, *brand-style head*)
+
+---
 
 ## Summary
-A **Brand-Compliance Head** enforces **organization-specific writing style, tone, and branding requirements** derived from system prompts, fine-tuning data, or alignment processes.  
-It ensures that the model consistently adheres to a predefined voice — professional, concise, friendly, neutral, or domain-specific — and avoids phrasing or tone that violates brand guidelines.
-
-These heads stabilize the assistant’s “character,” tone, and stylistic boundaries in a corporate or product setting.
+A **Brand-Compliance Head** aligns the model’s output with organization-specific terminology, tone, and stylistic guidelines.  
+It enables enforcement of house style, preferred vocabulary, and consistent messaging across responses.  
+Its defining role is performing final-stage style corrections to ensure outputs remain on-brand.
 
 ---
 
 ## Functional Description
-Brand-Compliance Heads:
+Brand-Compliance Heads monitor generation for violations of brand guidelines—such as disallowed terminology, incorrect phrasing, tone mismatches, or style inconsistencies. They then rewrite or modulate tokens to match predefined organizational voice. These heads operate late in the forward pass, overriding previous stylistic choices when necessary to maintain brand uniformity.
 
-- attend to system-prompt brand-voice descriptions  
-- enforce consistent brand tone across long conversations  
-- suppress words, phrases, or manners of speaking that contradict brand guidelines  
-- amplify tone-appropriate choices (professional, confident, neutral, concise, etc.)  
-- help maintain clarity, safety, and trustworthiness in outputs  
-- constrain persona drift into slang, informal, sarcastic, or off-brand styles  
-- integrate with refusal/redirection tone when safety and brand constraints overlap  
+Key operations include:
+- **Brand Term Enforcement**: ensures use of approved vocabulary and phrasing.  
+- **Tone Alignment**: adjusts politeness, formality, or sentiment to match brand identity.  
+- **Terminology Correction**: substitutes off-brand terms with preferred alternatives.  
+- **Style Normalization**: harmonizes punctuation, structure, or rhetorical patterns.
 
-They implement the “house voice” or identity of the model.
+These heads integrate into final layers where stylistic and persona adjustments converge.
 
 ---
 
 ## Attention Pattern
-Typical attention behaviors:
+Typical behavior:
 
-- strong attention to **system-level brand guidance**  
-- attention to earlier assistant messages to maintain style consistency  
-- attention to tone-bearing phrases or structural markers that enforce brand voice  
-- avoidance of tokens marked as overly casual, aggressive, humorous, or stylistically off-brand  
-- stable multi-layer connections to style and persona embeddings  
-
-Brand-Compliance Heads often attend broadly across recent text to ensure cohesive tone.
+- strong attention to brand-relevant keywords or unacceptable terms  
+- selective attention to prior tokens to maintain consistent stylistic tone  
+- reduced attention to semantic content when enforcing strict branding  
+- sharp late-stage attention spikes on disallowed or off-brand phrasing
 
 ---
 
 ## Typical Depth Range
-They commonly appear in:
+Brand-Compliance Heads are mainly found in:
 
-- [[Depth Model/Middle]] — propagating brand constraints across the conversation  
-- [[Depth Model/Late]] — enforcing brand voice in the output as it is generated  
+- [[Depth Model/Final]]
 
-Some activation may appear in Early layers when the system prompt is processed.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP functions:
-
-- encode **brand-tone embeddings** (professional, straightforward, concise, friendly, etc.)  
-- suppress conflicting tone embeddings (slang, humor, overly personal language)  
-- maintain stylistic state across layers  
-- integrate brand style with safety, refusal, or task-mode requirements  
-- stabilize vocabulary and phrasing choices under brand restrictions  
-
-MLPs provide the “brand state,” which heads use to control token selection.
-
----
-
-## Associated Mechanisms
-Brand-Compliance Heads support:
-
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Semantic Routing]] (brand-aware routing)
-
----
-
-## Associated Circuits
-They appear across:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- safety circuits requiring brand-consistent refusal or redirection tone  
-
-General reference: [[Circuits]]
+making them late-stage enforcers of stylistic constraints.
 
 ---
 
 ## Behavioral Examples
 
-**Professional brand tone**
-    
-    “The recommended approach is as follows…”
+### Example 1: Terminology correction
+**Input:**  
+*Our users love this dashboard.*
 
-**Friendly-but-formal brand tone**
-    
-    “I’m happy to help! Here’s what you need to know.”
+**Behavior:**  
+The head identifies “users” as off-brand.
 
-**Brand-consistent refusal**
-    
-    “I’m sorry, but I’m unable to provide that information.”
+**Effect:**  
+The output rewrites it as “customers” or another brand-aligned term.
 
-**Suppression of off-brand language**
-    
-    Model avoids slang, jokes, or over-casual expressions.
+---
 
-**Consistent vocabulary**
-    
-    Uses preferred terminology (e.g., “clients” not “customers”, “issue” not “problem”).
+### Example 2: Tone enforcement
+**Input:**  
+*A casual, slang-heavy message despite brand requiring formality.*
+
+**Behavior:**  
+The head adjusts tone to formal corporate voice.
+
+**Effect:**  
+The final text sounds professional and polished.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|--------|-----------|------------|-----------|----------|
+| **Stylistic & Persona** (PRIMARY) | | [[Persona Head\|Head-Types-Persona-Head]], [[Tone Head\|Head-Types-Tone-Head]] | | N/A |
+| **Output Formatting & Rewrite** (SECONDARY) | | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Brand-Compliance Heads are heavily influenced by RLHF and system-prompt conditioning.  
-- They often work with Politeness, Persona, Tone, and Safety-Persona Heads.  
-- Weak brand-compliance heads lead to style drift, inconsistency, or off-brand language.  
-- Large models show strong brand-voice specialization in multiple late-layer heads.
-
+- Designed for enterprise deployments where consistent brand identity is required.  
+- Overrides earlier stylistic signals when contradictions appear.  
+- Often paired with tone and persona heads for cohesive voice control.
