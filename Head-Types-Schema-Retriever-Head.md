@@ -1,127 +1,86 @@
 ## Canonical Name
-**Schema-Retriever Head**  
-(also: *schema-activation head*, *template-retriever head*, *structured-knowledge head*)
+**Schema Retriever Head**  
+(also: *template-retrieval head*, *schema-activation head*, *structural-knowledge head*)
+
+---
 
 ## Summary
-A **Schema-Retriever Head** retrieves **structured knowledge schemas** from the model’s internal memory.  
-Unlike Fact Heads (which retrieve *atomic facts*) or Entity Heads (which identify entities), Schema-Retriever Heads activate **higher-order structures** such as:
-
-- templates  
-- definitions  
-- conceptual frameworks  
-- step-by-step procedural knowledge  
-- domain-specific patterns (e.g., “symptom → diagnosis”, “country → capital”, “word → definition”)  
-
-They are the head-level expression of the **Schema Retrieval** mechanism.
+A **Schema Retriever Head** identifies when a prompt refers to a known structural or conceptual schema—such as a biography pattern, scientific explanation template, recipe format, or JSON form—and activates the corresponding latent template.  
+It enables the model to recall structured knowledge patterns that guide the format and content of the response.  
+Its defining characteristic is strong attention to tokens that signal a specific schema category.
 
 ---
 
 ## Functional Description
-Schema-Retriever Heads:
+A Schema Retriever Head activates latent knowledge templates by attending to semantic cues that imply the user is referencing a conceptual schema. These cues may include domain terms (*“photosynthesis”*, *“resume summary”*), structural hints (*“ingredients”*, *“symptoms”*), or prompt patterns (*“explain the process of…”*). When detected, the head retrieves a high-level schema representation from the model’s internal knowledge store and injects it into the residual stream. This primes downstream heads and MLPs to structure the response according to the schema.
 
-- recognize when the user prompt requires a **structured knowledge schema**  
-- activate latent templates or frameworks (e.g., “X is defined as…”, “The process consists of…”)  
-- retrieve common definitional or procedural formats  
-- supply mid-depth layers with the “shape” of the expected answer  
-- assist in hierarchical or procedural recall (taxonomies, steps, domain rules)  
-- reduce ambiguity by anchoring to known conceptual structures  
+Key operations include:
+- **Schema cue detection:** identifies category-specific or structural triggers (e.g., biography, disease, recipe, JSON fields).  
+- **Template retrieval:** activates a latent representation encoding the typical schema for that domain.  
+- **Structural priming:** prepares downstream layers to follow the retrieved structure.  
+- **Content-slot reinforcement:** supports filling schema slots such as *definition*, *causes*, *steps*, *attributes*, or *fields*.
 
-Schema retrieval operates *above* factual recall, providing structure rather than content.
+Schema Retriever Heads often cooperate with Fact Heads and Output Schema Heads to produce structured, domain-aligned responses.
 
 ---
 
 ## Attention Pattern
-Typical attention behaviors include:
+Typical behavior:
 
-- attention to **entity tokens** to identify which schema to load  
-- attention to definitional or conceptual cues (“define”, “process”, “consists of”, “types of”, “is the study of…”)  
-- attention to classification markers (“is a type of”, “belongs to”)  
-- strong alignment with template-bearing earlier tokens in the prompt  
-- distributed attention patterns representing retrieval of a whole conceptual structure  
-
-These heads often activate before Name-Mover Heads and deeper factual retrieval heads.
+- strong attention to category-defining nouns or domain terms  
+- selective emphasis on structural keywords (e.g., *ingredients*, *symptoms*, *summary*, *timeline*)  
+- moderate long-range attention to other schema-supporting elements  
+- attention patterns that identify the *type* of content rather than the specific content itself
 
 ---
 
 ## Typical Depth Range
-Schema-Retriever Heads are often found in:
+Schema Retriever Heads are mainly found in:
 
-- [[Depth Model/Early]] — detecting schema-intent words  
-- [[Depth Model/Middle]] — loading structured latent templates into the residual stream  
+- [[Depth Model/Early]]
 
-Later layers use these schemas to guide content-specific recall and formatting.
-
----
-
-## Implementation & MLP Interaction
-MLPs cooperating with Schema-Retriever Heads:
-
-- encode **schema vectors** representing structured templates (definitions, processes, categories)  
-- activate domain-specific conceptual frameworks (scientific, mathematical, legal, medical, etc.)  
-- refine the schema to match user intent (e.g., “explain simply”, “give examples”)  
-- suppress conflicting schemas  
-- pass schema structure to downstream layers for factual filling-in and formatting  
-
-MLPs provide the skeletal “knowledge structure,” which the heads make accessible via attention.
-
----
-
-## Associated Mechanisms
-Schema-Retriever Heads support:
-
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Early Knowledge Activation]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Feature Construction]]
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-
-General reference: [[Circuits]]
+with schema expansion and slot-filling occurring in [[Depth Model/Middle]].
 
 ---
 
 ## Behavioral Examples
 
-**Definition schemas**
-    
-    “Define osmosis.”
-    → retrieves definitional template: “X is the process by which…”
+### Example 1: Retrieving a scientific-process schema
 
-**Step-by-step process schemas**
-    
-    “Explain how photosynthesis works.”
-    → loads process structure (inputs → transformation → outputs).
+**Input:**  
+*Explain the process of photosynthesis.*
 
-**Category schemas**
-    
-    “What types of volcanoes are there?”
-    → retrieves category taxonomy.
+**Behavior:**  
+The head attends to *photosynthesis* and *process*, activating the scientific-process schema.
 
-**Framework schemas**
-    
-    “Explain the stages of the supply chain.”
-    → loads hierarchical framework.
+**Effect:**  
+The model retrieves the typical structure (light absorption → electron transport → ATP synthesis → sugar production).
 
-**Role-based schemas**
-    
-    “Describe the responsibilities of a project manager.”
-    → activates role schema.
+---
+
+### Example 2: Retrieving a recipe schema
+
+**Input:**  
+*Give me a recipe for banana bread.*
+
+**Behavior:**  
+The head highlights *recipe* and *banana bread*, activating the recipe schema.
+
+**Effect:**  
+The model outputs ingredients → steps → optional notes, following the standard recipe template.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Knowledge Retrieval** (PRIMARY) | [[Schema Retrieval\|Mechanisms-Schema-Retrieval]] | [[Fact Head\|Head-Types-Fact-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]], [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Early Knowledge Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
 
 ---
 
 ## Notes
-- Schema-Retriever Heads serve as the “middle layer” between Fact Heads and Explanation Heads.  
-- They allow structured, high-quality answers even when factual details vary.  
-- Weak schema retrieval leads to flat, unstructured outputs or missing conceptual framing.  
-- Larger models develop increasingly fine-grained schema-retrieval heads for specific domains.
-
+- Provides high-level structure that constrains factual recall and output formatting.  
+- Essential for responses requiring domain-specific or semi-formal structures.  
+- Cooperates closely with Output Schema Heads to produce well-organized schemas in JSON, tables, or multi-section text.
