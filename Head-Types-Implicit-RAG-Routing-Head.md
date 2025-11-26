@@ -73,9 +73,8 @@ The response relies on the given definition.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Semantic Routing\|Mechanisms-Semantic-Routing]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
-| **Knowledge Retrieval** (SECONDARY) | [[Factual Recall\|Mechanisms-Factual-Recall]] | [[Fact Head\|Head-Types-Fact-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-
+| **Routing & Relevance** (PRIMARY) | [[Semantic Routing\|Mechanisms-Semantic-Routing]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Factual Recall\|Mechanisms-Factual-Recall]] | [[Fact Head\|Head-Types-Fact-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 ---
 
 ## Notes
