@@ -73,8 +73,8 @@ The model outputs a code block formatted appropriately.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Instruction & Intent** (PRIMARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
-| **Routing & Relevance** (SECONDARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Instruction & Intent** (PRIMARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Routing & Relevance** (SECONDARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
