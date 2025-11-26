@@ -1,5 +1,3 @@
-# Methods: Training Dynamics
-
 Training Dynamics refers to the study of *how transformer models develop, reorganize, and refine internal computation over the course of training*. Rather than treating the final model as a fixed object, training dynamics methods reveal:
 
 - When and how circuits emerge  
