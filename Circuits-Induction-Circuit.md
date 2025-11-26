@@ -1,117 +1,169 @@
-## Summary
-The **Induction Circuit** is the multi-layer implementation of the Induction Mechanism (**A B … A → B**).  
-It links together early pattern cues, mid-layer A→A match heads, and late retrieval heads to copy or reconstruct the appropriate next token.
+# Induction Circuit
 
-This is one of the best-understood circuits in transformer interpretability.
+_Last Verified: 2025-11 • Status: Well-Characterized_
+
+## Summary
+The **Induction Circuit** implements the Induction Mechanism:  
+*A B … A → B*
+
+It detects that the current token (the second A) matches an earlier token (the first A), then retrieves or reconstructs the token that followed the first A (the B). This allows transformers to generalize patterns within a prompt, enabling in-context learning, template continuation, and structural pattern reuse.
+
+Modern analyses using **Circuit Tracing**, **Cross-Layer Transcoders (CLTs)**, and **Crosscoders** show that induction arises from a precise, multi-layer pipeline:
+
+1. **Early:** token-identity & adjacency features  
+2. **Middle:** A→A matching via induction heads  
+3. **Late:** retrieval & movement of the next-token B into the logits
+
+This is one of the best-understood circuits in all of mechanistic interpretability.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (setup)**  
-   - early pattern heads create adjacency and token-identity features  
-   - previous-token and local-pattern heads lay out initial cues  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Feature Setup**
+Early layers prepare the representational foundation that induction depends on:
 
-2. **Middle (A→A matching)**  
-   - Induction Heads detect that the current token matches an earlier token  
-   - duplicate-token heads amplify token identity  
-   This is the core of the circuit.  
-   See: [[Depth Model/Middle]]
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] lays adjacency signals  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] forms early pattern cues  
+- [[Relative-Position Head\|Head-Types-Relative-Position-Head]] encodes structural position  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] builds token-identity feature packets  
+- Crosscoder representations align token-features across depth
 
-3. **Late (retrieval / movement)**  
-   - the token following the *first A* (the B) is retrieved  
-   - name-mover or continuation heads help bring B into the logits  
-   See: [[Depth Model/Late]]
+These features allow the model to cleanly represent “A” and detect repeats later.
 
-The final output reflects B, enabling pattern reuse inside the prompt.
+---
+
+### **2. Middle Phase — A→A Matching (Core of the Circuit)**
+This phase performs the essential induction step.
+
+- [[Induction Head\|Head-Types-Induction-Head]] attends from the *second A* back to the *first A*.  
+- [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] reinforces repeated-token identity.  
+- MLP support from  
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+  strengthens the “this token is the same entity/string as before” signal.
+
+CLT mappings show a clear causal path:
+
+*identity-feature(first A) → strengthened identity-feature(second A)*  
+*next-token-feature(B) begins propagating through depth*
+
+This is where induction **forms the connection** between the two A's.
+
+---
+
+### **3. Late Phase — Retrieval & Movement of B**
+Once the model knows the second A matches the first A, it retrieves B:
+
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] or specialized continuation heads copy B into the logits.  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes the choice.  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] reveals a clean “A→B” causal flow through attribution graphs.
+
+Two key operations appear in CLT-derived attribution graphs:
+
+*role-feature(A) suppresses alternatives*  
+*next-token-feature(B) is amplified and routed to final logits*
+
+Induction is complete when B dominates the next-token distribution.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]] — adjacency setup  
-- [[Head Types/Relative-Position Head]]
-- [[Head Types/Local-Pattern Head]] — early pattern cues  
-- [[Head Types/Duplicate-Token Head]] — strengthening A-match signals  
-- [[Head Types/Induction Head]] — core A→A matching  
-- [[Head Types/Name-Mover Head]] — late retrieval behavior (model-dependent)
+- [[Head-Types-Previous-Token-Head]] — adjacency setup  
+- [[Head-Types-Relative-Position-Head]] — structural cues  
+- [[Head-Types-Local-Pattern-Head]] — pattern priming  
+- [[Head-Types-Duplicate-Token-Head]] — strengthening A-match signals  
+- [[Head-Types-Induction-Head]] — core A→A pointer  
+- [[Head-Types-Name-Mover-Head]] — late B retrieval (model-dependent)
 
 ### MLP Blocks
-MLPs contribute by:
-- reinforcing A-match features  
-- propagating retrieved-B information  
-- stabilizing the multi-layer flow  
+MLPs support induction by:
+
+- reinforcing identity matches  
+- propagating B forward through layers  
+- compressing “A→B” associations  
+- stabilizing the final completion
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Pattern Detection & Reinforcement:**
-- [[MLP Types/Feature-Construction MLP]] (builds A-match pattern features)
-- [[MLP Types/Latent-Feature MLP]] (maintains pattern state across layers)
+**Pattern Detection & Reinforcement**
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Semantic-Integration-MLP]]  
+- [[MLP-Types-Entity-Integration-MLP]]
 
-**Token Propagation:**
-- [[MLP Types/Representation-Compression MLP]] (compresses A→B relationship)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes B-token retrieval)
-
-MLPs reinforce pattern matches and propagate retrieved information through the residual stream.
+**Token Propagation & Stabilization**
+- [[MLP-Types-Representation-Compression-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]] (for attribution-graph mapping)
 
 ---
 
 ## Associated Mechanism
-- [[Mechanisms/Induction]]
+- [[Mechanisms-Induction]]
 
-The circuit is the *concrete implementation* of that mechanism across depth.
+The Induction Circuit is the concrete implementation of the induction mechanism across transformer depth.
 
 ---
 
 ## Implementation Details
 
-### Attention Pattern
-The defining visual signature is:
-- a strong attention line from the **second A** to the **first A**  
-- a secondary attention bump toward **B** (the token after the first A)
+### Attention Pattern Signature
+The characteristic visual pattern:
 
-### Residual Pathway
-Information about A and B accumulates layer by layer, allowing late heads to copy or reconstruct B.
+- Strong arrow from **second A → first A** (Induction Head)  
+- Secondary attention toward **B** (neighbor after first A)
+
+This signature is extremely stable across architectures and scales.
+
+### Residual Stream Pathway
+CLTs show:
+
+1. early layers create identity packets  
+2. middle layers attach A-match signals and begin propagating B  
+3. late layers amplify the B-feature and suppress competitors  
+4. final heads copy B into logits
 
 ### Multi-Layer Processing
-The circuit is a textbook example of how transformers distribute computation across depth.  
+Induction exemplifies distributed computation across depth.
+
 See: [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Textual induction**
-    
-    "John likes apples. Mary likes oranges. John likes"
-    → “apples”
+### Textual Induction
+*“John likes apples. Mary likes oranges. John likes”*  
+→ *“apples”*
 
-**Symbolic induction**
-    
-    "A=B, C=D, A="
-    → “B”
+### Symbolic Induction
+*“A=B, C=D, A=”*  
+→ *“B”*
 
-**Repetition within structured text**
-    
-    "name: John
-     name: Mary
-     name:"
-    → “John”  (or appropriate mapping)
+### Structured Induction
+*“name: John  
+  name: Mary  
+  name:”*  
+→ *“John”* (or appropriate mapping)
+
+Induction generalizes across text styles, symbols, and schemas.
 
 ---
 
 ## Notes
-- The Induction Circuit is visible even in very small models (e.g., GPT-2-small).  
-- It becomes sharper and deeper in larger models but follows the same architecture.  
-- Often coexists with sequential-continuation logic in more complex settings.
+- The Induction Circuit appears clearly even in small models (e.g., GPT-2-small).  
+- Larger models deepen but do not fundamentally alter the circuit.  
+- Often coexists with sequential continuation and template-filling behaviors.  
+- A classic case study for activation patching, circuit tracing, and ablation.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Mechanisms/Induction]]  
-- [[Head Types/Induction Head]]  
-- [[Depth Model]]
+- [[Mechanisms-Induction]]  
+- [[Head-Types-Induction-Head]]  
+- [[Circuits-Coreference-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
+- [[Depth-Model]]
