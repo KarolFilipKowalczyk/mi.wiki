@@ -24,7 +24,6 @@ Basic tools for observing internal activations and understanding how information
 
 Pages:
 - [[Methods-Logit-Lens]]
-- [[Methods-Visualization]]
 
 ---
 
