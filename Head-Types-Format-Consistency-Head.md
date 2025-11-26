@@ -1,118 +1,84 @@
 ## Canonical Name
 **Format-Consistency Head**  
-(also: *format-stability head*, *consistency head*, *structure-stability head*)
+(also: *rewrite head*, *polish head*, *revision head*)
+
+---
 
 ## Summary
-A **Format-Consistency Head** ensures that once the model has begun generating a structured format (JSON, lists, code blocks, markup, tables), the output remains **consistent** with earlier structural choices.  
-It preserves indentation, quoting style, delimiters, tag structure, bullet patterns, and other low-level formatting details across multiple lines.
-
-These heads maintain *stability* of structure, while Output-Schema Heads enforce *validity*.
+A **Format-Consistency Head** enforces coherence and uniformity in output formatting by correcting inconsistencies in indentation, capitalization, punctuation, and structural style.  
+It enables the model to refine earlier generations into polished, consistent text that follows established patterns.  
+Its defining role is performing a late-stage “editing pass” that stabilizes format choices across the entire output.
 
 ---
 
 ## Functional Description
-Format-Consistency Heads:
+Format-Consistency Heads analyze previously generated tokens to detect style or formatting inconsistencies and rewrite upcoming tokens to match the dominant pattern. They improve readability and enforce uniform presentation in lists, code, paragraphs, and structured formats.
 
-- preserve indentation levels, quoting conventions, brace/parenthesis alignment  
-- maintain list bullet styles (`-`, `*`, numbered lists)  
-- keep consistent delimiter usage (commas, colons, equals signs)  
-- reinforce structural repetition across lines  
-- suppress tokens that would break consistency  
+Key operations include:
+- **Consistency Enforcement**: aligns punctuation, whitespace, and stylistic choices.  
+- **Formatting Repair**: fixes irregular capitalization, mismatched markers, or uneven spacing.  
+- **Pattern Harmonization**: identifies the dominant style and adjusts tokens to match it.  
+- **Quality Polishing**: smooths grammatical roughness and redundant phrasing.
 
-They handle the “style-like” aspects of formatting that must remain uniform throughout structured output.
+These heads act over long spans, integrating global context to ensure that formatting remains stable even late in generation.
 
 ---
 
 ## Attention Pattern
-Typical attention behavior:
+Typical behavior:
 
-- focuses on earlier structural tokens that define style (indentation, bullets, braces)  
-- attends to the *first* instance of a formatting pattern  
-- emphasizes repeating structure tokens across multiple lines  
-- displays predictable alignment with indentation or tab-like spacing  
-
-Distinct from Output-Schema Heads, which attend more to schema-critical tokens.
+- strong attention across previously generated sections to detect inconsistencies  
+- selective attention to formatting tokens such as punctuation and indentation  
+- refinement-focused attention near boundaries of stylistic shifts  
+- diffuse global attention pattern reflecting whole-document inspection
 
 ---
 
 ## Typical Depth Range
-Format-Consistency Heads mostly appear in:
+Format-Consistency Heads are mainly found in:
 
-- [[Depth Model/Late]]
+- [[Depth Model/Final]]
 
-They refine formatting decisions after schema has already been inferred.
-
----
-
-## Implementation & MLP Interaction
-Associated MLPs typically:
-
-- encode latent signals for formatting style (indent level, bullet type, delimiter use)  
-- propagate these style constraints forward  
-- suppress logits for tokens that deviate from the inferred style  
-- stabilize output across depth and across long sequences  
-
-Together, they implement stable formatting patterns in multi-line output.
-
----
-
-## Associated Mechanisms
-Format-Consistency Heads assist:
-
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Pattern Completion]] (for repeated internal formatting)
-
----
-
-## Associated Circuits
-Format-Consistency Heads play a major role in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Structural Alignment Circuit]] (style propagation)
-
-They often follow signals created earlier in the circuit by Algorithmic-Continuation and Reasoning-Oversight Heads.
-
-General reference: [[Circuits]]
+where they apply end-stage refinements.
 
 ---
 
 ## Behavioral Examples
 
-**Indentation stability**
-    
-    Input:
-      if (x > 0) {
-          ...
-      } else {
-    Head: reinforces consistent indentation on next line
+### Example 1: List formatting fix
+**Input:**  
+*1. Apple↵- Banana↵3. Cherry*
 
-**List style consistency**
-    
-    Input:
-      - item 1
-      - item 2
-    Head: ensures next line begins with “- ”
+**Behavior:**  
+The head identifies inconsistent markers and normalizes them to one style.
 
-**Delimiter consistency**
-    
-    Input:
-      a,b,c
-      d,
-    Head: continues comma-separated structure
+**Effect:**  
+The model rewrites the list with consistent numbering or bulleting.
 
-**XML/HTML tag style**
-    
-    Input:
-      <tag>value</tag>
-      <tag>
-    Head: reinforces tag structure style, not schema correctness
+---
+
+### Example 2: Paragraph style unification
+**Input:**  
+*A paragraph with inconsistent capitalization. next sentence starts lowercase.*
+
+**Behavior:**  
+The head aligns capitalization to the dominant pattern.
+
+**Effect:**  
+Output appears clean and stylistically coherent.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Output Formatting & Rewrite** (PRIMARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | | N/A |
+| **Stylistic & Persona** (SECONDARY) | [[Response Polishing\|Mechanisms-Response-Polishing]] | [[Tone Head\|Head-Types-Tone-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Distinct from Output-Schema Heads: they maintain *style*, not *rules*.  
-- Critical for generating readable, user-friendly structured output.  
-- Strongly influenced by diverse formatting examples in pretraining corpora.
-
+- Often the last structural head to fire before final token generation.  
+- Provides quality and readability improvements similar to an editing pass.  
+- Reduces oscillation between conflicting styles in long outputs.
