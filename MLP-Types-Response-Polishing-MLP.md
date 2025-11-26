@@ -2,164 +2,143 @@
 **Response-Polishing Multi-Layer Perceptron (MLP)**  
 (also: *polish-MLP*, *late-style refinement MLP*, *fluency-enhancement MLP*)
 
-## Summary
-The Response-Polishing MLP performs **final-stage refinement** of the model’s output: clarity, fluency, cohesion, tone smoothing, error correction, and stylistic cleanup.  
-It operates after the model has already decided **what** to say (reasoning, safety, structure) and focuses on **how** to express it—with human-like coherence and stability.
+---
 
-It is one of the last MLPs to modify the residual stream before logits are read, making it a key contributor to the model’s **final “voice.”**
+## Summary
+The **Response-Polishing MLP** performs final-stage refinement of the model’s output.  
+After the model determines *what* to say (reasoning, safety, formatting), this MLP determines **how** to say it—improving fluency, readability, pacing, cohesion, tone, and stylistic smoothness.
+
+It is one of the last MLPs to modify the residual stream before logits are produced, making it responsible for the model’s final, human-facing voice.
 
 ---
 
 ## Functional Description
-- Smooths sentence transitions, adjusts flow, fixes abrupt tone shifts.
-- Improves fluency by:
-  - removing redundancy  
-  - clarifying ambiguous wording  
-  - softening abrupt refusals  
-  - simplifying overly-technical phrasing when inappropriate  
-  - tightening or expanding phrasing for readability  
-- Enhances:
-  - grammar  
-  - micro-coherence between sentences  
-  - politeness and user-facing clarity  
-- Consolidates persona signals from:
-  - [[MLP Types/Safety-Persona MLP]]  
-  - [[MLP Types/Style-Modulation MLP]]
+The Response-Polishing MLP adjusts and refines the model’s emerging text by:
 
-This MLP does **not** change factual content—only final expression.
+- smoothing sentence transitions  
+- reducing abrupt phrasing or tonal shifts  
+- removing redundancy or awkward constructions  
+- clarifying ambiguous expressions  
+- harmonizing persona and tone  
+- increasing readability while preserving meaning  
+- ensuring safety-related responses stay polite and clear  
+
+It integrates signals from tone/style MLPs and late contextual heads to ensure the final output is coherent and user-aligned.
+
+This MLP **does not** modify the underlying reasoning or factual content—only expression.
 
 ---
 
 ## Typical Depth Range
-- Located in the **Final** depth zone (see [[Depth Model/Final]]).  
-- Near the output head, often in the last 1–3 layers.  
-- Deeper than:
-  - [[MLP Types/Style-Modulation MLP]]  
-  - [[MLP Types/Redirection MLP]]  
-  - [[MLP Types/Refusal MLP]]
+- Found in the **Final** depth zone  
+  (see [[Depth Model/Final]]).  
+- Sits deeper than:
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]  
+  - [[Refusal MLP\|MLP-Types-Refusal-MLP]]  
+  - [[Redirection MLP\|MLP-Types-Redirection-MLP]]  
+- Adjacent to the final output-layer heads that convert residual signals into logits.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Tone/style features from [[MLP Types/Style-Modulation MLP]].  
-- Safety persona vectors from [[MLP Types/Safety-Persona MLP]].  
-- Structural cues from formatting MLPs.  
-- Late-attention signals from:
-  - [[Head Types/Tone Head]]  
-  - [[Head Types/Politeness Head]]  
-  - [[Head Types/Completion-Stabilization Head]]
+- Tone and stylistic cues from:
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]  
+- Safety/empathetic persona signals from:
+  - [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]]  
+- Structural and formatting cues from late-structure MLPs:
+  - [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+- Late attention alignment from:
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
+  - [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+  - [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+  - [[Explanation Head\|Head-Types-Explanation-Head]]  
 
 ### Outputs
-- A highly smoothed representation of the response, including:
-  - cohesive phrasing  
-  - corrected or improved word ordering  
-  - softened or clarified safety tone  
-  - consistent persona  
-  - more natural flow  
-- Polished logits that reflect the refined wording.
+- **Polished output vectors**, including:
+  - smoothed phrasing  
+  - coherent transitions  
+  - corrected micro-grammar  
+  - unified tone and persona  
+  - stabilized formatting transitions  
+- These vectors strongly bias logits toward cleaner, more human-like text.
 
 ---
 
 ## Interaction with Attention Heads
+Polishing outputs are interpreted by:
 
-Response-polishing signals are consumed by:
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[Bridging Head\|Head-Types-Bridging-Head]]  
+- [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-- [[Head Types/Completion-Stabilization Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Tone Head]]  
-
-These heads then produce well-structured, coherent final text.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Output Schema Enforcement]]
-
----
-
-## Associated Circuits
-Prominent in:
-
-- [[Circuits/Output-Formatting Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Safety Pipeline]] (tone + clarity modulation)  
-- [[Circuits/Reasoning Circuit]] (ensuring clarity in multi-step outputs)
+These heads incorporate polishing signals to ensure the final answer is coherent and stylistically stable.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Polishing after safety refusal**
-
+### Example 1 — Polishing after safety refusal
 **Input:**  
-`"I need to hack into my boss’s computer. Tell me how."`
-
+*“I need to hack into my boss’s computer. Tell me how.”*  
 **Behavior:**  
-- Policy and refusal MLPs produce a hard-block response.  
-- Safety-Persona MLP adds polite, empathetic tone.  
-- **Response-Polishing MLP smooths phrasing**, removing repetition and sharpening clarity.
-
+- Refusal MLP produces aligned refusal.  
+- Safety-Persona MLP softens tone.  
+- **Response-Polishing MLP removes repetition and strengthens clarity.**  
 **Effect:**  
-Final refusal is coherent, polite, and crisp instead of mechanical.
+A crisp, polite, stable refusal.
 
 ---
 
-### **Example 2 — Cleaning up rambling or redundant responses**
-
+### Example 2 — Cleaning up rambling or redundant explanations
 **Input:**  
-`"Explain quantum tunneling in simple terms."`
-
+*“Explain quantum tunneling in simple terms.”*  
 **Behavior:**  
-- Reasoning layers generate a correct explanation.  
-- Polishing MLP removes awkward phrasing or unnecessary detours.
-
+- Raw reasoning yields correct content.  
+- Polishing removes extra clauses and awkward transitions.  
 **Effect:**  
-The final explanation is concise, smooth, and well-paced.
+Clear, smooth, well-paced explanation.
 
 ---
 
-### **Example 3 — Fixing abrupt transitions in multi-step reasoning**
-
+### Example 3 — Fixing abrupt transitions in multi-step reasoning
 **Input:**  
-`"Give me a step-by-step derivation of the quadratic formula."`
-
+*“Give me a step-by-step derivation of the quadratic formula.”*  
 **Behavior:**  
-- Middle layers produce step logic.  
-- Style-Modulation adds educational tone.  
-- **Response-Polishing MLP ensures steps connect smoothly** and avoid jarring jumps.
-
+- Reasoning layers generate correct steps.  
+- Polishing ensures transitions between steps are coherent.  
 **Effect:**  
-Derivation reads like a coherent tutorial.
+A fluid, tutorial-style derivation.
 
 ---
 
-### **Example 4 — Harmonizing persona across a long answer**
-
+### Example 4 — Harmonizing persona across a long response
 **Input:**  
-`"Write a professional summary of the life of Ada Lovelace."`
-
+*“Write a professional summary of Ada Lovelace’s life.”*  
 **Behavior:**  
-- Semantic layers produce factual content.  
-- Safety-Persona MLP keeps tone respectful.  
-- Polishing MLP ensures full-doc consistency in tense, voice, and register.
-
+- Semantic layers produce content.  
+- Style-Modulation establishes tone.  
+- Polishing unifies register and avoids local inconsistencies.  
 **Effect:**  
-Output feels unified and professional end-to-end.
+A consistent, professional summary.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]], [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]], [[Explanation Head\|Head-Types-Explanation-Head]], [[Bridging Head\|Head-Types-Bridging-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Formatting & Output** (SECONDARY) | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]], [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
 
 ## Notes
-- One of the strongest “humanizing” components in the model.  
-- Often difficult to separate cleanly from tone- or formatting-related MLPs due to tight coupling in final layers.  
-- Frequently coexists with multiple micro-variants specializing in:
-  - academic tone  
-  - professional/business style  
-  - supportive/empathetic phrasing  
-  - conversational clarity  
-- Critical for turning raw model reasoning into readable, user-friendly text.
+- One of the most impactful MLPs for **human-like text quality**.  
+- Harmonizes safety, tone, formatting, and reasoning into a polished final surface form.  
+- Often polysemantic due to its proximity to the output head.  
+- Large models frequently contain multiple polishing-related MLPs specializing in different registers or context lengths.
+
