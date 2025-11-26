@@ -1,155 +1,108 @@
 ## Canonical Name
 **Entity-Integration Multi-Layer Perceptron (MLP)**  
-(also: *entity-binding MLP*, *entity-unification MLP*, *role-integration MLP*)
+(also: *entity-binding MLP*, *entity-context MLP*, *entity-unification MLP*)
+
+---
 
 ## Summary
-The Entity-Integration MLP **binds semantic features to specific entities** and merges multi-token information into unified entity representations.  
-It is responsible for taking fragmented cues—names, pronouns, descriptions, roles, attributes, and contextual references—and integrating them into **coherent, persistent entity vectors** that can be used throughout the sequence for reasoning, reference resolution, and narrative/state tracking.
-
-It is the layer where “Alice”, “she”, “the engineer”, and “the person who repaired the generator” begin to converge into a unified entity representation.
+The **Entity-Integration MLP** fuses entity mentions, attributes, and relational cues into coherent, context-stable entity representations.  
+It merges information coming from local references, long-range dependencies, and schema-level retrieval into a single consolidated entity state per token.  
+This MLP provides the unified entity vectors that downstream structural and narrative circuits rely on to maintain coherence across sentences, paragraphs, and dialog turns.
 
 ---
 
 ## Functional Description
-- Merges semantic features into stable **entity embeddings**, including:
-  - identity  
-  - attributes (profession, traits, properties)  
-  - roles (agent, patient, owner, location)  
-  - temporal state (current goal, previous action)  
-- Integrates:
-  - noun phrases  
-  - pronouns  
-  - descriptions  
-  - relational cues (“X gave Y a Z”)  
-- Helps track entities across long sequences by:
-  - compressing dispersed cues into a consistent latent representation  
-  - stabilizing entity identity even when references change (synonyms, pronouns, role shifts)  
-  - supporting downstream coreference and bridging inference
+The Entity-Integration MLP consolidates features from reference resolution, coreference signals, schema retrieval outputs, and semantic cues to form unified entity-level vectors that persist across spans. It transforms scattered lexical and semantic clues into structured entity representations that reflect identity, attributes, roles, and relations.
 
-This MLP is central to **entity coherence and reasoning**.
+- **Entity consolidation**, merging distributed cues into a stable representation  
+- **Attribute binding**, associating properties, roles, and states with the correct entity  
+- **Cross-span unification**, linking mentions across sentences and paragraphs  
+- **Role integration**, encoding whether an entity is agent, patient, speaker, or target  
+- **Context alignment**, refining entity meaning based on evolving narrative or dialog structure  
+
+This MLP cooperates closely with Memory & Dependency heads to create stable entity scaffolds that narrative, dialog, and disambiguation circuits use for coherence.
 
 ---
 
 ## Typical Depth Range
-- Predominantly in **Middle** layers (see [[Depth Model/Middle]]).  
-- Often co-located with:
-  - [[MLP Types/Semantic-Transformation MLP]]  
-  - [[MLP Types/Latent-Feature MLP]]  
-  - [[MLP Types/Bridging-Inference MLP]]  
-
-These layers together form the semantic–entity reasoning core.
+- Mostly active in **Middle → Late** depth regions  
+  (see [[Depth Model/Middle]] and [[Depth Model/Late]]).  
+- Appears after core semantic construction and before final formatting and safety layers, where cross-span coherence becomes essential.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Constructed semantic features from [[MLP Types/Feature-Construction MLP]].  
-- Latent abstractions from [[MLP Types/Latent-Feature MLP]].  
-- Pronoun and reference signals from:
-  - [[Head Types/Coreference Head]]  
-  - [[Head Types/Reference-Resolution Head]]  
-- Dependency and relational cues from:
-  - [[Head Types/Bridging Head]]  
-  - [[Head Types/State-Tracking Head]]  
+- Reference and dependency cues from:
+  - [[Reference Resolution Heads\|Head-Types-Reference-Resolution-Head]]  
+  - [[Coreference Heads\|Head-Types-Coreference-Head]]  
+  - [[Long-Range Dependency Heads\|Head-Types-Long-Range-Dependency-Head]]  
+- Semantic and relational content from:
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+- Schema and attribute hints from:
+  - [[Schema Retriever Heads\|Head-Types-Schema-Retriever-Head]]  
+  - [[Entity Heads\|Head-Types-Entity-Head]]
 
 ### Outputs
-- **Entity-integrated vectors** that encode:
-  - unified identity across the sequence  
-  - role-merged semantics (who did what to whom)  
-  - context-dependent attributes  
-  - stable latent signatures for future reference  
-- These vectors feed reasoning, narrative, and memory-related MLPs.
+- **Unified entity vectors**, such as:  
+  - entity identity embeddings  
+  - attributes and roles aligned across mentions  
+- **Relational cues**, such as:  
+  - connections to other entities in context  
+  - narrative or dialog roles (speaker, subject, target)  
+- **Coherence markers**, such as:  
+  - cross-span continuity signals  
+  - disambiguation cues for overlapping entities  
 
 ---
 
 ## Interaction with Attention Heads
-Downstream heads that rely heavily on entity integration include:
+The outputs are crucial inputs for:
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Schema-Retriever Head]]  
+- [[Coreference Heads\|Head-Types-Coreference-Head]]  
+- [[Long-Range Dependency Heads\|Head-Types-Long-Range-Dependency-Head]]  
+- [[Bridging Heads\|Head-Types-Bridging-Head]]  
+- [[Explanation Heads\|Head-Types-Explanation-Head]]  
 
-These heads depend on coherent entity vectors for inference, reference resolution, and retrieval.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Multi-Step Inference]]  
-
----
-
-## Associated Circuits
-Entity-Integration MLPs play key roles in:
-
-- [[Circuits/Coreference Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]
-
-They allow entity meanings to persist over long spans.
+These heads use the integrated entity vectors to resolve references, track narrative participants, and maintain entity continuity across long ranges.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Name + pronoun integration**
+### Example 1: Linking attributes to an entity
 **Input:**  
-`"Alice arrived early. She made coffee for everyone."`
-
-**Behavior:**  
-- MLP integrates *Alice* and *She* into a unified entity representation.  
-- Merges attributes (arrival → helpful action).
-
+*Alice picked up the suitcase. The heavy object made her stumble.*  
+**MLP Operation:**  
+*Integrates “heavy object” with the existing entity representation for the suitcase and links it to Alice’s action.*  
 **Effect:**  
-Downstream reasoning and narrative circuits treat both references as the same person.
+*Downstream heads correctly resolve that “her stumble” refers to Alice reacting to the heavy suitcase.*
 
 ---
 
-### **Example 2 — Entity-role binding**
+### Example 2: Dialog entity continuity
 **Input:**  
-`"The engineer repaired the generator."`
-
-**Behavior:**  
-- Integrates the semantic role of *engineer* as agent and *generator* as patient/object.  
-- Stores these roles for later inference.
-
+*“I can help,” said Mark. “Thanks,” replied Jenna. He picked up the documents.*  
+**MLP Operation:**  
+*Binds pronoun “He” to Mark by integrating speaker-role cues and dialog turn structure.*  
 **Effect:**  
-Role-aware reasoning (e.g., “Who fixed the machine?”) becomes possible.
+*Dialog-level circuits maintain coherent participant tracking across the exchange.*
 
 ---
 
-### **Example 3 — Distributed descriptions merged into one entity**
-**Input:**  
-`"Bob, a tall researcher from Berlin, finished the experiment."`
+## Connected
 
-**Behavior:**  
-- MLP merges “tall”, “researcher”, “from Berlin”, and action context into one entity vector.
-
-**Effect:**  
-Later references (“the researcher”, “he”, “the man from Berlin”) resolve correctly.
-
----
-
-### **Example 4 — Cross-sentence entity integration**
-**Input:**  
-`"The key was missing. The security guard found it near the stairwell."`
-
-**Behavior:**  
-- MLP links “the key” and “it”, forming a persistent entity.  
-- Updates entity state: “missing” → “found near stairwell”.
-
-**Effect:**  
-Enables temporal/state reasoning across the narrative.
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Coreference Heads\|Head-Types-Coreference-Head]], [[Reference Resolution Heads\|Head-Types-Reference-Resolution-Head]], [[Long-Range Dependency Heads\|Head-Types-Long-Range-Dependency-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Heads\|Head-Types-Bridging-Head]], [[Sectioning Heads\|Head-Types-Sectioning-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Routing & Relevance** (SECONDARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
 
 ---
 
 ## Notes
-- Often coexists with [[MLP Types/Bridging-Inference MLP]] for establishing entity relationships not explicitly stated.  
-- Entity integration is essential for long-range coherence in stories, factual reasoning, instructions, and conversations.  
-- Large models may have multiple specialized versions for narrative entities, factual entities, task-state tracking, or domain-specific roles (medical, legal, coding, etc.).
+- Central to maintaining entity continuity across long contexts, especially in narrative and dialog tasks.  
+- Often emerges as several related MLPs across adjacent layers rather than a single unit.  
+- Ablations cause entity confusion, pronoun errors, and breakdowns in story or dialog coherence.  
