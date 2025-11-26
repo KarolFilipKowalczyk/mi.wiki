@@ -73,7 +73,7 @@ The model preserves quote integrity without leaking outside text.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Output Formatting & Rewrite** (PRIMARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[List-Structure Head\|Head-Types-List-Structure-Head]] | | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[List-Structure Head\|Head-Types-List-Structure-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 | **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
