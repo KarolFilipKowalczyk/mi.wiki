@@ -45,7 +45,6 @@ Mechanisms commonly active in the Late depth zone include:
 
 - [[Mechanisms/Semantic Transformation]]
 - [[Mechanisms/Abstraction Mapping]]
-- [[Mechanisms/Representation Compression]]
 - [[Mechanisms/Latent Feature Extraction]]
 - [[Mechanisms/Context Selection]]
 - [[Mechanisms/Relevance Filtering]]
@@ -86,7 +85,6 @@ These heads often attend widely across the context and strongly influence the mo
 Typical MLP roles include:
 
 - [[MLP Types/Semantic-Transformation MLP]]  
-- [[MLP Types/Abstraction-Mapping MLP]]  
 - [[MLP Types/Relevance-Filtering MLP]]  
 - [[MLP Types/Routing-Control MLP]]  
 - [[MLP Types/Context-Selection MLP]]  
