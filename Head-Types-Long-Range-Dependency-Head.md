@@ -75,8 +75,8 @@ The model produces a coherent conclusion aligned with earlier content.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Memory & Dependency** (PRIMARY) | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
+| **Memory & Dependency** (PRIMARY) | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
 
 ---
 
