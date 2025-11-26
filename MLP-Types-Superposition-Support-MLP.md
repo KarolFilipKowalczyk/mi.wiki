@@ -79,7 +79,6 @@ These heads rely on stabilized mixture representations to integrate information 
 
 ## Associated Mechanisms
 - [[Mechanisms/Superposition\|Mechanisms-Superposition]]  
-- [[Mechanisms/Representation Compression\|Mechanisms-Representation-Compression]]  
 - [[Mechanisms/Feature Construction\|Mechanisms-Feature-Construction]]  
 - [[Mechanisms/Depth-Spanning Coordination\|Mechanisms-Depth-Spanning-Coordination]]  
 - [[Mechanisms/Layer Integration\|Mechanisms-Layer-Integration]]
@@ -158,5 +157,5 @@ The model maintains coherence across turns without losing earlier threads.
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Representation & Abstraction** (PRIMARY) | [[Superposition Mechanism\|Mechanisms-Superposition]], [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Representation & Abstraction** (PRIMARY) | [[Superposition Mechanism\|Mechanisms-Superposition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 | **Dialogue & Structure** (SECONDARY) | [[Depth-Spanning Coordination Mechanism\|Mechanisms-Depth-Spanning-Coordination]] | [[Bridging Head\|Head-Types-Bridging-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
