@@ -140,7 +140,7 @@ Integrated glossary terms to reflect the new taxonomy, but kept minimal impact o
 ---
 
 ### **9. Infrastructure & Consistency Fixes**
-- unified tone, terminology, and formatting across ~300 pages  
+- unified tone, terminology, and formatting across ~200 pages  
 - ensured all E→M→L→F circuits follow consistent paragraph layout  
 - ensured all MLP Types have “Connected” tables  
 - ensured all head types reference existing mechanisms  
