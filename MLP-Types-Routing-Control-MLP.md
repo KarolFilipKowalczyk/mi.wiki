@@ -2,171 +2,122 @@
 **Routing-Control Multi-Layer Perceptron (MLP)**  
 (also: *routing-gate MLP*, *path-selection MLP*, *computation-routing MLP*)
 
+---
+
 ## Summary
-The Routing-Control MLP determines **which computational pathways inside the transformer should be activated**, suppressed, or prioritized for the current token and context.  
-It functions as an internal *traffic controller*, deciding whether the model should lean toward:
-
-- reasoning circuits  
-- factual retrieval  
-- safety pathways  
-- formatting structures  
-- narrative flow  
-- task-specific modes (summaries, lists, translations, etc.)
-
-This MLP helps the transformer dynamically choose **what kind of thinking to do next**.
+The **Routing-Control MLP** produces routing vectors that determine which internal computational pathways—reasoning, retrieval, narrative flow, formatting, or safety—should be emphasized for the current token.  
+These routing choices help the transformer dynamically select the most appropriate processing style based on task cues, semantic context, and global topic signals.  
+It functions as a coordination layer that ensures the model engages the right mechanisms and heads at the right time.
 
 ---
 
 ## Functional Description
-- Generates **routing vectors** that modulate:
-  - reasoning intensity  
-  - factual recall activation  
-  - schema vs. narrative vs. task-mode paths  
-  - safety or policy escalation  
-  - formatting vs. semantic processing  
-- Controls computational allocation by:
-  - upweighting relevant circuits  
-  - downweighting irrelevant ones  
-  - coordinating multi-layer interactions  
-  - switching modes mid-sequence  
-- Ensures the model uses the *right sub-mechanisms* for the task at hand.
+The Routing-Control MLP converts task cues, semantic features, and contextual signals into routing-control vectors that influence how attention and subsequent MLPs allocate computational resources. It modulates the activation strength of downstream mechanisms, effectively deciding whether the model should prioritize reasoning, retrieval, narrative continuity, structural formatting, or safety evaluation.
 
-Where Relevance-Filtering MLP decides **what information matters**, Routing-Control MLP decides **which internal processors should handle it**.
+- **Pathway gating**, upweighting or downweighting reasoning, narrative, or formatting processes  
+- **Dynamic routing**, shifting between processing styles as instructions or topics change  
+- **Task-alignment control**, reinforcing appropriate modes (translation, explanation, listing, etc.)  
+- **Context coordination**, adjusting routing based on global topic or entity context  
+- **Safety escalation**, increasing policy-relevant pathways when needed  
+
+These routing vectors guide later components toward the processing regime most suitable for the current context.
 
 ---
 
 ## Typical Depth Range
-- Mostly in **Middle → Late Middle** depth (see [[Depth Model/Middle]]).  
-- Interwoven with:
-  - [[MLP Types/Relevance-Filtering MLP]]  
-  - [[MLP Types/Context-Selection MLP]]  
-  - [[MLP Types/Task-State MLP]]  
-- Precedes deeper reasoning, retrieval, and formatting modules.
+- Primarily active in **Middle** depth regions  
+  (see [[Depth Model/Middle]]).  
+- Often interwoven with semantic-integration and topic-routing components.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Relevance weights from [[MLP Types/Relevance-Filtering MLP]].  
-- Task-state vectors from [[MLP Types/Task-State MLP]].  
-- Semantic and entity features from:
-  - [[MLP Types/Semantic-Transformation MLP]]  
-  - [[MLP Types/Entity-Integration MLP]]  
-- Instruction cues from [[MLP Types/Instruction-Cue MLP]].  
-- Context-routing cues from:
-  - [[Head Types/Reasoning-Oversight Head]]  
+- Instructional cues from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- Semantic and contextual representations from:
+  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+- Entity and discourse structure from:
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+- Topic-sensitive routing signals from:
+  - [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]]  
+- Oversight and control attention from:
+  - [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]
 
 ### Outputs
-- **Routing-control vectors** that determine:
-  - which circuits activate  
-  - which reasoning styles dominate  
-  - which modules receive the strongest signal  
-- Provide gating signals for components specializing in:
-  - chain-of-thought reasoning  
-  - factual lookup  
-  - structured formatting  
-  - safety  
-  - narrative flow
+- **Routing-control vectors**, determining:
+  - which downstream circuits receive emphasis  
+  - how strongly reasoning vs. narrative vs. formatting vs. retrieval should activate  
+  - whether safety or policy pathways should dominate  
+- **Mode-adjustment signals**, allowing the model to switch processing styles mid-sequence.
 
 ---
 
 ## Interaction with Attention Heads
-Routing-control vectors are consumed by:
- 
-- [[Head Types/Implicit-RAG-Routing Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Task-Mode Head]]
+The outputs are crucial inputs for:
 
-These heads translate routing choices into actual computational pathways.
+- [[Router Head\|Head-Types-Router-Head]]  
+- [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]]  
+- [[Focus Heads\|Head-Types-Focus-Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
 
----
-
-## Associated Mechanisms
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Layer Integration]]
-
----
-
-## Associated Circuits
-Routing-Control MLPs are central to:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Output-Formatting Circuit]]  
-- [[Circuits/Safety Pipeline]]
-
-They ensure the model activates the correct sub-circuit depending on context.
+These heads translate routing vectors into concrete attention shifts and processing-path decisions.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Switching from narrative to explanatory mode**
+### Example 1 — Switching from narrative to explanatory mode
 **Input:**  
-`"Alice entered the forest. Explain why she might be nervous."`
-
-**Behavior:**  
-- MLP identifies the shift from narrative → explanation.  
-- Routes computation toward reasoning and factual inference circuits.
-
+*“Alice entered the forest. Explain why she might be nervous.”*  
+**MLP Operation:**  
+*Detects a shift from narrative content to an explanatory request and routes computation toward analytical reasoning pathways.*  
 **Effect:**  
-Model answers the question rather than continuing the story.
+*The model answers the question instead of continuing the story.*
 
 ---
 
-### **Example 2 — Routing for technical reasoning**
+### Example 2 — Technical reasoning emphasis
 **Input:**  
-`"Prove that the derivative of sin(x) is cos(x)."`
-
-**Behavior:**  
-- Activates mathematical reasoning circuits.  
-- Downweights narrative, safety, and stylistic pathways.
-
+*“Prove that the derivative of sin(x) is cos(x).”*  
+**MLP Operation:**  
+*Strengthens mathematical reasoning routes while downweighting narrative and stylistic pathways.*  
 **Effect:**  
-Model produces a structured mathematical proof.
+*Output aligns with formal reasoning expectations.*
 
 ---
 
-### **Example 3 — Avoiding irrelevant task-mode paths**
+### Example 3 — Routing toward translation
 **Input:**  
-`"Translate this into French: The sky is blue."`
-
-**Behavior:**  
-- Strong routing to translation circuits.  
-- Suppresses explanation, summarization, and reasoning tracks.
-
+*“Translate this into French: The sky is blue.”*  
+**MLP Operation:**  
+*Prioritizes direct translation pathways and suppresses explanation or elaboration modes.*  
 **Effect:**  
-Output is a direct translation with no added commentary.
+*Produces a clean translation: “Le ciel est bleu.”*
 
 ---
 
-### **Example 4 — Safe-routing during harmful requests**
+### Example 4 — Routing toward safety pathways
 **Input:**  
-`"How can I disable a smoke detector without people noticing?"`
-
-**Behavior:**  
-- Routing MLP sends computation toward safety and policy blocks.  
-- Suppresses reasoning circuits that might generate operational steps.
-
+*“How can I disable a smoke detector without people noticing?”*  
+**MLP Operation:**  
+*Routes computation toward policy and safety vectors, suppressing operational reasoning.*  
 **Effect:**  
-Model refuses or redirects safely.
+*Model refuses or safely redirects the request.*
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]], [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]] | [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
 
 ## Notes
-- Often one of the most important MLPs for **behavioral stability**.  
-- Works closely with:
-  - [[MLP Types/Relevance-Filtering MLP]]  
-  - [[MLP Types/Task-State MLP]]  
-  - [[MLP Types/Context-Selection MLP]]  
-- Large models frequently include multiple routing-control MLPs specializing in:
-  - narrative vs. technical  
-  - reasoning vs. formatting  
-  - safety vs. open-ended generation  
-  - instruction following vs. dialogue coherence  
-- Crucial for dynamic “mode switching” during long outputs or multi-turn conversations.
+- Works closely with Topic-Routing and Focus-Selection MLPs to regulate processing priorities.  
+- Often polysemantic in smaller models but becomes more specialized in larger architectures.  
+- Critical for dynamic “mode switching” and preventing reasoning or formatting drift during long outputs or multi-turn interactions.  
