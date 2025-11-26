@@ -89,10 +89,6 @@ Early layers often form the **first step** of multi-layer circuits:
 - Middle: induction pattern detection  
 - Late: name movement / copying  
 
-### **[[Circuits/Coreference-Circuit]] (E → M)**
-- Early: candidate mention marking  
-- Middle: semantic resolution  
-
 ### **[[Circuits/Safety-Pipeline]] (E → L → F)**
 - Early: keyword-risk detection  
 - Late: safety steering  
