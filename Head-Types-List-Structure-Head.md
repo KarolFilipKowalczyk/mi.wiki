@@ -73,8 +73,8 @@ Output continues the nested structure consistently.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | N/A |
-| **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
