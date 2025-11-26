@@ -87,7 +87,7 @@ List formatting, friendly tone, and productivity content all occupy overlapping 
 
 | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------------------------|------------------------|-------------------|----------|
-| [[Focus Head\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Attention–MLP Composition Mechanism\|Mechanisms-Attention–MLP-Composition]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Multi-Component Coupling Mechanism\|Mechanisms-Multi-Component-Coupling]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| [[Focus Head\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Multi-Component Coupling Mechanism\|Mechanisms-Multi-Component-Coupling]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
