@@ -1,120 +1,86 @@
 ## Canonical Name
 **Bridging Head**  
-(also: *implicit-link head*, *gap-filling head*, *inference-connector head*)
+(also: *associative reference head*, *inferential-link head*, *implicit-reference head*)
+
+---
 
 ## Summary
-A **Bridging Head** is an attention head that connects **implicit or under-specified references** across a span of text.  
-Unlike Coreference Heads (which resolve explicit references like pronouns), Bridging Heads infer **unstated relationships**, such as cause/effect, part/whole, temporal links, discourse continuity, or implied entities.
-
-They are the head-level implementation of the **Bridging Inference** mechanism.
+A **Bridging Head** resolves implicit references by linking a current mention to an earlier, contextually related entity even when the relationship is not explicitly stated.  
+It enables part–whole, role-based, and associative inference, allowing the model to connect concepts like *house → door* or *restaurant → waiter*.  
+Its defining characteristic is selective attention to contextually related nouns that complete an implied relationship.
 
 ---
 
 ## Functional Description
-Bridging Heads:
+A Bridging Head identifies implicit entity relationships by attending to earlier tokens that stand in a typical semantic or world-knowledge connection with the current mention. Instead of seeking identical string matches or strict coreference, it uses contextual associations—part–whole relations, roles, functions, ownership, or causal links. When such a relationship is detected, the head writes a bridging signal into the residual stream that informs entity-tracking and discourse integration mechanisms.
 
-- connect later statements to earlier context when the relationship is *implicit* rather than explicit  
-- identify causal, temporal, or relational links not signaled by pronouns  
-- fill semantic gaps (“He dropped the glass. It shattered.” → “glass” → “it”)  
-- infer missing but relevant context (e.g., who “the driver” refers to after describing a car crash)  
-- detect discourse markers (“therefore”, “as a result”, “later”, “meanwhile”) that imply bridging  
-- support event continuity and narrative flow across sentences or paragraphs  
+Key operations include:
+- **Implicit relation detection**: identifies part–whole, role, causal, or associative links.  
+- **Contextual relevance filtering**: selects the entity most likely connected to the current mention.  
+- **Discourse inference**: deduces unstated relationships required for narrative coherence.  
+- **Bridge signaling**: writes a connecting representation supporting downstream entity reasoning.
 
-They allow transformers to “read between the lines.”
+These heads operate over short-to-medium ranges, extending reference capabilities beyond literal or strict semantic identity.
 
 ---
 
 ## Attention Pattern
-Characteristic behaviors include:
+Typical behavior:
 
-- attention from ambiguous or implicit references to earlier context  
-- attention to causal or temporal anchor tokens (“because”, “then”, “after”, “so”)  
-- linking entities that are not explicitly repeated but implied  
-- multi-token attention spanning across sentence or paragraph boundaries  
-- soft, distributed attention over semantically relevant earlier phrases  
-
-Bridging Heads often show *non-local*, context-sensitive attention patterns.
+- selective attention to earlier nouns or noun phrases that form typical associations  
+- emphasis on objects or entities with part–whole or role-based relationships  
+- weak attention to purely similar or repeated tokens  
+- scattered but meaningful attention peaks linking conceptually related mentions
 
 ---
 
 ## Typical Depth Range
-Bridging Heads appear mainly in:
+Bridging Heads are mainly found in:
 
-- [[Depth Model/Middle]] — constructing semantic links and bridging relations  
-- [[Depth Model/Late]] — integrating bridged meaning into reasoning and narrative state  
+- [[Depth Model/Middle]]
 
-They rarely appear in Early layers, which handle explicit lexical signals.
-
----
-
-## Implementation & MLP Interaction
-MLPs interacting with Bridging Heads:
-
-- encode **bridging-state vectors** representing causal, temporal, or relational semantics  
-- propagate entity attributes and situational context  
-- support inference over implied events (“the window broke” → earlier “he threw a rock”)  
-- help disambiguate multiple possible bridging targets  
-- integrate bridging into narrative-state or reasoning-state vectors  
-
-MLPs perform the deeper semantic inference; heads project it via attention.
-
----
-
-## Associated Mechanisms
-Bridging Heads support:
-
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Sequential Continuation]]  
-
----
-
-## Associated Circuits
-Bridging Heads appear in:
-
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-
-General: [[Circuits]]
+with inputs supplied by earlier reference-resolution heads and refinement from later entity-tracking components.
 
 ---
 
 ## Behavioral Examples
 
-**Implicit entity bridging**
-    
-    “He dropped the vase. It shattered.”
-    → links “it” to the implied object: the vase.
+### Example 1: Part–whole bridging
 
-**Causal bridging**
-    
-    “She was late. The traffic was terrible.”
-    → head infers causal relationship.
+**Input:**  
+*We entered the house. The door was blue.*
 
-**Temporal bridging**
-    
-    “The sun set. The street grew dark.”
-    → infers temporal continuity.
+**Behavior:**  
+*The door* attends to *the house* as the most relevant entity in a part–whole relationship.
 
-**Role / event bridging**
-    
-    “The car crashed into a tree. The driver was uninjured.”
-    → infers “the driver” is from the earlier car.
+**Effect:**  
+The model interprets *the door* as belonging to *the house*, not a random door.
 
-**Discourse bridging**
-    
-    “He didn’t study. Therefore, he failed the test.”
-    → links conclusion to earlier premise.
+---
+
+### Example 2: Role-based association
+
+**Input:**  
+*The restaurant was busy. The waiter apologized.*
+
+**Behavior:**  
+*The waiter* attends to *the restaurant*, linking the role to the establishment.
+
+**Effect:**  
+The model infers that the waiter works at that restaurant, maintaining narrative coherence.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Bridging Heads complement Coreference Heads: explicit vs. implicit linking.  
-- Larger models show more nuanced bridging heads capturing subtle narrative relationships.  
-- Bridging errors often lead to incoherent reasoning or broken narrative continuity.  
-- Bridging Heads are crucial for story understanding, chain-of-thought, and long-context QA.
-
+- Provides inferential links that go beyond exact matches or strict coreference.  
+- Essential for naturalistic discourse where many relations are unstated but implied.  
+- Enhances narrative coherence by supplying world-knowledge-driven connections.
