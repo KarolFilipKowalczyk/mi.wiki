@@ -1,126 +1,88 @@
 ## Canonical Name
 **Skip-Trigram Head**  
-(also: *skip-gram head*, *n-skip head*, *spaced-pattern head*)
+(also: *skip-gram head*, *flexible-pattern head*)
+
+---
 
 ## Summary
-A **Skip-Trigram Head** attends to tokens that form a *spaced pattern* with the current position, such as every second or third token.  
-These heads detect token sequences with regular gaps (A _ B _ C), enabling the model to learn rhythmic, periodic, or alternating patterns.
-
-They sit between Local-Pattern Heads and more abstract continuation heads.
+A **Skip-Trigram Head** detects non-contiguous local patterns by linking tokens that form parts of a phrase even when separated by intervening text.  
+It enables flexible pattern continuation in structures where key elements are spaced apart, supporting more robust pattern completion than simple n-gram matching.  
+Its defining signature is selective attention to pattern-relevant tokens separated by small gaps.
 
 ---
 
 ## Functional Description
-Skip-Trigram Heads identify patterns like:
+A Skip-Trigram Head recognizes structural templates of the form *A … B … C* by attending to earlier tokens that participate in the same multi-part pattern. It identifies phrasal structures, idioms, and templated expressions where important words appear with variable spacing. By aggregating signals from these separated components, the head helps the model produce accurate continuations even when the surface form varies.
 
-- alternating sequences (“A B A B …”)  
-- rhythmic spacing (“yes , yes , yes”)  
-- spaced list items  
-- poetic or stylistic cadence  
-- step-like code or markup structures (e.g., `<li> ... <li>`)  
+Key operations include:
+- **Gap-tolerant matching**: attends to pattern elements separated by 1–3 intervening tokens.  
+- **Phrasal template detection**: identifies multi-token expressions with flexible internal spacing.  
+- **Structural alignment**: reinforces syntactic or idiomatic relationships across gaps.  
+- **Continuation cueing**: writes pattern signals that increase probability of the correct following token.
 
-They are especially helpful when the relevant previous token is *not adjacent*, but still within short to medium range.
-
-These heads provide spaced pattern cues used by other mechanisms.
+These heads operate on short-to-medium attention ranges and sit between strict local-pattern detection and full induction-based retrieval.
 
 ---
 
 ## Attention Pattern
-Typical behavior includes:
+Typical behavior:
 
-- attention jumps by 2–4 tokens back  
-- multiple diagonal lines in attention maps, offset by constant spacing  
-- moderate focus on tokens that match a positional rhythm  
-- low or no attention to the immediately previous token  
+- selective attention to tokens 1–3 positions away, skipping over intermediates  
+- strong attention to structurally relevant but non-adjacent pattern components  
+- weak attention to immediate neighbors when they are not part of the pattern  
+- diagnostic “staggered diagonal” structure showing jump-over connections
 
-This pattern is the diagnostic signature of Skip-Trigram Heads.
+This produces a distinctive pattern where attention hops over intermediate tokens.
 
 ---
 
 ## Typical Depth Range
-Most commonly appear in:
+Skip-Trigram Heads are mainly found in:
 
-- [[Depth Model/Early]] (surface rhythmic patterns)  
-- [[Depth Model/Middle]] (algorithmic / structural skip-patterns)
+- [[Depth Model/Middle]]
 
-They are rare in Late and Final layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs interacting with Skip-Trigram Heads often:
-
-- encode spacing or rhythmic features  
-- capture latent offset patterns (e.g., “every other item”)  
-- reinforce structural alternation or cadence  
-- assist in distinguishing near-match vs. skip-match patterns  
-
-**Related MLP Types:**
-- [[MLP Types/Lexical-Feature MLP]]
-- [[MLP Types/Feature-Construction MLP]]
-- [[MLP Types/Latent-Feature MLP]]
-- [[MLP Types/Representation-Compression MLP]]
-
-These contribute to more abstract pattern-recognition mechanisms.
-
----
-
-## Associated Mechanisms
-Skip-Trigram Heads support:
-
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Induction]] (occasionally, via multi-hop matching)  
-- [[Mechanisms/Next-Token Structuring]]  
-
----
-
-## Associated Circuits
-They appear in early stages of circuits involving:
-
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- rhythmic or alternating continuation circuits in Mid-depth  
-
-Full list:  
-- [[Circuits]]
+with occasional presence in lower [[Depth Model/Late]] when tied to higher-level completion behavior.
 
 ---
 
 ## Behavioral Examples
 
-**Alternating pattern**
-    
-    Input: "A B A B A"
-    Head:  attends from last “A” → earlier alternating “A” tokens
+### Example 1: Idiom pattern with gaps
 
-**Rhythmic skip pattern**
-    
-    Input: "tick ... tick ... tick"
-    Head:  attends to earlier “tick” tokens at regular distance
+**Input:**  
+*not only the data but also the code*
 
-**Spaced markup pattern**
-    
-    Input:
-      <li>a</li>
-      <li>b</li>
-      <li>
-    Head:  attends to earlier `<li>` tags spaced by similar markup structure
+**Behavior:**  
+The head attends from *but* to *not* and *only*, identifying the skip-separated idiomatic structure.
 
-**Skipped list pattern**
-    
-    Input:
-      - a
-      x
-      - b
-      x
-      -
-    Head:  matches earlier “-” tokens, skipping one line each time
+**Effect:**  
+The model predicts *also* with high confidence, completing the idiom.
+
+---
+
+### Example 2: Flexible phrase structure
+
+**Input:**  
+*She decided, after much thought, to leave.*
+
+**Behavior:**  
+The head links *decided* to *to leave* while skipping the intervening clause.
+
+**Effect:**  
+The model strengthens the prediction of syntactically coherent continuations after long inserts.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]], [[Induction Head\|Head-Types-Induction-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Mechanism\|Mechanisms-Induction]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Notes
-- Skip-pattern behavior is surprisingly common in mid-sized models.  
-- Helps bootstrap Induction when repeated patterns are not adjacent.  
-- May contribute to stylistic or rhythmic text generation.
+- Acts as a bridge between literal n-gram matching and more abstract pattern generalization.  
+- Frequently co-occurs with induction and local-pattern heads in pattern-sensitive layers.  
+- Helps stabilize continuation quality in text with interruptions, parentheticals, or inserted clauses.
