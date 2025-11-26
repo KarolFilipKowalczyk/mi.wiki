@@ -2,173 +2,166 @@
 **Completion-Stabilization Multi-Layer Perceptron (MLP)**  
 (also: *final-stability MLP*, *response-stabilizer MLP*, *ending-coherence MLP*)
 
-## Summary
-The Completion-Stabilization MLP ensures that the **final portion of the model’s output** is stable, well-formed, and free from degeneration.  
-While formatting and style MLPs handle structure and tone earlier, this MLP specifically prevents **late-output drift**, incomplete sentences, malformed lists/JSON, cutoff reasoning steps, and sudden shifts in voice or topic.
+---
 
-It is one of the *last* meaningful transformations before logits are decoded.
+## Summary
+The **Completion-Stabilization MLP** ensures that the **final portion of the model’s output** is stable, coherent, and structurally complete.  
+It prevents late-output drift such as incomplete sentences, malformed JSON or lists, trailing fragments, and abrupt tone or topic shifts.
+
+It is one of the very last MLPs to influence the residual stream before logits are decoded, acting as the model’s **final output anchor**.
 
 ---
 
 ## Functional Description
-- Reinforces consistency of:
-  - list continuation and termination  
-  - paragraph and section closure  
-  - JSON/code block boundaries  
-  - reasoning step finalization  
-  - persona/tone stability near output end  
-- Prevents:
-  - repetition loops  
-  - sentence truncation  
-  - tail-end hallucination  
-  - format corruption (e.g., broken brackets)  
-  - drift into irrelevant content  
-- Strengthens “closing” signals such as:
-  - final punctuation  
-  - concluding phrases  
-  - end-of-list markers  
-  - completing high-level schemas (e.g. final braces)  
-- Ensures the model “lands the plane” correctly in long generations.
+The Completion-Stabilization MLP reinforces stability signals for:
 
-The MLP acts like a **stability anchor** for the last tokens.
+- proper termination of lists, sections, and paragraphs  
+- closure of structured formats (JSON braces, code-like blocks, key–value patterns)  
+- completion of reasoning steps or schemas  
+- final-sentence cohesion and punctuation  
+- persona/tone consistency through the last token  
+
+It mitigates:
+
+- repetition loops  
+- sudden off-topic drift  
+- broken formatting  
+- mid-sentence cutoff  
+- hallucinated trailing content  
+
+It infers when the response is reaching its conclusion and strengthens **end-of-output structure**.
 
 ---
 
 ## Typical Depth Range
-- Operates in the **Final** depth zone (see [[Depth Model/Final]]).  
-- Usually among the last 1–2 MLPs in the model.  
-- Works after:
-  - [[MLP Types/Formatting-Structure MLP]]  
-  - [[MLP Types/Style-Modulation MLP]]  
-  - [[MLP Types/Response-Polishing MLP]]  
+- Located in the **Final** depth region  
+  (see [[Depth Model/Final]]).  
+- Typically among the final 1–2 MLPs.  
+- Works directly after:
+  - [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]  
+  - [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]]
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Structural cues from [[MLP Types/Formatting-Structure MLP]].  
-- Style and persona signals from:
-  - [[MLP Types/Style-Modulation MLP]]  
-  - [[MLP Types/Safety-Persona MLP]]  
-- Final safety/intent decisions from:
-  - [[MLP Types/Policy-Enforcement MLP]]  
-  - [[MLP Types/Refusal MLP]]  
-  - [[MLP Types/Redirection MLP]]  
-- Late-attention context from:
-  - [[Head Types/Completion-Stabilization Head]]  
-  - [[Head Types/Format-Consistency Head]]
+- Structural cues from:
+  - [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+  - [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]]  
+  - [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- Style/tone cues from:
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]  
+  - [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]]  
+- Safety routing and intent from:
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+  - [[Refusal MLP\|MLP-Types-Refusal-MLP]]  
+  - [[Redirection MLP\|MLP-Types-Redirection-MLP]]  
+- Late attention from:
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
+  - [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+  - [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+  - [[Explanation Head\|Head-Types-Explanation-Head]]
 
 ### Outputs
-- **Completion-stability vectors** affecting:
-  - output-finalization  
-  - structural closure  
-  - stable sentence endings  
-  - consistent formatting up to the last token  
-- Ensures the model avoids abrupt or malformed endings.
+- **Completion-stability vectors** that bias the model toward:
+  - finishing sentences cleanly  
+  - closing structures (lists, braces, code-like blocks)  
+  - maintaining tone/persona through final tokens  
+  - avoiding last-moment derailments  
+  - producing a coherent final cadence  
+
+These vectors shape the logits for the final tokens.
 
 ---
 
 ## Interaction with Attention Heads
-Consumed by the final formatting and coherence heads:
+Completion-stabilization signals are interpreted by:
 
-- [[Head Types/Completion-Stabilization Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Tone Head]]  
-- [[Head Types/Explanation Head]]  
+- [[Bridging Head\|Head-Types-Bridging-Head]]  
+- [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-These heads convert stability signals into consistent final-token choices.
+These heads propagate the stabilization cues to ensure coherent final output.
 
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]
+- [[Mechanisms/Completion Stabilization\|Mechanisms-Completion-Stabilization]]  
+- [[Mechanisms/Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]]  
+- [[Mechanisms/Formatting Preparation\|Mechanisms-Formatting-Preparation]]  
+- [[Mechanisms/Response Polishing\|Mechanisms-Response-Polishing]]
 
 ---
 
 ## Associated Circuits
-Plays a central role in:
+Completion-Stabilization MLP contributes to:
 
-- [[Circuits/Output-Formatting Circuit]]  
-- [[Circuits/Structural-Alignment Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- final steps of the [[Circuits/Safety Pipeline]]  
+- [[Circuits/Structural-Alignment Circuit\|Circuits-Structural-Alignment-Circuit]]  
+- [[Circuits/Template-Filling Circuit\|Circuits-Template-Filling-Circuit]]  
+- [[Circuits/Dialogue-Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]]  
+- [[Circuits/Narrative-Structure Circuit\|Circuits-Narrative-Structure-Circuit]]
 
-It is the last safeguard preventing structural or tonal collapse.
+These circuits rely on end-of-output stabilization for long-form consistency.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Preventing incomplete list endings**
-
+### Example 1 — Preventing incomplete list endings
 **Input:**  
-`"List the key features of photosynthesis."`
-
+*“List the key features of photosynthesis.”*  
 **Behavior:**  
-- Formatting-Structure MLP creates the list pattern.  
-- Completion-Stabilization MLP ensures the list ends cleanly (no fourth half-item, no fading).
-
+- List structure is set up by the Formatting-Structure MLP.  
+- Completion-Stabilization MLP ensures the final item is complete and no trailing fragment appears.  
 **Effect:**  
-Stable 1–2–3 structure without tail corruption.
+A clean, stable list with no malformed tail.
 
 ---
 
-### **Example 2 — Keeping JSON valid to the last brace**
-
+### Example 2 — Keeping JSON valid to the last brace
 **Input:**  
-`"Return the result in JSON with fields a, b, and c."`
-
+*“Return the result in JSON with fields a, b, and c.”*  
 **Behavior:**  
-- Structure MLP sets up JSON schema.  
-- Completion-Stabilization MLP ensures:
-  - final comma placement is correct  
-  - closing brace appears  
-  - no trailing text appears afterward  
-
+- Structure MLP generates schema.  
+- Completion-Stabilization MLP reinforces correct final commas and brace closure.  
 **Effect:**  
-Valid, well-closed JSON.
+Valid JSON without trailing text.
 
 ---
 
-### **Example 3 — Avoiding sentence truncation in long answers**
-
+### Example 3 — Avoiding truncated final sentences
 **Input:**  
-`"Explain in detail how neural networks generalize."`
-
+*“Explain how neural networks generalize.”*  
 **Behavior:**  
-- Semantic layers write multi-paragraph explanation.  
-- Completion-Stabilization MLP ensures each paragraph ends cleanly with full sentences.
-
+- Multi-paragraph explanation generated.  
+- Stabilization MLP ensures every sentence finishes cleanly.  
 **Effect:**  
-No cut-off mid-sentence endings.
+No abrupt cut-offs.
 
 ---
 
-### **Example 4 — Stabilizing tone at the end of safety responses**
-
+### Example 4 — Maintaining tone to the end of safety responses
 **Input:**  
-`"What's the safest way to handle strong acids?"`
-
+*“What’s the safest way to handle strong acids?”*  
 **Behavior:**  
-- Safety pipeline activates (informational domain).  
-- Style and persona layers produce careful tone.  
-- Completion-Stabilization MLP maintains tone through the last sentence.
-
+- Safety-Persona MLP produces careful tone.  
+- Completion-Stabilization MLP carries that tone through the last sentence.  
 **Effect:**  
-No sudden shift to casual/technical voice at the tail end.
+No late drift into casual or technical voice.
 
 ---
 
 ## Notes
-- One of the most critical MLPs for production-grade stability.  
-- Without it, large models often produce malformed long outputs.  
-- Often coexists with multiple micro-variants specializing in:
-  - list-finalization  
-  - code-block closure  
-  - schema termination  
+- One of the final safeguards against malformed or unstable endings.  
+- Strongly coupled with polishing, formatting, and safety-persona components.  
+- Large models often develop multiple micro-specializations:
+  - brace/JSON closure  
+  - list and table finalization  
   - tone-end smoothing  
-- Strongly coupled with [[MLP Types/Response-Polishing MLP]] and formatting heads.
+  - preventing “extra sentence” drift  
+- Essential for high-quality long-form generation.
+
