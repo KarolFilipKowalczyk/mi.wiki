@@ -1,165 +1,130 @@
-*A structured overview of practical techniques for studying transformer internals.*
+# Methods
 
-Mechanistic interpretability (MI) combines **theoretical understanding** with **hands-on analysis tools**.  
-This Methods section provides a modular, scalable set of techniques used to identify mechanisms, circuits, head types, and latent features across transformer models.
+This section documents the methodological tools, workflows, and interpretability techniques used throughout the wiki. Methods describe *how* we investigate, measure, or validate internal computation inside transformer models. They form the practical backbone for identifying mechanisms, circuits, attention head functions, and MLP roles.
 
-This page serves as a **navigation hub**.  
-Each method category links to its own dedicated subpage.
+Methods are organized into major categories:
 
----
+- Activation-level analysis
+- Causal interventions
+- Feature discovery
+- Cross-layer computation analysis
+- Evaluation and benchmarking
+- Multimodal interpretability
+- Training dynamics and phase transitions
+- General workflows and tools
 
-# **1. What MI Methods Aim to Uncover**
-
-Transformers can be studied at multiple internal levels:
-
-- **Mechanisms** — functional behaviors (e.g., Induction, Coreference)  
-- **Head Types & MLP Roles** — component-level contributions  
-- **Circuits** — multi-layer implementations  
-- **Depth Zones** — Early → Middle → Late → Final structure  
-- **Latent Features** — discovered via Sparse Autoencoders (SAEs)  
-
-The methods below are used to reveal these structures.
+Each subpage explains when to use the method, how it works, common pitfalls, and how it integrates with other components of the mechanistic interpretability stack.
 
 ---
 
-# **2. Core Method Categories**
+## Core Method Families
 
-## **📌 Tools for MI Research**
-High-level tooling overview:
-- TransformerLens  
-- Sparse Autoencoders (SAEs)  
-- Logit Lens / Tuned Lens  
-- Visualization tools  
-- Model-editing frameworks (ROME, MEMIT, PMET, SERAC)
+### Activation Inspection
+Basic tools for observing internal activations and understanding how information flows at inference time.
 
-👉 See: **[[Methods/Tools]]**
+Pages:
+- [[Methods-Logit-Lens]]
+- [[Methods-Visualization]]
 
 ---
 
-## **📌 Standard Workflows**
-Step-by-step workflows used across MI:
-- Identifying a mechanism  
-- Locating responsible heads  
-- Tracing a circuit  
-- Feature-level analysis with SAEs  
-- Validation & generalization  
+### Causal Interventions
+Techniques that test causal influence inside the model by modifying or replacing specific components.
 
-👉 See: **[[Methods/Workflows]]**
-
----
-
-## **📌 Experimental Design**
-Best practices for rigorous interpretability work:
-- controlled prompts & contrast pairs  
-- adversarial tests  
-- layer targeting  
-- patch vs ablate  
-- cross-model invariance  
-- failure-case analysis  
-
-👉 See: **[[Methods/Experimental-Design]]**
+Pages:
+- [[Methods-Ablation]]
+- [[Methods-Activation-Patching]]
+- [[Methods-Model-Editing]]
+- [[Methods-Circuit-Tracing]]  (new)
+- [[Methods-Counterfactual-Intervention]]  (optional future addition)
 
 ---
 
-## **📌 Sparse Autoencoders (SAEs)**
-Central technique for revealing latent features:
-- feature extraction  
-- monosemantic directions  
-- resolving superposition  
-- linking features to mechanisms and circuits  
-- feature patching & interventions  
+### Feature Discovery & Latent Representations
+Methods for identifying and interpreting semantic features within the residual stream.
 
-👉 See: **[[Methods/Sparse-Autoencoders]]**
-
----
-
-## **📌 Activation Patching**
-Primary causal tool:
-- layer/attention/MLP patching  
-- feature-level patching  
-- minimal-circuit identification  
-- causal scrubbing workflows  
-
-👉 See: **[[Methods/Activation-Patching]]**
+Pages:
+- [[Methods-Sparse-Autoencoders]]  
+- [[Methods-Crosscoders]]  (new)
+- [[Methods-Feature-Analysis]]
+- [[Methods-Representation-Clustering]]  (optional future addition)
 
 ---
 
-## **📌 Ablation Techniques**
-Component-level analysis:
-- per-head ablations  
-- per-layer removal  
-- structured vs random ablation  
-- interpreting ablation side-effects  
+### Cross-Layer Computation & Circuit Reconstruction
+Tools for discovering programs that span multiple layers, and for reconstructing coherent mechanistic circuits.
 
-👉 See: **[[Methods/Ablation]]**
-
----
-
-## **📌 Logit Lens & Tuned Lens**
-Depth-wise analysis tools:
-- tracking semantic development  
-- identifying “lock-in” layers  
-- understanding representation sharpening  
-
-👉 See: **[[Methods/Logit-Lens]]**
+Pages:
+- [[Methods-Circuit-Tracing]]  (new)
+- [[Methods-Crosscoders]]  (new)
+- [[Methods-Activation-Patching]]
+- [[Methods-Feature-Analysis]]
 
 ---
 
-## **📌 Feature-Level Analysis**
-Beyond SAEs:
-- feature clustering  
-- evolution across depth  
-- feature–mechanism mapping  
-- latent state tracking  
-- dictionaries & monosemanticity metrics  
+### Evaluation & Benchmarks
+Systematic methods for validating whether an interpretability technique or circuit explanation is correct, causal, and reproducible.
 
-👉 See: **[[Methods/Feature-Analysis]]**
+Pages:
+- [[Methods-Benchmarks-and-Evaluation]]  (new)
+- [[Methods-Experimental-Design]]
 
 ---
 
-## **📌 Model Editing**
-Used to test factual recall, routing, and feature causality:
-- ROME  
-- MEMIT  
-- PMET  
-- SERAC  
-- editing-by-feature  
+### Multimodal Interpretability
+Methods for vision, text–image models, and cross-modal alignment.
 
-👉 See: **[[Methods/Model-Editing]]**
+Pages:
+- [[Methods-Multimodal-Interpretability]]  (new)
 
 ---
 
-## **📌 Visualization Techniques**
-For exploration and documentation:
-- attention heatmaps  
-- circuit flow diagrams  
-- residual stream decomposition  
-- SAE feature activation plots  
-- per-layer semantic maps  
+### Training Dynamics & Phase Transitions
+Methods for analyzing how circuits form, reorganize, and emerge over training.
 
-👉 See: **[[Methods/Visualization]]**
+Pages:
+- [[Methods-Training-Dynamics]]  (new)
 
 ---
 
-# **4. Choosing the Right Method**
+### Tools & Workflows
+Practical utilities, coding tools, and end-to-end interpretability processes.
 
-| Goal | Recommended Methods |
-|------|----------------------|
-| Identify a behavior | Contrast prompts, TLens analysis |
-| Find responsible heads | Attention maps, per-head ablation |
-| Map a circuit | Sequential activation patching |
-| Interpret latent structure | Sparse Autoencoders |
-| Validate causality | Patch > ablate |
-| Analyze safety | Detection → classification → refusal tracing |
-| Understand depth roles | Logit lens, tuned lens |
+Pages:
+- [[Methods-Tools]]
+- [[Methods-Workflows]]
 
 ---
 
-# **Related Pages**
+## Recommended Reading Order
 
-- [[Mechanisms]]  
-- [[Circuits]]  
-- [[Head Types]]  
-- [[Depth Model]]  
-- [[Glossary]]  
-- [[Spec]]  
+1. Start with **Activation Patching** and **Logit Lens** for basic causal and representational understanding.  
+2. Move to **Circuit Tracing** and **Crosscoders** to learn modern 2025-era feature and circuit reconstruction.  
+3. Use **Benchmarks and Evaluation** to validate mechanistic claims.  
+4. Explore **Multimodal** or **Training Dynamics** methods if relevant to your research domain.  
+5. Refer to **Workflows** for concrete examples of full investigations from start to finish.
+
+---
+
+## Integration With Other Sections
+
+Methods underpin every other part of the wiki:
+
+- **Head Types**: identified using activation patching, CLTs, and feature decomposition.  
+- **MLP Types**: discovered using CLTs, crosscoders, sparse autoencoders, and causal validation.  
+- **Mechanisms**: validated using intervention-based methods and attribution graph techniques.  
+- **Circuits**: reconstructed and verified primarily via Circuit Tracing, cross-layer mapping, and causal ablations.
+
+---
+
+## Scope & Limitations
+
+This section describes general interpretability workflows, not specific circuits or mechanisms. For functional components, see:
+
+- [[Head-Types]]
+- [[MLP-Types]]
+- [[Mechanisms]]
+- [[Circuits]]
+
+Methods evolve rapidly; each page includes a “Last Verified” field and will be updated as new research emerges.
+
