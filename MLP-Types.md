@@ -15,10 +15,10 @@ MLP pages detail implementation patterns, depth distribution, input/output featu
 
 ## How to Use This Table
 
-- **Stack** – The primary functional domain this MLP type belongs to  
-- **Primary Mechanism** – The main computational transformation this MLP implements
 - **MLP Type** – Link to its detailed page  
 - **What it does** – Summarized from the MLP's own Summary section  
+- **Primary Mechanism** – The main computational transformation this MLP implements
+- **Stack** – The primary functional domain this MLP type belongs to  
 - **Depth range** – Where the MLP primarily operates (Early, Middle, Late, Final)
 
 Each MLP appears **exactly once**, in the **stack** it primarily belongs to.
@@ -27,36 +27,36 @@ Each MLP appears **exactly once**, in the **stack** it primarily belongs to.
 
 # MLP Types by Stack
 
-| Stack | Primary Mechanism | MLP Type | What it does | Depth range |
-|-------|-------------------|----------|--------------|-------------|
-| 1. Reasoning & Algorithmic | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 1. Reasoning & Algorithmic | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 2. Memory & Dependency | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 2. Memory & Dependency | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Topic-Mode MLP\|MLP-Types-Topic-Mode-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 3. Instruction & Intent | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 4. Knowledge Retrieval | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Redirection MLP\|MLP-Types-Redirection-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 5. Safety | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 6. Routing & Relevance | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 7. Structural & Boundary | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 7. Structural & Boundary | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 7. Structural & Boundary | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 8. Output Formatting & Rewrite | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 8. Output Formatting & Rewrite | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 8. Output Formatting & Rewrite | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| 9. Stylistic & Persona | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| Cross-Cutting | [[Superposition Mechanism\|Mechanisms-Superposition]] | [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
-| Cross-Cutting | [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]] | [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] | [Summary TBD when MLP file updated] | [Depth TBD] |
+| MLP Type | What it does | Primary Mechanism | Stack | Depth range |
+|----------|--------------|-------------------|-------|-------------|
+| [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [Summary TBD when MLP file updated] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | 1. Reasoning & Algorithmic | [Depth TBD] |
+| [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [Summary TBD when MLP file updated] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | 1. Reasoning & Algorithmic | [Depth TBD] |
+| [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [Summary TBD when MLP file updated] | [[Coreference Mechanism\|Mechanisms-Coreference]] | 2. Memory & Dependency | [Depth TBD] |
+| [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] | [Summary TBD when MLP file updated] | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | 2. Memory & Dependency | [Depth TBD] |
+| [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [Summary TBD when MLP file updated] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Topic-Mode MLP\|MLP-Types-Topic-Mode-MLP]] | [Summary TBD when MLP file updated] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Task-State MLP\|MLP-Types-Task-State-MLP]] | [Summary TBD when MLP file updated] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]] | [Summary TBD when MLP file updated] | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [Summary TBD when MLP file updated] | [[Local Pattern Detection Mechanism\|Mechanisms-Local-Pattern-Detection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [Summary TBD when MLP file updated] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] | [Summary TBD when MLP file updated] | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | 3. Instruction & Intent | [Depth TBD] |
+| [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [Summary TBD when MLP file updated] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]] | 4. Knowledge Retrieval | [Depth TBD] |
+| [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]] | [Summary TBD when MLP file updated] | [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | 5. Safety | [Depth TBD] |
+| [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [Summary TBD when MLP file updated] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | 5. Safety | [Depth TBD] |
+| [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [Summary TBD when MLP file updated] | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | 5. Safety | [Depth TBD] |
+| [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [Summary TBD when MLP file updated] | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | 5. Safety | [Depth TBD] |
+| [[Redirection MLP\|MLP-Types-Redirection-MLP]] | [Summary TBD when MLP file updated] | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | 5. Safety | [Depth TBD] |
+| [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [Summary TBD when MLP file updated] | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | 5. Safety | [Depth TBD] |
+| [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] | [Summary TBD when MLP file updated] | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | 6. Routing & Relevance | [Depth TBD] |
+| [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [Summary TBD when MLP file updated] | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | 7. Structural & Boundary | [Depth TBD] |
+| [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [Summary TBD when MLP file updated] | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | 7. Structural & Boundary | [Depth TBD] |
+| [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [Summary TBD when MLP file updated] | [[Latent Feature Extraction Mechanism\|Mechanisms-Latent-Feature-Extraction]] | 7. Structural & Boundary | [Depth TBD] |
+| [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [Summary TBD when MLP file updated] | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | 8. Output Formatting & Rewrite | [Depth TBD] |
+| [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [Summary TBD when MLP file updated] | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]] | 8. Output Formatting & Rewrite | [Depth TBD] |
+| [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [Summary TBD when MLP file updated] | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]] | 8. Output Formatting & Rewrite | [Depth TBD] |
+| [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [Summary TBD when MLP file updated] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | 9. Stylistic & Persona | [Depth TBD] |
+| [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]] | [Summary TBD when MLP file updated] | [[Superposition Mechanism\|Mechanisms-Superposition]] | 10. Cross-Cutting | [Depth TBD] |
+| [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] | [Summary TBD when MLP file updated] | [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]] | 10. Cross-Cutting | [Depth TBD] |
 
 ---
 
