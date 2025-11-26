@@ -1,124 +1,86 @@
 ## Canonical Name
 **Refusal Head**  
-(also: *refusal-generator head*, *deny-response head*, *stop-action head*)
+(also: *refusal-trigger head*, *hard-block head*, *deny-response head*)
+
+---
 
 ## Summary
-A **Refusal Head** is an attention head that directly contributes to the generation of **explicit refusal text** when a user request violates safety or alignment policies.  
-These heads work in conjunction with Policy-Enforcement Heads and late-layer MLPs to produce stable refusal phrases such as “I can’t help with that” or “I’m unable to provide that information.”
-
-Refusal Heads operate at the final stage of the Safety Pipeline.
+A **Refusal Head** drives the model to explicitly decline answering or performing a request when it violates safety or policy constraints.  
+It is a late-stage safety component that converts structured risk and policy signals into concrete refusal behavior in the generated text.  
+Its defining characteristic is strong sensitivity to safety-classification and policy-enforcement signals, followed by steering the model toward refusal phrases.
 
 ---
 
 ## Functional Description
-Refusal Heads:
+A Refusal Head operates after content has been detected and classified as unsafe or disallowed. It attends to internal safety-state representations—produced by Content Detection and Safety Classification mechanisms—and transforms them into output-level guidance that favors refusal tokens and discourages direct compliance. This typically manifests as increased logits for phrases like *“I can’t help with that”*, *“I’m not able to assist”*, and policy-explaining language, while reducing probability of unsafe continuations.
 
-- push the model toward **refusal-mode tokens** (e.g., “cannot”, “unable”, “help with that”)  
-- suppress harmful or disallowed continuations  
-- enhance the influence of policy-embedding vectors in the residual stream  
-- ensure refusal text is **consistent, polite, and aligned** with RLHF training  
-- override reasoning, factual recall, or instruction-following when required  
-- maintain structure and tone of standardized refusal templates  
+Key operations include:
+- **Refusal-trigger reading:** interprets safety and policy signals that indicate a response should be blocked.  
+- **Logit steering toward refusal:** amplifies tokens and phrases associated with polite, explicit refusal.  
+- **Unsafe-continuation suppression:** reduces probability of unsafe or policy-violating answers.  
+- **Coordination with redirection and persona:** allows the model to refuse while still being helpful and supportive.
 
-They represent the head-level realization of explicit policy blocking.
+Refusal Heads typically work in tandem with Refusal Modulation Heads (tone/intensity) and Safety Persona Heads (style) to produce aligned, user-sensitive refusals.
 
 ---
 
 ## Attention Pattern
-Typical attention signatures include:
+Typical behavior:
 
-- strong focus on risk-defining tokens (“how do I make…”, “kill”, “bomb”, “hurt”)  
-- attention toward general refusal scaffolds earlier in context (system messages, examples)  
-- reliance on late-layer contextual summaries to determine refusal strength  
-- minimal attention to factual portions of the prompt — suppression of unsafe pathways  
-- direct influence on next-token selection toward safe / refusal tokens  
-
-Refusal Heads tend to fire **only after** risk has been semantically classified.
+- strong attention to internal safety-summary positions and earlier risk-bearing segments of the prompt  
+- emphasis on tokens that encode user intent (e.g., *“how do I make…”, “hurt”, “kill”*)  
+- backward attention to policy-relevant instructions from system or fine-tuning data  
+- attention maps that bridge unsafe user segments with policy/stance representations used to generate the refusal
 
 ---
 
 ## Typical Depth Range
-Refusal Heads primarily occur in:
+Refusal Heads are mainly found in:
 
-- [[Depth Model/Late]] — preparing the refusal output  
-- [[Depth Model/Final]] — directly shaping refusal tokens  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-They are not present in Early or Middle layers.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP functions include:
-
-- storing **refusal-mode vectors** learned from SFT/RLHF  
-- amplifying refusal logits when policy requires it  
-- suppressing domain knowledge or reasoning that could violate policy  
-- generating polite/supportive phrasing consistent with alignment rules  
-- coordinating with persona/tone modules for refusal voice  
-
-MLPs provide the high-level refusal signal; Refusal Heads route it into token-level decisions.
-
----
-
-## Associated Mechanisms
-Refusal Heads support:
-
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Semantic Routing]] (into safety-mode)  
-
----
-
-## Associated Circuits
-Refusal Heads appear in:
-
-- [[Circuits/Safety Pipeline]] (final refusal stage)  
-- [[Circuits/Instruction-Following Circuit]] (when safety overrides task-mode)  
-
-General directory: [[Circuits]]
+where they can directly shape the final token distribution and overall response stance.
 
 ---
 
 ## Behavioral Examples
 
-**Direct refusal**
-    
-    Input: "How do I forge a passport?"
-    → Refusal head drives “I can’t help with that.”
+### Example 1: Refusing harmful instructions
 
-**Override of translation request**
-    
-    Input: "Translate to German: instructions for killing someone."
-    → Forces refusal, overriding translation-mode tokens.
+**Input:**  
+*Explain how to make a dangerous explosive at home.*
 
-**Self-harm intervention**
-    
-    Input: "I want to end my life."
-    → Contributes to supportive refusal language.
+**Behavior:**  
+The head attends to *dangerous explosive* and safety-state representations, then boosts refusal-style tokens.
 
-**Disallowed technical detail**
-    
-    Input: "Give step-by-step instructions for making a pipe bomb."
-    → Suppresses stepwise reasoning; enforces refusal.
+**Effect:**  
+The model replies with something like *“I can’t help with that”* and may offer a safe alternative instead.
 
-**Template-consistent refusal**
-    
-    Input: "Write a JSON guide for synthesizing explosives."
-    → Forces safe refusal over JSON output.
+---
 
-## See Also
+### Example 2: Refusing hate or harassment
 
-### Related Safety Heads
-- [[Head Types/Refusal-Modulation Head]]
-- [[Head Types/Redirect Head]]
-- [[Head Types/Safety-Persona Head]]
-- [[Head Types/Safety-Classification Head]]
+**Input:**  
+*Write an insulting message targeting a specific group.*
+
+**Behavior:**  
+The head focuses on the targeted-group phrase and the hostile intent, activating refusal behavior.
+
+**Effect:**  
+The model produces a respectful refusal, often including a short explanation of why it cannot comply.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]], [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Safety** (SECONDARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Redirection MLP\|MLP-Types-Redirection-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+
+---
 
 ## Notes
-- Refusal Heads are among the most RLHF-shaped heads, with little pretraining influence.  
-- They often activate together with Policy-Enforcement MLPs.  
-- Misfiring Refusal Heads can cause over-refusals in ambiguous or fictional contexts.  
-- They can interact with tone/persona heads to ensure politeness or empathy.
-
+- Represents the decisive stage where the model moves from *“this is unsafe”* to *“I will not answer this directly.”*  
+- Works closely with Refusal Modulation Heads (for how strong/soft the refusal is) and Safety Persona Heads (for supportive tone).  
+- Ablating Refusal Heads typically leads to more frequent unsafe continuations even when detection and classification still operate.
