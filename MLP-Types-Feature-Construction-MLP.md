@@ -2,166 +2,130 @@
 **Feature-Construction Multi-Layer Perceptron (MLP)**  
 (also: *semantic-feature MLP*, *concept-construction MLP*, *feature-building MLP*)
 
-## Summary
-The Feature-Construction MLP creates **new semantic features** from raw lexical, structural, and contextual inputs.  
-It is one of the earliest and most important MLPs in the semantic pipeline: it transforms surface-level cues into **initial semantic representations** that deeper layers can refine, recontextualize, or integrate into reasoning.
+---
 
-Where Semantic-Transformation MLPs *reshape* meaning, the Feature-Construction MLP **builds the foundational semantic feature set** used throughout the transformer.
+## Summary
+The **Feature-Construction MLP** builds the transformer’s first stable **semantic feature representations** from lexical, structural, and early contextual inputs.  
+It transforms surface-level cues into **core semantic features**—entity types, actions, attributes, relationships, and domain categories—which deeper layers later refine through semantic transformation and integration.
+
+This MLP is the semantic “foundation builder” of the model.
 
 ---
 
 ## Functional Description
-- Converts combinations of:
-  - lexical features  
-  - local context  
-  - delimiter/boundary cues  
-  - instruction and positional signals  
-into **first-order semantic representations**, such as:
-  - coarse semantic categories (entity, action, object, property)  
-  - conceptual primitives (agent, patient, location, quantity, polarity)  
-  - relational scaffolding (subject–verb, object–attribute, cause–effect hints)  
-- Builds interpretable mid-level dimensions that encode:
-  - domain semantics (legal, biological, physical)  
-  - abstract categories (emotion, intent, purpose)  
-  - common-sense categories (tool, animal, food, place)  
-- Supplies richer features that downstream MLPs transform into deeper conceptual meaning.
+The Feature-Construction MLP converts raw lexical and structural signals into interpretable semantic features such as:
 
-This MLP is the **semantic “builder”** of the early-to-middle pipeline.
+- **Coarse semantic categories:**  
+  entity, action, object, property, quantity, polarity  
+- **Early conceptual roles:**  
+  agent, patient, location, instrument, recipient  
+- **Basic relational scaffolding:**  
+  subject–verb, object–modifier, event–participant  
+- **Domain clustering:**  
+  biology, law, medicine, programming, physics, social/emotional concepts  
+- **Common-sense categories:**  
+  tool, animal, building, food, profession, process  
+
+These features form the initial semantic substrate for later MLPs that refine and contextualize meaning.
 
 ---
 
 ## Typical Depth Range
-- Mostly active in **Early → Middle** depth regions  
+- Located in **Early → Middle** depth  
   (see [[Depth Model/Early]] and [[Depth Model/Middle]]).  
-- Located after lexical/structural MLPs, before deep semantic MLPs.
-- Bridges the gap between raw embedding transformations and contextual semantic interpretation.
+- Sits after lexical/boundary MLPs and before semantic-integration and reasoning-oriented MLPs.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Lexical signals from:
-  - [[MLP Types/Lexical-Feature MLP]]  
-  - [[MLP Types/Delimiter-Normalization MLP]]  
-- Structural and boundary cues from:
-  - [[MLP Types/Boundary-Signal MLP]]  
-- Early semantic hints and latent abstractions from:
-  - [[MLP Types/Latent-Feature MLP]]  
-- Local attention-derived signals from:
-  - [[Head Types/Local-Pattern Head]]  
-  - [[Head Types/Previous-Token Head]]  
-  - [[Head Types/Reference-Resolution Head]]
+- Lexical cues from:
+  - [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]]  
+  - [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]]  
+- Structural boundary features from:
+  - [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- Early abstraction signals from:
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+- Local attention cues from:
+  - [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+  - [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
 
 ### Outputs
-- **Constructed semantic feature vectors**, such as:
-  - entity-category features  
-  - action/verb semantics  
-  - properties and attributes  
-  - domain clustering (law, medicine, programming, biology…)  
-  - conceptual primitives (agent, possession, location, manner)  
-- These features feed deeper semantic and reasoning MLPs.
+- **Constructed semantic feature vectors**, including:
+  - entity-type semantics  
+  - verb/action semantics  
+  - attribute/property features  
+  - domain clustering  
+  - conceptual primitives (agent, recipient, location, possession, manner)  
+
+These features become inputs to Semantic-Integration, Semantic-Transformation, Entity-Integration, and reasoning-support layers.
 
 ---
 
 ## Interaction with Attention Heads
-The outputs are crucial inputs for:
+Constructed semantic features are consumed by:
 
-- [[Head Types/Entity Head]]  
-- [[Head Types/Fact Head]]  
-- [[Head Types/Schema-Retriever Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
 
-These heads depend on well-formed semantic features to retrieve facts, track entities, and guide reasoning.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Multi-Step Inference]]
-
----
-
-## Associated Circuits
-Feature construction is foundational in:
-
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Coreference Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]
-
-These circuits rely on constructed semantic features as the base representation.
+These heads rely on well-formed semantic features to track structure, retrieve context, and guide narrative or analytical reasoning.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Constructing basic entity semantics**
+### Example 1 — Constructing basic entity semantics
 **Input:**  
-`"The engineer repaired the generator."`
-
+*“The engineer repaired the generator.”*  
 **Behavior:**  
-- MLP produces "human-professional" semantic features for *engineer*  
-- Identifies *generator* as an artifact/tool  
-- Tags *repaired* with action/causal semantics
-
-**Effect:**  
-Downstream layers can reason about roles and causal structure.
+- Engineer → professional human entity  
+- Generator → mechanical artifact  
+- Repaired → action with causal semantics
 
 ---
 
-### **Example 2 — Domain clustering**
+### Example 2 — Domain clustering
 **Input:**  
-`"Mitosis occurs after DNA replication."`
-
+*“Mitosis occurs after DNA replication.”*  
 **Behavior:**  
-- Constructs biological-domain features for *mitosis* and *DNA*  
-- Builds abstract “process” features for *occurs*
-
-**Effect:**  
-Supports downstream factual and conceptual retrieval.
+Builds biological-domain features and process semantics.
 
 ---
 
-### **Example 3 — Creating conceptual primitives**
+### Example 3 — Creating conceptual primitives
 **Input:**  
-`"Alice gave Bob the parcel."`
-
+*“Alice gave Bob the parcel.”*  
 **Behavior:**  
-- Constructs agent (Alice), recipient (Bob), and object (parcel) primitive semantics  
-- Establishes early relational scaffolding
-
-**Effect:**  
-Sets up entity-relationship decoding for coreference/bridging heads.
+Agent → Alice  
+Recipient → Bob  
+Object → parcel  
+Establishes give-event semantic structure.
 
 ---
 
-### **Example 4 — Abstract category construction**
+### Example 4 — Abstract category construction
 **Input:**  
-`"Courage is essential during hardship."`
-
+*“Courage is essential during hardship.”*  
 **Behavior:**  
-- Constructs abstract noun semantics (emotion/trait concept)  
-- Builds “human experience” conceptual classification
+Constructs abstract-emotion and human-experience semantic categories.
 
-**Effect:**  
-Enables analogy, metaphor, and narrative reasoning later in depth.
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Semantic & Structure** (PRIMARY) | [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Abstraction Mapping Mechanism\|Mechanisms-Abstraction-Mapping]] | [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]], [[Bridging Head\|Head-Types-Bridging-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[State-Tracking Head\|Head-Types-State-Tracking-Head]], [[Global-Attention Head\|Head-Types-Global-Attention-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
 ## Notes
-- Often one of the most interpretable MLPs in the semantic stack.  
-- Works closely with:
-  - [[MLP Types/Semantic-Transformation MLP]] (refining meaning)  
-  - [[MLP Types/Latent-Feature MLP]] (embedding abstract roles)  
-  - [[MLP Types/Entity-Integration MLP]] (connecting features to entities)  
-- Large models typically contain multiple Feature-Construction MLPs specializing in domains like:
-  - physical processes  
-  - biological concepts  
-  - abstract/social concepts  
-  - technical/programming semantics  
-  - emotional/psychological categories
+- One of the most interpretable MLPs in the semantic pipeline.  
+- Works closely with Semantic-Transformation and Entity-Integration MLPs.  
+- Large models often include multiple Feature-Construction MLPs specializing in different semantic domains.  
+- Provides the essential semantic substrate needed for reasoning, retrieval, narrative structure, and long-context coherence.
