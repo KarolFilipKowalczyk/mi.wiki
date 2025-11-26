@@ -18,8 +18,7 @@ Added full E→M→L→F functional flows, attribution-graph consistency, and ML
 - Chain-of-Thought Circuit  
 - Instruction-Following Circuit  
 - Task-Mode Circuit  
-- Safety Pipeline  
-- Policy Enforcement Circuit  
+- Safety Pipeline Circuit
 - Narrative-Structure Circuit  
 - Dialogue-Coherence Circuit  
 - Output Formatting Circuit  
