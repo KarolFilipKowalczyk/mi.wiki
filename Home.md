@@ -27,18 +27,12 @@ These sections will gradually fill out as we port content and add new work:
 - [[Spec]] – naming conventions, evidence tiers, and proposal guidelines
 - [[Glossary]] – terms, abbreviations, and cross-references
 
-If a link is red or 404s – that just means the page is waiting to be created.
-
 ---
 
 ## Status
 
-- 🚧 **Early alpha.**  
-- Two initial reference documents are being turned into wiki pages:
-  - A functional taxonomy of transformer mechanisms  
-  - A naming convention for attention heads
-
-Expect a lot of stubs and rough edges at first; structure comes before polish.
+- 🚧 **alpha.**  
+- initial reference documents have been turned into wiki pages
 
 ---
 
