@@ -1,130 +1,86 @@
 ## Canonical Name
 **Sectioning Head**  
-(also: *block-structure head*, *paragraph-boundary head*, *section-marker head*)
+(also: *hierarchy head*, *document-structure head*, *section-marker head*)
+
+---
 
 ## Summary
-A **Sectioning Head** is an attention head that detects and enforces **higher-level structural blocks** in text — such as paragraphs, sections, headings, list blocks, code blocks, or multi-turn dialogue segments.  
-Where Boundary Heads detect sentence- and clause-level breaks, Sectioning Heads operate at a **larger granularity**, helping the model organize information into coherent blocks.
-
-They provide the scaffolding necessary for reasoning, formatting, narrative, and long-context navigation.
+A **Sectioning Head** identifies and maintains the hierarchical structure of documents, including sections, subsections, and nested organizational levels.  
+It enables the model to keep content scoped correctly by tracking where the current text belongs within a multi-level outline.  
+Its defining role is encoding hierarchical position signals that guide relevance, routing, and structural formatting across long contexts.
 
 ---
 
 ## Functional Description
-Sectioning Heads:
+Sectioning Heads detect textual markers that signal hierarchy—such as headings, numbering schemes, indentation, or formatting conventions—and translate these cues into structured representations. They track where the model is within a document outline and propagate this information forward so downstream components can restrict or expand context according to structural scope.
 
-- identify **paragraph boundaries** (blank lines, indentation, formatting cues)  
-- detect **section changes** (“Introduction”, “Conclusion”, “Step 1”, “—”, “##”)  
-- recognize **list and code blocks**  
-- separate dialogue turns and roles in multi-turn conversation  
-- support large-scale attention routing by indicating which block is relevant  
-- prevent feature mixing across unrelated sections  
-- help maintain context locality in long documents  
+Key operations include:
+- **Hierarchy Detection**: identifies headings, numbering (e.g., “1.2.3”), and other structural indicators.  
+- **Scope Encoding**: marks tokens as belonging to a particular section, subsection, or nested block.  
+- **Context Partitioning**: suppresses influence from out-of-scope sections while reinforcing local section coherence.  
+- **Structural Transition Marking**: writes signals when entering or exiting a higher-level unit.
 
-They ensure the model processes text in **meaningful, semantically homogeneous chunks**.
+These heads operate over mid-to-long ranges and coordinate with boundary and relevance heads to maintain document-wide structural consistency.
 
 ---
 
 ## Attention Pattern
-Typical signatures include:
+Typical behavior:
 
-- attention to whitespace tokens, line breaks, indentation, or markdown markers  
-- attention to heading tokens or formatting markers (`##`, `###`, “**”, “—”)  
-- attention to repeated structural cues (bullets, hyphens, numbers, code fences)  
-- wide but shallow attention onto section starts to maintain global structure  
-- collaboration with Delimiter, Boundary, and Relative-Position Heads
+- strong attention to heading markers, numbered section titles, and major structural cues  
+- selective backward attention to the most recent section header  
+- reduced attention across section boundaries  
+- distinctive map signature showing vertical “hierarchy anchors” at section starts
 
-Sectioning Heads often show **vertical stripes** in attention maps aligned with section starts.
+This creates a stable hierarchical scaffold across the sequence.
 
 ---
 
 ## Typical Depth Range
-Sectioning Heads appear mostly in:
+Sectioning Heads are mainly found in:
 
-- [[Depth Model/Early]] — detecting raw formatting signals  
-- [[Depth Model/Middle]] — integrating section structure into reasoning and routing  
+- [[Depth Model/Late]]
 
-Late layers rely on section information but seldom detect it directly.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Sectioning Heads:
-
-- encode **section-state vectors** marking which structural block is active  
-- integrate section boundaries into routing and relevance decisions  
-- reset or update latent state at section transitions  
-- coordinate with formatting mechanisms (schemas, lists, code)  
-- ensure reasoning or retrieval does not cross the wrong structural block  
-
-MLPs provide the “section context” that downstream mechanisms use.
-
----
-
-## Associated Mechanisms
-Sectioning Heads support:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Long-Range Dependency]]
-
----
-
-## Associated Circuits
-They appear in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-
-General index: [[Circuits]]
+with some support from [[Depth Model/Middle]] when integrating structural cues with topic relevance.
 
 ---
 
 ## Behavioral Examples
 
-**Paragraph segmentation**
-    
-    “This is the first paragraph.
+### Example 1: Tracking subsection membership
+**Input:**  
+*1. Introduction↵ 1.1 Background↵ 1.2 Motivation*
 
-    This is the second paragraph.”
-    → detects the section break.
+**Behavior:**  
+The head links each subsection to its parent section marker.
 
-**Heading detection**
-    
-    “## Overview  
-    Text…”
-    → recognizes the heading and sets section context.
+**Effect:**  
+Downstream layers maintain proper hierarchical context across the document.
 
-**List block recognition**
-    
-    “- item 1  
-     - item 2”
-    → flags that a list structure has started.
+---
 
-**Code block**
-    
-    “```python  
-    print('hi')  
-    ```”
-    → identifies code block boundaries.
+### Example 2: Handling nested outlines
+**Input:**  
+*A. Methods↵   A.1 Data↵   A.1.1 Preprocessing*
 
-**Dialogue sections**
-    
-    “User: …  
-    Assistant: …”
-    → detects turn boundaries and role changes.
+**Behavior:**  
+The head interprets indentation and numbering depth to infer hierarchical levels.
+
+**Effect:**  
+The model scopes relevant content to the appropriate depth while avoiding cross-level interference.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Context Selection\|Mechanisms-Context-Selection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Routing & Relevance** (SECONDARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Sectioning Heads complement Boundary, Delimiter, and Relative-Position Heads.  
-- They are essential for formatting, summarization, narrative structure, and long-context reasoning.  
-- Weak sectioning causes models to mix content across blocks or misinterpret document structure.  
-- Larger models develop multiple Sectioning Heads tuned to different structural types (markdown, lists, code, chat).
-
+- Provides hierarchical grounding essential for long-document reasoning.  
+- Works closely with boundary and delimiter heads to refine structural segmentation.  
+- Especially active in models trained on structured documents, technical manuals, or multi-section narratives.
