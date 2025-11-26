@@ -75,8 +75,8 @@ The model binds *she* to *Lara* as the correct referent.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Memory & Dependency** (PRIMARY) | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | N/A |
+| **Memory & Dependency** (PRIMARY) | [[Coreference Mechanism\|Mechanisms-Coreference]] | [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
 
