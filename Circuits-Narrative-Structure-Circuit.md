@@ -1,175 +1,192 @@
-## Summary
-The **Narrative-Structure Circuit** is the multi-layer computation that enables a transformer to maintain **coherent story structure, character consistency, plot progression, temporal ordering, and thematic continuity** across long narrative passages.  
-It integrates long-range dependency, entity tracking, and structural patterning to generate or understand multi-paragraph storytelling.
+# Narrative-Structure Circuit
 
-This circuit underlies narrative comprehension, story generation, plot summarization, and consistent fictional dialogue.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Narrative-Structure Circuit** is the multi-layer computation that maintains **coherent story structure**, including character consistency, plot progression, temporal order, thematic continuity, and scene stability across long passages.
+
+This circuit enables transformers to:
+- preserve characters and settings over paragraphs  
+- maintain a timeline (“later”, “the next day”, “a year passed…”)  
+- uphold causal chains and motivations  
+- continue stories in a genre-consistent voice  
+- generate long-form narratives without drifting  
+
+It relies heavily on long-range dependency, entity tracking, and mid-layer narrative-state representations.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (scene + role identification)**  
-   - [[Head Types/Local-Pattern Head]] detects sentence and clause boundaries.  
-   - [[Head Types/Instruction Head]] identifies when the task involves narrative continuation or analysis.  
-   - [[Head Types/Topic-Relevance Head]] highlights characters, locations, and temporal markers.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Scene & Role Identification**
+Early layers detect narrative structure and extract key elements.
 
-2. **Middle (global narrative state + causal/temporal linking)**  
-   - [[Head Types/Long-Range-Dependency Head]] retrieves distant story elements (earlier scenes, motivations).  
-   - [[Head Types/Coreference Head]] links pronouns to characters across spans.  
-   - [[Head Types/Bridging Head]] fills implicit gaps in plot logic (“because…”, “later…”, “after that”).  
-   - MLPs encode a **narrative-state vector** representing:  
-       - active characters  
-       - current setting  
-       - unresolved plot points  
-       - emotional tone  
-       - timeline and causal chain  
-   - [[Mechanisms/Entity Tracking]] maintains character identities and attributes.  
-   - [[Mechanisms/Bridging Inference]] integrates implicit causal/temporal relations.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] captures clause and sentence boundaries  
+- [[Instruction Head\|Head-Types-Instruction-Head]] identifies narrative-continuation or analysis tasks  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] highlights characters, places, objects, time cues  
 
-3. **Late (structural framing + stylistic and thematic stability)**  
-   - [[Head Types/Tone Head]] and [[Head Types/Persona Head]] maintain consistent narrative voice.  
-   - [[Head Types/Structural-Block Head]] and [[Head Types/Delimiter Head]] maintain paragraph/scene boundaries.  
-   - Late MLPs refine pacing, closure of scenes, and coherence between narrative beats.  
-   - [[Mechanisms/Sequential Continuation]] ensures “next event” plausibility.  
-   See: [[Depth Model/Late]]
+MLPs:
+- [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] marks transitions (scene breaks, paragraph starts)  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] begins constructing character/setting features  
+- [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] processes narrative markers (“suddenly”, “later”, “meanwhile”)
 
-This produces coherent narrative flow across paragraphs or chapters.
+---
+
+### **2. Middle Phase — Global Narrative State & Causal/Temporal Linking**
+Middle layers build and maintain a **narrative-state vector**, integrating long-range context.
+
+Heads:
+- [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]] retrieves earlier scenes, motivations, and unresolved arcs  
+- [[Coreference Head\|Head-Types-Coreference-Head]] maintains character identity across paragraphs  
+- [[Bridging Head\|Head-Types-Bridging-Head]] supports causal and temporal inference  
+- [[Router Head\|Head-Types-Router-Head]] routes between genre modes or narrative branches
+
+MLPs:
+- [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] maintains character states, traits, and relationships  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] links actions/events through implicit logic  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] extracts plot-relevant context  
+- [[Task-State MLP\|MLP-Types-Task-State-MLP]] maintains narrative mode or genre (mystery, fantasy, dialogue-heavy)  
+- [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] stores high-level plot-state vectors  
+
+Together, these implement long-range, multi-scene coherence.
+
+---
+
+### **3. Late Phase — Structural Framing, Tone & Thematic Stability**
+Late layers shape narrative style, pacing, and closure.
+
+Heads:
+- [[Tone Head\|Head-Types-Tone-Head]] maintains narrative emotion and mood  
+- [[Persona Head\|Head-Types-Persona-Head]] enforces consistent narrative voice  
+- [[Structural-Block Head\|Head-Types-Structural-Block-Head]] controls paragraph scene boundaries  
+- [[Delimiter Head\|Head-Types-Delimiter-Head]] stabilizes formatting between scenes or chapters
+
+MLPs:
+- [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] maintains tone and genre voice  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] smooths pacing and transitions  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] ensures coherent scene closure
+
+Late layers ensure the narrative retains flow, consistency, and thematic continuity.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-Key head types in the circuit include:
-
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Head Types/Bridging Head]]  
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Tone Head]]  
-- [[Head Types/Persona Head]]  
-- [[Head Types/Structural-Block Head]]  
-- [[Head Types/Delimiter Head]]
+Key heads include:
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Long-Range-Dependency-Head]]  
+- [[Head-Types-Bridging-Head]]  
+- [[Head-Types-Coreference-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Tone-Head]]  
+- [[Head-Types-Persona-Head]]  
+- [[Head-Types-Structural-Block-Head]]  
+- [[Head-Types-Delimiter-Head]]
 
 ### MLP Blocks
-Narrative MLPs contribute by:
+Narrative-oriented MLPs encode:
+- plot-state vectors  
+- character memory and attributes  
+- setting/location persistence  
+- timeline advancement  
+- scene transitions  
+- emotional tone and thematic constraints  
 
-- encoding **plot-state vectors** that summarize narrative progress  
-- maintaining character attributes, motives, and relationships  
-- tracking location and scene boundaries  
-- linking distant narrative elements through semantic memory  
-- stabilizing tone and pacing across paragraphs  
-- handling transitions between scenes or narrative arcs  
-
-MLPs are the backbone of narrative memory and thematic consistency.
+MLPs act as the backbone of long-form narrative memory and progression.
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (structure detection):**
-- [[MLP Types/Boundary-Signal MLP]] (marks scene/chapter boundaries)
-- [[MLP Types/Feature-Construction MLP]] (builds character and setting features)
-- [[MLP Types/Lexical-Feature MLP]] (processes narrative markers)
+**Early**
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Lexical-Feature-MLP]]
 
-**Middle Stage (state tracking & coherence):**
-- [[MLP Types/Entity-Integration MLP]] (maintains character states and relationships)
-- [[MLP Types/Bridging-Inference MLP]] (links narrative elements across distance)
-- [[MLP Types/Context-Selection MLP]] (selects plot-relevant context)
-- [[MLP Types/Task-State MLP]] (tracks narrative mode and genre)
-- [[MLP Types/Latent-Feature MLP]] (encodes plot-state abstractions)
+**Middle**
+- [[MLP-Types-Entity-Integration-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Task-State-MLP]]  
+- [[MLP-Types-Latent-Feature-MLP]]
 
-**Late Stage (tone & pacing):**
-- [[MLP Types/Style-Modulation MLP]] (maintains consistent narrative voice)
-- [[MLP Types/Response-Polishing MLP]] (refines narrative flow)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes scene transitions)
-
-MLPs encode plot states, character memory, and thematic consistency across narrative depth.
+**Late**
+- [[MLP-Types-Style-Modulation-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]] (maintains narrative-state consistency)
 
 ---
 
 ## Associated Mechanisms
-The Narrative-Structure Circuit relies on:
+The Narrative-Structure Circuit uses:
 
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
+- [[Mechanisms-Long-Range-Dependency]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Bridging-Inference]]  
+- [[Mechanisms-Sequential-Continuation]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Style-Modulation]]  
+- [[Mechanisms-Response-Polishing]]  
 
-These mechanisms collectively implement narrative logic, memory, and stylistic cohesion.
+Together, they maintain plot logic, character stability, and thematic coherence.
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- long-range retrieval of earlier narrative states  
-- attention to characters, locations, and action verbs  
-- pattern alignment for temporal cues (“later”, “the next day”, “afterward”)  
-- coreference chains across scenes  
-- structural attention around paragraph and section breaks  
+- strong long-range attention to earlier story segments  
+- focus on characters, locations, and temporally relevant words  
+- attention alignment on cues like *“later”*, *“the next morning”*, *“months passed”*  
+- coreference chains linking characters across chapters  
+- attention to paragraph/scene boundaries for pacing
 
 ### Residual + MLP Flow
-- early residuals encode local syntax and scene markers  
-- mid-depth residuals accumulate narrative-state vectors  
-- late residuals inject stylistic and pacing cohesion  
-- final-layer mixing stabilizes character consistency and narrative voice  
+- early residuals encode scene markers and roles  
+- middle residuals accumulate narrative-state vectors (characters, setting, unresolved beats)  
+- late residuals shape tone, pacing, and stylistic stability  
+- final-layer mixing stabilizes narrative voice and plot consistency
 
 ### Multi-Layer Processing
-Narrative-Structure is a prime example of **depth-spanning compositional computation**:  
-early → local structure, middle → narrative state, late → stylistic coherence.  
-See: [[Multi-Layer Processing]]
+Narrative-Structure is a textbook example of **depth-stratified compositional computation**:  
+Early → structural cues  
+Middle → narrative-state construction  
+Late → stylistic/thematic coherence  
+
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Character consistency**
-    
-    “Alice opened the door. She stepped inside.”
-    → correct reference to Alice across sentences and paragraphs.
+*“Alice opened the door. She stepped inside.” — maintains character identity across sentences.*
 
-**Temporal ordering**
-    
-    “In the morning… Later that evening… The next week…”
-    → maintains coherent timeline.
+*“In the morning… Later that night… The next week…” — maintains temporal progression.*
 
-**Plot causality**
-    
-    “Because he forgot the key, he couldn’t enter the house.”
-    → causal bridging is preserved.
+*“Because he forgot the key, he couldn’t enter the house.” — preserves causal linkage.*
 
-**Location continuity**
-    
-    Scene remains consistently inside a “forest”, “office”, or “castle” until transitioned.
+*Scene remains consistently in a location (“forest”, “apartment”, “castle”) until transitioned.*
 
-**Narrative continuation**
-    
-    User: “Continue the story where the hero falls into the river.”
-    → retrieves earlier narrative state and continues logically.
+*“Continue the story where the hero falls into the river.” — retrieves earlier plot state and continues appropriately.*
 
 ---
 
 ## Notes
-- Larger models show stronger and more explicit narrative-state vectors.  
-- Narrative drift often occurs when semantic routing or long-range dependency fails.  
-- This circuit interacts with stylistic head types to preserve narrative voice.  
-- Safety and persona constraints can influence how certain narratives progress (e.g., avoiding violent detail).
+- Larger models form clearer and more stable narrative-state vectors.  
+- Narrative drift arises when long-range dependency or semantic routing breaks down.  
+- Stylistic circuits (tone, persona) influence narrative voice and genre presentation.  
+- Alignment training may constrain depiction of violence or harmful detail in narratives.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-- [[Depth Model]]
+- [[Circuits-Long-Range-Retrieval-Circuit]]  
+- [[Circuits-Dialogue-Coherence-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Long-Range-Dependency]]  
+- [[Head-Types-Long-Range-Dependency-Head]]  
+- [[Depth-Model]]
