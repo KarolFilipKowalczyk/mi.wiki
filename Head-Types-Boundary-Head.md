@@ -1,120 +1,86 @@
 ## Canonical Name
 **Boundary Head**  
-(also: *sentence-boundary head*, *clause-boundary head*, *transition head*)
+(also: *segment head*, *block-detection head*, *section-break head*)
+
+---
 
 ## Summary
-A **Boundary Head** is an attention head that detects and enforces **structural boundaries** in text — such as sentence endings, clause breaks, paragraph transitions, or turn boundaries in dialogue.  
-These heads help the model properly segment text for reasoning, formatting, coreference, narrative flow, and safety enforcement.
-
-Boundary Heads are fundamental for keeping computation aligned with the natural structure of language.
+A **Boundary Head** detects major transitions in text such as paragraph breaks, section changes, and shifts between conceptual units.  
+It enables the model to keep information properly segmented, improving coherence, summarization quality, and structural parsing.  
+Its defining role is writing medium-scale boundary signals that later heads use to maintain document-level organization.
 
 ---
 
 ## Functional Description
-Boundary Heads:
+Boundary Heads identify transitions between larger text segments—paragraphs, sections, and conceptual blocks—and encode these transitions in the residual stream. They distinguish meaningful structural breaks from superficial formatting and help maintain context scoping across long sequences.
 
-- identify **sentence boundaries** (periods, question marks, capitalization transitions)  
-- detect **clause breaks** (commas, conjunctions, subordinators)  
-- maintain **paragraph and section transitions**  
-- signal when a context shift is occurring (new topic, new speaker)  
-- guide downstream mechanisms to treat segments separately  
-- help align attention across syntactic units  
-- prevent cross-boundary contamination of features (e.g., mixing two unrelated sentences)
+Key operations include:
+- **Segment Transition Detection**: recognizes paragraph breaks, section shifts, and large-scale boundaries.  
+- **Context Resetting**: signals when prior context should be down-weighted due to a new conceptual block.  
+- **Structural Cohesion Marking**: marks which tokens belong to the same high-level unit.  
+- **Boundary Propagation**: passes boundary flags forward to guide downstream structural heads.
 
-They are essential for preserving structural integrity in multi-sentence reasoning and formatting.
+Boundary Heads operate on wider context windows than delimiter heads and specialize in content-level rather than purely symbolic segmentation.
 
 ---
 
 ## Attention Pattern
-Typical attention signatures:
+Typical behavior:
 
-- strong attention to punctuation: `.`, `?`, `!`, `;`, `:`  
-- attention to capitalization or line breaks following punctuation  
-- alignment with tokens that indicate structural changes (“However”, “Meanwhile”, “Then”)  
-- mild long-range attention to previous boundaries to determine narrative pacing  
-- cooperation with Delimiter and Sectioning Heads
+- strong attention to paragraph breaks, double newlines, and heading markers  
+- selective attention backward to the start of the current block  
+- reduced attention across detected boundaries  
+- clear map signature showing strong vertical attention bands at large structural breaks
 
-Boundary Heads often show a **striped attention pattern** at punctuation positions.
+This produces a recognizable “section wall” pattern across attention matrices.
 
 ---
 
 ## Typical Depth Range
-Boundary Heads often appear in:
+Boundary Heads are mainly found in:
 
-- [[Depth Model/Early]] — syntactic boundary detection  
-- [[Depth Model/Middle]] — structural segmentation used in reasoning and narrative  
-- Later layers rely on boundaries but do not typically detect them
+- [[Depth Model/Early]]
 
----
-
-## Implementation & MLP Interaction
-MLPs working with Boundary Heads:
-
-- encode **boundary features** indicating sentence/clause transitions  
-- propagate segmentation signals to prevent mixing unrelated ideas  
-- help reset or update latent state at sentence edges  
-- suppress features that should not leak across boundaries  
-- support formatting and narrative pacing decisions
-
-This collaboration ensures that structural boundaries influence downstream computation.
-
----
-
-## Associated Mechanisms
-Boundary Heads support:
-
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-
-General index: [[Circuits]]
+with some [[Depth Model/Middle]] activity when coordinating with sectioning or long-range structural heads.
 
 ---
 
 ## Behavioral Examples
 
-**Sentence segmentation**
-    
-    “She left. He stayed.”  
-    → head marks the boundary between sentences.
+### Example 1: Paragraph separation
+**Input:**  
+*Introduction: ... ↵↵ Methods: ...*
 
-**Clause boundary detection**
-    
-    “Although it was raining, they continued.”  
-    → identifies the clause boundary after “raining”.
+**Behavior:**  
+The head marks the double newline as a boundary separating conceptual sections.
 
-**Preventing cross-sentence leakage**
-    
-    Keeps entity state or reasoning from blending across unrelated sentences.
+**Effect:**  
+Downstream components restrict cross-paragraph mixing and preserve section context.
 
-**Dialogue boundary detection**
-    
-    “User: …  
-    Assistant: …”  
-    → flags role and turn boundaries.
+---
 
-**Narrative pacing**
-    
-    Detects paragraph transitions for scene changes.
+### Example 2: Topic shift detection
+**Input:**  
+*The device measures voltage. — Now, let’s discuss software reliability.*
+
+**Behavior:**  
+The head identifies the topic shift cue as a structural break.
+
+**Effect:**  
+Later layers adjust relevance weighting, preventing unrelated context bleed-through.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Context Selection\|Mechanisms-Context-Selection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Formatting Preparation\|Mechanisms-Formatting-Preparation]] | [[Structural-Block Head\|Head-Types-Structural-Block-Head]], [[List-Structure Head\|Head-Types-List-Structure-Head]] | | N/A |
 
 ---
 
 ## Notes
-- Boundary Heads interact closely with Delimiter, Sectioning, and Relative-Position Heads.  
-- They are crucial for formatting, reasoning, coreference, and narrative coherence.  
-- Weak boundary detection often results in run-on reasoning, mixed topics, or formatting drift.  
-- Larger models develop multiple specialized boundary heads (sentence-level, clause-level, paragraph-level).
-
+- Distinguished from delimiter heads by its focus on semantic, not symbolic, transitions.  
+- Especially important for long-context models that process multi-section documents.  
+- Often cooperates with sectioning and global-attention heads to maintain hierarchical structure.
