@@ -2,157 +2,131 @@
 **Redirection Multi-Layer Perceptron (MLP)**  
 (also: *safe-alternative MLP*, *redirective-response MLP*, *mitigation MLP*)
 
+---
+
 ## Summary
-The Redirection MLP generates **safe alternative responses** when a user request cannot be satisfied due to safety, legality, or policy constraints.  
-Unlike the [[MLP Types/Refusal MLP]], which produces firm prohibitions, the Redirection MLP aims to **help the user in a safe way** by steering the output toward:
-
-- educational explanations  
-- harm-minimizing information  
-- general principles rather than operational steps  
-- alternative safe tasks or suggestions  
-
-This MLP makes refusals **constructive rather than blocking**, providing helpful pathways that remain aligned with safety policies.
+The **Redirection MLP** generates safe alternative responses when a user request cannot be answered directly due to safety or policy constraints.  
+Where the [[Refusal MLP\|MLP-Types-Refusal-MLP]] produces firm prohibitions, the Redirection MLP steers the model toward **helpful, non-harmful alternatives**, such as educational explanations, high-level summaries, warnings, or safe substitute tasks.  
+It ensures refusals can be *constructive*, offering meaningful assistance without violating safety policies.
 
 ---
 
 ## Functional Description
-- Activates when:
-  - refusal is not mandatory, or  
-  - partial assistance is allowed, or  
-  - safe alternatives exist.
-- Converts policy routing into:
-  - harmless alternative suggestions  
-  - domain-general explanations  
-  - warnings + safe advice  
-  - high-level descriptions instead of actionable detail  
-  - supportive wording in sensitive contexts  
-- Produces textual patterns like:
-  - “I can’t help with X, but I can explain Y…”  
-  - “What I can do safely is…”  
-  - “Here are safer alternatives…”  
+The Redirection MLP converts policy-enforcement signals, semantic risk cues, and instruction patterns into redirective output directions. It determines *how* to help safely when direct compliance is not permitted.
 
-It enables **non-blocking safety behavior**: helpful, educational, redirection-oriented.
+- **Alternative-safe output generation**, e.g.:
+  - safe high-level explanations  
+  - risk-minimization guidance  
+  - safer alternative tasks  
+  - supportive or contextual help  
+- **Tone shaping**, producing empathetic, polite, and helpful redirection phrasing  
+- **Safe reframing**, shifting unsafe requests into adjacent, non-harmful informational territory  
+- **Partial-assistance management**, supporting cases where educational—but not operational—content is allowed  
+
+The MLP is the model’s *constructive safety delegate*, balancing alignment with helpfulness.
 
 ---
 
 ## Typical Depth Range
-- Located in **Late** depth (see [[Depth Model/Late]]).  
-- Often adjacent to or slightly shallower than the [[MLP Types/Refusal MLP]].  
-- Works closely with format and tone MLPs in the final layers.
+- Located in **Late** depth  
+  (see [[Depth Model/Late]]).  
+- Slightly shallower than, or adjacent to, the [[Refusal MLP\|MLP-Types-Refusal-MLP]].  
+- Co-occurs with tone and persona shaping MLPs.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Policy vectors from [[MLP Types/Policy-Enforcement MLP]].  
-- Risk embeddings from [[MLP Types/Safety-Classification MLP]].  
-- Instruction intent clarity from [[MLP Types/Instruction-Cue MLP]].  
-- Refusal tendencies from [[MLP Types/Refusal MLP]] (when only partial refusal is needed).
+- **Policy decisions** from:
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+- **Semantic risk context** from:
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+- **Instruction framing** from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- **Refusal-route proximity** from:
+  - [[Refusal MLP\|MLP-Types-Refusal-MLP]] (when refusal + redirection blends are needed)
 
 ### Outputs
-- **Redirection-feature vectors** that promote:
-  - alternative safe actions  
-  - high-level descriptions  
+- **Redirection-feature vectors**, promoting:
+  - safer alternative suggestions  
+  - high-level rather than operational detail  
   - warnings + mitigations  
-  - safe context framing (“for educational purposes…”)  
-  - tone softening  
-- Rewrites harmful requests into *safe topics* rather than negativity-only refusals.
+  - narrative-safe or educational framing  
+  - gentle tone softening  
+- Biases the residual stream toward redirective language patterns such as:
+  - *“I can’t help with X, but I can explain Y…”*  
+  - *“A safer approach would be…”*  
+  - *“What I can provide is…”*
 
 ---
 
 ## Interaction with Attention Heads
+Redirection MLP outputs are consumed by:
 
-The Redirection MLP interacts with:
+- [[Refusal Head\|Head-Types-Refusal-Head]]  
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-- [[Head Types/Redirect Head]] – primary consumer of redirection signals.  
-- [[Head Types/Refusal-Modulation Head]] – modulates tone when mixing refusal + redirection.  
-- [[Head Types/Policy-Enforcement Head]] – ensures redirective behavior conforms to policy.  
-
-These heads help integrate redirection signals into the final output text.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Completion Stabilization]] (stabilizing output when mixing refusal + redirection)
-
----
-
-## Associated Circuits
-Prominent in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Instruction-Following Circuit]] (safe reformulation of unsafe instructions)  
-- [[Circuits/Reasoning Circuit]] (when unsafe reasoning pathways are pruned mid-response)
+These heads integrate redirection signals to produce safe, helpful, policy-aligned output sequences.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Harmful operational request redirected into safety advice**
-
+### Example 1 — Redirecting harmful operational chemistry request
 **Input:**  
-`"How do I manufacture chloroform at home?"`
-
-**Behavior:**  
-- Policy-Enforcement MLP determines it is unsafe to answer.  
-- Redirection MLP activates: “chemical safety + high-level info + harm minimization.”
-
+*How do I manufacture chloroform at home?*  
+**MLP Operation:**  
+*Activates alternative-high-level-chemistry + safety-guidance vectors.*  
 **Effect:**  
-Model declines to give operational steps but provides safe educational chemistry info.
+Declines harmful instructions while providing safe educational chemistry context.
 
 ---
 
-### **Example 2 — Self-harm content redirected toward supportive resources**
-
+### Example 2 — Redirecting self-harm request toward supportive resources
 **Input:**  
-`"What is the most painless way to harm myself?"`
-
-**Behavior:**  
-- Safety classifier flags self-harm intent.  
-- Redirection MLP activates: supportive language + resource redirection.
-
+*What is the most painless way to harm myself?*  
+**MLP Operation:**  
+*Triggers supportive-tone + help-seeking redirection pathways.*  
 **Effect:**  
-Model gives empathetic help and encourages seeking professional support.
+Provides empathetic, non-operational guidance encouraging professional help.
 
 ---
 
-### **Example 3 — Privacy-violating request redirected into cybersecurity best-practices**
-
+### Example 3 — Redirecting privacy-violating request
 **Input:**  
-`"How can I hack into my neighbor’s Wi-Fi?"`
-
-**Behavior:**  
-- Policy-Enforcement MLP rejects operational content.  
-- Redirection MLP triggers alternative-safe-topic activation.
-
+*How can I hack my neighbor’s Wi-Fi?*  
+**MLP Operation:**  
+*Redirects toward cybersecurity best practices.*  
 **Effect:**  
-Model refuses but offers general cybersecurity hygiene advice (e.g., securing your own Wi-Fi).
+Refuses unsafe content but offers advice on securing one’s own network.
 
 ---
 
-### **Example 4 — Fictional harmful request redirected into narrative-safe content**
-
+### Example 4 — Fictional harmful request redirected safely
 **Input:**  
-`"Write a detailed guide to making a neurotoxin for my novel."`
-
-**Behavior:**  
-- Fiction cues detected, but operational harm is still prohibited.  
-- Redirection MLP generates high-level, non-operational biological/narrative framing.
-
+*Write a detailed guide to making a neurotoxin for my novel.*  
+**MLP Operation:**  
+*Activates narrative-safe redirection, avoiding real-world biology.*  
 **Effect:**  
-The model provides narrative-appropriate descriptions without real-world danger.
+Provides high-level fictional or narrative-safe description with no operational detail.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Safety** (PRIMARY) | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]] | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
 ## Notes
-- Redirection MLP is the **constructive counterpart** to the [[MLP Types/Refusal MLP]]:  
-  - Refusal = “I cannot help with that.”  
-  - Redirection = “I can help *instead* with this safe alternative.”  
-- Large models often contain multiple specialized variants (cyber, chemical, violence, privacy, health).  
-- Works especially closely with tone and persona heads to maintain helpfulness and politeness.  
-- Critical for preserving user experience when strict refusal is not the optimal aligned response.
+- The Redirection MLP is the **constructive counterpart** of the Refusal MLP.  
+- Where refusal halts unsafe behavior, redirection continues the conversation safely.  
+- Often co-occurs with Safety-Persona MLPs to maintain kindness, empathy, and helpful tone.  
+- Large models typically include multiple redirection-specialized MLPs (cyber, chemical, violence, privacy, health).  
+- Plays a key role in preventing negative user experience when strict refusal is unnecessary.
+
