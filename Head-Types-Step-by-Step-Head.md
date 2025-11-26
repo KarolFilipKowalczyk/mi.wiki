@@ -1,124 +1,85 @@
 ## Canonical Name
 **Step-by-Step Head**  
-(also: *CoT-head*, *reasoning-structure head*, *step-structure head*)
+(also: *step-expansion head*, *process-elaboration head*, *CoT-step head*)
+
+---
 
 ## Summary
-A **Step-by-Step Head** is an attention head that encourages and maintains **explicitly structured, multi-step reasoning or explanation**, often in a “step 1, step 2, …” or “first, second, third” style.  
-It does not *perform* the reasoning alone, but shapes how reasoning is **unfolded, segmented, and narrated** in the output.
-
-These heads are the attention-level expression of the **Chain-of-Thought Scaffolding** mechanism.
+A **Step-by-Step Head** expands a single reasoning step into a detailed intermediate explanation, enabling chain-of-thought style multi-step reasoning.  
+It transforms high-level instructions or step markers into complete, logically connected substeps.  
+Its defining characteristic is attention to previously identified step boundaries and elaboration cues that guide incremental reasoning.
 
 ---
 
 ## Functional Description
-Step-by-Step Heads:
+A Step-by-Step Head takes step boundaries detected by Stepper Heads and expands each into a fuller, structured reasoning segment. It attends to causal cues, inferential relationships, and task-specific expectations—such as “explain,” “derive,” “analyze,” or “show why”—and writes elaboration-friendly representations into the residual stream. This enables the model to produce multi-sentence or multi-line reasoning that proceeds in clear, coherent increments.
 
-- reinforce **step markers** and discourse cues (“First”, “Next”, “Then”, “Finally”, “Step 1”, “Step 2”)  
-- encourage expansion of reasoning into a sequence of explicit substeps  
-- maintain ordering and structure across multi-step explanations  
-- stabilize the *format* of reasoning (bullet points, numbered lists, “Reason 1/2/3”)  
-- collaborate with Explanation and Tone Heads to keep reasoning readable and pedagogical  
-- support CoT-like behavior when prompted (“think step by step”, “show your reasoning”)
+Key operations include:
+- **Step elaboration:** turns sparse step markers into full explanatory substeps.  
+- **Causal and logical expansion:** identifies reasoning linkages (cause → effect, premise → conclusion).  
+- **Content structuring:** organizes each step into coherent internal flow.  
+- **CoT integration:** provides the connective tissue supporting structured chain-of-thought reasoning.
 
-They shape *how* reasoning is presented, not whether the model can reason at all.
+These heads often activate strongly in tasks requiring detailed explanation or intermediate reasoning.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- strong attention to **discourse markers** and step phrases (“first”, “second”, “in summary”, “therefore”)  
-- attention to earlier steps to preserve **ordering and consistency**  
-- alignment with structural tokens that indicate list or step boundaries (numbers, bullets, line breaks)  
-- attention to instructions that explicitly request step-by-step reasoning  
-- light global attention to maintain coherence across all steps in a long explanation  
-
-Step-by-Step Heads often show rhythmic patterns across each step boundary.
+- attention to inferential markers like *because*, *therefore*, *which implies*, *next*  
+- strong linking between previously generated step markers and new explanatory segments  
+- long-range attention across earlier steps to maintain consistency  
+- multi-peak patterns when integrating several premises into one expansion step
 
 ---
 
 ## Typical Depth Range
-These heads tend to occur in:
+Step-by-Step Heads are predominantly found in:
 
-- [[Depth Model/Middle]] — establishing multi-step structure and segmenting reasoning  
-- [[Depth Model/Late]] — maintaining step integrity and closing the reasoning sequence  
+- [[Depth Model/Middle]] → [[Depth Model/Late]]
 
-Early layers rarely show strong step-specific behavior.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Step-by-Step Heads:
-
-- encode **step-structure embeddings** (begin-step, inside-step, end-step)  
-- expand compact reasoning traces into longer, segmented chains of thought  
-- insert connective tissue between steps (“because”, “so”, “as a result”)  
-- stabilize the decision to continue or end the reasoning sequence  
-- coordinate with formatting mechanisms to choose lists vs paragraphs
-
-MLPs provide the latent “we are doing multi-step reasoning” state; heads project that into explicit structure.
-
----
-
-## Associated Mechanisms
-Step-by-Step Heads support:
-
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]
-
----
-
-## Associated Circuits
-They appear in:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-
-General directory: [[Circuits]]
+where step elaboration and reasoning stabilization occur.
 
 ---
 
 ## Behavioral Examples
 
-**Explicit numbered reasoning**
-    
-    “There are three main reasons:
-    1. First, …
-    2. Second, …
-    3. Third, …”
+### Example 1: Expanding analytical steps
 
-**Prompted CoT**
-    
-    User: “Solve this step by step.”  
-    → head promotes multi-line, segmented reasoning.
+**Input:**  
+*Explain photosynthesis step by step.*
 
-**Decomposing a task**
-    
-    “To solve this, we’ll:
-    - Identify the variables
-    - Apply the formula
-    - Compute the result
-    - Check the answer”
+**Behavior:**  
+After the Stepper Head identifies step boundaries, the Step-by-Step Head elaborates each one (light capture → electron transfer → ATP synthesis → sugar formation).
 
-**Maintaining ordering**
-    
-    Avoids skipping from “Step 1” directly to “Step 4”, or repeating step labels inconsistently.
-
-**Bridging steps**
-    
-    Inserts transitional phrases that link one step logically to the next.
+**Effect:**  
+The model produces a detailed multi-step explanation rather than a brief summary.
 
 ---
 
-## Notes
-- Step-by-Step Heads often co-activate with Explanation, Tone, and Reasoning-Oversight Heads.  
-- They are strongly shaped by instruction-tuning datasets that reward explicit intermediate reasoning.  
-- Overactivation can lead to overly verbose outputs; underactivation yields terse, opaque answers.  
-- Larger models often specialize multiple heads for different step-by-step styles (bullets, prose, math proofs, code plans).
+### Example 2: Building mathematical reasoning steps
 
+**Input:**  
+*Solve the equation step by step: 2x + 6 = 14.*
+
+**Behavior:**  
+The head elaborates each algebraic operation: subtract 6 → divide by 2 → check solution.
+
+**Effect:**  
+The model outputs a clear, ordered chain-of-thought sequence.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Chain of Thought Circuit\|Circuits-Chain-of-Thought-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task State MLP\|MLP-Types-Task-State-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
+
+---
+
+## Notes 
+- Crucial for chain-of-thought style reasoning, mathematical derivations, procedural explanations, and analytical breakdowns.  
+- Often co-activates with Strategy Heads to ensure coherence across long multi-step reasoning sequences.
