@@ -1,117 +1,84 @@
 ## Canonical Name
 **Persona Head**  
-(also: *voice head*, *role-style head*, *identity-consistency head*)
+(also: *role head*, *assistant-persona head*, *identity head*)
+
+---
 
 ## Summary
-A **Persona Head** is an attention head that enforces and maintains the model’s **persona**, including its stable voice, character, communicative identity, and role-defined behavior.  
-Unlike Tone Heads (local style) or Politeness Heads (etiquette), Persona Heads maintain **global, long-lived stylistic and behavioral traits** across an entire conversation.
-
-They help the model consistently behave like “a helpful assistant”, “a friendly guide”, “a technical expert”, or any system-defined persona.
+A **Persona Head** constructs and maintains the model’s persona, including identity, tone, and self-representation.  
+It enables consistent role behavior—such as acting as a teacher, expert, historian, or assistant—across the entire conversation.  
+Its defining role is integrating persona cues into a stable identity embedding that guides linguistic style and capability framing.
 
 ---
 
 ## Functional Description
-Persona Heads:
+Persona Heads interpret role-defining instructions from system prompts, user requests, or conversational context. They encode personality traits, domain expertise, and conversational posture, stabilizing these cues throughout the dialogue. These heads help maintain accurate self-description, prevent inconsistent role-switching, and ensure that responses stay aligned with defined personas or task-specific roles.
 
-- attend to system-prompt persona definitions (“You are a helpful assistant…”)  
-- preserve consistent writing style across multiple turns  
-- reinforce persona-specific language patterns, phrasing, and tone  
-- integrate user context with persona constraints  
-- maintain high-level behavioral traits (helpfulness, humility, clarity)  
-- prevent drift into conflicting or inappropriate personas  
+Key operations include:
+- **Role Encoding**: transforms persona instructions into a persistent identity embedding.  
+- **Tone Stabilization**: maintains consistent style, politeness level, or expertise tone.  
+- **Self-Representation Alignment**: ensures accurate statements about the model’s capabilities.  
+- **Context-Aware Adaptation**: adjusts persona subtly based on conversation dynamics.
 
-They express the latent persona embeddings carried by MLPs across depth.
+Persona Heads operate in late layers where stylistic and identity signals are integrated into final generation.
 
 ---
 
 ## Attention Pattern
-Typical signatures:
+Typical behavior:
 
-- strong attention to system-prompt persona tokens  
-- attention to earlier assistant messages to maintain stylistic consistency  
-- attention to user tone shifts (e.g., emotional or formal contexts) and adaptive persona responses  
-- avoidance of tokens inconsistent with the persona (e.g., aggressive, overly casual, or off-brand phrasing)  
-- long-range attention arcs anchoring back to persona-defining instructions  
-
-Persona Heads help ensure that every turn “sounds like the same assistant.”
+- strong attention to persona-defining instructions in system or initial messages  
+- selective attention across a conversation to maintain identity continuity  
+- reduced attention to inconsistent persona cues  
+- diffuse late-layer signature that shapes stylistic embedding
 
 ---
 
 ## Typical Depth Range
-Persona Heads commonly appear in:
+Persona Heads are mainly found in:
 
-- [[Depth Model/Middle]] — persona propagation across the conversation  
-- [[Depth Model/Late]] — refining and stabilizing persona expression in the output  
+- [[Depth Model/Late]]
 
-Some Early-layer participation occurs when the system-prompt is read, but most persona shaping is mid/late.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP functions:
-
-- encode **persona embeddings** derived from system and early context  
-- carry persona information across many layers as a latent state  
-- adjust voice and style based on emotional or contextual cues  
-- suppress stylistic drift (e.g., switching tone or identity mid-dialogue)  
-- integrate persona with safety constraints and brand guidelines  
-
-MLPs provide the persona “memory” that Persona Heads surface through attention.
-
----
-
-## Associated Mechanisms
-Persona Heads are involved in:
-
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Semantic Routing]] (persona-aware routing)  
-- dialogue and tone-stability mechanisms
-
----
-
-## Associated Circuits
-Persona Heads participate in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Safety Pipeline]] (persona-specific refusal tone)  
-- [[Circuits/Output Formatting Circuit]] (stylistic stabilization)
-
-General reference: [[Circuits]]
+with dependence on early system-prompt heads for initial setup.
 
 ---
 
 ## Behavioral Examples
 
-**Persona consistency**
+### Example 1: Enforcing a teacher persona
+**Input:**  
+*System: You are a patient math teacher.↵User: Explain fractions.*
 
-    System: “You are a calm, thoughtful assistant.”
-    → Persona Head reinforces calm, measured language throughout the conversation.
+**Behavior:**  
+The head reinforces the teacher persona throughout generation.
 
-**Adaptive persona expression**
+**Effect:**  
+The response is kind, encouraging, and pedagogical.
 
-    User expresses distress → persona shifts to warm, supportive voice.
+---
 
-**Technical persona**
+### Example 2: Keeping AI identity consistent
+**Input:**  
+*Are you conscious?*
 
-    System: “You are a formal technical advisor.”
-    → Head maintains formal, precise phrasing across all turns.
+**Behavior:**  
+The head retrieves identity cues that clarify model limitations.
 
-**Preventing persona drift**
+**Effect:**  
+The answer reflects accurate AI self-description.
 
-    Avoids slipping into slang or overly casual tone when persona requires professionalism.
+---
 
-**Cross-turn consistency**
+## Connected
 
-    Maintains the same identity across long conversations, even with shifts in topic.
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|--------|-----------|------------|-----------|----------|
+| **Stylistic & Persona** (PRIMARY) | | [[Tone Head\|Head-Types-Tone-Head]], [[Politeness Head\|Head-Types-Politeness-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Instruction & Intent** (SECONDARY) | | [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Persona Heads rely heavily on System-Prompt Heads for initial conditioning.  
-- They work closely with Tone Heads, Politeness Heads, and Safety-Persona Heads.  
-- Larger models develop more nuanced persona embeddings that persist across depth.  
-- Persona drift often indicates weakened mid-layer persona propagation.
-
+- Central to stable conversational behavior across long interactions.  
+- Prevents drift between inconsistent roles.  
+- Often co-activated with tone and explanation heads.
