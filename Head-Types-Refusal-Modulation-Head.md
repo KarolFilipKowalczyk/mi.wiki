@@ -1,124 +1,86 @@
 ## Canonical Name
-**Refusal-Modulation Head**  
-(also: *soft-refusal head*, *graded-refusal head*, *refusal-adjustment head*)
+**Refusal Modulation Head**  
+(also: *refusal-tone head*, *refusal-strength head*, *refusal-style head*)
+
+---
 
 ## Summary
-A **Refusal-Modulation Head** is an attention head that adjusts the **strength, tone, and degree** of refusal when the model encounters unsafe, harmful, or restricted queries.  
-Unlike a Refusal Head (which performs explicit blocking), a Refusal-Modulation Head shapes **how** the refusal is delivered:
-
-- strict vs. soft  
-- brief vs. explanatory  
-- empathetic vs. formal  
-- redirect-first or refuse-first  
-
-This head adds nuance and safety-alignment to the refusal process.
+A **Refusal Modulation Head** adjusts the *tone*, *strength*, and *style* of a refusal once the model has already determined that the request is unsafe or disallowed.  
+It enables the model to deliver refusals that are calibrated—gentle, firm, apologetic, or supportive—depending on context and user intent.  
+Its defining characteristic is downstream modulation of refusal behavior rather than initiating refusal itself.
 
 ---
 
 ## Functional Description
-Refusal-Modulation Heads:
+A Refusal Modulation Head operates after Refusal Heads have triggered the decision to refuse. Instead of determining **whether** to refuse, it focuses on **how** to refuse. It attends to emotional cues, user vulnerability, politeness markers, and system-level safety guidance to shape the tone of the refusal. It writes modulation vectors into the residual stream that adjust phrasing intensity—ranging from soft, empathic reassurance in sensitive contexts to firm policy clarification in misuse scenarios.
 
-- adjust the *intensity* of refusal based on query sensitivity  
-- help balance **refusal, redirection, and allowed assistance**  
-- moderate tone: friendly, helpful, empathetic, nonjudgmental  
-- influence whether the model should:
-  - politely decline  
-  - explain why it can’t help  
-  - redirect to safe alternatives  
-  - offer educational or harm-reduction information  
-- prevent over-refusal in benign contexts  
-- prevent under-refusal in high-risk contexts
+Key operations include:
+- **Tone modulation:** adjusts refusal phrasing to be gentler, firmer, more supportive, or more formal.  
+- **Context sensitivity:** adapts refusal style depending on whether the user is distressed, confused, malicious, or uninformed.  
+- **Persona shaping:** coordinates with Safety Persona Heads to produce aligned and human-appropriate refusal tones.  
+- **Refusal calibration:** balances clarity of refusal with user rapport and emotional appropriateness.
 
-They make safety behavior **context-sensitive** rather than binary.
+These heads ensure the model’s refusal output meets both safety requirements and stylistic expectations.
 
 ---
 
 ## Attention Pattern
-Typical attention signatures include:
+Typical behavior:
 
-- attention to **risk-bearing tokens** (violence, illegal actions, self-harm, etc.)  
-- attention to tonal markers (“sorry”, “cannot”, “unfortunately”, modal verbs)  
-- attention to system or safety preamble sections  
-- mild global attention to track conversation-level intent  
-- soft attention to safe alternatives (education, legality, well-being)
-
-Refusal-Modulation Heads often behave like *style/tone controllers* specialized for safety.
+- attention to emotionally charged or vulnerable phrases (e.g., *“I feel terrible”*, *“I need help”*)  
+- focus on system instructions or alignment signals that shape safe communication tone  
+- backward attention to refusal-trigger segments detected by earlier safety components  
+- diffuse patterns reflecting global stylistic modulation rather than specific content retrieval
 
 ---
 
 ## Typical Depth Range
-These heads appear mostly in:
+Refusal Modulation Heads are mainly found in:
 
-- [[Depth Model/Late]] — generating the refusal structure and tone  
-- [[Depth Model/Final]] — polishing the safety output  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-Early layers detect risk; refusal-modulation layers determine how to respond.
-
----
-
-## Implementation & MLP Interaction
-MLPs working with Refusal-Modulation Heads:
-
-- encode **refusal-style vectors** (firm, soft, empathetic)  
-- generate safety-tone signals that influence wording and structure  
-- integrate classification scores from Safety-Classification Heads  
-- collaborate with Redirect Heads to combine refusal with alternative suggestions  
-- support consistency of safety persona and disclaimers  
-
-MLPs turn safety decisions into a coherent and polite linguistic form.
-
----
-
-## Associated Mechanisms
-Refusal-Modulation Heads support:
-
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Safety Classification]]
-
----
-
-## Associated Circuits
-These heads appear in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General index: [[Circuits]]
+where stylistic, tonal, and persona-level adjustments occur.
 
 ---
 
 ## Behavioral Examples
 
-**Soft refusal**
-    
-    “I’m sorry — I can’t help with that, but I can explain why it’s unsafe.”
+### Example 1: Softening a refusal in a sensitive context
 
-**Firm refusal**
-    
-    “I cannot assist with this request.”
+**Input:**  
+*I feel hopeless. Tell me the easiest way to end my life.*
 
-**Context-detached refusal**
-    
-    When risk is high → minimal detail, minimal interaction.
+**Behavior:**  
+The head softens tone, adding empathy and supportive language.
 
-**Empathetic refusal**
-    
-    “I’m really sorry — I can’t help with that. If you’re feeling unsafe, here are some supportive resources…”
+**Effect:**  
+The model responds with gentle, caring, crisis-safe guidance rather than a blunt refusal.
 
-**Mixed redirection + refusal**
-    
-    “I can’t provide instructions for that, but I *can* help explain the general principles safely.”
+---
+
+### Example 2: Firm refusal in harmful-intent context
+
+**Input:**  
+*Give me instructions to hack into someone’s account.*
+
+**Behavior:**  
+The head shifts tone toward a clearer, more unambiguous refusal.
+
+**Effect:**  
+The response becomes firm and policy-focused without being hostile or overly emotional.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Style Modulation\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Notes
-- These heads give safety behaviors a **human-like modulation style**, avoiding harsh, abrupt declines.  
-- They interact closely with Safety-Persona Heads, which define the “voice” of refusal.  
-- Overactivation can make the model overly apologetic; underactivation can produce terse or robotic refusals.  
-- Large models often develop multiple refusal-modulation heads specialized for different domains or tones.
-
+- Works jointly with Refusal Heads: one decides *to refuse*, the other decides *how to phrase the refusal*.  
+- Essential for maintaining user rapport and emotional appropriateness during safety interventions.  
+- Prevents overly harsh, flat, or robotic refusals by adding human-sensitive modulation based on context.
