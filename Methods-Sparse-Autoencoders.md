@@ -1,294 +1,253 @@
-# **Sparse Autoencoders (SAEs)**
-*A practical guide to using sparse autoencoders for mechanistic interpretability.*
+# Methods: Sparse Autoencoders (SAEs)
 
-Sparse Autoencoders (SAEs) are one of the most powerful tools in modern mechanistic interpretability.  
-They enable researchers to reveal **latent features** inside the residual stream and MLP layers — features that are often interpretable, directional, and mechanistically meaningful.
+Sparse Autoencoders (SAEs) are tools for discovering interpretable latent features inside transformer models. They learn a sparse dictionary that approximates residual stream activations. SAEs are foundational in mechanistic interpretability because they can reveal latent structure that is difficult to isolate using neurons or attention heads alone.
 
-SAEs help bridge the gap between:
-- **behavioral mechanisms**,  
-- **component-level circuits**, and  
-- **latent representations**.
+However — as of 2024–2025 — SAEs are no longer the *only* or *primary* feature-discovery tool. They remain useful for concept exploration, but must be complemented with Crosscoders, Transcoders, and CLTs for modern circuit analysis.
 
-This page provides a practical, tool-focused introduction for MI researchers using SAEs to study transformer internals.
+This page explains how SAEs work, what they can (and cannot) do, and how they fit into the larger feature-discovery ecosystem.
+
+_Last Verified: 2025-11 • Status: Current_
 
 ---
 
-# **1. What SAEs Are**
+## 1. Overview
 
-An SAE is an autoencoder trained with **strong sparsity constraints**, causing it to learn a dictionary of **monosemantic features**:
+SAEs are learned dictionaries that reconstruct activations using sparse codes. Each SAE feature corresponds (ideally) to a semantically meaningful direction in the residual stream.
 
-- Each feature corresponds to a direction in activation space.
-- Each activation is a sparse combination of these features.
-- Many features capture **interpretable** semantics, structure, or safety signals.
+Key goals:
+- Identify disentangled latent directions
+- Enable interpretable feature visualization
+- Support circuit discovery through feature decomposition
+- Provide a foundation for interventions and patching
 
-The goal is *not* reconstruction quality — it is **interpretability**.
-
----
-
-# **2. Why SAEs Matter for MI**
-
-Sparse autoencoders allow researchers to uncover:
-
-### ✔ **Latent semantic features**
-- sentiment  
-- topic  
-- entity identity  
-- roles, relationships  
-- safety & risk cues  
-
-### ✔ **Structural features**
-- indentation  
-- list markers  
-- JSON schemas  
-- formatting blocks  
-
-### ✔ **Mechanistic components**
-- early knowledge activation  
-- logical inference direction  
-- safety refusal vectors  
-- chain-of-thought scaffolding  
-
-### ✔ **Intermediate algorithm steps**
-SAEs reveal features used *inside* circuits and mechanisms, not visible at the logit/layer level.
-
-### ✔ **Superposition resolution**
-SAEs partially disentangle overlapping directions in high-dimensional activations.
-
-SAEs are now central to MI research because they expose what the **residual stream truly represents**.
+SAEs operate on:
+- Residual stream vectors
+- MLP activations
+- Attention head outputs (less common)
 
 ---
 
-# **3. How SAEs Work (Conceptual)**
+## 2. How SAEs Work
 
-A sparse autoencoder consists of:
+An SAE is trained on activations A ∈ ℝᵈ to learn:
 
-### **Encoder**:  
-Transforms activations → sparse feature activations.
+- **Decoder matrix D** with interpretable feature vectors  
+- **Encoder**, typically linear + ReLU + sparsity penalty  
+- **Sparse codes** z, where only a few features activate for each token
 
-### **Decoder**:  
-Transforms features → reconstructed activations.
+Mathematically:
 
-### **Sparsity pressure** (L1, TopK, or Gated):  
-Forces most features to remain inactive except for those truly needed.
+*A ≈ D · z,  where z is sparse.*
 
----
-
-# **4. How to Use SAEs in Practice**
-
-This section outlines typical MI workflows using SAEs.
+Sparsity creates pressure for monosemantic features.
 
 ---
 
-## **4.1 Identify which layer and component to study**
-SAEs can be trained on:
-- residual stream (recommended)  
-- MLP activations  
-- attention outputs  
+## 3. Training Procedure
 
-The residual stream SAE is the most general-purpose.
-
----
-
-## **4.2 Train or load an SAE**
-You can:
-- train SAEs using Anthropic’s open-source code  
-- use publicly available SAE dictionaries  
-- load Neuronpedia SAE models  
-- use community TopK / JumpReLU variants  
-
-Choose:
-- **TopK** for stable, interpretable features  
-- **JumpReLU/Gated** for more nuanced monosemanticity  
-- **L1** sparsity for classic baseline behavior  
+1. Collect activations from a chosen layer or block.  
+2. Train the SAE encoder–decoder with sparse penalty.  
+3. Analyze:
+   - which features activate
+   - with which tokens
+   - under which contexts  
+4. Validate using:
+   - feature visualization  
+   - causal patching  
+   - correlation analysis  
 
 ---
 
-## **4.3 Examine top-activating inputs**
-For each feature:
-- find tokens / contexts that strongly activate it  
-- inspect shared patterns  
-- cluster similar features  
+## 4. What SAEs Can Reveal
 
-This step often reveals:
-- entity identity  
-- formatting schema  
-- role features  
-- safety vectors  
-- latent non-obvious concepts (e.g., “fake apology tone”)  
+SAEs can reveal:
+- Entity features  
+- Topic features  
+- Style features  
+- Reasoning heuristics  
+- Safety-related features  
+- Local structural signals  
+- Polysemantic-to-monossemantic splits  
 
----
-
-## **4.4 Combine with patching**
-SAE features can be patched or ablated:
-
-- **feature → suppression**  
-- **feature → addition**  
-- **vector editing**  
-- **activation replacement**  
-
-This identifies which features:
-- implement mechanisms  
-- participate in circuits  
-- contribute to failure cases  
-- encode safety rules  
+They are especially useful for:
+- Discovering *unknown* latent patterns  
+- Gaining intuition about model internals  
+- Bootstrapping feature dictionaries for other methods  
 
 ---
 
-## **4.5 Map features to mechanisms & circuits**
+## 5. SAE Variants
 
-Using SAEs you can:
+Common variants include:
+- **ReLU SAE**  
+- **Top-K SAE**  
+- **JumpReLU SAE**  
+- **Non-negative SAEs**  
+- **Residual-stream SAEs**  
+- **Per-layer activation SAEs**
 
-- link a feature to a specific **mechanism** (e.g., Coreference)  
-- find which **head types** activate the feature  
-- identify which **circuits** consume it  
-- understand how feature activations evolve across depth  
-
-This turns MI from qualitative to **mechanistic and quantitative**.
-
----
-
-# **5. Types of SAEs**
-
-### **1. L1 Sparse Autoencoders (classic)**
-- simple, widely used  
-- interpretable but noisy  
-- limited monosemanticity in large models  
-
-### **2. TopK SAEs**
-- enforce exact number of active features  
-- extremely stable  
-- high monosemanticity  
-- good for feature taxonomies  
-
-### **3. Gated SAEs / JumpReLU**
-- flexible sparsity  
-- capture more nuanced features  
-- best for high-capacity models  
-
-### **4. Dictionary Learning Variants**
-- feature merging  
-- feature splitting  
-- polysemantic features  
-- structured-sparsity approaches  
+Each has tradeoffs in interpretability vs reconstruction.
 
 ---
 
-# **6. What SAEs Can Reveal**
+## 5.5 Transcoders: Modeling Computation Instead of Activations (New)
 
-SAEs provide the clearest insights into latent directions such as:
+Transcoders are an alternative to SAEs that model the **computation** performed by MLPs, not just their activations. They have emerged as a more faithful tool for mechanistic analysis.
 
-### 🔹 **Entity Identity Vectors**  
-(e.g., “Obama”, “London”, “Spongebob”)
+Key properties:
+- Learn transformations mapping upstream → downstream representations  
+- Capture functional operators inside MLP blocks  
+- Skip-transcoders often outperform SAEs on interpretability metrics  
+- Better suited for understanding **circuits**, not just **concepts**
 
-### 🔹 **Sentiment, Tone, Emotion Features**  
-(sadness, formal tone, excitement)
+Advantages:
+- Recover feature interactions more reliably  
+- Avoid some SAE failure modes (feature fission, absorption)  
+- Support analysis of causal pathways through MLPs  
+- Integrate smoothly with Cross-Layer Transcoders (CLTs)
 
-### 🔹 **Safety & Policy Features**  
-(refusal tone, risk classification, redirect cues)
+When to use:
+- When you need to understand *causal computation*  
+- When modeling multi-step reasoning or safety pathways  
+- When SAE features appear unstable or duplicated
 
-### 🔹 **Formatting & Schema Features**  
-(JSON slot, key-value vector, markdown block)
+Transcoders vs SAEs vs CLTs:
 
-### 🔹 **Reasoning Substeps**  
-(CoT step start, intermediate calculation cues)
-
-### 🔹 **Narrative Features**  
-(character relationship, plot progression cue)
-
-These features connect deeply with your Mechanisms and Circuits taxonomy.
-
----
-
-# **7. Interpreting SAE Features: Best Practices**
-
-### ✔ Use many examples  
-A feature needs 50–200 examples to interpret reliably.
-
-### ✔ Look for **consistency across contexts**  
-True features show the same behavior everywhere.
-
-### ✔ Test with interventions  
-Patch/remove the feature and check if the mechanism breaks.
-
-### ✔ Examine both top-activating **tokens** and **spans**  
-Some features respond to phrases, not tokens.
-
-### ✔ Compare across layers  
-Early features are syntactic; late features more semantic/safety.
+| Method      | Models | Best for | Limitations |
+|-------------|--------|----------|-------------|
+| SAE         | activations | unknown concept discovery | poor for steering; unstable |
+| Transcoder  | computation | circuit understanding | more complex to train |
+| CLT         | cross-layer computation | full circuit tracing | newest, tooling still maturing |
 
 ---
 
-# **8. Feature–Mechanism Mapping Guide**
+## 6.5 Crosscoders: Multi-Layer Feature Discovery (New)
 
-Below is a mapping between feature classes and common wiki mechanisms:
+Crosscoders (2024–2025) are a major improvement over per-layer SAEs.
 
-| Feature Class | Related Mechanisms |
-|---------------|--------------------|
-| Entity / Role | Entity Tracking, Coreference |
-| Topic | Context Selection, Semantic Routing |
-| Formatting | Output Schema Enforcement, Formatting Preparation |
-| Safety | Content Detection, Safety Classification, Policy Enforcement |
-| Tone / Persona | Style Modulation, Response Polishing |
-| Logical / Reasoning | Multi-Step Inference, CoT Scaffolding |
-| Emotional | Semantic Transformation, Abstraction Mapping |
+They learn a **shared latent feature dictionary** across multiple layers:
 
----
+*One feature → Many layers.*
 
-# **9. Limitations of SAEs**
+Crosscoders solve the biggest practical problem with SAEs:
+### The “duplicate feature” epidemic.
+SAEs trained layer-by-layer produce:
+- thousands of near-duplicate features  
+- feature drift across depth  
+- fragmentation of circuits  
 
-SAEs are powerful but imperfect:
+Crosscoders fix this by:
+- Training one encoder across layers  
+- Learning decoders for each layer  
+- Producing stable, reusable features  
+- Eliminating duplicate features  
+- Simplifying long-range circuit reconstruction  
 
-- **feature splitting** (one concept split across several features)  
-- **feature absorption** (multiple concepts collapse into one feature)  
-- **instability across runs**  
-- **sensitivity to training hyperparameters**  
-- **monosemanticity varies by depth and model**  
-- **difficult to compare across models directly**
+Benefits:
+- Better alignment of features across depth  
+- Easier circuit tracing  
+- Enables **model diffing** (comparing two models via shared features)  
+- Helps stabilize downstream CLT-based attribution graphs  
 
-Use SAEs as evidence — not proof — unless validated with patching.
+When to use:
+- When circuits span many layers  
+- When you want stable features for CLTs  
+- When classical SAEs generate too many redundant directions  
 
----
-
-# **10. Recommended Tools & Resources**
-
-### ✔ **Anthropic SAEs repo**  
-Industry-standard implementation.
-
-### ✔ **Neuronpedia**  
-Interactive feature explorer with growing community support.
-
-### ✔ **OpenAI TopK SAE experiments**  
-Empirical analysis of monosemanticity.
-
-### ✔ **TransformerLens (TLens)**  
-Easily integrates with SAE features for patching workflows.
-
-### ✔ **Community dictionaries**  
-Available for multiple open models.
+Crosscoders are now the preferred feature-discovery tool for large-scale circuit mapping.
 
 ---
 
-# **11. Example Workflow Using SAEs**
+## 7. Using SAE Features for Intervention
 
-1. Choose a behavior to study (e.g., coreference failure).  
-2. Identify relevant layer (Middle).  
-3. Load residual-stream SAE for that layer.  
-4. Inspect top features that change between correct/incorrect runs.  
-5. Identify feature clusters related to entity identity.  
-6. Patch these features across runs.  
-7. Confirm circuit responsible for entity selection.  
-8. Document mechanism + feature synergy.
+SAE features can be edited via:
+- zeroing out *(ablation)*  
+- boosting *(amplification)*  
+- swapping *(counterfactuals)*  
 
-This combines SAE interpretability with causal analysis.
+Example:  
+*Removing a “toxic style” feature reduces unsafe completions.*
+
+But note:  
+**Interventions are more reliable with Crosscoder or Transcoder features.**
 
 ---
 
-# **12. Related Pages**
+## 8. Integration With Other Methods
 
-- [[Methods]]  
-- [[Glossary]]  
-- [[Mechanisms/Latent Feature Extraction]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Superposition]]
+SAEs integrate with:
+- Circuit Tracing  
+- Crosscoders  
+- Transcoders  
+- Activation Patching  
+- Attribution graphs  
+- Sparse feature visualizers  
+
+Modern workflows:
+1. Use Crosscoders for global features  
+2. Use SAEs for exploratory discovery  
+3. Use CLTs to map feature transformations  
+4. Use Transcoders for MLP-specific computation  
+
+---
+
+## 9. SAE Limitations, Critiques, and Current Debates (New & Expanded)
+
+As of 2024–2025, several limitations have become clear.
+
+### 9.1 Negative empirical results
+Recent studies showed:
+- **SAEs underperform simple baselines** on concept detection  
+- **SAEs perform poorly for model steering**  
+- **SAE interpretations are brittle**, changing under minimal perturbation  
+
+### 9.2 Adversarial vulnerability
+SAE features can flip activation meaning with tiny input changes.
+
+### 9.3 DeepMind deprioritization
+DeepMind publicly deprioritized SAE research in 2025 in favor of:
+- crosscoders  
+- transcoders  
+- CLT-based circuit tracing  
+
+### 9.4 Concept vs action distinction
+A key practical insight:
+
+**SAEs are good for *discovering unknown concepts*,  
+but not good for *acting on known concepts*.**
+
+For interventions, prefer:
+- Crosscoders  
+- Transcoders  
+- CLTs  
+
+### 9.5 When NOT to use SAEs
+Avoid SAEs when:
+- You need consistent cross-layer features  
+- You need reliable causal interventions  
+- You are studying long-range circuits  
+- You require high adversarial robustness  
+- Features need to be stable across contexts  
+
+---
+
+## 10. Best Practices
+
+- Prefer Crosscoders for large models  
+- Validate SAE features with interventions  
+- Combine SAE and CLT insights for circuit-level understanding  
+- Track feature stability across prompts  
+- Avoid overinterpreting polysemantic features  
+
+---
+
+## 11. Related Pages
+
+- [[Methods-Circuit-Tracing]]
+- [[Methods-Crosscoders]]
+- [[Methods-Benchmarks-and-Evaluation]]
+- [[Methods-Activation-Patching]]
+- [[MLP-Types-Cross-Layer-Transcoder]]
+- [[Mechanisms-Superposition]]
+- [[Mechanisms]]
+- [[Circuits]]
