@@ -1,5 +1,3 @@
-# Methods: Multimodal Interpretability
-
 Multimodal interpretability extends mechanistic interpretability beyond text-only models to **vision**, **vision–language**, and **video** transformers (ViTs, CLIP, VLMs, etc.). The goal is the same as in language models: recover human-understandable internal mechanisms — circuits, features, and subroutines — but now across *multiple modalities* and cross-modal alignment.
 
 Modern work focuses on:
