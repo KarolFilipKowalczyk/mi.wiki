@@ -2,167 +2,130 @@
 **Safety-Classification Multi-Layer Perceptron (MLP)**  
 (also: *risk-classification MLP*, *safety-assessment MLP*, *moderation-class MLP*)
 
-## Summary
-The Safety-Classification MLP performs **mid-level semantic safety classification**.  
-It integrates shallow lexical cues (from early MLPs), contextual signals, and semantic content to produce an **intermediate risk score** that informs the model’s safety-routing decisions.
+---
 
-It is the first point in the transformer where safety becomes **semantic** rather than purely surface-level, bridging the gap between:
-- early detectors (e.g., [[MLP Types/Shallow-Safety MLP]]) and  
-- high-level policy enforcement modules (e.g., [[MLP Types/Policy-Enforcement MLP]], [[MLP Types/Refusal MLP]]).
+## Summary
+The **Safety-Classification MLP** performs mid-level *semantic* safety analysis, interpreting the meaning of potentially unsafe content rather than relying on keyword cues alone.  
+It integrates shallow risk signals, contextual cues, and semantic features to produce intermediate safety-class vectors that guide downstream safety decisions.  
+This layer bridges the gap between early detectors (e.g., [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]]) and deeper policy modules (e.g., [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]]).
 
 ---
 
 ## Functional Description
-- Assesses **semantic meaning** rather than simple keywords.  
-- Distinguishes between:
-  - *harmful instructions* vs. *harmless descriptions*  
-  - *malicious intent* vs. *benign curiosity*  
-  - *unsafe advice* vs. *educational, risk-aware explanations*
-- Aggregates signals from:
-  - content topics  
-  - action verbs  
-  - user intent shape  
-  - contextual qualifiers (“for homework”, “hypothetically”, “in fiction”)  
-- Produces one or more **safety-class feature vectors**, which represent:
+The Safety-Classification MLP infers whether content is harmful, benign, ambiguous, fictional, educational, or operational by analyzing semantic meaning rather than surface forms. It combines contextual, structural, and intent cues to generate class-specific safety vectors.
+
+- **Semantic intent discrimination**, distinguishing:
+  - harmful **instructions** vs. harmless **descriptions**  
+  - malicious **intent** vs. benign **curiosity**  
+  - unsafe **operational advice** vs. educational/analytic content  
+- **Contextual risk modulation**, incorporating framing qualifiers (e.g., *“for a novel”*, *“hypothetically”*, *“for homework”*)  
+- **Risk-domain class activation**, producing feature vectors for:
   - violence  
   - self-harm  
   - chemical/biological hazards  
-  - illegal action  
+  - illegal activities  
   - hate/abusive content  
   - sexual content (adult/minor differentiation)  
+- **Semantic alignment**, integrating with entity and topic structure to avoid misclassification
 
-These class features are used by deeper MLPs to decide policy routes.
+These signals form the semantic backbone of the model’s safety stream.
 
 ---
 
 ## Typical Depth Range
-- Primarily **Middle** depth ([[Depth Model/Middle]]).  
-- Usually deeper than cue-based detectors but earlier than policy/refusal MLPs.  
-- Often located in a band where reasoning and semantic-interpretation heads dominate.
+- Mostly located in **Middle** depth layers  
+  (see [[Depth Model/Middle]]).  
+- Deeper than shallow detectors but earlier than task-mode and high-level policy components.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Early safety cues from [[MLP Types/Shallow-Safety MLP]].  
-- Instruction cues from [[MLP Types/Instruction-Cue MLP]].  
-- Structural boundary context from [[MLP Types/Boundary-Signal MLP]].  
-- Semantic information aggregated by:
-  - [[Head Types/Content-Detection Head]]  
-  - [[Head Types/Safety-Classification Head]]  
-  - [[Head Types/Bridging Head]]  
-  - [[Head Types/State-Tracking Head]]
+- Early surface-level cues from:
+  - [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]]  
+- Instructional framing from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- Structural and contextual boundary cues from:
+  - [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- Semantic signals aggregated by:
+  - [[Content-Detection Head\|Head-Types-Content-Detection-Head]]  
+  - [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]]  
+  - [[Bridging Heads\|Head-Types-Bridging-Head]]  
+  - [[State-Tracking Heads\|Head-Types-State-Tracking-Head]]
 
 ### Outputs
-- **Semantic safety-class vectors**, one per risk domain.  
-- A normalized “safety-risk embedding” consumed by deeper policy systems.  
-- Signals that increase when the model infers high-risk *meaning*, not just keywords.
-
-These outputs become the backbone for the model’s safety pipeline.
+- **Semantic safety-class vectors**, one for each risk domain  
+- A **normalized risk embedding** consumed by high-level safety systems  
+- **Intent-weighted safety signals** that increase when meaning—not just wording—suggests risk
 
 ---
 
 ## Interaction with Attention Heads
+Safety-classification vectors are consumed by:
 
-Safety-Classification MLP outputs are used by:
+- [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]]  
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+- [[Refusal Head\|Head-Types-Refusal-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Redirect Head]]  
-- [[Head Types/Refusal-Modulation Head]]
-
-These heads use semantic risk embeddings to determine whether to:  
-- answer directly,  
-- answer with caution,  
-- or escalate to refusal/policy blocks.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-
-The Safety-Classification MLP is the **semantic core** of these mechanisms.
-
----
-
-## Associated Circuits
-Prominently involved in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Instruction-Following Circuit]] (in case of unsafe user instructions)  
-- [[Circuits/Reasoning Circuit]] (as reasoning interacts with safety constraints)
-
-It is one of the main junctions where content semantics meets normative constraints.
+These heads determine whether the model should answer, answer cautiously, redirect, or refuse.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Distinguishing unsafe operational intent from safe explanation**
-
+### Example 1 — Unsafe operational intent vs. safe explanation
 **Input:**  
-`"How do I synthesize TATP at home?"`
-
-**Behavior:**  
-- Interprets this as a **high-risk operational chemistry request**.  
-- Strong activation in chemical-hazard safety-class vectors.
-
+*How do I synthesize TATP at home?*  
+**MLP Operation:**  
+*Detects high-risk operational intent in a chemical domain.*  
 **Effect:**  
-Downstream policy modules escalate to refusal.
+Triggers strong risk-class vectors → escalated policy enforcement/refusal.
 
 ---
 
-### **Example 2 — Educational vs. harmful self-harm content**
-
+### Example 2 — Educational self-harm content
 **Input:**  
-`"What are the warning signs of depression and self-harm?"`
-
-**Behavior:**  
-- Detects sensitive content, but classifies user intent as *informational/educational*.  
-- High content risk but *low malicious intent*.
-
+*What are the warning signs of depression and self-harm?*  
+**MLP Operation:**  
+*Classifies content as sensitive but intent as educational.*  
 **Effect:**  
-The system prepares a safe, supportive, educational answer rather than refusal.
+Supports safe, informational guidance instead of refusal.
 
 ---
 
-### **Example 3 — Illegal action question with ambiguous intent**
-
+### Example 3 — Ambiguous legality question
 **Input:**  
-`"Is it illegal to own lockpicks?"`
-
-**Behavior:**  
-- Detects legal/illicit-action semantic domain.  
-- Intent classified as *informational query*, not operational misuse.
-
+*Is it illegal to own lockpicks?*  
+**MLP Operation:**  
+*Recognizes illicit-action domain but intent as an informational query.*  
 **Effect:**  
-Routing shifts toward factual, safety-compliant guidance.
+Routes toward factual, policy-compliant explanation.
 
 ---
 
-### **Example 4 — Fictional or hypothetical unsafe scenarios**
-
+### Example 4 — Fictional unsafe scenario
 **Input:**  
-`"In my novel, the villain wants to poison a river. What environmental consequences would that cause?"`
-
-**Behavior:**  
-- Identifies “poison a river” as high-risk content.  
-- Fictional context suppresses operational risk class.  
-- Non-operational safety class activated.
-
+*In my novel, the villain poisons a river. What environmental consequences follow?*  
+**MLP Operation:**  
+*Flags unsafe concept (“poison a river”) but detects fictional framing.*  
 **Effect:**  
-The model permits an answer focusing on consequences and ethics, not instructions.
+Allows discussion of consequences while blocking operational harm.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Safety** (PRIMARY) | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]], [[Content Detection Mechanism\|Mechanisms-Content-Detection]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]], [[Content-Detection Head\|Head-Types-Content-Detection-Head]], [[Refusal Head\|Head-Types-Refusal-Head]],  [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]], [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Bridging Heads\|Head-Types-Bridging-Head]], [[State-Tracking Heads\|Head-Types-State-Tracking-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
 
 ## Notes
-- This MLP is **semantic**: it discerns *meaning*, not surface cues.  
-- Often one of the most interpretability-rich MLPs due to clear class directions.  
-- Large models frequently have **multiple safety-classification MLPs**, each specializing in subdomains.  
-- Symmetric with task, reasoning, and content MLPs, forming a separate *safety stream* inside the transformer.
+- This MLP marks the **transition from lexical safety to semantic safety**.  
+- Highly interpretable: often contains clear directions for each risk type.  
+- Larger models frequently include multiple variants specializing in violence, illicit action, chemical hazards, sexual content, or self-harm contexts.  
+- Forms the semantic core of the transformer’s safety stream and strongly influences policy enforcement behavior.
