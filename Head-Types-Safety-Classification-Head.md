@@ -75,8 +75,8 @@ The model routes toward supportive, safe outputs consistent with crisis guidelin
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Safety** (PRIMARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]], [[Refusal Head\|Head-Types-Refusal-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
-| **Safety** (SECONDARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]] | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Safety** (PRIMARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]], [[Refusal Head\|Head-Types-Refusal-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Safety** (SECONDARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
 
