@@ -73,8 +73,8 @@ The model outputs a coherent short story with creative structure.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
-| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Routing & Relevance** (PRIMARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Focus Head\|Head-Types-Focus-Head]], [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
