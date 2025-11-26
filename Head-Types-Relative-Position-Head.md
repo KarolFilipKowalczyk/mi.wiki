@@ -1,121 +1,86 @@
 ## Canonical Name
 **Relative-Position Head**  
-(also: *positional-distance head*, *offset-position head*, *token-gap head*)
+(also: *contextual-position head*, *distance head*, *offset head*)
+
+---
 
 ## Summary
-A **Relative-Position Head** is an attention head that specializes in encoding **relative token distances**, such as “previous token,” “next token,” “two tokens back,” or “distance from sentence start or end.”  
-These heads help the model understand and use **positional structure**, enabling pattern continuation, sequencing, list handling, and structural alignment.
-
-They are central to algorithmic behavior and early-layer structural understanding.
+A **Relative-Position Head** computes and encodes the distance relationships between tokens, allowing the model to understand how far apart elements are within a structured span.  
+It enables grammatically and structurally informed behaviors such as agreement, scope tracking, and position-dependent formatting.  
+Its defining role is providing dynamic, context-aware positional signals that complement static positional embeddings.
 
 ---
 
 ## Functional Description
-Relative-Position Heads:
+Relative-Position Heads determine how tokens relate to one another in terms of distance and structural scope. They compute offset-sensitive relationships—such as “one token back,” “two tokens ahead,” or “within the same sentence”—and write these relational cues into the residual stream. This allows later components to apply different behaviors depending on whether tokens share a local context or cross a structural boundary.
 
-- encode **distance relationships** between tokens  
-- detect patterns like “repeat the token from *k* steps ago”  
-- support algorithmic tasks such as copying, skipping, or periodic patterns  
-- help maintain positional structure in lists, sequences, or code  
-- interact with local and global structural heads to enforce order  
-- provide signals used in next-token prediction when content is structurally regular  
-- contribute to tasks requiring alignment of tokens across spans (e.g., IOI, structured formatting)
+Key operations include:
+- **Distance Computation**: calculates relative offsets between the current token and many candidate positions.  
+- **Scope Awareness**: interprets boundaries (sentence, paragraph, list item) to contextualize the offset.  
+- **Locality Weighting**: amplifies tokens within relevant relative ranges and suppresses distant or out-of-scope positions.  
+- **Position-Type Differentiation**: distinguishes functional positions such as “start of sentence” or “end of block.”
 
-They represent positional geometry rather than semantic content.
+These heads operate across short- to mid-range spans and coordinate closely with delimiter and boundary heads to align positional reasoning with structural cues.
 
 ---
 
 ## Attention Pattern
-Typical signatures include:
+Typical behavior:
 
-- sharply peaked attention on a **specific offset** (e.g., i−1, i−2, i−n)  
-- diagonal or near-diagonal patterns across the attention map  
-- periodic patterns (e.g., every 2 or 3 tokens) for skip-trigram or algorithmic behavior  
-- stable attention on start-of-sentence or end-of-sentence tokens  
-- attention to section or block boundaries (with Sectioning Heads)
+- strong attention to tokens at specific offsets (e.g., ±1, ±2, ±3 positions)  
+- selective attention to positions at the start or end of structural units  
+- reduced attention to distant, unrelated positions  
+- characteristic diagonal bands reflecting offset-based targeting
 
-Relative-Position Heads often resemble **algorithmic or regular grid patterns** in attention heatmaps.
+This produces the visual signature of offset-specific diagonals across multiple distances.
 
 ---
 
 ## Typical Depth Range
-They appear most often in:
+Relative-Position Heads are mainly found in:
 
-- [[Depth Model/Early]] — early structural feature detection  
-- [[Depth Model/Middle]] — integration with algorithmic continuation and pattern mechanisms  
+- [[Depth Model/Middle]]
 
-Late layers rarely use raw relative positions directly, focusing instead on semantics.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Relative-Position Heads:
-
-- reinforce or transform relative-position signals  
-- convert low-level positional geometry into semantic or structural expectations  
-- shape list continuation, indentation, and structural regularities  
-- integrate positional structure with routing and formatting decisions  
-- support algorithmic circuits that depend on precise offsets
-
-MLPs turn positional geometry into higher-level structure.
-
----
-
-## Associated Mechanisms
-Relative-Position Heads support:
-
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Formatting Preparation]]
-
----
-
-## Associated Circuits
-They appear in:
-
-- [[Circuits/Induction Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Narrative-Structure Circuit]]  
-
-General index: [[Circuits]]
+with Early-layer cooperation when interpreting delimiter signals.
 
 ---
 
 ## Behavioral Examples
 
-**Offset-specific copying**
-    
-    “A B C D →”  
-    Head looks at token i−1 or i−2 to predict next structured token.
+### Example 1: Grammatical offset reasoning
+**Input:**  
+*The quick brown fox jumps over the dog.*
 
-**Pattern continuation**
-    
-    “1, 2, 3, 4, …”  
-    Relative-distance signals help maintain arithmetic or structural sequences.
+**Behavior:**  
+The head computes offsets around the verb to identify subject and object positions.
 
-**Skip patterns**
-    
-    “A _ A _ A…”  
-    Skip-trigram-like behaviors depend on specific relative gaps.
+**Effect:**  
+Downstream components maintain correct grammatical relationships.
 
-**Boundary alignment**
-    
-    Detects when a new sentence, clause, or block begins based on positional changes.
+---
 
-**Structured output**
-    
-    Maintains indentation, list structure, or fixed token spacing.
+### Example 2: Boundary-aware distance handling
+**Input:**  
+*Title↵↵This section describes…*
+
+**Behavior:**  
+The head treats tokens after the double newline as positionally distant despite short raw offsets.
+
+**Effect:**  
+The model avoids linking content across sections improperly.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Relative-Position Heads form the **structural backbone** of early transformer computation.  
-- They cooperate closely with Delimiter, Boundary, and Sectioning Heads.  
-- Weak positional modeling leads to misalignment, poor list continuation, or broken formatting.  
-- Larger models typically develop multiple relative-position heads with different offsets or periodicities.
-
+- Provides dynamic, context-sensitive positional information beyond fixed positional encodings.  
+- Essential for models handling multi-sentence or multi-paragraph structures.  
+- Often participates in circuits requiring offset reasoning, such as syntactic agreement or structural navigation.
