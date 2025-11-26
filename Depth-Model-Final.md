@@ -53,7 +53,6 @@ Mechanisms commonly active in the Final depth zone include:
 - [[Mechanisms/Redirection Mechanism]]
 - [[Mechanisms/Content Detection]]
 - [[Mechanisms/Global Attention Routing]]
-- [[Mechanisms/Representation Compression]]
 
 ---
 
