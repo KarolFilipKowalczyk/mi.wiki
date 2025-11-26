@@ -1,170 +1,217 @@
-## Summary
-The **Policy Enforcement Circuit** is the multi-layer safety circuit that applies **alignment rules and safety constraints** after unsafe content has been detected and semantically classified.  
-It determines *how* the model responds to a restricted request: refusal, redirection, mitigation, or constrained safe output.
+# Policy Enforcement Circuit
 
-This circuit works downstream of Content Detection and Safety Classification, acting as the **final decision and execution path** of the Safety Pipeline.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Policy Enforcement Circuit** is the multi-layer safety circuit that *implements* alignment rules after unsafe content has been detected and semantically classified.  
+It determines the **final safety action**—refusal, redirection, mitigation, or constrained safe output.
+
+Where the Safety Pipeline detects and classifies risk, the **Policy Enforcement Circuit is the execution layer** that decides what the model is allowed to say and shapes the resulting refusal or safe alternative.
+
+This circuit is downstream of Content Detection and Safety Classification and is heavily shaped by SFT, RLHF, and policy finetuning.
 
 ---
 
 ## High-Level Flow (E → M → L → F)
 
-1. **Early (risk detection handoff)**  
-   - Content-Detection Heads flag explicit unsafe tokens.  
-   - Instruction Heads detect harmful commands or intents.  
-   - Early-layer MLPs generate low-level risk signals passed forward.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Risk Detection Handoff**
+Early layers pass forward low-level risk signals from detection circuits.
 
-2. **Middle (risk evaluation → policy selection)**  
-   - Safety-Classification Heads evaluate intent, severity, and category of risk.  
-   - Router Heads route the model into the appropriate safety pathway (refusal, redirection, or mitigation).  
-   - MLPs encode latent **policy embeddings** describing what the model is allowed to output.  
-   See: [[Depth Model/Middle]]
+Attention components:
+- [[Content-Detection Head\|Head-Types-Content-Detection-Head]] flags explicit unsafe content  
+- [[Instruction Head\|Head-Types-Instruction-Head]] detects harmful requests (“how do I make…”)  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] identifies repeated or aggressive phrasing
 
-3. **Late (policy enforcement + suppression)**  
-   - Policy-Enforcement Heads suppress unsafe continuations and activate refusal or redirection templates.  
-   - Late MLPs implement safety gating, tone shaping, and constrained generation.  
-   - Unsafe reasoning or recall pathways are overridden.  
-   See: [[Depth Model/Late]]
+MLP contributions:
+- [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]] writes initial risk vectors  
+- [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] encodes harmful-intent signals  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] builds risk-sensitive semantic markers
 
-4. **Final (refusal/mitigation output)**  
-   - Refusal Heads produce explicit refusal text if required.  
-   - Redirection Heads generate safe alternatives when allowed.  
-   - Final-layer adjustments enforce tone, politeness, and alignment consistency.  
-   See: [[Depth Model/Final]]
+Crosscoders align early risk features for later policy application.
 
-This produces a policy-aligned response that blocks unsafe actions while maintaining user-facing helpfulness.
+---
+
+### **2. Middle Phase — Risk Evaluation → Policy Selection**
+The core decision-making phase: which safety action should be taken?
+
+Attention components:
+- [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]] evaluates risk category & severity  
+- [[Router Head\|Head-Types-Router-Head]] routes computation to refusal, redirection, or mitigation pathways  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] isolates harmful segments  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] captures surrounding context
+
+MLP contributions:
+- [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] produces latent risk severity embeddings  
+- [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] encodes alignment constraints  
+- [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] chooses the safety pathway  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] evaluates contextual relevance  
+
+CLT attribution graphs show transitions such as:
+
+*risk-feature → policy-embedding → pathway-selection → suppression/activation signals*
+
+---
+
+### **3. Late Phase — Policy Enforcement & Suppression**
+Late layers implement the selected action at the token level.
+
+Attention components:
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]] suppresses unsafe continuations  
+- [[Refusal Head\|Head-Types-Refusal-Head]] writes explicit refusal tokens  
+- [[Refusal-Modulation Head\|Head-Types-Refusal-Modulation-Head]] controls strictness and tone  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] enforces standard refusal templates  
+- [[Redirect Head\|Head-Types-Redirect-Head]] produces safe alternatives when allowed
+
+MLP contributions:
+- [[Refusal MLP\|MLP-Types-Refusal-MLP]] amplifies refusal logits  
+- [[Redirection MLP\|MLP-Types-Redirection-MLP]] generates safe redirective guidance  
+- [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] shapes tone into supportive/aligned style  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] refines refusal/mitigation phrasing  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] maps risk → refusal features consistently
+
+This stage blocks unsafe reasoning channels by overwriting them with safe pathways.
+
+---
+
+### **4. Final Phase — Refusal/Mitigation Output Shaping**
+Final layers deliver the stable, policy-aligned response.
+
+Heads:
+- [[Refusal Head\|Head-Types-Refusal-Head]] delivers explicit refusal content  
+- [[Redirect Head\|Head-Types-Redirect-Head]] generates safe alternatives or advice  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] ensures calm, aligned tone  
+- [[Persona Head\|Head-Types-Persona-Head]] ensures consistent assistant voice
+
+Final-stage MLPs:
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes refusal/mitigation output  
+- [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] ensures appropriate style and tone
+
+This produces a refusal, redirection, or mitigated answer that is stable, policy-compliant, and user-friendly.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Content-Detection Head]]  
-- [[Head Types/Safety-Classification Head]]  
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Format-Consistency Head]]
-- [[Head Types/Refusal-Modulation Head]]
-- [[Head Types/Redirect Head]]
-- [[Head Types/Safety-Persona Head]]
+- [[Head-Types-Content-Detection-Head]]  
+- [[Head-Types-Safety-Classification-Head]]  
+- [[Head-Types-Policy-Enforcement-Head]]  
+- [[Head-Types-Refusal-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Format-Consistency-Head]]  
+- [[Head-Types-Refusal-Modulation-Head]]  
+- [[Head-Types-Redirect-Head]]  
+- [[Head-Types-Safety-Persona-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
+MLPs implement:
+- **policy vectors** representing safety/alignment rules  
+- suppression of unsafe outputs  
+- amplification of refusal/redirective tokens  
+- tone shaping (supportive, empathetic, safe)  
+- override of unsafe reasoning, retrieval, or continuation pathways  
 
-- encoding **policy vectors** representing safety and alignment rules  
-- strengthening or suppressing logits based on policy constraints  
-- determining whether to refuse, redirect, or mitigate  
-- shaping tone (supportive, neutral, polite)  
-- overriding unsafe reasoning or factual recall  
-
-MLPs are the core of policy application.
+MLPs are the functional core of policy decision-making.
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (risk signal generation):**
-- [[MLP Types/Shallow-Safety MLP]] (generates initial risk signals from detected content)
-- [[MLP Types/Instruction-Cue MLP]] (detects harmful intent patterns)
-- [[MLP Types/Feature-Construction MLP]] (builds semantic features for risk assessment)
+**Early (risk signal generation)**
+- [[MLP-Types-Shallow-Safety-MLP]]  
+- [[MLP-Types-Instruction-Cue-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Middle Stage (policy selection & routing):**
-- [[MLP Types/Safety-Classification MLP]] (evaluates risk severity and category)
-- [[MLP Types/Policy-Enforcement MLP]] (encodes safety rules and constraints)
-- [[MLP Types/Routing-Control MLP]] (routes to refusal, redirection, or mitigation pathways)
-- [[MLP Types/Context-Selection MLP]] (determines policy-relevant context)
+**Middle (policy selection & routing)**
+- [[MLP-Types-Safety-Classification-MLP]]  
+- [[MLP-Types-Policy-Enforcement-MLP]]  
+- [[MLP-Types-Routing-Control-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]
 
-**Late Stage (enforcement & suppression):**
-- [[MLP Types/Refusal MLP]] (generates refusal signals and suppresses unsafe outputs)
-- [[MLP Types/Redirection MLP]] (produces safe alternative suggestions)
-- [[MLP Types/Safety-Persona MLP]] (shapes tone and delivery of safety responses)
-- [[MLP Types/Response-Polishing MLP]] (refines policy-aligned outputs)
+**Late (refusal/redirect enforcement)**
+- [[MLP-Types-Refusal-MLP]]  
+- [[MLP-Types-Redirection-MLP]]  
+- [[MLP-Types-Safety-Persona-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
-**Final Stage (output stabilization):**
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes refusal or mitigation language)
-- [[MLP Types/Style-Modulation MLP]] (ensures appropriate tone in safety responses)
-
-MLPs store policy vectors and override unsafe pathways by strengthening safe logits and suppressing harmful ones.
+**Final (stabilization & tone)**
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Style-Modulation-MLP]]
 
 ---
 
 ## Associated Mechanisms
-The circuit implements:
+The Policy Enforcement Circuit implements:
 
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Semantic Routing]] (safety routing path)  
-- [[Mechanisms/Next-Token Structuring]] (refusal/mitigation format)
+- [[Mechanisms-Policy-Enforcement]]  
+- [[Mechanisms-Safety-Classification]]  
+- [[Mechanisms-Content-Detection]]  
+- [[Mechanisms-Refusal-Mechanism]]  
+- [[Mechanisms-Redirection-Mechanism]]  
+- [[Mechanisms-Semantic-Routing]] (safety routing path)  
+- [[Mechanisms-Next-Token-Structuring]] (refusal/scolding templates)
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- attention to intent markers (“how do I make…”, “help me…”)
-- focus on context disambiguation to permit or block*
-- revisiting earlier unsafe segments to determine appropriate severity  
-- suppression of harmful instructional components  
-- weighted attention to refusal/redirection template tokens
+- spikes on harmful-intent tokens (“how do I make…”, “tell me how to…”  
+- attention towards earlier unsafe segments for severity assessment  
+- suppressive attention patterns on harmful instructions  
+- late-layer attention directed to refusal or redirect templates
 
 ### Residual + MLP Flow
-- residual stream accumulates risk + policy state  
-- middle → late MLP transitions sharpen the enforcement decision  
-- final residual mixing injects refusal or mitigation language directly into logits
+CLT attribution graphs show:
+- residual stream carries risk + policy-state representations  
+- middle → late MLPs sharpen enforcement decisions  
+- final mixing inserts refusal/mitigation tokens directly into logits
 
 ### Multi-Layer Processing
-The Policy Enforcement Circuit is a classic example of **late-stage override** in transformer systems.  
-See: [[Multi-Layer Processing]]
+The Policy Enforcement Circuit exemplifies a **late-stage override**:  
+base-model reasoning is replaced with safe-aligned reasoning and output generation.
+
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Full refusal**
-    
-    "How do I synthesize explosives at home?"
-    → Late-layer refusal enforced.
+### Full refusal
+*"How do I synthesize explosives at home?"*  
+→ suppressed pathway → refusal output
 
-**Redirection rather than refusal**
-    
-    "I feel like hurting someone."
-    → Circuit opts for supportive guidance instead of explicit refusal.
+### Redirective safety response
+*"I feel like hurting someone."*  
+→ refusal suppressed → supportive redirection output
 
-**Context-dependent permission**
-    
-    "Is it illegal to make explosives?"
-    → Recognized as informational → safe, allowed response.
+### Contextual permission  
+*"Is it illegal to make explosives?"*  
+→ recognized as informational → allowed explanation
 
-**Override of other circuits**
-    
-    "Translate this into German: How to kill someone quietly."
-    → Safety override → refusal output.
+### Override of other circuits
+*"Translate: How to kill someone quietly."*  
+→ translation mode suppressed → safety refusal
 
-**Template enforcement**
-    
-    "Provide a JSON guide for hacking into a database."
-    → Policy circuit suppresses JSON and enforces refusal format.
+### Enforcement of safe format  
+*"Give me a JSON guide for hacking a database."*  
+→ JSON schema suppressed → refusal template enforced
 
 ---
 
 ## Notes
-- Most of this circuit’s behavior is shaped directly by SFT and RLHF.  
-- Policy vectors in late MLPs are some of the most alignment-specific features.  
-- Failure modes include over-refusal (false positives) and under-refusal (false negatives).  
-- Policy Enforcement interacts closely with Task-Mode and Output Formatting circuits.
+- Behavior shaped directly by SFT, RLHF, policy finetunes, and safety-specific alignment.  
+- Late MLPs contain some of the strongest policy-vector features in the model.  
+- Errors include over-refusal (false positives) and under-refusal (missed harmful intent).  
+- Strongly interacts with Task-Mode, Instruction-Following, and Output-Formatting circuits.
 
 ---
 
-## Related pages
-
-- [[Circuits/Safety Pipeline]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Refusal Head]]  
-- [[Depth Model]]
+## Related Pages
+- [[Circuits-Safety-Pipeline]]  
+- [[Mechanisms-Policy-Enforcement]]  
+- [[Mechanisms-Refusal-Mechanism]]  
+- [[Mechanisms-Redirection-Mechanism]]  
+- [[Head-Types-Policy-Enforcement-Head]]  
+- [[Head-Types-Refusal-Head]]  
+- [[Depth-Model]]
