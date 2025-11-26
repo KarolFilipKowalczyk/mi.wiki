@@ -1,118 +1,86 @@
 ## Canonical Name
-**Copy-Suppression Head**  
-(also: *anti-copy head*, *negative-copy head*, *copy-blocking head*)
+**Copy Suppression Head**  
+(also: *copy inhibitor head*, *negative-attention head*, *suppression head*)
+
+---
 
 ## Summary
-A **Copy-Suppression Head** is an attention head that **reduces or blocks the influence of source tokens** that the model should *not* copy into its output.  
-While some heads (e.g., Previous-Token Heads, Name-Mover Heads) *promote* copying, Copy-Suppression Heads do the opposite: they **prevent unwanted repetition** and **suppress distractor tokens**.
-
-They are essential for preventing erroneous copying in tasks such as factual retrieval, IOI, dialogue, and safety enforcement.
+A **Copy Suppression Head** reduces the probability of copying an entity or token that appears in context but should *not* be repeated in the model’s output.  
+It prevents irrelevant, stale, or misleading entities from being surfaced, especially when they are syntactically salient but semantically incorrect.  
+Its defining characteristic is targeted inhibitory updates that push the model away from repeating the wrong token.
 
 ---
 
 ## Functional Description
-Copy-Suppression Heads:
+A Copy Suppression Head identifies tokens that are likely to be incorrectly copied—typically recently mentioned names, repeated words, or prominent entities—and suppresses their logit contribution. It works by attending to these distractor tokens and writing negative-direction vectors into the residual stream, counteracting the model’s natural tendency to copy high-salience contextual items. This prevents failures such as repeating the wrong name, duplicating irrelevant content, or echoing text fragments that are no longer logically appropriate.
 
-- identify tokens that should **not** be propagated forward (names, locations, subjects, filler)  
-- subtract or down-regulate residual contributions from unwanted copies  
-- prevent the model from echoing irrelevant or harmful content  
-- help distinguish between relevant and irrelevant spans in retrieval tasks  
-- reduce noise in the residual stream by removing unhelpful lexical signals  
-- counterbalance heads that strongly favor copying (e.g., previous-token or name-mover heads)
+Key operations include:
+- **Distractor detection:** identifies high-salience tokens that should not be copied.  
+- **Negative logit steering:** writes inhibitory signals targeting these words’ embeddings.  
+- **Error avoidance:** reduces repetition errors and misaligned name copying.  
+- **Coordination with entity-tracking:** ensures state-relevant entities are preserved while irrelevant ones are suppressed.
 
-They operate as a **cleanup mechanism**, ensuring the model does not blindly replicate earlier text.
+Copy Suppression Heads often complement Name-Mover and S-Inhibition Heads in disambiguation-heavy contexts.
 
 ---
 
 ## Attention Pattern
-Typical behaviors:
+Typical behavior:
 
-- attention spikes on **irrelevant or misleading tokens**  
-- negative residual contributions aimed at reducing their influence  
-- distributed suppression across repeated patterns (lists, filler, boilerplate)  
-- counter-attention to high-copy-risk positions, especially in early narrative or example text  
-- collaboration with S-Inhibition Heads to suppress competing entities or details
-
-Copy-Suppression Heads often activate when the model is at risk of “echoing” earlier text incorrectly.
+- selective attention to tokens that are not the correct answer but are strong distractors  
+- one or more sharp peaks on tokens the model must *avoid* repeating  
+- residual updates with negative or neutralizing directional components  
+- complementary patterns to heads that amplify correct entities or facts
 
 ---
 
 ## Typical Depth Range
-Copy-Suppression Heads most often appear in:
+Copy Suppression Heads are mainly found in:
 
-- [[Depth Model/Middle]] — identifying potential copy errors  
-- [[Depth Model/Late]] — enforcing suppression to stabilize output  
+- [[Depth Model/Early]] → [[Depth Model/Middle]]
 
-They rarely appear in Early layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs that work with Copy-Suppression Heads:
-
-- produce **anti-copy vectors** to counteract strong copying pathways  
-- detect patterns associated with unwanted copying (e.g., subjects in IOI)  
-- enforce schema adherence (especially during structured output)  
-- maintain constraints that prevent repetition or hallucinated copying  
-- interact with routing mechanisms to decide when copying is or isn’t appropriate
-
-Together, the head+MLP system makes copying **context-aware** rather than automatic.
-
----
-
-## Associated Mechanisms
-Copy-Suppression Heads support:
-
-- [[Mechanisms/Relevance Filtering]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/IOI Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Safety Pipeline]]  
-
-General index: [[Circuits]]
+with particularly strong versions appearing in later layers for IOI-style disambiguation.
 
 ---
 
 ## Behavioral Examples
 
-**Blocking incorrect entity repetition**
-    
-    “Alice gave a gift to Bob. Who received it?”
-    → prevents copying “Alice”.
+### Example 1: Avoiding repetition of a distractor entity
 
-**Suppressing irrelevant boilerplate**
-    
-    Long prompt with disclaimers or formatting → suppresses non-essential text.
+**Input:**  
+*Alice gave Bob a gift. Later, she thanked*
 
-**Ensuring correct formatting**
-    
-    While generating JSON → suppresses stray characters or tokens from earlier context.
+**Behavior:**  
+The head attends to *Alice* (the distracting subject) and suppresses her embedding.
 
-**Preventing content echoing**
-    
-    User: “Do not repeat this sentence.”  
-    → suppresses the previous line to avoid echo.
+**Effect:**  
+The model avoids incorrectly repeating *Alice* and shifts probability toward the correct entity.
 
-**Dialogue hygiene**
-    
-    Prevents repeating user mistakes, typos, or irrelevant phrases.
+---
+
+### Example 2: Preventing irrelevant repetition
+
+**Input:**  
+*The report covers climate policy, economic trends, and migration. Summarize the findings.*
+
+**Behavior:**  
+The head inhibits copying overly specific terms—e.g., *climate policy*—when the task is a general summary.
+
+**Effect:**  
+The model produces a broad-summary instead of repeating narrow fragments.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Focus Head\|Head-Types-Focus-Head]], [[Topic Relevance Head\|Head-Types-Topic-Relevance-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking\|Mechanisms-Entity-Tracking]] | [[S-Inhibition Head\|Head-Types-S-Inhibition-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
 
 ## Notes
-- Copy-Suppression Heads complement Name-Mover Heads and S-Inhibition Heads in selection circuits.  
-- They are critical for **precision retrieval**, **avoidance of hallucination**, and **schema-consistent output**.  
-- Larger models often develop multiple specialized suppression heads (for entities, punctuation, formatting, or safety).  
-- This head type demonstrates that not all transformer computation is additive — *subtracting* features is equally important.
-
+- Prevents erroneous copying of salient but contextually incorrect tokens.  
+- Complements Name-Mover and S-Inhibition Heads in ambiguous multi-entity prompts.  
+- Plays a major role in reducing hallucinated repetitions and ensuring semantic fidelity.
