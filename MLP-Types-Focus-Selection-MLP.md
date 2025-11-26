@@ -114,7 +114,7 @@ These heads use focus-selection vectors to modulate attention toward the most im
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Focus Heads\|Head-Types-Focus-Head]], [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Focus Heads\|Head-Types-Focus-Head]], [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
