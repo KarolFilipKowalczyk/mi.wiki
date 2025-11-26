@@ -1,126 +1,88 @@
 ## Canonical Name
-**Algorithmic-Continuation Head**  
-(also: *structured-continuation head*, *rule-like continuation head*)
+**Algorithmic Continuation Head**  
+(also: *algorithmic head*, *sequence head*, *rule-following head*)
+
+---
 
 ## Summary
-An **Algorithmic-Continuation Head** extends sequences or structures according to simple, rule-like patterns.  
-Unlike Local-Pattern Heads (pure recognition) or Induction Heads (A B … A → B reasoning), these heads perform **intermediate-level continuation** based on predictable patterns such as numbering, enumeration, stepwise logic, or syntactic templates.
-
-They are a key building block for shallow reasoning behaviors and structured text generation.
+An **Algorithmic Continuation Head** identifies and extends rule-governed sequences such as ordered lists, progressions, or systematic patterns.  
+It enables the model to follow algorithmic structures—like counting, ordered categories, or cyclic sequences—beyond explicit memorization.  
+Its defining characteristic is its strong attention to prior items in a learned sequence to derive the correct next step.
 
 ---
 
 ## Functional Description
-Algorithmic-Continuation Heads identify and extend patterns such as:
+An Algorithmic Continuation Head generalizes structured patterns by attending to earlier sequence elements and extracting relationships that define the order. Instead of copying or matching specific tokens, it infers the underlying rule—numerical increment, ordered categories, day-of-week progression, and similar algorithmic templates. It then writes continuation signals into the residual stream that bias the model toward logically consistent next elements.
 
-- numbered sequences (“1., 2., 3., …”)  
-- ordered categories (“first, second, third, …”)  
-- list-like structures  
-- step-by-step instructions  
-- arithmetic-like token patterns (“A1, A2, A3…”)  
-- repeated structural frames in code or markup  
+Key operations include:
+- **Sequence-rule extraction**: identifies incremental or categorical relationships across earlier tokens.  
+- **Pattern-generalized continuation**: promotes output that fits the inferred ordering rule.  
+- **Cyclic structure modeling**: handles wraparound sequences (e.g., Monday → Tuesday → …).  
+- **Error correction**: dampens predictions that conflict with the established progression.
 
-They capture **systematic continuation** that goes beyond simple mimicry but does not require semantic reasoning.
+These heads operate over moderate attention ranges and depend on earlier lexical structure from local-pattern heads and alignment from induction-supporting components.
 
 ---
 
 ## Attention Pattern
-These heads typically show:
+Typical behavior:
 
-- mid-range attention (not strictly t−1)  
-- focus on earlier items in a structured sequence  
-- attention to tokens indicating step numbers or ordering  
-- weak but broad attention to structural separators (commas, bullets, numbering)  
+- attention to several earlier sequence elements, not just the most recent one  
+- strong emphasis on structurally informative positions that define the rule  
+- sparse but deliberate selection of sequence-defining tokens  
+- a diagonal “multi-hop” pattern reflecting broader sampling of the ordered set
 
-Often more diffuse than Induction Heads, but more structured than Local-Pattern Heads.
+This reveals a characteristic pattern of attending to multiple points that collectively define an ordering rule.
 
 ---
 
 ## Typical Depth Range
-Often active in:
+Algorithmic Continuation Heads are mainly found in:
 
-- [[Depth Model/Middle]]  
-- sometimes extending into [[Depth Model/Late]] when structure interacts with formatting  
+- [[Depth Model/Middle]]
 
-They sit between shallow pattern detection and deeper reasoning heads.
-
----
-
-## Implementation & MLP Interaction
-MLPs supporting these heads often:
-
-- encode ordinal or positional features (“step-ness”, “rank”)  
-- produce embeddings for sequence positions  
-- reinforce transitions associated with ordered categories  
-- help constrain next-token categories (e.g., another number, another bullet)
-
-**Related MLP Types:**
-- [[MLP Types/Feature-Construction MLP]]
-- [[MLP Types/Semantic-Transformation MLP]]
-- [[MLP Types/Reasoning-Step MLP]]
-- [[MLP Types/Formatting-Structure MLP]]
-
-These features make the continuation appear “algorithmic” to the model.
-
----
-
-## Associated Mechanisms
-Algorithmic-Continuation Heads contribute to:
-
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Induction]] (sometimes as weak supporting signals)  
-- [[Mechanisms/Local Pattern Detection]] (input features)
-
----
-
-## Associated Circuits
-They are frequently involved in circuits for:
-
-- [[Circuits/Output Formatting Circuit]] (structured lists, JSON, code blocks)  
-- [[Circuits/Structural Alignment Circuit]]  
-- procedural or stepwise circuits in Middle → Late depth
-
-General overview:  
-- [[Circuits]]
+with occasional extensions into [[Depth Model/Late]] where complex reasoning and pattern consolidation occur.
 
 ---
 
 ## Behavioral Examples
 
-**Enumerated continuation**
-    
-    Input:
-      1. red
-      2. green
-      3.
-    Head: attends to “1.” and “2.” to infer another numbered entry
+### Example 1: Day-of-week continuation
 
-**Ordinal continuation**
-    
-    Input: "first, second, third,"
-    Head: attends to “first” and “second” when generating “fourth”
+**Input:**  
+*Monday, Tuesday, Wednesday,*
 
-**Structured template**
-    
-    Input:
-      if (x > 0) {
-        ...
-      } else {
-    Head: attends to the earlier `if` and braces to extend the control structure
+**Behavior:**  
+The head attends to the earlier ordered days to reinforce the weekday progression.
 
-**Instructional steps**
-    
-    Input:
-      Step 1: Mix.
-      Step 2: Pour.
-      Step 3:
-    Head: attends to prior “Step N” tokens
+**Effect:**  
+The model predicts *Thursday* in accordance with the learned sequence.
+
+---
+
+### Example 2: Incremental numeric sequence
+
+**Input:**  
+*1, 3, 5,*
+
+**Behavior:**  
+The head identifies the incremental pattern and attends to earlier numbers to reinforce the rule.
+
+**Effect:**  
+The model predicts *7* as the next odd number.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]], [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Induction Mechanism\|Mechanisms-Induction]] | [[Induction Head\|Head-Types-Induction-Head]], [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---
 
 ## Notes
-- These heads are more abstract than Local-Pattern heads but not as specialized as Induction Heads.  
-- They are crucial for structured text generation: lists, instructions, outlines, code blocks.  
-- Strongly shaped by pretraining on predictable formats.
+- Often emerges after induction heads during training, reflecting a shift from rote repetition to rule-based generalization.  
+- Plays a key role in numerical reasoning, category ordering, and structured list continuation.  
+- Provides robustness when sequences contain noise or inconsistent spacing.
