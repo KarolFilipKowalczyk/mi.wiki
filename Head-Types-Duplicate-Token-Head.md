@@ -1,113 +1,88 @@
 ## Canonical Name
 **Duplicate-Token Head**  
-(also: *copy-match head*, *token-matching head*, *duplication head*)
+(also: *repetition head*, *copy head*, *duplicate head*)
+
+---
 
 ## Summary
-A **Duplicate-Token Head** detects when two tokens in the sequence are identical or highly similar.  
-It focuses on token identity rather than sequence order and often appears alongside Induction Heads, supplying strong “these two tokens match” signals.
-
-Duplicate-Token Heads do *not* retrieve what comes after the earlier token (that’s Induction) — they provide the **match feature** that induction relies on.
+A **Duplicate-Token Head** detects whether the current token has appeared earlier in the sequence and marks repeated occurrences for downstream mechanisms.  
+It supports circuits that differentiate first mentions from later mentions and enables entity disambiguation, copy suppression, and IOI-style reasoning.  
+Its defining characteristic is strong attention to earlier identical tokens without retrieving the following token.
 
 ---
 
 ## Functional Description
-These heads perform:
+A Duplicate-Token Head identifies exact token matches across the context by scanning earlier positions and selecting those whose embeddings match the current token. Unlike an Induction Head, it does not retrieve the next token; instead, it writes a “duplicate detected” signal into the residual stream. This signal is used by later components to distinguish repeated entities, suppress incorrect candidates, and coordinate name-based reasoning.
 
-- **token-identity detection**: strong attention to identical prior tokens  
-- **match amplification**: creating strong A→A features used by later layers  
-- **pattern support**: helping the model track repeated entities, labels, or structural markers  
-- **shallow copy behavior**: reinforcing identical or near-identical tokens across context  
+Key operations include:
+- **Exact-match detection**: finds earlier occurrences of the same token.  
+- **Duplicate flagging**: writes a binary-style “seen before” indicator into the residual.  
+- **Ambiguity signaling**: highlights repeated entities for disambiguation circuits.  
+- **Pattern gating**: enables later heads to perform selective copy or suppression based on repetition.
 
-They form the recognition backbone for mechanisms that depend on repeated elements.
+These heads operate over short-to-medium ranges and serve as the structural midpoint between local pattern recognition and full induction behavior.
 
 ---
 
 ## Attention Pattern
-Characteristics:
+Typical behavior:
 
-- very strong attention to earlier copies of the same token  
-- often attends to *multiple* prior occurrences, not just the first  
-- can display multiple diagonal “echo lines” in heatmaps  
-- may extend moderately across context depending on token frequency  
+- strong attention to earlier identical tokens in the sequence  
+- weak or absent attention to semantically similar but non-identical tokens  
+- no consistent attention to “next tokens” of matches (unlike induction heads)  
+- crisp vertical stripes in attention maps indicating all earlier matches
 
-Typical pattern: **“find all earlier As when reading A”**.
+This produces a distinctive “repetition highlighting” pattern rather than the A→A→B induction jump.
 
 ---
 
 ## Typical Depth Range
-Dominant in:
+Duplicate-Token Heads are mainly found in:
 
-- [[Depth Model/Early]] (shallow matching)  
-- [[Depth Model/Middle]] (strongest induction support)
+- [[Depth Model/Middle]]
 
-These heads often precede or co-occur with Induction Heads in the same layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs often:
-
-- reinforce token embeddings involved in frequent matches  
-- amplify the “same-token” or “identity” feature  
-- create localized states used by Induction Heads  
-- assist in building the A-matching circuit
-
-**Related MLP Types:**
-- [[MLP Types/Feature-Construction MLP]]
-- [[MLP Types/Entity-Integration MLP]]
-- [[MLP Types/Latent-Feature MLP]]
-
-This head+MLP combination enables the A→A jumping mechanism to emerge.
-
----
-
-## Associated Mechanisms
-Duplicate-Token Heads contribute to:
-
-- [[Mechanisms/Induction]] (critical input: A-match signals)  
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Entity Tracking]] (early-stage entity re-identification)
-
----
-
-## Associated Circuits
-Commonly found in:
-
-- [[Circuits/Induction Circuit]] — central to the A-match phase  
-- [[Circuits/Structural Alignment Circuit]] — for repeated delimiter/marker structures  
-- [[Circuits/Task-Mode Circuit]] — detecting repeated instructions or role markers  
-
-Broader list: [[Circuits]]
+with supporting interactions from [[Depth Model/Early]] for lexical preprocessing.
 
 ---
 
 ## Behavioral Examples
 
-**Repeated entity**
-    
-    Input:  "John went home. John"
-    Head:   attends from second “John” → first “John”
+### Example 1: Repeated name highlighting
 
-**Repeated symbolic token**
-    
-    Input:  "<tag>value</tag><tag>"
-    Head:   matches both occurrences of `<tag>`
+**Input:**  
+*Alice gave Bob a gift. Later, Alice smiled.*
 
-**Repeated phrase anchors**
-    
-    Input:  "A: x   B: y   A:"
-    Head:   attends to first “A”
+**Behavior:**  
+The second *Alice* attends strongly to the first *Alice*, marking it as a repeated entity.
 
-**Repeated label pattern**
-    
-    Input:  "Step 1, Step 2, Step"
-    Head:   attends to “Step 1” and “Step 2”
+**Effect:**  
+Downstream IOI-related heads receive a clear signal that the current token is a duplicate.
+
+---
+
+### Example 2: Repeated key detection
+
+**Input:**  
+*A=B, C=D, A=E*
+
+**Behavior:**  
+The repeated *A* attends to the earlier *A* but does not retrieve *B* or *E*.
+
+**Effect:**  
+The model identifies the second *A* as a repeated key, enabling other heads to manage conflicts or suppress incorrect continuations.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Induction Mechanism\|Mechanisms-Induction]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[IOI Mechanism\|Mechanisms-IOI]] | [[Name-Mover Head\|Head-Types-Name-Mover-Head]], [[S-Inhibition Head\|Head-Types-S-Inhibition-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[IOI Circuit\|Circuits-IOI-Circuit]] |
 
 ---
 
 ## Notes
-- Often co-located with Induction Heads in the same layers.  
-- One of the simplest yet most important pattern-recognition head types.  
-- Found in nearly all transformer families.
+- Crucial for IOI circuits, where duplicate-token signals guide name-mover and inhibition behavior.  
+- Distinct from induction heads because they detect repetition but do not retrieve continuation tokens.  
+- Often appear in clusters, reflecting multiple heads specializing in repetition detection at different distances.
