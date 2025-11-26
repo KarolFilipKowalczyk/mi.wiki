@@ -1,122 +1,84 @@
 ## Canonical Name
-**Key-Value-Pairing Head**  
-(also: *kv-structure head*, *mapping head*, *field-alignment head*)
+**Key–Value Pairing Head**  
+(also: *attribute-pairing head*, *object-field head*, *dictionary head*)
+
+---
 
 ## Summary
-A **Key-Value-Pairing Head** is an attention head that enforces the structure, ordering, and boundary alignment of **key-value pairs** within structured outputs such as JSON, dictionaries, configuration blocks, metadata sections, YAML-like patterns, and attribute lists.
-
-It ensures that key and value tokens appear in the correct sequence, with proper delimiters, spacing, and structural consistency.
+A **Key–Value Pairing Head** manages the association between keys and their corresponding values in structured formats such as JSON, YAML, or configuration files.  
+It enables the model to keep attributes aligned with the correct values, maintaining syntactic and semantic coherence.  
+Its defining role is producing stable pairing signals that prevent mismatches and misaligned fields.
 
 ---
 
 ## Functional Description
-Key-Value-Pairing Heads:
+Key–Value Pairing Heads detect keys, separators, and value tokens, encoding relationships that tie them together into coherent attribute pairs. They ensure that each key is matched with an appropriate value and that the pairing structure remains well-formed across nested objects.
 
-- detect and maintain key-value schemas (e.g., `"key": value`, `key = value`)  
-- enforce ordering: key → delimiter → value  
-- maintain quoting or formatting requirements for keys  
-- stabilize indentation and linebreak patterns for multi-line KV structures  
-- prevent drift into free-text mode during structured KV output  
-- help maintain consistent field ordering or formatting (e.g., alphabetical or canonical order)  
-- detect when the model enters or leaves a KV-constrained section  
+Key operations include:
+- **Key Identification**: detects tokens likely to be attribute names or field identifiers.  
+- **Value Association**: binds each detected key to the correct value token or block.  
+- **Syntax Enforcement**: reinforces correct use of colons, equals signs, and quote boundaries.  
+- **Nested Pair Handling**: maintains alignment across multi-level dictionary structures.
 
-They operate as the fine-grained, schema-specific formatting heads for mappings and attributes.
+These heads operate over medium-range spans, coordinating adjacent structural tokens and ensuring object integrity.
 
 ---
 
 ## Attention Pattern
-Characteristic attention behaviors:
+Typical behavior:
 
-- strong attention to **delimiter tokens** like `:`, `=`, or `=>`  
-- attention to recently produced key tokens to ensure the next token is a colon or appropriate boundary  
-- attention to structural markers (`{`, `"`, `,`, newline indentation)  
-- consistent reference to earlier key-value pairs to maintain formatting harmony  
-- weak attention to natural-language context while inside KV mode (suppression of drift)  
-
-Attention often forms rhythmic patterns: *key → colon → value → comma → next key*.
+- strong attention from value positions back to their corresponding keys  
+- selective attention to separators such as colons or equals signs  
+- reduced attention to unrelated fields in the same structure  
+- distinctive signature of key-to-value diagonal jumps
 
 ---
 
 ## Typical Depth Range
-These heads are often found in:
+Key–Value Pairing Heads are mainly found in:
 
-- [[Depth Model/Middle]] — identification and initialization of key-value structure  
-- [[Depth Model/Late]] — maintenance and enforcement during multi-line generation  
+- [[Depth Model/Late]]
 
-Early layers detect prompt instructions; middle/late layers enforce KV rules.
-
----
-
-## Implementation & MLP Interaction
-Cooperating MLP functions:
-
-- encode **KV-state vectors** (inside KV mapping, awaiting colon, awaiting value, awaiting closing brace)  
-- enforce quoting norms (e.g., keys must be `"quoted"` in JSON)  
-- track expected indentation and map depth  
-- suppress tokens that violate the schema (free text, malformed delimiters)  
-- interact with completion-stability MLPs to close objects gracefully  
-
-MLPs carry the internal “KV-format state machine” across depth.
-
----
-
-## Associated Mechanisms
-Key-Value-Pairing Heads support:
-
-- [[Mechanisms/Formatting Preparation]]  
-- [[Mechanisms/Output Schema Enforcement]]  
-- [[Mechanisms/Completion Stabilization]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Response Polishing]]
-
----
-
-## Associated Circuits
-They participate in:
-
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Template-Filling Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General directory: [[Circuits]]
+with minor contributions from [[Depth Model/Early]] for delimiter interpretation.
 
 ---
 
 ## Behavioral Examples
 
-**JSON key-value structure**
-    
-    {
-      "name": "Alice",
-      "age": 30
-    }
+### Example 1: JSON field pairing
+**Input:**  
+*{"name": "Alice", "age": 30}*
 
-**Configuration syntax**
-    
-    timeout = 30  
-    enable_feature = true
+**Behavior:**  
+The head links `"age"` to `30` using the colon as an anchor.
 
-**Metadata blocks**
-    
-    Author: John Doe  
-    Version: 1.2  
-    License: MIT
+**Effect:**  
+The model preserves correct field-value structure.
 
-**KV lists**
-    
-    key1: value1  
-    key2: value2  
+---
 
-**Error prevention**
-    
-    Suppressing malformed: `"name""Alice"` or missing colon.
+### Example 2: Configuration syntax
+**Input:**  
+*server=localhost↵port=8080*
+
+**Behavior:**  
+The head pairs each key with its corresponding value across line breaks.
+
+**Effect:**  
+Structured config output remains aligned and consistent.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Output-Schema Head\|Head-Types-Output-Schema-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | N/A |
+| **Structural & Boundary** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Key-Value-Pairing Heads work closely with Delimiter, Structural-Block, and Output-Schema Heads.  
-- They are essential for JSON generation, configuration files, tables, and structured tool responses.  
-- Weak KV heads lead to malformed objects, misplaced colons, and improper quoting.  
-- Larger models develop more specialized KV heads for different schemas.
-
+- Crucial for machine-readable outputs and structured data integrity.  
+- Often co-activates with list-structure heads in generating arrays of objects.  
+- Helps suppress mispairings that lead to malformed JSON or YAML.
