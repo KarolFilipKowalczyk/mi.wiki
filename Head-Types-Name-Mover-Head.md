@@ -1,112 +1,86 @@
 ## Canonical Name
 **Name-Mover Head**  
-(also: *entity-mover head*, *token-mover head*, *copy head*)
+(also: *IOI head*, *recipient-mover head*, *entity-to-logits head*)
+
+---
 
 ## Summary
-A **Name-Mover Head** attends to a token earlier in the context and **moves or copies that token** (or its semantic embedding) into the current position’s logits.  
-These heads often appear in Late layers and play a decisive role in entity substitution, answer insertion, and the final step of the Induction Circuit.
-
-They are the heads responsible for “putting the right name (or token) in the blank.”
+A **Name-Mover Head** copies or “moves” the correct entity name into the output position when the model must identify the indirect object or recipient of an action.  
+It is a key component of the IOI (Indirect Object Identification) Circuit and helps determine *which entity should be predicted next*.  
+Its defining characteristic is strong attention to the correct entity mention and direct projection of that entity’s embedding toward the output logits.
 
 ---
 
 ## Functional Description
-Name-Mover Heads perform:
+A Name-Mover Head determines which entity should appear next in the sequence by attending to the correct antecedent and transferring its representation directly into the output. It compares multiple candidate entities, guided by upstream coreference and semantic-disambiguation signals. Once the correct referent is identified, the head forwards its embedding into the residual stream at the final layers, increasing the logit probability of that entity token.
 
-- **entity/token copying** — inserting a previously seen token into output  
-- **answer substitution** — choosing between candidate entities (e.g., IOI tasks)  
-- **late retrieval** — using mid-layer cues to bring the correct token forward  
-- **semantic movement** — transferring contextually relevant embeddings  
+Key operations include:
+- **Entity selection:** attends to the correct entity mention among several candidates.  
+- **Disambiguation:** resolves ambiguous references using context cues and earlier coreference signals.  
+- **Logit steering:** writes the entity’s embedding into the residual stream near the output position.  
+- **Competition resolution:** suppresses incorrect entity tokens by amplifying the correct one.
 
-They operate after earlier mechanisms (Induction, Coreference, Entity Tracking) have identified *which* entity is relevant.
+These heads appear late in the model and represent the final decision stage of the IOI reasoning pipeline.
 
 ---
 
 ## Attention Pattern
-Diagnostic characteristics:
+Typical behavior:
 
-- strong attention to the **target entity** or **token to be copied**  
-- often sparse, high-confidence attention rather than diffuse patterns  
-- focuses on semantic anchors rather than strictly matching tokens  
-- can attend to multiple positions but with a single dominant peak  
-
-Often shows up as a sharp vertical band in attention heatmaps.
+- sharp attention to the correct entity mention (e.g., the recipient in a sentence)  
+- near-zero attention to irrelevant or distractor names  
+- backward attention to earlier mention slots containing entity identity  
+- a “pointer-like” diagonal linking the prediction position to the chosen entity
 
 ---
 
 ## Typical Depth Range
-Name-Mover Heads generally live in:
+Name-Mover Heads are mainly found in:
 
 - [[Depth Model/Late]]
 
-They almost never appear early; this is a late-stage integration/selection behavior.
-
----
-
-## Implementation & MLP Interaction
-MLPs working with Name-Mover Heads often:
-
-- amplify the selected entity’s embedding  
-- suppress conflicting candidates  
-- integrate mid-layer match or reasoning signals  
-- shape the final logits to favor the copied token  
-
-Together, they implement the “final movement” stage of multi-layer circuits.
-
----
-
-## Associated Mechanisms
-Name-Mover Heads support or finalize:
-
-- [[Mechanisms/Induction]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Next-Token Structuring]] (when selecting structural elements)  
-- [[Mechanisms/Pattern Completion]] (in stronger forms)
-
----
-
-## Associated Circuits
-Name-Mover Heads are the **final step** in several well-known circuits:
-
-- [[Circuits/Induction Circuit]] — retrieves B after matching A→A  
-- [[Circuits/Coreference Circuit]] — inserts the correct entity after semantic resolution  
-- [[Circuits/IOI Circuit]] — chooses the correct indirect object in GPT-2-small  
-- [[Circuits/Output Formatting Circuit]] — propagates formatting tokens (keys, braces, tags)
-
-General overview:  
-- [[Circuits]]
+and often cluster in the final layers where logit steering is most effective.
 
 ---
 
 ## Behavioral Examples
 
-**Induction-style copying**
-    
-    Input:  "John likes apples. Mary likes oranges. John likes"
-    Head:   attends to first “John” → inserts “apples”
+### Example 1: Classic IOI pattern
 
-**IOI-style choice**
-    
-    Input:  "Alice gave Bob a book. Charlie gave Dan a book. Alice gave"
-    Head:   attends to “Bob” → selects it as the indirect object
+**Input:**  
+*Alice gave Bob a book. Later, Alice thanked*
 
-**Entity substitution**
-    
-    Input:
-      "The capital of France is Paris. The capital of Germany is"
-    Head:   attends to “Germany” and the structure around “Paris”
+**Behavior:**  
+The head attends strongly to *Bob* (the recipient in the first clause).
 
-**Structured copying**
-    
-    Input:
-      {"key": 1, "other":
-    Head:   attends to `"key"` or `{` depending on structural requirements
+**Effect:**  
+The model predicts *Bob*, completing the IOI pattern correctly.
+
+---
+
+### Example 2: Two competing entity candidates
+
+**Input:**  
+*Sarah emailed John after Mary introduced them. Sarah wrote to*
+
+**Behavior:**  
+The head attends to *John* instead of *Mary*, identifying the correct communication recipient.
+
+**Effect:**  
+The model predicts *John*, not *Mary*, resolving the ambiguity.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Semantic Disambiguation\|Mechanisms-Semantic-Disambiguation]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[IOI Circuit\|Circuits-IOI-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Entity Tracking\|Mechanisms-Entity-Tracking]] | [[Entity Head\|Head-Types-Entity-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
 
 ## Notes
-- Name-Mover Heads are one of the clearest examples of semantic “movement” in transformers.  
-- They often define the **final decision** in reasoning or retrieval tasks.  
-- Their behavior is strongly shaped by both pretraining and fine-tuning.
-
+- An essential and well-studied component of the IOI Circuit.  
+- Often among the strongest logit-impact heads in transformer interpretability research.  
+- Works with copy-suppression and inhibition heads to ensure only the correct entity is surfaced at the output.
