@@ -51,7 +51,7 @@ where step elaboration and reasoning stabilization occur.
 *Explain photosynthesis step by step.*
 
 **Behavior:**  
-After the Stepper Head identifies step boundaries, the Step-by-Step Head elaborates each one (light capture → electron transfer → ATP synthesis → sugar formation).
+The Step-by-Step Head elaborates step boundaries (light capture → electron transfer → ATP synthesis → sugar formation).
 
 **Effect:**  
 The model produces a detailed multi-step explanation rather than a brief summary.
