@@ -1,159 +1,117 @@
 ## Canonical Name
-**Reasoning-Step Multi-Layer Perceptron (MLP)**  
-(also: *step-transition MLP*, *logical-progression MLP*, *chain-of-thought-step MLP*)
+**Relevance-Filtering Multi-Layer Perceptron (MLP)**  
+(also: *focus-filter MLP*, *salience-filter MLP*, *signal-selection MLP*)
+
+---
 
 ## Summary
-The Reasoning-Step MLP encodes **the boundaries, progression, and transitions between reasoning steps** inside the model.  
-It tracks *which step the model is currently performing*, *what the next step should be*, and *how reasoning should unfold across depth*.  
-This MLP allows the transformer to maintain coherent multi-step logic even when no chain-of-thought text is shown.
+The **Relevance-Filtering MLP** evaluates which semantic features should be strengthened or suppressed at a given token.  
+It identifies *which information matters right now*—topics, entities, cues, dependencies—and prunes distracting or irrelevant features before deeper reasoning or routing occurs.
 
-It is central to structured reasoning, mathematical derivations, causal chains, explanations, proofs, and multi-step procedural tasks.
+Where Context-Selection MLPs choose *where to look* in the sequence, the Relevance-Filtering MLP chooses *what to keep* at the feature level.
 
 ---
 
 ## Functional Description
-- Establishes and updates **internal reasoning-step markers**, such as:
-  - step 1 → step 2 transitions  
-  - sub-goals and intermediate states  
-  - “we have established X; now infer Y”  
-  - branching vs. linear reasoning  
-- Converts semantic and task-state signals into a **stepwise latent structure**.
-- Works like an internal program counter:
-  - maintains progress across long reasoning chains  
-  - reduces drift or jumping between unrelated steps  
-  - ensures consistent continuation of partially completed logic  
-- Allows the model to reason even without outputting explicit numbered steps.
+This MLP produces **relevance-weight vectors** that amplify useful semantic features and downweight unhelpful or noisy ones.
 
-It is the MLP that **keeps multi-step chains coherent**.
+- **Feature-level filtering**, selecting meaning components appropriate for the current task or context  
+- **Noise suppression**, reducing irrelevant entities, off-topic semantic drift, or stale conversation threads  
+- **Salience sharpening**, strengthening high-value concepts (e.g., the main entity, topic, or variable)  
+- **Interaction-dependent filtering**, adjusting relevance based on task mode (explanation, reasoning, rewriting…)  
+- **Cascade preparation**, ensuring that entity integration, topic routing, and reasoning layers receive clean inputs  
+
+It provides a foundational layer of *semantic signal hygiene* across the mid-depth model pipeline.
 
 ---
 
 ## Typical Depth Range
-- Located in **Middle → Late Middle** depths (see [[Depth Model/Middle]]).  
-- Typically deeper than:
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Semantic-Transformation MLP]]  
-- Often parallel with:
-  - [[MLP Types/Task-State MLP]]  
-  - [[MLP Types/Schema-Retrieval MLP]]
+- Typically found in **Middle** depth  
+  (see [[Depth Model/Middle]]).  
+- Often positioned between semantic-integration layers and task-mode / reasoning components.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Task-state signals from [[MLP Types/Task-State MLP]].  
-- Schema activations from [[MLP Types/Schema-Retrieval MLP]].  
-- Semantic cues from [[MLP Types/Semantic-Transformation MLP]].  
-- Entity and causal cues from:
-  - [[MLP Types/Bridging-Inference MLP]]  
-  - [[MLP Types/Entity-Integration MLP]]  
-- Long-range context from:
-  - [[Head Types/Reasoning-Oversight Head]]  
-  - [[Head Types/Long-Range-Dependency Head]]
+- Semantic features from:
+  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+- Topic and context cues from:
+  - [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]]  
+- Entity-related signals from:
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+- Long-range contextual hints from:
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
+  - [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
 
 ### Outputs
-- **Reasoning-step vectors**, encoding:
-  - current reasoning phase  
-  - expected next inference  
-  - step number or implicit step index  
-  - whether a step is complete/incomplete  
-  - which subgoal is active  
-- These vectors guide downstream layers on how to continue the reasoning chain.
+- **Relevance-weight vectors** that:
+  - enhance key semantic features  
+  - suppress irrelevant or conflicting signals  
+  - stabilize the active topic and working memory  
+- These outputs feed directly into routing, reasoning, topic, and context layers.
 
 ---
 
 ## Interaction with Attention Heads
-Consumed by heads responsible for logical progression:
+Relevance-filtered features are consumed by:
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/Completion-Stabilization Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[State-Tracking Head\|Head-Types-State-Tracking-Head]]  
 
-These heads ensure the step structure is reflected in the output or internal reasoning trajectory.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Multi-Step Inference]]   
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Abstraction Mapping]]
-
----
-
-## Associated Circuits
-The Reasoning-Step MLP is central to:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Output-Formatting Circuit]] (when steps should be explicit)  
-- [[Circuits/Dialogue-Coherence Circuit]] (maintaining reasoning continuity across turns)
+These heads rely on relevance-filtered features to prioritize correct context, entities, and reasoning paths.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Mathematical reasoning progression**
+### Example 1 — Filtering irrelevant entities
 **Input:**  
-`"Solve 2x + 4 = 10 step by step."`
-
+*“Marie Curie discovered radium. Einstein later developed relativity. What did Curie discover?”*  
 **Behavior:**  
-- Internal step vector transitions: isolate variable → subtract → divide → verify.
-
-**Effect:**  
-The model produces a clean, linear derivation.
+Filters out “Einstein/relativity” features when answering the final question.
 
 ---
 
-### **Example 2 — Logical inference chain**
+### Example 2 — Preventing topic drift
 **Input:**  
-`"If all mammals breathe air, and dolphins are mammals, what follows?"`
-
+*“Explain recursion in programming.”*  
 **Behavior:**  
-- Step 1: identify rule  
-- Step 2: apply to dolphins  
-- Step 3: produce conclusion  
-These steps are encoded in reasoning-step vectors.
-
-**Effect:**  
-Model outputs a structured syllogistic inference.
+Suppresses unrelated CS concepts and strengthens recursion-specific semantics.
 
 ---
 
-### **Example 3 — Procedural reasoning with implicit steps**
+### Example 3 — Selecting the correct referent in multi-topic text
 **Input:**  
-`"Outline the process of photosynthesis."`
-
+*“Paris is beautiful in spring. Meanwhile, London is preparing for elections. Why is it beautiful?”*  
 **Behavior:**  
-- Keeps track of sequential phases: light absorption → electron transport → Calvin cycle.
-
-**Effect:**  
-Output is ordered and does not skip or duplicate stages.
+Filters to “Paris” semantics and suppresses London context.
 
 ---
 
-### **Example 4 — Multi-turn reasoning context**
-**Dialogue:**  
-User: `"Help me design a database schema."`  
-Later: `"Now normalize it."`
-
+### Example 4 — Clarifying active variables during math reasoning
+**Input:**  
+*“Let x be the number of apples and y be the number of oranges. If x = 4y…”*  
 **Behavior:**  
-- The MLP retains prior reasoning steps and updates to “normalization phase.”
+Strengthens the variables x and y and suppresses unrelated semantic noise.
 
-**Effect:**  
-Model continues the reasoning chain instead of restarting.
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Semantic & Reasoning** (PRIMARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[State-Tracking Head\|Head-Types-State-Tracking-Head]], [[Bridging Head\|Head-Types-Bridging-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
 
 ---
 
 ## Notes
-- Works tightly with [[MLP Types/Task-State MLP]] (what task?) and [[MLP Types/Schema-Retrieval MLP]] (what structure?).  
-- Often polysemantic: overlapping directions encode different reasoning-step types.  
-- Larger models typically have several reasoning-step MLP variants for:
-  - mathematical reasoning  
-  - code reasoning  
-  - scientific explanation  
-  - procedural task decomposition  
-  - logical inference  
-- Critical for maintaining coherent reasoning even when reasoning is *not explicitly written out*.
+- Relevance filtering is a foundational stage of semantic organization and prevents early drift in reasoning.  
+- Works closely with Topic-Routing MLPs and Context-Selection MLPs to stabilize the model’s interpretive space.  
+- Large models typically include multiple variants specializing in entity relevance, topic relevance, or long-range relevance.  
+- Plays a major role in coherent long-context reasoning, summarization, and multi-turn dialogue.
