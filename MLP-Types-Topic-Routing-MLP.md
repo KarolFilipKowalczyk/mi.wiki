@@ -101,7 +101,7 @@ Later: *“Now explain why time dilation occurs.”*
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Routing & Relevance** (PRIMARY) | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Routing & Relevance** (PRIMARY) | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]], [[Router Head\|Head-Types-Router-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]], [[Topic-Mode MLP\|MLP-Types-Topic-Mode-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Global-Attention Heads\|Head-Types-Global-Attention-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
