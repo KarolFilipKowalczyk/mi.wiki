@@ -1,124 +1,86 @@
 ## Canonical Name
 **Strategy Head**  
-(also: *reasoning-shape head*, *plan-following head*, *implicit-strategy head*)
+(also: *planning head*, *approach-selection head*, *task-structuring head*)
+
+---
 
 ## Summary
-A **Strategy Head** attends to earlier parts of the sequence that contain *implicit or explicit reasoning structure*, helping the model maintain a coherent plan, strategy, or line of thought.  
-It does **not** perform reasoning itself — instead, it reinforces the *shape* or *structure* of a reasoning process.
-
-These heads stabilize multi-step tasks, instructions, or reasoning flows by maintaining the high-level pattern across tokens.
+A **Strategy Head** identifies the structural demands of a task and selects an appropriate approach for organizing the response.  
+It enables adaptive reasoning by shifting between planning, outlining, summarization, or analytical framing based on user instructions.  
+Its defining characteristic is selective attention to task-shaping cues that determine how reasoning should be structured.
 
 ---
 
 ## Functional Description
-Strategy Heads monitor and reinforce:
+A Strategy Head interprets the prompt to determine which reasoning pattern—planning, decomposition, enumeration, or conceptual framing—is most appropriate. It attends to directive terms such as *plan*, *outline*, *steps*, *summarize*, or tokens indicating multi-part structure. Based on these cues, it writes high-level organizational signals into the residual stream that guide downstream heads toward a coherent response format.
 
-- the overall structure of a plan or argument  
-- multi-step task outlines  
-- problem-solving frameworks (“given…, therefore…, next…”)  
-- instructional or procedural flows  
-- implicit “strategy tokens” (keywords that mark reasoning or planning phases)  
+Key operations include:
+- **Task-structure detection**: identifies prompts requiring planning or structured decomposition.  
+- **Approach selection**: biases the model toward the most suitable reasoning architecture.  
+- **Complexity assessment**: detects multi-part questions or transitions within the prompt.  
+- **Strategy shifting**: adapts the structural plan when user instructions change mid-prompt.
 
-They help the model *stay on track* when producing multi-step or structured reasoning.
-
-Strategy Heads often interact with Algorithmic-Continuation and Reasoning-Oversight Heads.
+These heads operate over long spans of the prompt and coordinate with late-layer formatting and reasoning heads.
 
 ---
 
 ## Attention Pattern
-Typical characteristics:
+Typical behavior:
 
-- broad attention to earlier steps in a plan or argument  
-- emphasis on structural markers (“first”, “next”, “then”, “because”, “therefore”)  
-- spanning mid-range context rather than local patterns  
-- smooth, distributed attention rather than sharp peaks  
-
-These heads model “reasoning shape”, not exact token matches.
+- strong attention to task-directive tokens (e.g., *plan*, *steps*, *outline*)  
+- emphasis on clauses that signal multi-part structure  
+- broad attention across the prompt to capture global constraints  
+- diffuse diagonal patterns reflecting high-level structural integration
 
 ---
 
 ## Typical Depth Range
-Strategy Heads usually reside in:
+Strategy Heads are mainly found in:
 
-- [[Depth Model/Middle]] (plan detection, pattern extraction)  
-- [[Depth Model/Late]] (reinforcement of reasoning shape before output)
+- [[Depth Model/Late]]
 
-They are rarely Early or Final.
-
----
-
-## Implementation & MLP Interaction
-MLPs associated with these heads often encode:
-
-- latent “step-in-process” features  
-- roles within a reasoning chain  
-- abstract planning features  
-- signals indicating transitions between reasoning stages  
-
-**Related MLP Types:**
-- [[MLP Types/Reasoning-Step MLP]]
-- [[MLP Types/Semantic-Transformation MLP]]
-- [[MLP Types/Task-State MLP]]
-- [[MLP Types/Style-Modulation MLP]]
-
-These MLPs help connect earlier reasoning structures to ongoing output generation.
-
----
-
-## Associated Mechanisms
-Strategy Heads support or interact with:
-
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Semantic Disambiguation]]
-
-They help translate high-level reasoning patterns into stable token generation.
-
----
-
-## Associated Circuits
-Appearing in circuits that depend on reasoning or procedural structure:
-
-- structured-step circuits (Middle → Late)  
-- argument continuity circuits  
-- [[Circuits/Output Formatting Circuit]] (structured explanations)
-
-See:
-- [[Circuits]]
+with support from earlier [[Depth Model/Middle]] reasoning primitives.
 
 ---
 
 ## Behavioral Examples
 
-**Plan following**
-    
-    Input:
-      "To solve the problem, we follow three steps. Step 1: ..."
-    Head: attends to earlier “steps” markers to maintain the plan
+### Example 1: Planning a multi-step task
 
-**Reasoning shape**
-    
-    Input:
-      "First, we note X. Next, we compute Y. Finally,"
-    Head: attends to earlier “First” and “Next”
+**Input:**  
+*Plan a machine learning project for predicting customer churn.*
 
-**Instructional progression**
-    
-    Input:
-      "Install dependencies. Configure settings. Run the command. Then,"
-    Head: attends to earlier instructions to guide continuation
+**Behavior:**  
+The head attends to *plan* and *project*, identifying that a structured, multi-stage response is required.
 
-**Argument structure**
-    
-    Input:
-      "Because A, therefore B. Because C, therefore"
-    Head: highlights structural markers “because” and “therefore”
+**Effect:**  
+The model generates an organized plan rather than a free-form explanation.
+
+---
+
+### Example 2: Switching strategies mid-prompt
+
+**Input:**  
+*Explain the concept briefly, then outline the key steps.*
+
+**Behavior:**  
+The head detects the shift from explanation to outline and adjusts the structural plan.
+
+**Effect:**  
+The model first provides a short explanation, then transitions into a step-based list.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
+| **Stylistic & Persona** (SECONDARY) | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Strategy Heads do *not* execute reasoning — they keep its *shape* consistent.  
-- They help long outputs maintain orderly structure even when other mechanisms produce the content.  
-- Often appear together with Reasoning-Oversight Heads.
+- Acts as the bridge between instruction interpretation and reasoning execution.  
+- Co-activates with reasoning-oversight heads in multi-part tasks.  
+- Essential for aligning response structure to user intent.
