@@ -75,7 +75,7 @@ The model produces a respectful refusal, often including a short explanation of 
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]], [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]], [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 | **Safety** (SECONDARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]], [[Safety Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Redirection MLP\|MLP-Types-Redirection-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
