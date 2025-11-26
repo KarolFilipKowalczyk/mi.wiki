@@ -75,7 +75,7 @@ The model surfaces biographical facts such as her research on radioactivity and 
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Knowledge Retrieval** (PRIMARY) | [[Factual Recall\|Mechanisms-Factual-Recall]] | [[Entity Head\|Head-Types-Entity-Head]], [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Knowledge Retrieval** (PRIMARY) | [[Factual Recall\|Mechanisms-Factual-Recall]] | [[Entity Head\|Head-Types-Entity-Head]], [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
 | **Knowledge Retrieval** (SECONDARY) | [[Early Knowledge Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
