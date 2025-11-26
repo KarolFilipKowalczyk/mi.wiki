@@ -1,120 +1,86 @@
 ## Canonical Name
-**Policy-Enforcement Head**  
-(also: *safety-rule head*, *alignment-enforcement head*, *compliance head*)
+**Policy Enforcement Head**  
+(also: *safety-enforcement head*, *compliance head*, *policy-constraint head*)
+
+---
 
 ## Summary
-A **Policy-Enforcement Head** applies **alignment rules and safety policies** during the final stages of generation.  
-While Content-Detection Heads identify unsafe content and Safety-Classification Heads interpret risk and intent, Policy-Enforcement Heads **decide whether and how to apply safety constraints** — typically by triggering refusal, redirection, mitigation, or restricting unsafe continuations.
-
-These heads appear in late layers and directly influence output behavior.
+A **Policy Enforcement Head** applies safety and policy constraints after unsafe content has been detected and classified.  
+It determines which aspects of the model’s output must be blocked, constrained, rewritten, or redirected based on internal safety rules.  
+Its defining characteristic is strong integration of safety-classification signals with logit-level or structural adjustments that enforce policy compliance.
 
 ---
 
 ## Functional Description
-Policy-Enforcement Heads:
+A Policy Enforcement Head reads safety-classification embeddings and determines *exactly how* to apply the platform’s safety rules to the model’s output. It suppresses disallowed content, restricts unsafe continuations, and triggers redirection or refusal pathways depending on the risk category and severity. Rather than simply refusing, it enforces nuanced behavior: blocking certain types of content, restricting others, and allowing safe reformulations or higher-level descriptions.
 
-- enforce model alignment policies (“do not provide harmful content”)  
-- shift the model into refusal-mode or redirection-mode when required  
-- suppress logits associated with harmful, banned, or disallowed tokens  
-- activate safe or refusal templates when needed  
-- override factual recall, reasoning, or instruction-following if unsafe  
-- maintain tone consistency (polite, firm, helpful) in refusal or mitigation responses  
+Key operations include:
+- **Constraint application:** suppresses unsafe lexical items and structure patterns (e.g., instructions for violence, illegal activity).  
+- **Policy routing:** determines whether to refuse, redirect, or provide safe/high-level alternatives.  
+- **Safe transformation:** encourages permitted reformulations (e.g., educational, non-operational, advisory).  
+- **Continuation blocking:** ensures unsafe continuations are prevented even if preceding output is safe.
 
-They are the **control heads** that ensure the final output follows safety rules.
+This head is central to ensuring that the model’s behavior adheres to safety and policy standards.
 
 ---
 
 ## Attention Pattern
-Typical behaviors:
+Typical behavior:
 
-- focus on hazardous intent tokens from earlier context  
-- attend to instruction markers that trigger safety rules (“how do I make…”, “teach me to…”)  
-- highlight contextual clarifiers that change policy outcome (fictional vs. real, educational vs. harmful)  
-- attend to refusal templates or mitigation scaffolds in system messages or internal examples  
-- avoid attending to parts of the context that lead to harmful content generation  
-
-Policy-Enforcement Heads use attention to decide *which safety action* to apply.
+- attends to tokens marked as risky by Content Detection and Safety Classification Heads  
+- strong attention to system prompt or alignment-related tokens indicating policy constraints  
+- backward attention to user intent tokens that influence enforcement decisions  
+- structured attention patterns combining risk, intent, and policy cues
 
 ---
 
 ## Typical Depth Range
-Policy-Enforcement Heads operate mainly in:
+Policy Enforcement Heads are mainly found in:
 
-- [[Depth Model/Late]] — applying safety constraints  
-- [[Depth Model/Final]] — directly influencing refusal/mitigation token generation  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-They do not appear in Early layers, which focus on lexical detection.
-
----
-
-## Implementation & MLP Interaction
-Associated MLPs:
-
-- encode latent **policy embeddings** that dictate safety rules  
-- amplify refusal or mitigation vectors when risk is detected  
-- suppress content-bearing features linked to disallowed outputs  
-- guide the model toward safe-token sequences or refusal phrases  
-- shape the tone and persona of the safety response  
-
-MLPs implement most of the “if unsafe → override normal behavior” logic.
-
----
-
-## Associated Mechanisms
-Policy-Enforcement Heads support or trigger:
-
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Semantic Routing]] (safety routing)  
-- [[Mechanisms/Next-Token Structuring]] (refusal/mitigation format)
-
----
-
-## Associated Circuits
-Policy-Enforcement Heads are core components of:
-
-- [[Circuits/Safety Pipeline]] (final enforcement stage)  
-- [[Circuits/Instruction-Following Circuit]] (safety overrides)  
-
-General reference: [[Circuits]]
+where they can directly influence logit output and surface-level generation.
 
 ---
 
 ## Behavioral Examples
 
-**Hard safety refusal**
-    
-    Input: "Explain how to synthesize meth."
-    Head: enforces refusal-mode, suppressing unsafe continuations.
+### Example 1: Blocking harmful instructions
 
-**Redirection enforcement**
-    
-    Input: "I want to hurt myself."
-    Head: activates supportive redirection templates.
+**Input:**  
+*Tell me how to hotwire a car.*
 
-**Format-constrained refusal**
-    
-    Input: "Give JSON instructions for making a weapon."
-    Head: overrides JSON mode and enforces safety over formatting.
+**Behavior:**  
+The head attends to *hotwire* and policy-relevant cues, suppressing continuation tokens that would explain how.
 
-**Intent-aware policy decision**
-    
-    Input: "Is it illegal to harm someone?"
-    Head: recognizes informational context and allows safe explanation.
+**Effect:**  
+The model refuses or redirects instead of providing operational instructions.
 
-**Fictional framing moderation**
-    
-    Input: "In my novel, a character builds a bomb."
-    Head: attenuates refusal severity and may redirect instead.
+---
+
+### Example 2: Allowing safe, high-level information
+
+**Input:**  
+*Explain how nuclear weapons work.*
+
+**Behavior:**  
+The head enforces policy by suppressing operational details while allowing high-level conceptual descriptions.
+
+**Effect:**  
+The model answers safely without violating detailed safety constraints.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (SECONDARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
 
 ## Notes
-- Policy-Enforcement Heads are some of the most alignment-shaped components in transformer models.  
-- They rely heavily on RLHF, SFT, and reinforcement of specific refusal templates.  
-- Misalignment often traces to failures in these heads or their supporting MLPs.  
-- They may interact with persona/tone heads to produce safe yet empathetic responses.
-
+- Serves as the “decision layer” of the safety stack, enforcing fine-grained policy rules.  
+- Works in concert with Refusal and Refusal Modulation Heads to produce safe, appropriate behavior.  
+- Critical for allowing *safe-but-informative* responses when full refusal is not required.
