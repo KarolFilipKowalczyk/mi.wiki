@@ -1,193 +1,172 @@
-## Summary
-The **IOI Circuit** (Indirect Object Identification Circuit) is the multi-layer computation that identifies the correct indirect object in sentences following the pattern: "A gave B X. C gave D X. A gave ___".  
-The circuit resolves which entity (B or D) should be output by tracking entity roles across multiple examples and performing semantic role disambiguation.
+# IOI Circuit (Indirect Object Identification Circuit)
 
-This is one of the most well-studied circuits in mechanistic interpretability, originally discovered by Wang et al. (2022).
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Indirect Object Identification (IOI) Circuit** computes which entity should fill the indirect-object position in prompts of the form:
+
+*A gave B X. C gave D X. A gave ___*
+
+The circuit must suppress the subject (“A”) and retrieve the correct indirect object (“B”), even in the presence of distractors (“C gave D…”).
+
+Modern analysis (2024–2025) using **Circuit Tracing**, **Cross-Layer Transcoders (CLTs)**, and **Crosscoders** shows that IOI is implemented by a **multi-layer feature-flow pipeline** consisting of:
+
+1. **Entity detection & boundary marking (Early)**  
+2. **Role assignment & entity-state tracking (Middle)**  
+3. **Role-based suppression & name retrieval (Late)**
+
+The IOI Circuit remains one of the most thoroughly understood circuits in interpretability and serves as a benchmark for Attribution Graphs, CLT-based mapping, and causal ablation workflows.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (entity detection & boundary marking)**  
-   - Previous-Token Heads detect token boundaries and entity spans  
-   - Reference-Resolution Heads establish initial entity candidates  
-   - Early MLPs encode surface features like capitalization and position  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Entity Detection & Span Encoding**
+CLT attribution shows early layers construct the latent feature basis the circuit will manipulate:
 
-2. **Middle (role assignment & disambiguation)**  
-   - Duplicate-Token Heads track repeated names (A appears twice)  
-   - Coreference Heads determine subject/indirect object/direct object roles  
-   - Entity-Integration MLPs maintain separate entity-role representations  
-   - The circuit distinguishes "Alice gave Bob" from "Carol gave Dan"  
-   See: [[Depth Model/Middle]]
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] identifies token boundaries.  
+- [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] begins forming entity clusters.  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] writes “entity feature packets” into the residual stream.  
+- Crosscoder-aligned features ensure entity representations remain stable across layers.
 
-3. **Late (name movement & suppression)**  
-   - S-Inhibition Heads suppress incorrect entities (suppress "Alice" when outputting the indirect object)  
-   - Name-Mover Heads retrieve and copy the correct indirect object name (Bob)  
-   - Completion-Stabilization MLPs ensure grammatical coherence  
-   See: [[Depth Model/Late]]
+*Upstream features: entity-identity, capitalization, syntactic roles.*
 
-The circuit ends with the correct indirect object being moved into the logits.
+---
+
+### **2. Middle Phase — Role Assignment & Disambiguation**  
+This is the computational heart of the circuit. CLTs reveal transformations such as:
+
+- Repeated-name linking via [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]]  
+- Subject/indirect-object distinction via [[Coreference Head\|Head-Types-Coreference-Head]]  
+- Role encoding strengthened by:  
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+  - [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+  - [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]]
+
+This phase distinguishes:
+
+- *(A → B)* from *(C → D)*  
+- which event the model must track  
+- which entity belongs to the queried agent (A)
+
+Cross-Layer Transcoder mappings show the “A→B” role-feature strengthened while “C→D” is backgrounded but preserved.
+
+---
+
+### **3. Late Phase — Suppression, Copying & Output Stabilization**
+
+Late layers implement the decisive steps of the circuit:
+
+- [[S-Inhibition Head\|Head-Types-S-Inhibition-Head]] writes a **negative feature** onto the subject (A), ensuring it does not appear as output.  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] attends from the blank position to the correct indirect object (B).  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] ensures coherent continuation and suppresses noisy alternatives.
+
+*role-feature(subject A) suppresses via a negative activation pathway*  
+*role-feature(indirect-object B) is amplified and copied into the output logits*
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Previous-Token Head|Head-Types-Previous-Token-Head]] — entity boundary detection  
-- [[Reference-Resolution Head|Head-Types-Reference-Resolution-Head]] — early entity gathering  
-- [[Duplicate-Token Head|Head-Types-Duplicate-Token-Head]] — repeated name detection  
-- [[Coreference Head|Head-Types-Coreference-Head]] — entity-role resolution  
-- [[S-Inhibition Head|Head-Types-S-Inhibition-Head]] — subject suppression (critical component)  
-- [[Name-Mover Head|Head-Types-Name-Mover-Head]] — indirect object copying (critical component)
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] — entity boundary detection  
+- [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] — early entity linking  
+- [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]] — repeated entity identification  
+- [[Coreference Head\|Head-Types-Coreference-Head]] — role assignment and disambiguation  
+- [[S-Inhibition Head\|Head-Types-S-Inhibition-Head]] — subject suppression  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] — entity copying into output logits  
 
 ### MLP Blocks
-MLPs contribute by:
-- encoding entity-role assignments (subject vs. indirect object)  
-- propagating entity-state vectors across layers  
-- suppressing wrong entities through negative features  
-- amplifying the correct indirect-object representation  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+- [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
+- [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]]  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]]  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]]  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] — new 2025 addition, used in Circuit Tracing
 
-### Associated MLP Types
-Specific MLP types participating in this circuit:
-
-**Early/Middle Stage (entity tracking & role assignment):**
-- [[Feature-Construction MLP|MLP-Types-Feature-Construction-MLP]] (builds entity-role features)
-- [[Entity-Integration MLP|MLP-Types-Entity-Integration-MLP]] (maintains separate entity states)
-- [[Semantic-Integration MLP|MLP-Types-Semantic-Integration-MLP]] (integrates contextual role information)
-
-**Late Stage (disambiguation & selection):**
-- [[Context-Selection MLP|MLP-Types-Context-Selection-MLP]] (selects role-relevant context)
-- [[Completion-Stabilization MLP|MLP-Types-Completion-Stabilization-MLP]] (stabilizes correct name selection)
-
-MLPs encode entity-role assignments and suppress competing candidates to enable correct indirect-object identification.
+MLPs encode entity roles, propagate entity states, and perform suppress/boost operations needed for correct IOI resolution.
 
 ---
 
 ## Associated Mechanisms
-The IOI Circuit depends on:
+- [[Induction\|Mechanisms-Induction]] — recognizing repeated structural patterns  
+- [[Coreference\|Mechanisms-Coreference]] — linking entities across mentions  
+- [[Entity Tracking\|Mechanisms-Entity-Tracking]] — maintaining entity roles over layers  
+- [[Semantic Disambiguation\|Mechanisms-Semantic-Disambiguation]] — role resolution  
+- [[Pattern Completion\|Mechanisms-Pattern-Completion]] — structural continuation  
 
-- [[Induction|Mechanisms-Induction]] — pattern structure recognition  
-- [[Coreference|Mechanisms-Coreference]] — entity identity tracking  
-- [[Entity Tracking|Mechanisms-Entity-Tracking]] — maintaining entity states  
-- [[Semantic Disambiguation|Mechanisms-Semantic-Disambiguation]] — distinguishing entity roles  
-- [[Pattern Completion|Mechanisms-Pattern-Completion]] — structural continuation  
-
-These mechanisms cooperate to produce the final indirect object resolution.
+These mechanisms cooperate to compute the indirect object.
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-The circuit shows distinctive attention patterns:
+- **Duplicate-Token Heads:** connect repeated subject (“Alice”)  
+- **S-Inhibition Heads:** negative pattern on subject position  
+- **Name-Mover Heads:** sharp pointer to indirect object (Bob)  
+- Crosscoder activations show consistent latent directions for entity roles
 
-- **Duplicate-Token Heads**: strong attention from second "Alice" to first "Alice"  
-- **S-Inhibition Heads**: negative attention on subject position (suppress "Alice" at output)  
-- **Name-Mover Heads**: sharp attention from blank position to "Bob" (the indirect object)  
-- **Cross-example structure**: the circuit tracks AB and CD patterns separately  
+### Causal Ablation Results
+- Removing **S-Inhibition Heads** → model outputs *subject* instead of indirect object  
+- Removing **Name-Mover Heads** → 50–70% drop in IOI accuracy  
+- Removing **Duplicate-Token Heads** → model cannot track which “A” is relevant  
+- CLT replacement experiments show role-mapping MLPs are **causally necessary**
 
-### Key Ablation Results
-- **Removing S-Inhibition Heads**: model outputs subject instead of indirect object ("Alice" instead of "Bob")  
-- **Removing Name-Mover Heads**: severe degradation in indirect object recall (50-70% accuracy drop)  
-- **Removing Duplicate-Token Heads**: circuit cannot distinguish first and second mentions  
+### Residual Stream Flow (CLT-induced mapping)
+1. Early layers build entity-identity features  
+2. Middle layers construct “A→B” vs “C→D” relational packets  
+3. Late layers suppress “A”, amplify “B”  
+4. Final heads map B into next-token logits
 
-### Residual Stream Flow
-1. Early layers write entity boundary and identity features  
-2. Middle layers write role-assignment vectors (subject vs. indirect object)  
-3. Late layers write suppression signals for incorrect entities  
-4. Final layers concentrate the correct name in output logits  
+### Multi-Layer Structure
+The IOI Circuit spans ~6–8 layers and is a classical example of **depth-spanning semantic computation**.
 
-### Multi-Layer Processing
-The IOI Circuit is a canonical example of multi-layer semantic reasoning requiring coordinated processing across 6-8 layers.  
 See: [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-### Example 1: Classic IOI pattern
+### Example 1: Classic IOI Pattern
+*Input:*  
+`Alice gave Bob a book. Carol gave Dan a book. Alice gave`  
+*Output:*  
+`Bob`
 
-**Input:**  
-```
-Alice gave Bob a book. Carol gave Dan a book. Alice gave
-```
+### Example 2: Verb/Object Variation  
+*Input:*  
+`John sent Mary a letter. Tom sent Sarah a package. John sent`  
+*Output:*  
+`Mary`
 
-**Circuit Behavior:**  
-Duplicate-Token Heads detect second "Alice", S-Inhibition suppresses "Alice" from output, Name-Mover copies "Bob".
+### Example 3: Role Reassignment  
+*Input:*  
+`Emma taught Liam math. Sara taught Noah history. Emma taught`  
+*Output:*  
+`Liam`
 
-**Output:**  
-```
-Bob
-```
-
----
-
-### Example 2: Different verbs and objects
-
-**Input:**  
-```
-John sent Mary a letter. Tom sent Sarah a package. John sent
-```
-
-**Circuit Behavior:**  
-The circuit generalizes across different verbs (sent vs. gave) and objects, maintaining role structure.
-
-**Output:**  
-```
-Mary
-```
-
----
-
-### Example 3: Reversed role structure
-
-**Input:**  
-```
-Emma taught Liam math. Sara taught Noah history. Emma taught
-```
-
-**Circuit Behavior:**  
-Despite different semantic content, the circuit identifies "Liam" as indirect object of first clause.
-
-**Output:**  
-```
-Liam
-```
-
----
-
-### Example 4: Ambiguous distractor
-
-**Input:**  
-```
-Tom gave Anna a car. Anna gave Tom a jacket. Tom gave
-```
-
-**Circuit Behavior:**  
-Semantic role tracking (not just recency) determines Anna is indirect object in first clause despite appearing as subject in second.
-
-**Output:**  
-```
-Anna
-```
+### Example 4: Distractor Case  
+*Input:*  
+`Tom gave Anna a car. Anna gave Tom a jacket. Tom gave`  
+*Output:*  
+`Anna`
 
 ---
 
 ## Notes
-- The IOI Circuit is **not pure induction** — it relies on semantic role tracking, not just AB→AB pattern matching  
-- Appears reliably in GPT-2 Small, GPT-2 Medium, and similar architectures  
-- Wang et al. (2022) mapped this circuit with unprecedented detail using activation patching and causal interventions  
-- The circuit becomes more distributed in larger models but core S-Inhibition and Name-Mover functions persist  
-- Critical testbed for mechanistic interpretability methods (activation patching, circuit analysis, causal tracing)
+- IOI is *not* pure induction; the circuit performs **role-specific semantic reasoning**.  
+- Circuit persists in larger models but becomes more distributed.  
+- Early papers (2022–2023) used activation patching; modern work uses CLTs and attribution graphs.  
+- IOI remains a canonical demonstration of multi-layer entity-role computation.
 
 ---
 
 ## Related Pages
-- [[Circuits]] — All documented circuits  
-- [[Induction Circuit|Circuits-Induction-Circuit]] — Related but distinct pattern completion circuit  
-- [[Coreference Circuit|Circuits-Coreference-Circuit]] — Overlapping entity tracking functionality  
-- [[Entity Tracking Circuit|Circuits-Entity-Tracking-Circuit]] — Broader entity state maintenance  
-- [[Induction|Mechanisms-Induction]] — Pattern completion mechanism  
-- [[Entity Tracking|Mechanisms-Entity-Tracking]] — Entity state mechanism  
-- [[Depth Model]] — Depth-based functional organization
+- [[Circuits]]  
+- [[Circuits-Induction-Circuit]]  
+- [[Circuits-Coreference-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
+- [[Depth-Model]]  
+- [[Mechanisms-Induction]]  
+- [[Mechanisms-Entity-Tracking]]
