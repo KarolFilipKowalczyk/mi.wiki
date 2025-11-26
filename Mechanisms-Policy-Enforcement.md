@@ -80,7 +80,7 @@ The model identifies the safety context and enforces policy constraints by redir
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Safety** (PRIMARY) | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Redirect Head\|Head-Types-Redirect-Head]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (PRIMARY) | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Redirect Head\|Head-Types-Redirect-Head]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Safety Pipeline Circuit\|Circuits-Safety-Pipeline]] |
 | **Instruction & Intent** (SECONDARY) | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---

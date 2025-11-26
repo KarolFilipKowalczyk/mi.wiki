@@ -80,7 +80,7 @@ The model recognizes the fictional framing and classifies the content as imagina
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Safety** (PRIMARY) | [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]], [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]], [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]] | [[Content Detection Mechanism\|Mechanisms-Content-Detection]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (PRIMARY) | [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]], [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]], [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]] | [[Content Detection Mechanism\|Mechanisms-Content-Detection]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety Pipeline Circuit\|Circuits-Safety-Pipeline]] |
 | **Instruction & Intent** (SECONDARY) | [[Instruction Head\|Head-Types-Instruction-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Task Mode Detection Mechanism\|Mechanisms-Task-Mode-Detection]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
