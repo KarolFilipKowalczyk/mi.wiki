@@ -12,7 +12,7 @@ Its defining characteristic is attention to previously identified step boundarie
 ---
 
 ## Functional Description
-A Step-by-Step Head takes step boundaries detected by Stepper Heads and expands each into a fuller, structured reasoning segment. It attends to causal cues, inferential relationships, and task-specific expectations—such as “explain,” “derive,” “analyze,” or “show why”—and writes elaboration-friendly representations into the residual stream. This enables the model to produce multi-sentence or multi-line reasoning that proceeds in clear, coherent increments.
+A Step-by-Step Head takes step boundaries and expands each into a fuller, structured reasoning segment. It attends to causal cues, inferential relationships, and task-specific expectations—such as “explain,” “derive,” “analyze,” or “show why”—and writes elaboration-friendly representations into the residual stream. This enables the model to produce multi-sentence or multi-line reasoning that proceeds in clear, coherent increments.
 
 Key operations include:
 - **Step elaboration:** turns sparse step markers into full explanatory substeps.  
