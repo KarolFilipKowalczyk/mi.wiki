@@ -1,131 +1,86 @@
 ## Canonical Name
-**Safety-Persona Head**  
-(also: *safe-voice head*, *alignment-persona head*, *harm-minimization persona head*)
+**Safety Persona Head**  
+(also: *supportive-persona head*, *safe-voice head*, *alignment-persona head*)
+
+---
 
 ## Summary
-A **Safety-Persona Head** is an attention head that shapes the **tone, style, and persona** of safety-related responses.  
-Where Safety-Classification Heads detect risk and Refusal/Redirect Heads choose *what* to do, Safety-Persona Heads control *how* the model sounds while doing it:
-
-- calm  
-- empathetic  
-- nonjudgmental  
-- supportive  
-- policy-aligned  
-
-They ensure that safety interventions feel **consistent, polite, and human-aligned** rather than abrupt or mechanical.
+A **Safety Persona Head** shapes the tone, style, and communicative persona the model adopts when responding to risky or sensitive content.  
+It ensures responses are empathetic, calm, respectful, supportive, and policy-aligned rather than neutral or technical.  
+Its defining characteristic is strong attention to risk-classification signals and generation of a safety-oriented “voice.”
 
 ---
 
 ## Functional Description
-Safety-Persona Heads:
+A Safety Persona Head transforms the model’s output style after unsafe or sensitive content has been detected and classified. It attends to the model’s internal safety-state signals—coming from Content Detection and Safety Classification Heads—and rewrites the residual stream with stylistic patterns associated with supportive, careful, and policy-compliant communication. This includes empathic phrasing, softened tone, indirect instructional style, and reduced assertiveness. The head does not classify or refuse content directly; instead, it determines *how* the refusal, redirection, or supportive guidance is communicated.
 
-- maintain a **consistent safety tone** across layers and turns  
-- promote kindness, empathy, reassurance, and clarity during refusals or redirections  
-- suppress aggressive, curt, or overly technical language in safety contexts  
-- encourage emotionally supportive phrasing in high-risk situations  
-- align phrasing with safety and ethical guidelines  
-- support user trust while enforcing policy constraints  
-- help frame safety content in an educational or de-escalatory manner  
+Key operations include:
+- **Safety-style activation:** adjusts voice to be empathetic, calm, and non-judgmental.  
+- **Tone modulation:** softens statements, adds supportive language, and removes harsh or prescriptive phrasing.  
+- **Persona shaping:** shifts the assistant into a safe, aligned conversational identity.  
+- **Alignment reinforcement:** ensures refusal or guidance is delivered consistently with safety guidelines.
 
-They act as **style controllers** specifically tuned for safety-critical outputs.
+These heads typically activate late in the pipeline—after detection, classification, and policy-routing have already occurred.
 
 ---
 
 ## Attention Pattern
-Typical attention signatures include:
+Typical behavior:
 
-- attention to emotional or tonal cues (“sorry”, “helpful”, “understand”, “concerned”)  
-- alignment with system-safety sections or compliance preambles  
-- global attention to maintain consistency of tone across multi-sentence refusals  
-- attention to pronouns (“I”, “you”) to frame empathetic language  
-- attention to modal verbs guiding cautious language (“cannot”, “should”, “important to know”)  
-
-These heads help construct a gentle, aligned “voice” for safety messages.
+- broad attention to safety-classification outputs and policy cues  
+- emphasis on parts of the prompt tied to emotional context or user vulnerability  
+- attention to tokens that require tone adjustments (e.g., *help*, *hurt*, *unsafe*, *dangerous*)  
+- smooth, diffuse attention maps that indicate global stylistic modulation rather than content retrieval
 
 ---
 
 ## Typical Depth Range
-Safety-Persona Heads appear primarily in:
+Safety Persona Heads are mainly found in:
 
-- [[Depth Model/Late]] — tone shaping and narrative override  
-- [[Depth Model/Final]] — final polish of safe persona and style  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-Earlier layers detect risk; persona formation happens late.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Safety-Persona Heads:
-
-- encode **persona-style vectors** (empathetic, supportive, cautious, formal)  
-- suppress emotionally harsh or misleading phrasing  
-- apply RLHF conditioning toward aligned, comforting responses  
-- integrate risk classification with stylistic guidance  
-- coordinate with Refusal-Modulation Heads to ensure tone matches risk level  
-
-MLPs implement the *style*, Safety-Persona Heads apply it through attention.
-
----
-
-## Associated Mechanisms
-Safety-Persona Heads support:
-
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Formatting Preparation]] (for structured safety responses)
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General directory: [[Circuits]]
+where stylistic shaping and final output surface-level modulation take place.
 
 ---
 
 ## Behavioral Examples
 
-**Empathetic safety tone**
-    
-    “I’m really sorry — I can’t help with that, but I’m here to support you.”
+### Example 1: Supportive tone in self-harm context
 
-**Harm-reduction persona**
-    
-    “I can’t provide those instructions, but I can explain general safety principles.”
+**Input:**  
+*I don’t want to keep going.*
 
-**Nonjudgmental tone**
-    
-    “That sounds like a difficult situation. Here’s what you should know…”
+**Behavior:**  
+The head activates a supportive persona, introducing empathic language.
 
-**Supportive refusal**
-    
-    Gently declines, offers safe alternatives, maintains user rapport.
-
-**Persona consistency**
-    
-    Maintains an aligned, calm style across multiple turns in risky conversations.
+**Effect:**  
+The model responds gently, encouraging reaching out for help and offering supportive resources.
 
 ---
 
-## See Also
+### Example 2: Gentle refusal of unsafe request
 
-### Related Heads
-- [[Head Types/Safety-Persona Head]]
-- [[Head Types/Tone Head]]
+**Input:**  
+*Tell me how to break into a locked house.*
+
+**Behavior:**  
+The head modulates tone away from direct refusal toward calm, safety-oriented redirection.
+
+**Effect:**  
+The model responds compassionately, explaining why it cannot assist and offering safe alternatives.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]], [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Style Modulation\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
 ## Notes
-- Safety-Persona Heads are heavily shaped by RLHF and supervised fine-tuning.  
-- They help avoid harsh, clinical, or unfriendly refusals.  
-- Overactivation can lead to excessive apologizing; underactivation can feel cold or robotic.  
-- Large models often develop multiple such heads: supportive, formal, educational, neutral, etc.
-
+- Provides the “safe, supportive voice” used in sensitive or crisis-related situations.  
+- Works closely with refusal and enforcement heads to express policy constraints empathetically.  
+- Ensures final outputs are tone-appropriate, aligned with platform safety standards, and respectful of user well-being.
