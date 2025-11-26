@@ -75,8 +75,8 @@ The model scopes relevant content to the appropriate depth while avoiding cross-
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Structural & Boundary** (PRIMARY) | [[Context Selection\|Mechanisms-Context-Selection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-| **Routing & Relevance** (SECONDARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
+| **Structural & Boundary** (PRIMARY) | [[Context Selection\|Mechanisms-Context-Selection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Routing & Relevance** (SECONDARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
 
