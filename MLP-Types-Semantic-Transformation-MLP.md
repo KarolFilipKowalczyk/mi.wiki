@@ -2,154 +2,121 @@
 **Semantic-Transformation Multi-Layer Perceptron (MLP)**  
 (also: *meaning-shift MLP*, *semantic-mapping MLP*, *conceptual-transformation MLP*)
 
-## Summary
-The Semantic-Transformation MLP performs **mid-level meaning manipulation** inside the transformer.  
-Where Feature-Construction MLPs *build* new semantic features, the Semantic-Transformation MLP **changes or reorients** existing ones—merging, refining, shifting, or reinterpreting concepts based on context.
+---
 
-It is central to tasks like paraphrasing, analogical transformation, context-dependent meaning changes, and multi-step reasoning where the interpretation of a token must evolve across depths.
+## Summary
+The **Semantic-Transformation MLP** performs mid-level **meaning adjustment and refinement** inside the transformer.  
+While Feature-Construction MLPs *build* semantic features, the Semantic-Transformation MLP **reorients, merges, or shifts existing semantic representations** based on context.
+
+It is responsible for contextual meaning updates, disambiguation, conceptual refinement, analogy alignment, and evolving interpretations across layers.
 
 ---
 
 ## Functional Description
-- Applies **nonlinear semantic remapping** to residual features, such as:
-  - shifting a concept depending on context (“bank” → finance vs. river)  
-  - refining ambiguous meaning into a more specific interpretation  
-  - merging local semantics with long-range context  
-  - updating concept embeddings as reasoning progresses  
-- Handles transformations like:
-  - general → specific  
-  - concrete → abstract  
-  - present → inferred meaning  
-  - lexical → conceptual  
-- Prepares semantic features for deeper layers that require disambiguated, context-shaped meaning.
+This MLP applies nonlinear, context-sensitive transformations that reshape semantic representations as depth increases.
 
-This MLP is a core part of the “semantic pipeline” inside the transformer.
+- **Meaning disambiguation**  
+  e.g., “bank” → riverbank vs. financial institution  
+- **Context-based refinement**  
+  tailoring meanings based on domain, entity, or causal cues  
+- **Conceptual merging**, e.g. integrating local token semantics with long-range thematic context  
+- **Abstract–concrete shifting**  
+  adapting high-level vs. specific meanings depending on reasoning needs  
+- **Role-sensitive transformation**  
+  updating conceptual roles as schema or narrative cues evolve  
+
+It is a core component of the model’s internal semantic pipeline.
 
 ---
 
 ## Typical Depth Range
-- Concentrated in **Middle** depth ([[Depth Model/Middle]]).  
-- Often adjacent to:
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Latent-Feature MLP]]  
-  - [[MLP Types/Entity-Integration MLP]]  
-
-These layers form the heart of semantic interpretation.
+- Dominantly in **Middle** layers  
+  (see [[Depth Model/Middle]]).  
+- Sits adjacent to:
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]]  
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Newly constructed semantic features from [[MLP Types/Feature-Construction MLP]].  
-- Latent abstraction signals from [[MLP Types/Latent-Feature MLP]].  
-- Long-range contextual signals from:
-  - [[Head Types/Bridging Head]]  
-  - [[Head Types/Long-Range-Dependency Head]]  
-  - [[Head Types/Reference-Resolution Head]]  
+- Newly formed meaning features from:
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+- Abstraction cues from:
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+- Long-range semantic context from:
+  - [[Bridging Head\|Head-Types-Bridging-Head]]  
+  - [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+  - [[State-Tracking Head\|Head-Types-State-Tracking-Head]]
 
 ### Outputs
 - **Transformed semantic vectors**, including:
-  - disambiguated meanings  
-  - context-adapted concepts  
+  - refined or disambiguated concepts  
+  - context-adapted meanings  
   - merged multi-token semantics  
-  - role-sensitive semantic refinements  
-- These transformed representations feed into entity integration, inference, and reasoning systems.
+  - narrative- or schema-sensitive semantic shifts  
+- These outputs flow into entity binding, reasoning, topic routing, and coherence systems.
 
 ---
 
 ## Interaction with Attention Heads
-Semantic-transformed features are consumed by:
+Semantic-transformed outputs are consumed by:
 
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Schema-Retriever Head]]  
-- [[Head Types/Implicit-RAG-Routing Head]]
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[Content-Detection Head\|Head-Types-Content-Detection-Head]]  
 
-These heads rely on clean, contextually-stabilized semantic vectors.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Semantic Transformation]]  
-- [[Mechanisms/Abstraction Mapping]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Multi-Step Inference]]
-
----
-
-## Associated Circuits
-Semantic-Transformation MLPs appear prominently in:
-
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]
-
-These circuits require continually updated semantic meaning.
+These heads rely on stable, context-updated semantics for reasoning and narrative coherence.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Word-sense disambiguation**
-
+### Example 1 — Word-sense disambiguation
 **Input:**  
-`"She sat by the bank watching the water flow."`
-
+*“She sat by the bank watching the water flow.”*  
 **Behavior:**  
-- MLP shifts the meaning of *bank* → “riverbank,” suppressing “financial institution.”
-
-**Effect:**  
-Downstream layers treat the sentence with correct semantics.
+Meaning of *bank* shifts toward “riverbank,” suppressing financial sense.
 
 ---
 
-### **Example 2 — Context-driven conceptual refinement**
-
+### Example 2 — Context-driven meaning refinement
 **Input:**  
-`"The virus spread rapidly in the crowded city."`
-
+*“The virus spread rapidly in the crowded city.”*  
 **Behavior:**  
-- MLP shifts “virus” from general microbe → contagious pathogen with epidemiological implications.
-
-**Effect:**  
-Leads to correct causal and contextual reasoning.
+Semantic refinement of “virus” shifts toward contagious pathogen, enabling correct causal interpretation.
 
 ---
 
-### **Example 3 — Analogical transformation**
-
+### Example 3 — Analogical transformation
 **Input:**  
-`"Photosynthesis is to plants what respiration is to animals."`
-
+*“Photosynthesis is to plants what respiration is to animals.”*  
 **Behavior:**  
-- Semantic-Transformation MLP maps roles of the analogy into a shared relational structure.
-
-**Effect:**  
-Supports analogy-based inference and parallel reasoning.
+Transforms concepts into parallel relational structures to support analogical reasoning.
 
 ---
 
-### **Example 4 — Updating meaning during reasoning**
-
+### Example 4 — Evolving meaning during multi-step reasoning
 **Input:**  
-`"If the box is bigger than the crate, and the crate is bigger than the trunk..."`
-
+*“If the box is bigger than the crate, and the crate is bigger than the trunk…”*  
 **Behavior:**  
-- MLP progressively refines “bigger than” semantics into transitive reasoning states.
+Progressively sharpens comparative semantics for transitive inference.
 
-**Effect:**  
-Enables multi-step comparison logic.
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Semantic & Reasoning** (PRIMARY) | [[Abstraction Mapping Mechanism\|Mechanisms-Abstraction-Mapping]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]], [[Feature Construction Mechanism\|Mechanisms-Feature-Construction]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Bridging Head\|Head-Types-Bridging-Head]], [[Explanation Head\|Head-Types-Explanation-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
 
 ---
 
 ## Notes
-- Often polysemantic: each MLP may perform multiple overlapping transformations.  
-- Works in tandem with:
-  - [[MLP Types/Feature-Construction MLP]] (building meaning)  
-  - [[MLP Types/Entity-Integration MLP]] (binding meaning to entities)  
-  - [[MLP Types/Representation-Compression MLP]] (packing meaning)  
-- Crucial for robust out-of-context understanding, disambiguation, and multi-domain generalization.
+- Often highly polysemantic: a single MLP may encode several meaning-shift patterns.  
+- Works in tandem with Feature-Construction MLPs (building semantics), Entity-Integration MLPs (binding semantics to entities), and Representation-Compression MLPs (packing meaning efficiently).  
+- Essential for robust disambiguation, context-driven interpretation, and semantic continuity across long spans.
