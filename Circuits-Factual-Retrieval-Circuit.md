@@ -1,154 +1,194 @@
-## Summary
-The **Factual Retrieval Circuit** is the multi-layer computation that retrieves **stored factual knowledge** (names, places, definitions, properties, general world facts) and inserts it into the model’s output.  
-It integrates attention-based context gathering with MLP-driven knowledge recall and late-layer movement of the retrieved fact into the logits.
+# Factual Retrieval Circuit
 
-This circuit underlies general QA, encyclopedic knowledge, entity attribute recall, and many reasoning tasks that require world knowledge.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Factual Retrieval Circuit** is the depth-spanning computation that retrieves **stored factual knowledge** — entities, attributes, definitions, world facts — and routes it into the model’s output.
+
+This circuit integrates:
+- attention-based **question parsing**  
+- mid-layer **knowledge activation** through MLPs  
+- late-layer **fact selection and insertion** into logits  
+
+Modern Circuit Tracing (2024–2025) using **Cross-Layer Transcoders (CLTs)** and **Crosscoders** shows a clear causal pipeline:
+
+1. identify what fact is requested  
+2. activate latent factual representations  
+3. suppress distractor knowledge  
+4. move the correct fact token(s) into output logits  
+
+Factual Retrieval is foundational for QA, encyclopedic knowledge, and world-model–based reasoning.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (entity & topic identification)**  
-   - Previous-Token and Local-Pattern Heads detect entities and question structure.  
-   - Instruction Heads determine whether the user is asking a question or requesting knowledge.  
-   - Topic-Relevance Heads highlight key terms needing retrieval.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Entity & Topic Identification**
+Early layers determine *what is being asked* and *which entity/topic* the model must retrieve.
 
-2. **Middle (knowledge activation & semantic routing)**  
-   - Global-Attention Heads gather distributed context from the prompt.  
-   - Router Heads route computation to knowledge-related subspaces.  
-   - MLPs activate **latent factual representations** (entity memory, fact clusters).  
-   - Semantic Routing mechanism selects the correct fact from internal storage.  
-   See: [[Depth Model/Middle]]
+Components highlighted by CLTs:
 
-3. **Late (fact selection & output integration)**  
-   - Name-Mover Heads move the retrieved fact token(s) into the output path.  
-   - Output-Schema Heads ensure formatting consistency (e.g., single-word answers, lists).  
-   - Late MLPs refine the final fact representation and suppress distractors.  
-   See: [[Depth Model/Late]]
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] marks token boundaries  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] identifies name/entity-like spans  
+- [[Instruction Head\|Head-Types-Instruction-Head]] detects that a question or request is being asked  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] highlights query-focus tokens (e.g., *capital*, *Einstein*, *DNA*)  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] builds early semantic cues  
 
-The result is accurate insertion of stored factual knowledge into the model’s answer.
+Crosscoder-aligned features ensure consistent entity/topic directions across layers.
+
+---
+
+### **2. Middle Phase — Knowledge Activation & Semantic Routing**
+The core of the circuit: activating the correct latent fact.
+
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] retrieves relevant prompt context and global cues  
+- [[Router Head\|Head-Types-Router-Head]] routes to knowledge-related subspaces  
+- [[Implicit-RAG-Routing Head\|Head-Types-Implicit-RAG-Routing-Head]] simulates retrieval-like behavior  
+- MLPs handle most of factual memory and activation:
+
+  - [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] activates entity-specific attributes  
+  - [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] retrieves structured fact schemas  
+  - [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] refines fact vectors  
+  - [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] selects the correct knowledge subspace  
+  - [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] focuses on the relevant arguments  
+
+CLT attribution graphs show *pooled fact clusters* (distributed memories) being sharpened into a single factual direction.
+
+*fact-cluster → context-filtering → selected-fact vector*
+
+---
+
+### **3. Late Phase — Fact Selection & Logit Integration**
+Late layers decide **which fact is correct** and insert it into the logits.
+
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] copies fact tokens into the output  
+- [[Fact Head\|Head-Types-Fact-Head]] boosts factual tokens, especially proper nouns  
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforces structural answer formats  
+- MLPs finalize the fact:
+
+  - [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] suppresses similar or distractor facts  
+  - [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] refines final representation  
+  - [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes BERT-style or GPT-style factual answers  
+  - [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] reveals feature-to-feature fact-routing edges
+
+CLTs show late-layer causal edges of the form:
+
+*topic-feature → fact-feature → output-token(logit dominance)*
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Name-Mover Head]]
-- [[Head Types/Fact Head]]
-- [[Head Types/Implicit-RAG-Routing Head]]
+- [[Head-Types-Previous-Token-Head]]  
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Implicit-RAG-Routing-Head]]  
+- [[Head-Types-Name-Mover-Head]]  
+- [[Head-Types-Fact-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
+MLPs are the **core memory component** in Factual Retrieval:
 
-- storing **latent knowledge vectors** (entity attributes, facts, definitions)  
-- activating the correct fact given the question context  
-- suppressing irrelevant or confusable facts  
-- integrating fact representations with output layers  
-- refining the factual token’s representation prior to insertion  
-
-MLPs are the core of factual memory in modern LLMs.
+- store distributed factual knowledge (entity properties, definitions, world facts)  
+- activate the correct fact given a query  
+- suppress distractors  
+- refine the representation and shape final logits  
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (entity detection):**
-- [[MLP Types/Lexical-Feature MLP]] (processes entity tokens and question words)
-- [[MLP Types/Feature-Construction MLP]] (builds initial semantic features for entities)
-- [[MLP Types/Instruction-Cue MLP]] (detects question-asking intent)
+**Early (entity detection & question understanding)**
+- [[MLP-Types-Lexical-Feature-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Instruction-Cue-MLP]]
 
-**Middle Stage (knowledge activation & routing):**
-- [[MLP Types/Entity-Integration MLP]] (activates entity-specific knowledge representations)
-- [[MLP Types/Schema-Retrieval MLP]] (retrieves fact schemas from latent memory)
-- [[MLP Types/Semantic-Transformation MLP]] (refines fact representations based on context)
-- [[MLP Types/Routing-Control MLP]] (directs computation to knowledge subspaces)
-- [[MLP Types/Context-Selection MLP]] (determines relevant context for retrieval)
+**Middle (knowledge activation & routing)**
+- [[MLP-Types-Entity-Integration-MLP]]  
+- [[MLP-Types-Schema-Retrieval-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]  
+- [[MLP-Types-Routing-Control-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]
 
-**Late Stage (fact selection & output):**
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses distractor facts)
-- [[MLP Types/Response-Polishing MLP]] (refines final fact representation)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes retrieved fact in output)
-
-MLPs store distributed factual knowledge and activate it based on attention-selected context.
+**Late (fact selection & output integration)**
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-The Factual Retrieval Circuit implements or depends on:
+This circuit implements or depends on:
 
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Pattern Completion]] (simple factual patterns)  
+- [[Mechanisms-Factual-Recall]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Schema-Retrieval]]  
+- [[Mechanisms-Pattern-Completion]]  
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- attention jumps to the question-defining term (“capital of France”, “Einstein”, “DNA”)  
-- long-range attention integration for multi-sentence queries  
-- disambiguation of entities with similar names or attributes  
-- suppression of distractor entities with partial match overlap  
+- strong jumps to query-defining tokens (*capital*, *birthplace*, *inventor*)  
+- global attention to entity-defining or attribute-defining sentences  
+- disambiguation between similar entities or concepts  
+- suppression of partial matches (e.g., “Paris Hilton” vs “Paris, France”)
 
 ### Residual + MLP Flow
-- middle-layer MLPs activate the relevant fact  
-- residual stream carries a “fact-state vector” forward  
-- late-layer mixing moves the fact into logit space through name-mover pathways  
+CLT maps show:
+
+- mid-layer MLPs activate latent fact clusters  
+- residual stream carries a **fact-state** representation  
+- late heads and MLPs project the fact into logit space  
+- suppressors eliminate irrelevant knowledge traces
 
 ### Multi-Layer Processing
-Factual Retrieval is a canonical example of **MLP-driven memory + attention-driven routing**.  
+Factual Retrieval demonstrates **attention-driven routing + MLP-driven memory**.
+
 See: [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Simple factual QA**
-    
-    "What is the capital of Japan?"
-    → “Tokyo”
+### Simple factual QA
+*"What is the capital of Japan?"*  
+→ *Tokyo*
 
-**Entity attribute recall**
-    
-    "What is Einstein famous for?"
-    → “theory of relativity”
+### Entity attribute recall
+*"What is Einstein famous for?"*  
+→ *the theory of relativity*
 
-**Definition recall**
-    
-    "What is photosynthesis?"
-    → retrieves biological definition.
+### Definition recall
+*"What is photosynthesis?"*  
+→ biological definition retrieved from latent memory
 
-**Topic disambiguation**
-    
-    "Tell me about Paris."
-    → city vs. person disambiguation via middle-layer routing.
+### Topic disambiguation
+*"Tell me about Paris."*  
+→ chooses “Paris, the city” vs “Paris Hilton” depending on context
 
-**Indirect factual retrieval**
-    
-    "Where was the writer of '1984' born?"
-    → resolves “writer of 1984” → George Orwell → fact retrieval.
+### Indirect factual retrieval
+*"Where was the writer of '1984' born?"*  
+→ resolves *writer of 1984 → George Orwell → Motihari, India*
 
 ---
 
 ## Notes
-- Factual Retrieval is heavily strengthened by scale, training data quality, and depth.  
-- Knowledge is distributed across many MLPs rather than a single location.  
-- Retrieval errors often stem from **semantic routing errors** rather than memory failure.  
-- Factual recall interacts with reasoning circuits when facts must be combined.
+- Strongly scale-dependent: deeper models produce sharper factual recall.  
+- Knowledge is distributed: no single “knowledge neuron.”  
+- Many retrieval failures trace to **semantic routing errors**, not missing memory.  
+- Factual Retrieval interacts with reasoning circuits when multi-hop inference is required.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Head Types/Name-Mover Head]]  
-- [[Depth Model]]
+- [[Mechanisms-Factual-Recall]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Head-Types-Name-Mover-Head]]  
+- [[Depth-Model]]
