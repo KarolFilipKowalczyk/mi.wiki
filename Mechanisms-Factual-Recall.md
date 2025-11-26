@@ -80,7 +80,7 @@ The model retrieves the definitional knowledge encoded in parametric memory rath
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Knowledge Retrieval** (PRIMARY) | [[Entity Head\|Head-Types-Entity-Head]], [[Fact Head\|Head-Types-Fact-Head]], [[Name-Mover Head\|Head-Types-Name-Mover-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Knowledge Retrieval** (PRIMARY) | [[Entity Head\|Head-Types-Entity-Head]], [[Fact Head\|Head-Types-Fact-Head]], [[Name-Mover Head\|Head-Types-Name-Mover-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Schema Retrieval Mechanism\|Mechanisms-Schema-Retrieval]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Early-Knowledge-Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
 | **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
