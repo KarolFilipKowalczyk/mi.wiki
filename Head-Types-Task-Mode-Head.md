@@ -1,120 +1,84 @@
 ## Canonical Name
 **Task-Mode Head**  
-(also: *task-classification head*, *operation-mode head*, *intent-mode head*)
+(also: *task head*, *intent head*, *mode head*)
+
+---
 
 ## Summary
-A **Task-Mode Head** is an attention head that detects and stabilizes the **task mode** requested by the user — such as summarization, explanation, translation, reasoning, listing, coding, rewriting, or classification.  
-It contributes to the model’s ability to switch between operational modes and ensures that the correct internal computation pathway is activated.
-
-Task-Mode Heads are the attention-level expression of the **Task-Mode Detection** mechanism.
+A **Task-Mode Head** determines what kind of task the user is asking for—such as summarization, explanation, translation, or code generation.  
+It enables the model to apply the correct processing strategy by writing mode-specific embeddings that shape downstream reasoning and formatting.  
+Its defining role is classifying and encoding the user’s intended task early in the sequence.
 
 ---
 
 ## Functional Description
-Task-Mode Heads:
+Task-Mode Heads read user instructions and early context to infer the intended operation type. They detect patterns such as “summarize,” “compare,” “translate,” or “write code,” then write a task embedding into the residual stream that conditions subsequent processing. These embeddings influence output style, structure, and reasoning depth.
 
-- attend strongly to task-defining verbs (“summarize”, “translate”, “explain”, “list”, “write”, “solve”, “rewrite”)  
-- distinguish instructions from examples in long prompts  
-- stabilize the chosen task mode across depth, preventing mode drift  
-- cooperate with Output-Specification and Instruction Heads to determine the expected format  
-- help Routing Control select the correct downstream circuits (reasoning, retrieval, formatting, safety)  
-- suppress irrelevant or conflicting modes  
+Key operations include:
+- **Task Classification**: identifies user intent from verbs, request structure, and format cues.  
+- **Mode Embedding**: injects a mode-specific vector into the residual stream.  
+- **Routing Prep**: prepares later router and formatting heads to activate appropriate patterns.  
+- **Disambiguation**: distinguishes ambiguous requests via semantic cues.
 
-These heads help ensure that a model performing *translation* does not drift into *explanation*, or that a *summary* remains a summary.
+These heads operate across early-to-middle layers and coordinate with instruction and router heads.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- attention spikes on verbs that indicate the required operation  
-- attention to structural prompts or system messages specifying behavior (“return JSON”, “step-by-step”, “be concise”)  
-- focus on parts of the input that help classify the task  
-- suppression of context that indicates irrelevant modes  
-- stable attention patterns that persist across many tokens in the generation  
-
-Task-Mode Heads operate as **mode anchors** that keep the model aligned with user intent.
+- strong attention to imperative verbs and task-type keywords  
+- selective attention to user-request structure (e.g., “In bullet points…”)  
+- reduced attention to background context during classification  
+- distinct early diagonal pattern correlating with instruction tokens
 
 ---
 
 ## Typical Depth Range
-Task-Mode Heads tend to appear in:
+Task-Mode Heads are mainly found in:
 
-- [[Depth Model/Early]] — initial detection of task signatures  
-- [[Depth Model/Middle]] — stabilization and propagation of mode-state vectors  
+- [[Depth Model/Middle]]
 
-Late layers consume the selected mode rather than detecting it.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Task-Mode Heads:
-
-- encode **task-mode embeddings** corresponding to different operations  
-- maintain mode stability across multiple layers  
-- integrate multi-part instructions (e.g., “summarize in JSON”)  
-- suppress activation of inconsistent modes  
-- route control signals to Semantic Routing and Formatting Preparation modules  
-
-MLPs store the persistent representation of “what task are we doing?”
-
----
-
-## Associated Mechanisms
-Task-Mode Heads support:
-
-- [[Mechanisms/Task-Mode Detection]]  
-- [[Mechanisms/Context Selection]]  
-- [[Mechanisms/Routing Control]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Formatting Preparation]]  
-
----
-
-## Associated Circuits
-They appear prominently in:
-
-- [[Circuits/Task-Mode Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-
-General reference: [[Circuits]]
+with early contributions from instruction heads.
 
 ---
 
 ## Behavioral Examples
 
-**Summarization detection**
-    
-    “Summarize the following text…”
-    → head activates summarize mode and suppresses reasoning or narrative modes.
+### Example 1: Summarization detection
+**Input:**  
+*Summarize the following article about solar energy.*
 
-**Translation detection**
-    
-    “Translate this to French.”
-    → activates translation pathways and inhibits explanatory behaviors.
+**Behavior:**  
+The head recognizes “summarize” as a mode selection cue.
 
-**Reasoning mode**
-    
-    “Solve this problem step-by-step.”
-    → activates multi-step inference and CoT scaffolding circuits.
+**Effect:**  
+Downstream layers produce a condensed, high-level output.
 
-**Formatting mode**
-    
-    “Respond in JSON.”
-    → interacts with schema and formatting heads.
+---
 
-**Safety / refusal mode**
-    
-    Detection of disallowed instructions triggers safety-mode routing.
+### Example 2: Code generation detection
+**Input:**  
+*Write Python code that sorts a list.*
+
+**Behavior:**  
+The head identifies programming intent and triggers coding mode.
+
+**Effect:**  
+The model outputs a code block formatted appropriately.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Mode-Switch Head\|Head-Types-Mode-Switch-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
+| **Routing & Relevance** (SECONDARY) | [[Routing Control\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]], [[Focus Head\|Head-Types-Focus-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Task-Mode Heads are tightly shaped by instruction-tuning and RLHF.  
-- They work closely with Mode-Switch Heads, Instruction Heads, and Output-Specification Heads.  
-- Weak task-mode detection leads to mode drift (e.g., answering instead of summarizing).  
-- Large models typically develop several specialized Task-Mode Heads.
-
+- One of the most influential early heads for controlling generation style.  
+- Helps avoid incorrect output types such as prose when code is requested.  
+- Works closely with router and output-specification heads.
