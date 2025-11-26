@@ -80,7 +80,7 @@ The mechanism matches the second “A” to the first and retrieves the associat
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Reasoning & Algorithmic** (PRIMARY) | [[Induction Head\|Head-Types-Induction-Head]], [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]], [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Sequential Continuation Mechanism\|Mechanisms-Sequential-Continuation]] | [[Induction Circuit\|Circuits-Induction-Circuit]], [[IOI-Circuit|Circuits-IOI-Circuit]] |
+| **Reasoning & Algorithmic** (PRIMARY) | [[Induction Head\|Head-Types-Induction-Head]], [[Duplicate-Token Head\|Head-Types-Duplicate-Token-Head]], [[Previous-Token Head\|Head-Types-Previous-Token-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]], [[Sequential Continuation Mechanism\|Mechanisms-Sequential-Continuation]] | [[Induction Circuit\|Circuits-Induction-Circuit]], [[IOI-Circuit\|Circuits-IOI-Circuit]] |
 | **Memory & Dependency** (SECONDARY) | [[Coreference Head\|Head-Types-Coreference-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
