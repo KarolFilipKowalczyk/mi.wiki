@@ -1,114 +1,86 @@
 ## Canonical Name
 **Politeness Head**  
-(also: *etiquette head*, *social-grace head*, *courtesy head*)
+(also: *courtesy head*, *social-appropriateness head*, *politeness-style head*)
+
+---
 
 ## Summary
-A **Politeness Head** is an attention head that enforces **courteous, respectful, and socially appropriate phrasing** in the model’s responses.  
-It suppresses abrupt, aggressive, or overly blunt phrasings and inserts polite markers such as “please,” “thank you,” “I’m happy to help,” or softened transitions.
-
-Politeness Heads contribute to the model’s overall user-friendly communication style.
+A **Politeness Head** shapes the model’s output to ensure it remains courteous, respectful, and socially appropriate across a wide range of contexts.  
+It modulates interpersonal tone by adding polite phrasing, softeners, hedges, and acknowledgments even when the user’s own tone is neutral or abrupt.  
+Its defining characteristic is attention to interpersonal cues and stylistic adaptation that increases social harmony in conversation.
 
 ---
 
 ## Functional Description
-Politeness Heads:
+A Politeness Head adjusts surface-level tone by adding or reinforcing politeness markers such as *“please”*, *“thank you”*, *“I’m happy to help”*, *“let me clarify”*, or softened phrasing. It attends to cues in the user’s message—formality, emotional state, directness—and uses them to modulate tone toward respectful and considerate communication. This head does not enforce safety rules or policy constraints; instead, it ensures that interactions remain socially smooth, minimizing friction or unintended harshness.
 
-- detect when polite phrasing is desired or contextually appropriate  
-- reinforce polite tokens and transitions (“please”, “certainly”, “of course”, “I can help with that”)  
-- soften corrections or negative responses  
-- maintain respectful tone across multi-turn dialogue  
-- adjust voice depending on user emotional tone (sensitive vs. neutral)  
-- collaborate with Tone, Persona, and Safety-Persona Heads for socially aligned outputs  
+Key operations include:
+- **Politeness cue generation:** inserts respectful markers and softeners into the residual stream.  
+- **Interpersonal tone adaptation:** adjusts formality or friendliness based on user context.  
+- **Rapport building:** encourages cooperative, empathetic, and professional tone.  
+- **Conflict avoidance:** reduces bluntness or sharpness in prompts that might otherwise yield terse responses.
 
-These heads shape a critical part of the assistant’s social alignment.
+These heads typically operate late in the generation process where stylistic shaping is applied.
 
 ---
 
 ## Attention Pattern
-Typical signatures include:
+Typical behavior:
 
-- attention to polite markers and hedging tokens  
-- attention to user tone indicators (frustration, confusion, sadness)  
-- focus on system-prompt phrases enforcing respectful persona  
-- referencing earlier assistant outputs to maintain consistent politeness level  
-- avoidance of harsh, overly direct or confrontational tokens  
-
-Politeness Heads often activate at sentence starts or transitional points.
+- attention to user sentiment or formality markers  
+- emphasis on turn-openers, acknowledgments, or transitional phrases  
+- secondary attention to tokens indicating emotional charge or interpersonal stakes  
+- diffuse attention patterns reflecting global stylistic modulation rather than token-specific logic
 
 ---
 
 ## Typical Depth Range
-Politeness Heads primarily appear in:
+Politeness Heads are mainly found in:
 
-- [[Depth Model/Late]] — injecting polite phrasing and smoothing tone  
-- [[Depth Model/Final]] — shaping final token choices  
+- [[Depth Model/Late]] → [[Depth Model/Final]]
 
-Some middle-layer participation occurs in tone scaffolding.
-
----
-
-## Implementation & MLP Interaction
-MLPs working with Politeness Heads:
-
-- encode **politeness and courtesy embeddings**  
-- suppress tokens associated with abruptness or hostility  
-- inject hedging or softening phrases (e.g., “just to clarify…”)  
-- maintain emotional safety and supportive communication  
-- help stabilize a friendly, respectful persona over long conversations  
-
-MLPs carry the politeness “state,” while heads apply it via attention.
-
----
-
-## Associated Mechanisms
-Politeness Heads support:
-
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Redirection Mechanism]] (softened redirections)  
-- [[Mechanisms/Policy Enforcement]] (polite refusals)  
-- [[Mechanisms/Completion Stabilization]]  
-
----
-
-## Associated Circuits
-They appear in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- safety circuits requiring polite refusal tone (Safety Pipeline)  
-
-General: [[Circuits]]
+in alignment with tone-control, persona, and safety-persona components.
 
 ---
 
 ## Behavioral Examples
 
-**Polite acknowledgment**
-    
-    “Certainly! Here’s the information you asked for.”
+### Example 1: Softening a neutral request
 
-**Softening a correction**
-    
-    “Just to clarify, the correct value is…”
+**Input:**  
+*Explain relativity.*
 
-**Courteous refusal**
-    
-    “I’m sorry, but I can’t assist with that request.”
+**Behavior:**  
+The head adds polite and collaborative phrasing such as *“Sure—here’s a clear explanation…”*.
 
-**Supportive tone with distressed users**
-    
-    “I’m really sorry you’re feeling this way.”
+**Effect:**  
+The model sounds warm and cooperative rather than blunt.
 
-**Polite transition markers**
-    
-    “That’s a great question — let me explain.”
+---
+
+### Example 2: Responding to a user’s frustration politely
+
+**Input:**  
+*Why isn’t this working? Just tell me the answer.*
+
+**Behavior:**  
+The head identifies user frustration and produces a gentle, respectful tone.
+
+**Effect:**  
+The model replies with calm, polite phrasing like *“I understand this can be frustrating — here’s how to fix it.”*
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Style Modulation\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Safety** (SECONDARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]] | [[Safety Persona Head\|Head-Types-Safety-Persona-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Safety Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
 ## Notes
-- Politeness Heads are strongly shaped by instruction tuning and RLHF.  
-- They interact closely with Tone, Persona, and Safety-Persona Heads for emotional safety.  
-- Overactivation can make responses overly padded; underactivation can produce blunt or curt phrasing.
-
+- Ensures the assistant remains socially appropriate even when the user is brusque.  
+- Often co-activates with Tone Heads and Persona Heads for holistic communication style.  
+- Helps maintain user rapport and reduces friction in task-oriented interactions.
