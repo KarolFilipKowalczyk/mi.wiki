@@ -75,7 +75,7 @@ The model answers safely without violating detailed safety constraints.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Safety** (PRIMARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (PRIMARY) | [[Policy Enforcement\|Mechanisms-Policy-Enforcement]] | [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Policy Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Refusal MLP\|MLP-Types-Refusal-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 | **Safety** (SECONDARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Content Detection Head\|Head-Types-Content-Detection-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
