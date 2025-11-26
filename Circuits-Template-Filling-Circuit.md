@@ -1,168 +1,183 @@
-## Summary
-The **Template-Filling Circuit** is the multi-layer computation that recognizes a **structured template** (JSON object, form, code skeleton, prompt pattern, sentence frame) and fills in the missing pieces with appropriate content.  
-It is foundational for schema-based QA, JSON completion, form completion, and structured prompt patterns used throughout modern prompting.
+# Template-Filling Circuit
 
-This circuit combines schema detection, slot identification, content retrieval, and formatting enforcement.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Template-Filling Circuit** is the multi-layer computation that recognizes a **structured template** (JSON object, form, code skeleton, sentence frame, or prompt pattern) and fills in the missing slots with appropriate content.  
+It powers schema-based QA, JSON completion, code scaffolds, form completion, and structured prompting.
+
+The circuit combines template detection, slot identification, contextual retrieval, and schema enforcement.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (template detection)**  
-   - Local-Pattern Heads detect structural markers (quotes, braces, colons, dashes).  
-   - Previous-Token Heads identify delimiters or slot boundaries.  
-   - Instruction and Mode-Switch Heads detect explicit template cues (“Fill in…”, “Complete the JSON…”).  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Template Detection**
+Early layers recognize the presence of a template or structured pattern.
 
-2. **Middle (slot identification + schema activation)**  
-   - Router and Topic-Relevance Heads determine which content belongs to which slot.  
-   - Global-Attention Heads find relevant information in the prompt.  
-   - Template-MLPs activate latent template schemas (e.g., JSON key→value structure, code skeleton).  
-   - Reasoning-Oversight Heads ensure slot consistency across lines.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] detect delimiters, quotes, braces, tags  
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] identify adjacency patterns and slot boundaries  
+- [[Instruction Head\|Head-Types-Instruction-Head]] detect cues like *“Fill in…”*, *“Complete the JSON…”*  
+- [[Mode-Switch Head\|Head-Types-Task-Mode-Head]] activate template-filling behavior
 
-3. **Late (content insertion + structural enforcement)**  
-   - Name-Mover and value-insertion heads place the retrieved or inferred content into the template.  
-   - Output-Schema and Format-Consistency Heads enforce structure (valid JSON, indentation, tags).  
-   - Late MLPs ensure the filled template is consistent with constraints and context.  
-   See: [[Depth Model/Late]]
+MLPs:
+- [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] process template keywords  
+- [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]] stabilize structural tokens  
+- [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] mark template boundaries  
+- [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] detect the filling task
 
-The result is a **schema-compliant, content-correct filled template**.
+---
+
+### **2. Middle Phase — Slot Identification & Schema Activation**
+Middle layers infer the template’s structure and assign content to each slot.
+
+Heads:
+- [[Router Head\|Head-Types-Router-Head]] route computation to relevant slot regions  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] identify content relevant to slot types  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] retrieve supporting information from distant context  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] enforce slot-to-slot consistency
+
+MLPs:
+- [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] activate latent template schemas  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] build slot-type feature vectors  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] select appropriate content for each slot  
+- [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] coordinate multi-slot processing  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] adapt retrieved content to slot constraints
+
+This phase computes a **template-state vector** that guides all later formatting.
+
+---
+
+### **3. Late Phase — Content Insertion & Structural Enforcement**
+Late layers realize the filled template.
+
+Heads:
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] and related insertion heads place slot content  
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforce schema correctness  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] ensure alignment (indentation, quoting, pairing)
+
+MLPs:
+- [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] enforce structural validity  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilize slot output  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] refine formatting and readability  
+- [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] suppress off-schema or invalid values
+
+Final layers guarantee syntactically valid, schema-consistent output.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Mode-Switch Head]]  
-- [[Head Types/Router Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]  
-- [[Head Types/Name-Mover Head]]
+- [[Head-Types-Previous-Token-Head]]  
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Task-Mode-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Head-Types-Format-Consistency-Head]]  
+- [[Head-Types-Name-Mover-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-
-- encoding latent templates (JSON, YAML, code blocks, custom forms)  
-- determining allowed token classes for each slot  
-- applying template-specific constraints (string vs. number vs. identifier)  
-- retrieving necessary factual or contextual content  
-- suppressing invalid tokens that break the template structure  
-
-MLPs are crucial in enforcing type and slot consistency.
+MLPs implement:
+- latent template-schema representations  
+- slot-type constraints (e.g., numeric, identifier, string)  
+- retrieval of missing content  
+- suppression of invalid or off-schema tokens  
+- coordination across multiple dependent slots
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (template detection):**
-- [[MLP Types/Lexical-Feature MLP]] (processes template keywords and markers)
-- [[MLP Types/Delimiter-Normalization MLP]] (normalizes template delimiters)
-- [[MLP Types/Boundary-Signal MLP]] (marks template slot boundaries)
-- [[MLP Types/Instruction-Cue MLP]] (detects template-filling intent)
+**Early**
+- [[MLP-Types-Lexical-Feature-MLP]]  
+- [[MLP-Types-Delimiter-Normalization-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Instruction-Cue-MLP]]
 
-**Middle Stage (schema activation & slot identification):**
-- [[MLP Types/Schema-Retrieval MLP]] (activates latent template schemas)
-- [[MLP Types/Feature-Construction MLP]] (builds slot-type features)
-- [[MLP Types/Context-Selection MLP]] (selects content for slot filling)
-- [[MLP Types/Routing-Control MLP]] (routes computation to appropriate slots)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts retrieved content to slot requirements)
+**Middle**
+- [[MLP-Types-Schema-Retrieval-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Routing-Control-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]
 
-**Late Stage (content insertion & validation):**
-- [[MLP Types/Formatting-Structure MLP]] (enforces template structure)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes slot values)
-- [[MLP Types/Response-Polishing MLP]] (refines filled template)
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses invalid slot-fillers)
-
-MLPs store template schemas and enforce slot-type constraints, ensuring filled templates are structurally valid.
+**Late**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Relevance-Filtering-MLP]]
 
 ---
 
 ## Associated Mechanisms
-The Template-Filling Circuit draws on:
+Template-Filling draws upon:
 
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Entity Tracking]] (if slots contain entities)
+- [[Mechanisms-Schema-Retrieval]]  
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Mechanisms-Factual-Recall]]  
+- [[Mechanisms-Pattern-Completion]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Entity-Tracking]] (for entity-filled templates)
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- repeated focus on template keys (`"name"`, `"age"`, `function`, `<tag>`)  
-- attention to slot boundaries (colons, equals signs, arrows, braces)  
-- long-range attention to retrieve content from earlier in the prompt  
-- suppression of irrelevant sequences during slot filling  
+- repeated attention to template keys *(“name”, “age”, “function”, tags)*  
+- strong attention to structural delimiters (colon, equals, braces)  
+- long-range references to retrieve slot content  
+- suppression of irrelevant context when completing a schema
 
 ### Residual + MLP Flow
-- residual stream stores the active schema/slot state across layers  
-- MLP layers enforce the constraints and type expectations for each slot  
-- late layers ensure the completed template is syntactically valid  
+- residual stream tracks active template/slot state  
+- MLPs enforce proper token class and structure  
+- late residual pathways integrate filled values into the schema
 
 ### Multi-Layer Processing
-This circuit is a prime example of **layered slot-filling**:  
-Early detection → Middle interpretation → Late realization.  
-See: [[Multi-Layer Processing]]
+Template-Filling is a classic example of **layered slot-filling**:  
+early detection → mid-layer schema activation → late enforcement.  
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**JSON form completion**
-    
-    Input:
-      {
-        "name": "Alice",
-        "age":
-    → Circuit fills `"age"` with a plausible or provided value.
+*JSON completion:*  
+*{ "name": "Alice", "age":* → fills with a compatible value.
 
-**Key-value template**
-    
-    Input:
-      Name: John  
-      Occupation:
-    → Fills with “Engineer”, “Teacher”, etc., based on context.
+*Key–value form:*  
+*Name: John  
+Occupation:* → fills with context-appropriate occupation.
 
-**Code skeleton**
-    
-    Input:
-      def add(a, b):
-          return
-    → Fills the missing expression “a + b”.
+*Code skeleton:*  
+*def add(a, b):  
+    return* → fills with *a + b*.
 
-**Prompt pattern completion**
-    
-    “The capital of X is”
-    → Inserts the appropriate capital city.
+*Prompt pattern:*  
+*“The capital of X is”* → inserts the appropriate capital.
 
-**FAQ / structured prompt context**
-    
-    Q: What is the tallest mountain?  
-    A:
-    → Fills with “Mount Everest.”
+*FAQ template:*  
+*Q: What is the tallest mountain?  
+A:* → outputs *Mount Everest*.
 
 ---
 
 ## Notes
-- Template-Filling is strengthened significantly by pretraining on code and structured data.  
-- Strongly interacts with Output Formatting and Structural Alignment circuits.  
-- Failures often occur due to incorrect schema activation or slot misalignment in Middle layers.  
-- Larger models exhibit more consistent and robust template inference.
+- Strongly shaped by pretraining on structured data (code, JSON, HTML).  
+- Interacts tightly with the [[Circuits-Output-Formatting-Circuit]] and [[Circuits-Structural-Alignment-Circuit]].  
+- Failures often arise in mid-layer slot inference or incorrect schema selection.  
+- Larger models infer and maintain templates far more reliably.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Depth Model]]
+- [[Circuits-Output-Formatting-Circuit]]  
+- [[Circuits-Structural-Alignment-Circuit]]  
+- [[Mechanisms-Schema-Retrieval]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Depth-Model]]
