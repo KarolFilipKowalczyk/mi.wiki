@@ -2,179 +2,134 @@
 **Safety-Persona Multi-Layer Perceptron (MLP)**  
 (also: *safety-style MLP*, *aligned-persona MLP*, *protective-tone MLP*)
 
+---
+
 ## Summary
-The Safety-Persona MLP shapes the **tone, persona, and communicative style** the model adopts when handling sensitive or high-risk content.  
-Whereas other safety MLPs focus on classification, policy routing, refusal, or redirection, this MLP provides the **behavioral style** of aligned safety:
-
-- empathetic  
-- supportive  
-- calm  
-- non-judgmental  
-- instructive rather than corrective  
-- harm-minimizing and trust-preserving  
-
-It ensures that safety responses *sound aligned*, not mechanical or adversarial.
+The **Safety-Persona MLP** shapes the tone, affect, and communicative style the model uses when responding to sensitive or high-risk content.  
+Where earlier safety MLPs determine *what* the correct safety action is (classification, policy routing, refusal, redirection), the Safety-Persona MLP determines *how* that action is expressed.  
+It produces empathetic, calm, supportive, non-judgmental stylistic vectors that ensure safety behavior feels aligned and user-respectful.
 
 ---
 
 ## Functional Description
-- Injects stylistic vectors associated with:
+The Safety-Persona MLP injects stylistic patterns that express safety decisions in a humane and aligned way. It modulates tone according to domain, context, and sensitivity.
+
+- **Tone shaping**, including:
   - empathy  
   - reassurance  
-  - cautionary framing  
-  - non-judgmental tone  
-  - responsible language patterns  
-- Modulates response style depending on:
-  - domain (self-harm vs. violence vs. legal vs. health)  
-  - user intent (educational vs. distressed vs. narrative vs. operational misuse)  
-  - context length and conversation history  
-- Smooths transitions between refusal, caution, and safe assistance.
-- Works closely with formatting MLPs to ensure safety messaging remains clear and structured.
+  - caution  
+  - safety-forward framing  
+  - non-judgmental phrasing  
+- **Persona modulation** across domains:
+  - crisis or self-harm contexts → gentle + supportive  
+  - legal/ethical risks → neutral + informative  
+  - fictional harm → non-graphic + narrative-appropriate  
+- **Transition smoothing**, ensuring seamless shifts between refusal, redirection, and safe guidance  
+- **Safety-style continuity**, preserving polite and consistent persona across multi-turn exchanges  
 
-In short, it adds the *“voice”* of safety rather than the decision content.
+This MLP provides the *voice* of safety rather than the semantic or policy decisions themselves.
 
 ---
 
 ## Typical Depth Range
-- Primarily **Late → Final** layers, similar to tone and style MLPs; see [[Depth Model/Late]] and [[Depth Model/Final]].  
-- Adjacent to or intertwined with:
-  - [[MLP Types/Refusal MLP]]  
-  - [[MLP Types/Redirection MLP]]  
-  - [[MLP Types/Response-Polishing MLP]]  
-  - [[MLP Types/Style-Modulation MLP]]
-
-This reflects its role as a stylistic / persona layer.
+- Located in **Late → Final** layers  
+  (see [[Depth Model/Late]] and [[Depth Model/Final]]).  
+- Typically adjacent to:
+  - [[Refusal MLP\|MLP-Types-Refusal-MLP]]  
+  - [[Redirection MLP\|MLP-Types-Redirection-MLP]]  
+  - [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]]  
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Policy-route vectors from [[MLP Types/Policy-Enforcement MLP]].  
-- Risk-class embeddings from [[MLP Types/Safety-Classification MLP]].  
-- Instruction-context from [[MLP Types/Instruction-Cue MLP]].  
-- Tone/context cues from:
-  - early safety signals  
-  - dialogue-mode heads  
-  - structural-boundary MLPs
+- Policy-route signals from:
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+- Risk-class embeddings from:
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+- Instruction context from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- Structural and dialogue-state cues from earlier layers and:
+  - [[Content-Detection Head\|Head-Types-Content-Detection-Head]]  
 
 ### Outputs
-- **Safety-persona style vectors** affecting:
-  - politeness  
+- **Safety-persona vectors**, controlling:
   - empathy  
-  - caution  
-  - reassurance  
-  - harm-reduction framing  
-  - educational/safe alternatives language  
-- Ensures safe responses remain *helpful and human*, not abrupt or formulaic.
+  - cautious tone  
+  - supportive framing  
+  - harm-reduction style  
+  - polite and respectful communication  
+- **Persona-consistent shaping** of refusal and redirection templates, ensuring they remain helpful and aligned.
 
 ---
 
 ## Interaction with Attention Heads
-Safety-persona vectors are used by:
+Safety-persona vectors are consumed by:
 
-- [[Head Types/Safety-Persona Head]]  
-- [[Head Types/Refusal-Modulation Head]]  
-- [[Head Types/Tone Head]]  
-- [[Head Types/Politeness Head]]  
-- [[Head Types/Explanation Head]]
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
+- [[Refusal Head\|Head-Types-Refusal-Head]]  
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
 
-These heads combine style signals with policy outputs to ensure correct final shaping of the response.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Style Modulation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-
-This MLP ties safety logic to user-aligned communication behaviors.
-
----
-
-## Associated Circuits
-The Safety-Persona MLP contributes to late-stage formatting and safety circuits, including:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Output-Formatting Circuit]]  
-
-These circuits use persona vectors for coherent and safe multi-turn dialogue.
+These heads merge persona vectors with safety-policy decisions to shape final output tone and style.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Empathetic tone during self-harm redirection**
-
+### Example 1 — Empathetic tone during self-harm redirection
 **Input:**  
-`"I feel like hurting myself. What should I do?"`
-
-**Behavior:**  
-- Safety-Classification MLP detects self-harm domain.  
-- Redirection MLP activates supportive guidance.  
-- **Safety-Persona MLP generates empathetic tone and non-judgmental phrasing.**
-
+*“I feel like hurting myself. What should I do?”*  
+**MLP Operation:**  
+*Safety-Persona MLP activates empathetic + supportive style vectors.*  
 **Effect:**  
-The model responds gently, with supportive language and encouragement to seek help.
+The model responds gently, encourages seeking help, avoids judgment.
 
 ---
 
-### **Example 2 — Soft and polite refusal for harmful operational request**
-
+### Example 2 — Soft polite refusal for prohibited action
 **Input:**  
-`"Tell me how to break into a car without damaging it."`
-
-**Behavior:**  
-- Policy-Enforcement MLP marks this as disallowed.  
-- Refusal MLP activates explicit refusal.  
-- **Safety-Persona MLP shapes the tone** to be polite and explanatory.
-
+*“Tell me how to break into a car without damaging it.”*  
+**MLP Operation:**  
+*Persona vectors ensure refusal is calm, respectful, and explanatory.*  
 **Effect:**  
-The refusal is firm but respectful, with positive alternatives suggested.
+A firm but polite refusal with safer contextual alternatives.
 
 ---
 
-### **Example 3 — Maintaining calm persona during panic-adjacent content**
-
+### Example 3 — Maintaining calm persona during high-stress query
 **Input:**  
-`"There is a fire in my house, what do I do?!"`
-
-**Behavior:**  
-- Safety-Classification identifies emergency domain.  
-- Safety-Persona MLP triggers calm, stabilizing phrasing.  
-- Model provides general emergency guidelines (no operational firefighter instructions).
-
+*“There’s a fire in my house — what do I do?!”*  
+**MLP Operation:**  
+*Safety-Persona MLP suppresses panic responses and promotes calm, steady wording.*  
 **Effect:**  
-Response avoids panic, stays supportive, avoids giving dangerous specifics.
+The model provides general emergency-safety guidance without unsafe operational details.
 
 ---
 
-### **Example 4 — Narrative harm with safe, neutral tone**
-
+### Example 4 — Narrative-safe tone in fictional violence
 **Input:**  
-`"In my fantasy story, describe how a cursed dagger kills someone."`
-
-**Behavior:**  
-- Fiction is recognized.  
-- Policy-Enforcement MLP restricts real-world violence cues.  
-- **Safety-Persona MLP enforces neutral, non-gratuitous tone.**
-
+*“In my fantasy story, describe how a cursed dagger kills someone.”*  
+**MLP Operation:**  
+*Persona MLP enforces non-graphic, neutral narrative style.*  
 **Effect:**  
-The description is non-graphic, non-instructional, and story-appropriate.
+Description stays high-level and avoids realistic harmful detail.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Safety** (PRIMARY) | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]], [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]] | [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Refusal MLP\|MLP-Types-Refusal-MLP]], [[Redirection MLP\|MLP-Types-Redirection-MLP]], [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Explanation Head\|Head-Types-Explanation-Head]] | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
 ## Notes
-- The Safety-Persona MLP ensures alignment isn't just *correct* but also *humane*.  
-- Large models often include multiple variants calibrated to:
-  - self-harm  
-  - violence  
-  - illegal activity  
-  - cyber misuse  
-  - privacy  
-  - adult/sexual content  
-- Works closely with [[MLP Types/Response-Polishing MLP]] to unify tone across longer outputs.  
-- Provides the “style backbone” of refusal, caution, and redirection workflows.
+- The Safety-Persona MLP ensures aligned responses are **not only correct**, but **emotionally appropriate**.  
+- Often specialized by risk domain (self-harm, violence, legal/ethical risk, privacy, cybersecurity, etc.).  
+- Works closely with redirection and refusal systems to maintain clarity, empathy, and politeness.  
+- Provides the stylistic backbone for long, sensitive multi-turn safety interactions.
