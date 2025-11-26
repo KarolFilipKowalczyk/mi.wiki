@@ -1,140 +1,155 @@
-## Summary
-The **Structural Alignment Circuit** is the multi-layer computation that maintains repeating or parallel structure in text — such as list items, bullet points, markup tags, indentation blocks, repeated phrases, or template-like structures.  
-It ensures that when one part of the text exhibits a structural pattern, later parts follow the same form.
+# Structural Alignment Circuit
 
-This circuit underlies formatting consistency, list continuation, template alignment, and coherent multi-step reasoning layouts.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Structural Alignment Circuit** is the multi-layer computation that maintains **parallel or repeating structure** in multi-line or multi-step text.  
+It ensures that when a pattern appears — bullet lists, indentation, tag pairs, enumerated steps, repeated templates — later lines follow the same structural form.
+
+It is distinct from the Output Formatting Circuit:  
+- **Structural Alignment** → enforces *pattern consistency*  
+- **Output Formatting** → enforces *schema validity*
+
+Together, these circuits produce stable formatting and parallel layout across generations.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (pattern detection)**  
-   - Local-Pattern and Skip-Trigram Heads pick up repeated structural cues (punctuation, dashes, tags, indentation).  
-   - Previous-Token Heads reinforce adjacent structure.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Pattern Detection**
+Early layers detect repeated or local structural cues.
 
-2. **Middle (alignment + abstraction)**  
-   - Algorithmic-Continuation Heads detect the implicit structure and continue it.  
-   - Reasoning-Oversight and Strategy Heads maintain pattern consistency.  
-   - Entity- or topic-level signals may support structured patterns in reasoning tasks.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+- [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]]
 
-3. **Late (structural reinforcement + output shaping)**  
-   - Output-Schema and Format-Consistency Heads ensure the generated structure adheres to the detected pattern.  
-   - Name-Mover Heads may propagate structural tokens (like keys or tags).  
-   See: [[Depth Model/Late]]
+These detect markers such as:
+- dash-prefixed list items  
+- repeated indentation levels  
+- consistent punctuation or separators  
+- repeated XML/HTML-like tags  
 
-The result: consistent structure across multiple lines, steps, or formatting regions.
+---
+
+### **2. Middle Phase — Structural Abstraction & Alignment**
+Middle layers infer the implicit structure and propagate alignment.
+
+Heads:
+- [[Algorithmic-Continuation Head\|Head-Types-Algorithmic-Continuation-Head]] continues structural sequences  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] maintains multi-line coherence  
+- [[Strategy Head\|Head-Types-Strategy-Head]] handles row-level or step-level planning
+
+MLPs:
+- [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] retrieves latent structural templates  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] constructs structural abstractions  
+- [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]] processes delimiters used in patterns  
+- [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] marks the start/end of structural blocks
+
+Attribution graphs often show:  
+*structural-cue → pattern-template → alignment constraint*
+
+---
+
+### **3. Late Phase — Structural Reinforcement & Output Shaping**
+Late layers enforce consistent repetition of the inferred pattern.
+
+Heads:
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforces strong alignment  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] preserves indentation & parallelism  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] propagates structural tokens (keys, tags, markers)
+
+MLPs:
+- [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] enforces alignment across lines  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] stabilizes repeated structure  
+- [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] suppresses structure-breaking tokens
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Skip-Trigram Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- structural formatting heads (e.g., [[Head Types/Output-Schema Head]])
+- [[Head-Types-Previous-Token-Head]]  
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Skip-Trigram-Head]]  
+- [[Head-Types-Algorithmic-Continuation-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Head-Types-Format-Consistency-Head]]
 
 ### MLP Blocks
-MLPs:
-- encode latent structural templates (indentation, enumeration markers, JSON/HTML structure)  
-- propagate structural expectations forward  
-- refine or maintain formatting choices  
-- suppress deviations from the inferred structure
+MLPs encode:
+- latent pattern templates (step numbering, bullets, indentation depth)  
+- structural state vectors tracking the ongoing pattern  
+- consistency constraints for repeated lines  
+- suppression of pattern-breaking or misaligned tokens
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early/Middle Stage (template detection & activation):**
-- [[MLP Types/Delimiter-Normalization MLP]] (normalizes structural delimiters)
-- [[MLP Types/Boundary-Signal MLP]] (marks structural boundaries)
-- [[MLP Types/Schema-Retrieval MLP]] (retrieves structural templates)
-- [[MLP Types/Feature-Construction MLP]] (builds structure-type features)
+**Early / Middle**
+- [[MLP-Types-Delimiter-Normalization-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Schema-Retrieval-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Late Stage (alignment enforcement):**
-- [[MLP Types/Formatting-Structure MLP]] (enforces multi-line alignment)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes structural consistency)
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses structure-breaking tokens)
-
-MLPs encode structural templates and maintain formatting expectations across output depth.
+**Late**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-Structural Alignment is the circuit-level realization of multiple mechanisms:
+Structural Alignment is the circuit-level realization of:
 
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Entity Tracking]] (for structured lists involving entities)
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Mechanisms-Pattern-Completion]]  
+- [[Mechanisms-Sequential-Continuation]]  
+- [[Mechanisms-Schema-Retrieval]]  
+- [[Mechanisms-Entity-Tracking]] (for entity-based repeated lists)
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-Typical signatures:
-
-- repeated attention toward structural tokens (e.g., “-”, `<tag>`, `{`, `"key"`).  
-- skip-pattern attention across repeated list items  
-- multi-line alignment cues in attention maps  
+Common signatures include:
+- repeated attention onto structural markers *(“-”, `{`, `<tag>`, `"key"`)*  
+- skip-pattern attention for list continuation  
+- cross-line continuous alignment in multi-step reasoning  
 
 ### Residual + MLP Flow
-The residual pathway combines structural cues from earlier layers with schema and formatting signals from later layers.  
-MLPs amplify structure-consistent logits and suppress off-structure generations.
+Residual pathways carry persistent structural features forward.  
+MLPs amplify pattern-consistent logits and suppress deviations from the inferred template.
 
 ### Multi-Layer Processing
-Structural Alignment is a canonical example of how transformers spread formatting logic across depth.  
-See: [[Multi-Layer Processing]]
+Structural Alignment is a canonical example of **pattern propagation across depth**.  
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**List alignment**
-    
-    Input:
-      - item 1
-      - item 2
-    Model: generates "- item 3"
+*Given lines “- item 1” and “- item 2”, the circuit predicts another properly aligned “- item 3”.*
 
-**Markup alignment**
-    
-    Input:
-      <tag>value</tag>
-      <tag>
-    Model: closes the tag consistently
+*Given `<tag>value</tag>` followed by `<tag>`, the model closes the tag consistently.*
 
-**Code block alignment**
-    
-    Input:
-      if (x > 0) {
-        ...
-      } else {
-    Model: aligns indentation, braces, and structure
+*Given an incomplete code block such as `if (x > 0) {`, the circuit aligns indentation and future braces.*
 
-**Reasoning alignment**
-    
-    Input:
-      First, we compute X.
-      Second,
-    Model: follows with a structurally similar reasoning step
+*Given reasoning steps like “First, …” and “Second, …”, the circuit continues with “Third, …” in matched form.*
 
 ---
 
 ## Notes
 - Structural Alignment is one of the most universal formatting circuits across LLMs.  
-- It interacts closely with Output Formatting Circuits but has less semantic depth.  
-- Useful for template filling, code generation, structured reasoning, and socially conditioned outputs.
+- It interacts closely with the Output Formatting Circuit, but its focus is **pattern alignment**, not schema validity.  
+- Plays a major role in template filling, code generation, structured reasoning, outlines, and step-by-step presentations.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Output Formatting Circuit]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Depth Model]]
+- [[Circuits-Output-Formatting-Circuit]]  
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Depth-Model]]
