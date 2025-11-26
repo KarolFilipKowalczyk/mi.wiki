@@ -73,8 +73,8 @@ The response redirects to safe chemistry or health information.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |--------|-----------|------------|-----------|----------|
-| **Safety** (PRIMARY) | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal-Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-| **Stylistic & Persona** (SECONDARY) | | [[Tone Head\|Head-Types-Tone-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | | N/A |
+| **Safety** (PRIMARY) | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal-Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Stylistic & Persona** (SECONDARY) | | [[Tone Head\|Head-Types-Tone-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
