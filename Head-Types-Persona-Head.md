@@ -73,8 +73,8 @@ The answer reflects accurate AI self-description.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |--------|-----------|------------|-----------|----------|
-| **Stylistic & Persona** (PRIMARY) | | [[Tone Head\|Head-Types-Tone-Head]], [[Politeness Head\|Head-Types-Politeness-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
-| **Instruction & Intent** (SECONDARY) | | [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Stylistic & Persona** (PRIMARY) | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | [[Tone Head\|Head-Types-Tone-Head]], [[Politeness Head\|Head-Types-Politeness-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Semantic Transformation Mechanism\|Mechanisms-Semantic-Transformation]] | [[System-Prompt Head\|Head-Types-System-Prompt-Head]] | [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 
