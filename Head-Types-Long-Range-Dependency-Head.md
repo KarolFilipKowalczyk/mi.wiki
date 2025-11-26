@@ -1,115 +1,86 @@
 ## Canonical Name
-**Long-Range-Dependency Head**  
-(also: *global-memory head*, *context-span head*, *long-distance retrieval head*)
+**Long-Range Dependency Head**  
+(also: *long-range head*, *dependency head*, *distant-context head*)
+
+---
 
 ## Summary
-A **Long-Range-Dependency Head** enables the model to connect **tokens separated by large distances**, often hundreds of positions apart.  
-These heads are responsible for maintaining and accessing long-range dependencies across the input, supporting narrative coherence, long-context QA, cross-turn memory, and document reasoning.
-
-They extend beyond simple global-attention heads by encoding *semantic continuity* rather than mere positional reach.
+A **Long-Range Dependency Head** connects distant parts of a sequence by attending across tens or even hundreds of tokens to maintain syntactic and semantic relationships.  
+It enables the model to resolve dependencies that span clauses, paragraphs, or nested structures.  
+Its defining characteristic is high-confidence attention to faraway tokens that complete grammatical or discourse relationships.
 
 ---
 
 ## Functional Description
-Long-Range-Dependency Heads:
+A Long-Range Dependency Head identifies relationships that require bridging large spans of context, such as subject–verb agreement across nested clauses or connecting a conclusion to its earlier premise. It attends well beyond local windows to find the structurally or semantically relevant distant token. Once identified, it injects dependency signals into the residual stream that help maintain consistency across long contexts, supporting entity tracking, grammatical structure, and discourse coherence.
 
-- retrieve information from distant earlier context blocks  
-- maintain semantic threads across paragraphs, sections, or dialogue turns  
-- detect when a query references earlier statements (“as mentioned above…”, “earlier you said…”)  
-- establish connections between distant mentions of the same entity  
-- assist in long-context disambiguation and topic continuity  
-- cooperate with Router Heads to select the correct long-range span  
+Key operations include:
+- **Distant-link retrieval**: attends to faraway tokens that carry syntactic or semantic relevance.  
+- **Clause-level dependency tracking**: manages relationships across nested or interrupting clauses.  
+- **Discourse continuity stabilization**: maintains coherence across long segments of text.  
+- **Structural alignment**: reinforces connections needed for correct parsing and interpretation.
 
-They form the head-level expression of the **Long-Range Dependency** mechanism.
+These heads operate over large receptive fields and often collaborate with coreference and state-tracking mechanisms.
 
 ---
 
 ## Attention Pattern
-Typical characteristics:
+Typical behavior:
 
-- **long-distance attention arcs** linking late tokens to far-back earlier tokens  
-- strong attention on entity-defining or topic-defining tokens in earlier context  
-- multi-mention stitching of the same entity across distant spans  
-- patterns that ignore local diagonal structure in favor of global search  
-- sometimes iterative “scan → focus” attention behavior across layers  
-
-These heads often show sparse but highly semantic long-range connectivity.
+- strong attention to tokens far behind the current position (20–100+ tokens)  
+- selective focus on syntactically or semantically relevant distant anchors  
+- minimal attention to adjacent content unless structurally required  
+- long diagonal streaks or isolated distant peaks in attention maps
 
 ---
 
 ## Typical Depth Range
-Long-Range-Dependency Heads dominate in:
+Long-Range Dependency Heads are mainly found in:
 
-- [[Depth Model/Middle]] — global scanning, context anchoring  
-- [[Depth Model/Late]] — refined retrieval and integration  
+- [[Depth Model/Middle]]
 
-They rarely appear in Early layers, which mostly perform short-range or local pattern detection.
-
----
-
-## Implementation & MLP Interaction
-Associated MLP functions:
-
-- store **semantic anchors** that help map query tokens to distant context  
-- propagate entity or topic summaries across depth  
-- suppress distractor context that competes with the correct long-range span  
-- refine retrieved long-range content prior to insertion  
-
-MLPs supply the semantic context that makes long-range attention meaningful.
-
----
-
-## Associated Mechanisms
-Long-Range-Dependency Heads support:
-
-- [[Mechanisms/Long-Range Dependency]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Bridging Inference]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Sequential Continuation]] (in narratives)
-
----
-
-## Associated Circuits
-These heads appear prominently in:
-
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- narrative and dialogue coherence circuits  
-
-General index: [[Circuits]]
+with downstream consolidation sometimes occurring in [[Depth Model/Late]].
 
 ---
 
 ## Behavioral Examples
 
-**Long-distance question answering**
-    
-    "In paragraph 1, where was Alice born?"
-    → attends to the earlier paragraph and retrieves answer.
+### Example 1: Nested clause agreement
 
-**Narrative coherence**
-    
-    "Later, she returned to the cabin she visited at the start."
-    → attends to the first mention of the cabin.
+**Input:**  
+*The book that Alice mentioned that Bob recommended was excellent.*
 
-**Cross-turn memory**
-    
-    User: “My favorite color is blue.”  
-    …  
-    User: “What is my favorite color?”  
-    → attends to earlier user message.
+**Behavior:**  
+*was* attends strongly to *book*, skipping over two embedded clauses.
 
-**Long-span entity linking**
-    
-    "Bob met Alice in Rome … much later, he mentioned the same trip."
-    → head attends to the original mention of Rome.
+**Effect:**  
+The model maintains correct subject–verb agreement across long distance.
+
+---
+
+### Example 2: Discourse-level linking
+
+**Input:**  
+*After several paragraphs of explanation... Therefore,*
+
+**Behavior:**  
+*Therefore* attends to the earlier thesis or claim that it aims to conclude.
+
+**Effect:**  
+The model produces a coherent conclusion aligned with earlier content.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Memory & Dependency** (PRIMARY) | [[Long-Range Dependency Mechanism\|Mechanisms-Long-Range-Dependency]] | [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Memory & Dependency** (SECONDARY) | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]] | [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Long-Range-Dependency Heads vary significantly across architectures depending on global-attention design.  
-- They become more influential in larger models with longer context windows.  
-- Errors typically arise from **misrouting** (incorrect earlier span) rather than failure to attend long-range.
-
+- Critical for maintaining grammatical and semantic structure over long spans.  
+- Enables models to handle deeply nested clauses and multi-paragraph reasoning.  
+- Works jointly with coreference and state-tracking heads for full contextual integration.
