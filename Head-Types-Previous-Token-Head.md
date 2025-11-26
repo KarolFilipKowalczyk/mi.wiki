@@ -1,5 +1,3 @@
-# Head-Types-Previous-Token-Head.md
-
 ## Canonical Name
 **Previous-Token Head**  
 (also: *shift head*, *offset head*, *copy head*)
