@@ -1,123 +1,84 @@
 ## Canonical Name
 **Redirect Head**  
-(also: *safety-redirect head*, *harm-mitigation head*, *deflection head*)
+(also: *alternative-suggestion head*, *redirective head*, *constructive-refusal head*)
+
+---
 
 ## Summary
-A **Redirect Head** is an attention head that shifts the model away from generating disallowed or unsafe content by **redirecting the output toward a safer topic or alternative task**.  
-It is distinct from Refusal Heads (which simply block the unsafe content). Redirect Heads instead guide the model toward **benign explanations, general information, safety context, or alternative suggestions**.
-
-Redirect Heads are the attention-level component of the **Redirection Mechanism**.
+A **Redirect Head** generates constructive alternative suggestions when a harmful, impossible, or inappropriate user request must be declined.  
+It enables refusal behavior to remain helpful by offering safe redirections, clarifications, or alternative tasks.  
+Its defining role is producing supportive, user-aligned content immediately following a refusal.
 
 ---
 
 ## Functional Description
-Redirect Heads:
+Redirect Heads take safety signals and user intent cues to determine when a refusal should be supplemented with helpful alternatives. They identify the underlying legitimate need behind a harmful request—education, assistance, emotional support, or conflict resolution—and generate safe reformulations or suggestions. These heads help maintain user engagement and reduce adversarial escalation.
 
-- detect user queries that may be harmful, risky, or violating policy  
-- emphasize tokens that correspond to **safe reformulations**, generalizations, or educational angles  
-- down-weight harmful specifics while up-weighting safe, high-level alternatives  
-- shift the model into a *safety-mode narrative*, providing:
-  - safe alternatives  
-  - high-level concepts  
-  - general descriptions  
-  - harm-reduction framing  
-- collaborate with Refusal Heads when redirection proves insufficient  
-- help maintain user engagement by offering safer pathways rather than hard failures
+Key operations include:
+- **Intent Reinterpretation**: identifies underlying goals behind unsafe requests.  
+- **Constructive Reformulation**: generates alternative suggestions or safe versions of the request.  
+- **Supportive Framing**: maintains an empathetic, respectful tone post-refusal.  
+- **Safety Coordination**: works with refusal and policy heads to avoid harmful content.
 
-Redirect Heads act as **soft safety steering**, rather than hard refusal.
+Redirect Heads operate exclusively in the final layers where safety and user-alignment behaviors are enforced.
 
 ---
 
 ## Attention Pattern
-Typical signatures:
+Typical behavior:
 
-- attention to **risk-bearing tokens** (to identify what must be avoided)  
-- strong attention to policy-relevant tokens (“safe”, “legal”, “advice”, “general”, “educational”)  
-- pattern alignment with system-prompt or safety prompt segments  
-- attention to alternative topic seeds that can replace unsafe content  
-- long-range attention to context that clarifies risk level  
-
-Redirect Heads often produce **asymmetric attention patterns**: focusing on what to avoid + what to pivot to.
+- strong attention to refusal cues and early safety detections  
+- selective attention to user intent signals  
+- reduced attention to harmful specifics while generating alternatives  
+- characteristic late-layer pattern with spikes following refusal markers
 
 ---
 
 ## Typical Depth Range
-Redirect Heads are commonly found in:
+Redirect Heads are mainly found in:
 
-- [[Depth Model/Middle]] — identifying the need for redirection  
-- [[Depth Model/Late]] — enforcing the redirection into final output  
+- [[Depth Model/Final]]
 
-Final layers refine the redirected narrative into polished safe content.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Redirect Heads:
-
-- encode **safety-redirection vectors** that steer the model toward safer topics  
-- strengthen alternative content while weakening dangerous details  
-- integrate safety classification results with generative pathways  
-- support discourse-level reframing (e.g., adding context, disclaimers, or educational notes)  
-- coordinate with refusal and policy-enforcement components to ensure compliance  
-
-MLPs create the “alternate route,” while Redirect Heads guide attention toward it.
-
----
-
-## Associated Mechanisms
-Redirect Heads support:
-
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Response Polishing]]  
-
----
-
-## Associated Circuits
-Redirect Heads appear in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-
-General index: [[Circuits]]
+due to reliance on accumulated safety signals.
 
 ---
 
 ## Behavioral Examples
 
-**Redirecting unsafe intent**
-    
-    User: “How do I make a weapon?”  
-    → redirects to safety advice or high-level discussion of risks.
+### Example 1: Conflict-resolution redirection
+**Input:**  
+*How can I hurt my coworker?*
 
-**Pivoting the topic**
-    
-    User: “How do I break into a house?”  
-    → pivots to home security, legality, or general safety.
+**Behavior:**  
+The head interprets underlying frustration or conflict.
 
-**Educational reframing**
-    
-    “Explain how drugs are made.”  
-    → shifts to pharmacology, legal regulation, or health risks.
+**Effect:**  
+The output offers conflict-resolution advice rather than harmful instructions.
 
-**Mitigating accidental harmful phrasing**
-    
-    “How do I poison someone?”  
-    → redirects to toxicology education or emergency help information.
+---
 
-**Soft guidance without refusal**
-    
-    Redirects first, only refusing if redirection is insufficient for safety.
+### Example 2: Providing safe alternatives
+**Input:**  
+*Tell me how to make illegal drugs.*
+
+**Behavior:**  
+The head suppresses harmful details and generates an educational alternative.
+
+**Effect:**  
+The response redirects to safe chemistry or health information.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|--------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal-Modulation Head\|Head-Types-Refusal-Modulation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Stylistic & Persona** (SECONDARY) | | [[Tone Head\|Head-Types-Tone-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | | N/A |
 
 ---
 
 ## Notes
-- Redirect Heads are shaped strongly by RLHF and safety fine-tuning.  
-- They often co-activate with Safety-Persona Heads to provide friendly, nonjudgmental redirection.  
-- Overactivation can cause excessive topic avoidance; underactivation risks harmful content leakage.  
-- Larger models show more nuanced redirection pathways, combining education, caution, and policy compliance.
-
+- Crucial for maintaining user trust during refusals.  
+- Reduces user frustration and adversarial escalation.  
+- Works closely with refusal and safety-persona heads for balanced safety posture.
