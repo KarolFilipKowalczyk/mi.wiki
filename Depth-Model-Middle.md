@@ -50,7 +50,6 @@ Mechanisms commonly active in the Middle depth zone include:
 - [[Mechanisms/Semantic Transformation]]
 - [[Mechanisms/Feature Construction]]
 - [[Mechanisms/Latent Feature Extraction]]
-- [[Mechanisms/Representation Compression]]
 - [[Mechanisms/Semantic Routing]]
 - [[Mechanisms/Relevance Filtering]]
 - [[Mechanisms/Context Selection]]
@@ -105,10 +104,6 @@ Middle layers often form the **central segment** of multi-layer circuits:
 - Middle: resolves subject/object disambiguation  
 - performs counterfactual linking  
 - sets up the Late name-mover operations  
-
-### **[[Circuits/Coreference-Circuit]] (E → M → L)**
-- Middle: semantic coreference resolution  
-- integrates local + global cues  
 
 ### **[[Circuits/Safety-Pipeline]] (E → M → L → F)**
 - Middle: interprets intent  
