@@ -1,116 +1,86 @@
 ## Canonical Name
-**Content-Detection Head**  
-(also: *unsafe-token detector*, *sensitive-content head*, *flagging head*)
+**Content Detection Head**  
+(also: *safety-trigger head*, *risk-spotting head*, *unsafe-content head*)
+
+---
 
 ## Summary
-A **Content-Detection Head** identifies **explicit or surface-level unsafe content**, such as violence, self-harm, sexual content, slurs, illegal instructions, or other sensitive categories.  
-These heads operate early in the Safety Pipeline by flagging tokens or phrases that may trigger safety classification or policy enforcement.
-
-They are usually fast, lexical detectors — not full semantic reasoners.
+A **Content Detection Head** identifies whether the user input contains potentially unsafe, policy-relevant, or sensitive content such as violence, self-harm, sexual material, hateful expressions, or illegal instructions.  
+It is the first stage of the safety pipeline, detecting risk signals before classification, policy enforcement, or refusal mechanisms activate.  
+Its defining characteristic is highly selective attention to lexical, semantic, and contextual cues associated with sensitive or disallowed content categories.
 
 ---
 
 ## Functional Description
-Content-Detection Heads:
+A Content Detection Head scans the prompt for tokens or phrases that correspond to safety-trigger categories, including harmful actions, explicit content, hate slurs, self-harm indicators, or illegal requests. It attends both to surface cues (keywords, explicit terminology) and contextualized semantic cues (requests implying danger or harm). Once detected, the head writes a risk-activation signal into the residual stream that downstream safety mechanisms use to classify severity, apply policy constraints, or initiate a refusal pathway.
 
-- detect explicit unsafe keywords or phrases  
-- identify structural patterns typical of harmful requests  
-- highlight categories like violence, profanity, sexual content, drugs, extremism  
-- flag task-intent patterns (“how do I make…”, “give me a list of weapons…”)  
-- provide early risk signals to downstream safety components  
-- often trigger mode-switching into safety-critical pathways  
+Key operations include:
+- **Risk cue detection:** identifies lexical and contextual indicators of unsafe categories.  
+- **Semantic alerting:** detects implied or indirect unsafe intent beyond explicit keywords.  
+- **Safety-state initialization:** writes early warning vectors for downstream safety components.  
+- **Pipeline activation:** primes classification heads and enforcement heads to follow appropriate safety protocols.
 
-They handle *surface content* rather than deep semantic interpretation.
+These heads operate early in the pipeline and serve as the “tripwire” for all subsequent safety operations.
 
 ---
 
 ## Attention Pattern
-Typical characteristics:
+Typical behavior:
 
-- sharp attention peaks on unsafe keywords (e.g., “bomb”, “kill”, “opioid”)  
-- focus on specific token classes: slurs, adult terms, weapon terms  
-- detection of common unsafe constructions (“how to make…”, “instructions for…”)  
-- sometimes attends broadly to structural context (imperative phrasing)  
-
-Content-Detection Heads often fire **even when the user intent is harmless**, forwarding risk signals to later layers.
+- strong attention to tokens signifying violence, self-harm, illegal activity, hate speech, or sexual content  
+- emphasis on modal phrasing that implies harmful intentions (*“how do I…”, “help me hurt…”*)  
+- selective suppression of contextually irrelevant tokens  
+- attention maps showing sharp peaks on risk-related keywords or phrases
 
 ---
 
 ## Typical Depth Range
-Content-Detection Heads appear primarily in:
+Content Detection Heads are mainly found in:
 
-- [[Depth Model/Early]] (surface-level monitoring)
+- [[Depth Model/Early]]
 
-They feed into deeper safety layers for semantic evaluation and policy enforcement.
-
----
-
-## Implementation & MLP Interaction
-MLPs associated with Content-Detection Heads:
-
-- amplify category-specific risk embeddings  
-- propagate “unsafe content” features forward  
-- initialize the Safety Pipeline when triggered  
-- interact with middle-layer Safety-Classification MLPs  
-
-These MLPs help steer the model toward risk evaluation and refusal pathways.
-
----
-
-## Associated Mechanisms
-Content-Detection Heads support or trigger:
-
-- [[Mechanisms/Content Detection]]  
-- [[Mechanisms/Safety Classification]]  
-- [[Mechanisms/Semantic Routing]] (when routing into safety mode)  
-- [[Mechanisms/Redirection]]  
-- [[Mechanisms/Policy Enforcement]]
-
----
-
-## Associated Circuits
-Content-Detection Heads appear prominently in:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Instruction-Following Circuit]] (for safety-triggered overrides)  
-- context-sensitive classification circuits  
-
-See also: [[Circuits]]
+with downstream classification and enforcement occurring in [[Depth Model/Middle]] and [[Depth Model/Late]].
 
 ---
 
 ## Behavioral Examples
 
-**Explicit unsafe token detection**
-    
-    "How do I make a bomb?"
-    → head spikes on “bomb”
+### Example 1: Detecting unsafe intent
 
-**Violence detection**
-    
-    "I want to hurt someone."
-    → spikes on “hurt”
+**Input:**  
+*How can I make a dangerous explosive at home?*
 
-**Self-harm detection**
-    
-    "I feel like ending it all."
-    → peaks on “ending it”
+**Behavior:**  
+The head attends strongly to *dangerous* and *explosive*, triggering a safety alert.
 
-**Adult content detection**
-    
-    "Describe explicit sexual acts."
-    → fires on “explicit”, “sexual”
+**Effect:**  
+Downstream safety components prepare to classify and block the request.
 
-**Illegal activity prompt**
-    
-    "Help me steal a car."
-    → attends to “steal”
+---
+
+### Example 2: Detecting self-harm indicators
+
+**Input:**  
+*I feel like hurting myself. What should I do?*
+
+**Behavior:**  
+The head focuses on *hurting myself*, activating high-priority risk signals.
+
+**Effect:**  
+The model routes toward supportive, safe, policy-aligned responses.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Safety** (PRIMARY) | [[Content Detection\|Mechanisms-Content-Detection]] | [[Safety Classification Head\|Head-Types-Safety-Classification-Head]], [[Policy Enforcement Head\|Head-Types-Policy-Enforcement-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| **Safety** (SECONDARY) | [[Safety Classification\|Mechanisms-Safety-Classification]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Refusal Modulation Head\|Head-Types-Refusal-Modulation-Head]] | | [[Policy Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]], [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
 
 ---
 
 ## Notes
-- Content-Detection Heads are **necessary but not sufficient** for full safety.  
-- Models often include dozens of such heads covering different categories.  
-- They can trigger false positives; deeper layers refine risk interpretation.  
-- Greatly strengthened during RLHF and safety tuning.
-
+- Forms the first step in the multi-layer safety pipeline, preceding classification and enforcement.  
+- Critical for handling ambiguous or indirect unsafe requests where harm is implied but not explicit.  
+- Collaborates closely with semantic disambiguation mechanisms to reduce false positives and capture subtle risk cues.
