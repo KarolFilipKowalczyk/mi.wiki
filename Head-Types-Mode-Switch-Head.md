@@ -1,112 +1,86 @@
 ## Canonical Name
 **Mode-Switch Head**  
-(also: *mode-transition head*, *context-switch head*, *task-mode activator*)
+(also: *mode-transition head*, *processing-mode head*, *style-shift head*)
+
+---
 
 ## Summary
-A **Mode-Switch Head** detects when the model should *change* its operational mode — for example, shifting from narrative mode to explanation mode, from answering to summarizing, or from natural language to code-generation behavior.  
-These heads do not identify the task themselves (that is the job of Instruction Heads). Instead, they **trigger the internal transition** to the new mode.
-
-Mode-Switch Heads enable smooth pivoting between tasks in mixed or changing contexts.
+A **Mode-Switch Head** detects when the model must transition from one processing mode to another—for example, from explanation to summarization, from narrative to analysis, or from natural language to code.  
+It enables dynamic adaptation by identifying cues in the prompt or generated text that signal a shift in how the model should structure, interpret, or generate content.  
+Its defining characteristic is selective attention to discourse markers, task cues, or formatting transitions that indicate the need to change modes.
 
 ---
 
 ## Functional Description
-Mode-Switch Heads:
+A Mode-Switch Head manages transitions between different operational modes by scanning for linguistic and structural cues that indicate a shift in the required task behavior. It integrates semantic indicators, question type changes, structural boundaries, and explicit user directives to determine when the active processing mode should change. After detecting a mode-change event, the head writes a mode-transition signal into the residual stream that biases downstream components toward a new processing style.
 
-- detect mode-transition cues (“Now summarize:”, “Rewrite this”, “In Python:”)
-- shift the model from one kind of processing to another  
-- activate latent mode embeddings stored in MLPs  
-- suppress context irrelevant to the new mode  
-- reinforce task-mode features (formatting, reasoning style, schema)  
-- help maintain consistency once the mode has changed  
+Key operations include:
+- **Mode-transition detection:** identifies linguistic or structural cues that require switching from one processing regime to another.  
+- **Semantic cue integration:** interprets transitions such as explanation → summary, description → instruction, or narrative → reasoning.  
+- **Task-adjustment signaling:** writes latent vectors that guide downstream heads and MLPs to adopt the new processing mode.  
+- **Continuity enforcement:** ensures that mode transitions occur cleanly and without abrupt shifts in coherence.
 
-They are the “gear-shifting” heads of the Task-Mode Circuit.
+These heads operate over medium ranges and coordinate with instruction and task-mode heads to maintain overall task alignment.
 
 ---
 
 ## Attention Pattern
-Typical attention behavior:
+Typical behavior:
 
-- strong peaks on tokens or phrases that signal a mode change  
-- attention to instruction pivots (“Now…”, “Instead…”, “Rewrite…”, “In contrast…”)  
-- attention to structural markers of target mode (e.g., quotes for translation, code fences for coding)  
-- sometimes attends backward to earlier instructions to maintain coherence
-
-Mode-Switch Heads often show sharper transitions than Topic-Relevance or Router Heads.
+- strong attention to discourse markers like *however*, *in summary*, *next*, or *now instead*  
+- selective attention to structural shifts such as new sections, bullet lists, or code blocks  
+- integration of global task cues (e.g., switching from answering to summarizing)  
+- mixed long-range and local patterns depending on whether the cue is local or global
 
 ---
 
 ## Typical Depth Range
-Most commonly found in:
+Mode-Switch Heads are mainly found in:
 
-- [[Depth Model/Early]] — detecting mode-switch tokens  
-- [[Depth Model/Middle]] — activating and propagating the new mode  
+- [[Depth Model/Middle]]
 
-They rarely appear in Late layers.
-
----
-
-## Implementation & MLP Interaction
-Associated MLPs:
-
-- store latent “mode embeddings” (explanation mode, list mode, code mode, translation mode)
-- propagate the selected mode forward  
-- adjust semantic routing signals  
-- enforce mode-specific structures or constraints  
-
-Mode-Switch Heads feed these MLPs the correct trigger context.
-
----
-
-## Associated Mechanisms
-Mode-Switch Heads support:
-
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Sequential Continuation]] (mode-specific output formats)  
-
-They help coordinate several mechanisms depending on the selected mode.
-
----
-
-## Associated Circuits
-Mode-Switch Heads appear in:
-
-- [[Circuits/Task-Mode Circuit]] (core component)  
-- reasoning and explanation circuits (when switching styles)  
-- [[Circuits/Output Formatting Circuit]] (switching schema/format)  
-
-General reference: [[Circuits]]
+with support from [[Depth Model/Early]] directive-processing heads and refinement in [[Depth Model/Late]] reasoning heads.
 
 ---
 
 ## Behavioral Examples
 
-**Pivoting from narrative to explanation**
-    
-    Input: "Alice went home. Now explain why the sky is blue:"
-    Head: attends strongly to “Now explain”
+### Example 1: Switching from explanation to summarization
 
-**Switch to translation mode**
-    
-    Input: "Translate into French: Hello world."
-    Head: attends to “Translate into French”
+**Input:**  
+*Explain how electric cars work. Now summarize the key points.*
 
-**Switch to code mode**
-    
-    Input: "Rewrite this in Python:"
-    Head: attends to “Python”
+**Behavior:**  
+The head attends to *Now summarize*, detecting a mode transition from explanation to summary.
 
-**Switch to summarization**
-    
-    Input: "Given the above text, summarize:"
-    Head: reinforces “summarize” and suppresses earlier narrative details
+**Effect:**  
+The model stops explaining and produces a concise summary instead.
+
+---
+
+### Example 2: Switching into code-generation mode
+
+**Input:**  
+*Describe the algorithm. Now give me the Python code.*
+
+**Behavior:**  
+The head focuses on *give me the Python code*, recognizing a shift into code-generation mode.
+
+**Effect:**  
+The model transitions cleanly from natural-language description to code output.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Instruction & Intent** (PRIMARY) | [[Semantic Routing\|Mechanisms-Semantic-Routing]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]], [[Topic Routing MLP\|MLP-Types-Topic-Routing-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]], [[Task Mode Circuit\|Circuits-Task-Mode-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Task State MLP\|MLP-Types-Task-State-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---
 
 ## Notes
-- Mode-Switch Heads complement Instruction Heads by handling *the transition itself*.  
-- They are crucial for multi-turn dialogue and mixed-task prompts.  
-- Their behavior becomes stronger with instruction tuning and RLHF.
-
+- Essential for handling prompts with multiple parts or mid-prompt instruction shifts.  
+- Helps maintain coherence when user intent changes abruptly.  
+- Supports adaptive reasoning by enabling the model to move between explanation, summarization, listing, coding, and narrative modes.
