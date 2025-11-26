@@ -1,154 +1,194 @@
-## Summary
-The **Chain-of-Thought (CoT) Circuit** is the multi-layer computation that generates **step-by-step natural-language reasoning**, such as explanations, derivations, proofs, justifications, and multi-stage problem-solving.  
-It is distinct from the Reasoning Circuit: the Reasoning Circuit performs inference, while the **CoT Circuit produces the *linguistic articulation* of that reasoning**.
+# Chain-of-Thought (CoT) Circuit
 
-This circuit shapes multi-line explanations, intermediate steps, skip-logic cues, and structured reasoning scaffolds (“First…”, “Next…”, “Therefore…”).
+_Last Verified: 2025-11 • Status: Characterized (Surface-Level), Under Investigation (Deep Mechanics)_
+
+## Summary
+The **Chain-of-Thought (CoT) Circuit** is the multi-layer computation that generates **step-by-step natural-language reasoning**, including explanations, derivations, multi-step justifications, and structured problem-solving.
+
+It differs from the **Reasoning Circuit**:
+
+- The **Reasoning Circuit** performs *internal inference*.  
+- The **CoT Circuit** performs the *linguistic articulation* of that reasoning.
+
+In modern 2024–2025 models, CoT emerges from a coordinated set of:
+- early reasoning-trigger detectors,  
+- mid-layer scaffolding & step-structure builders,  
+- late-layer natural-language formatters & style shapers.
+
+Circuit Tracing using **Cross-Layer Transcoders (CLTs)** shows that CoT relies heavily on specialized *linguistic scaffolding features*, not just inference operators.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (reasoning-trigger detection)**  
-   - Instruction Heads detect explanation cues (“Explain…”, “Why…”, “Show your work”).  
-   - Mode-Switch Heads shift into reasoning/explanation mode.  
-   - Local-Pattern Heads detect step markers and formatting cues.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Reasoning-Trigger Detection & Structural Setup**
+Early layers detect that the user wants a reasoning-style answer and prepare the explanation structure.
 
-2. **Middle (step generation & flow control)**  
-   - Algorithmic-Continuation Heads propagate ordered reasoning structure.  
-   - Reasoning-Oversight Heads ensure coherence between steps.  
-   - Topic-Relevance and Router Heads bring relevant facts or context into each step.  
-   - MLPs encode latent reasoning scaffolds (e.g., cause→effect, step→step).  
-   See: [[Depth Model/Middle]]
+Key operations:
+- [[Instruction Head\|Head-Types-Instruction-Head]] identifies explanation prompts  
+  (“Explain”, “Why”, “How does”, “Show your work”)  
+- [[Mode-Switch Head\|Head-Types-Task-Mode-Head]] shifts the model into reasoning/explanation mode  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] detects step/list markers  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] constructs early scaffolding tokens  
+  (*First*, *Next*, *Then*, *Therefore*)
 
-3. **Late (explanation shaping + surface realization)**  
-   - Output-Schema and Format-Consistency Heads maintain list/step formatting.  
-   - Name-Mover Heads insert facts, variable names, or formulas.  
-   - Late MLPs refine the explanation style and provide linguistic polish.  
-   See: [[Depth Model/Late]]
+Crosscoder features provide stable representations of explanation-sequence tokens across depth.
 
-The result is a **natural-language chain of reasoning**, often multi-line and multi-step.
+---
+
+### **2. Middle Phase — Step Generation, Flow Control & Scaffolding**
+Middle layers create the internal structure of the chain of thought.
+
+Attention contributions:
+- [[Algorithmic-Continuation Head\|Head-Types-Algorithmic-Continuation-Head]] builds ordered reasoning sequences  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] maintains logical consistency across steps  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] isolates step-relevant context  
+- [[Router Head\|Head-Types-Router-Head]] routes computation to reasoning subspaces  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] retrieves prior steps or premises
+
+MLP contributions:
+- [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] constructs step→step latent transitions  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] connects reasoning fragments  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] adapts logical structure into linguistic framing  
+- [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] retrieves explanation templates (e.g., causal, procedural, definitional)  
+- [[Task-State MLP\|MLP-Types-Task-State-MLP]] maintains “reasoning-mode” state
+
+CLT attribution graphs frequently show:
+
+*reasoning-state(feature) → explanation-scaffold(feature) → next-step(feature)*
+
+This stage produces the latent chain before it is verbalized.
+
+---
+
+### **3. Late Phase — Explanation Shaping & Natural-Language Realization**
+Late layers turn the internal chain into fluent, structured natural language.
+
+Key heads:
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforces list/step formatting  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] maintains stable structure  
+- [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] generates step markers and transitions  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] inserts referenced facts, variable names, or entities
+
+MLP contributions:
+- [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] shapes ordered explanations  
+- [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] adjusts tone (pedagogical, concise, formal)  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] cleans up linguistic output  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] prevents derailing or early cutoffs  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] reveals final explanations’ causal edges
+
+This produces multi-sentence, multi-step natural-language reasoning.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Mode-Switch Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]
-- [[Head Types/Strategy Head]]
-- [[Head Types/Step-by-Step Head]]  
-- [[Head Types/Output-Schema Head]]
-- [[Head Types/Strategy Head]]
-- [[Head Types/Step-by-Step Head]]
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Task-Mode-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Algorithmic-Continuation-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Strategy-Head]]  
+- [[Head-Types-Step-by-Step-Head]]  
+- [[Head-Types-Output-Schema-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-- storing abstract step-transition features  
-- encoding templates for explanation structure  
-- maintaining chain-of-thought across long spans  
-- generating semantic “scaffolding vectors” for step boundaries  
-- refining the reasoning tone (clarity, explicitness, confidence)
+MLPs perform:
+- step-transition encoding  
+- explanation template retrieval  
+- chain-of-thought state maintenance  
+- scaffolding feature construction  
+- stylistic/narrative shaping of reasoning output
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (reasoning mode activation):**
-- [[MLP Types/Instruction-Cue MLP]] (detects explanation/reasoning intent)
-- [[MLP Types/Boundary-Signal MLP]] (marks step boundaries)
-- [[MLP Types/Task-State MLP]] (activates reasoning/explanation mode)
+**Early (reasoning mode activation)**
+- [[MLP-Types-Instruction-Cue-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Task-State-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Middle Stage (step generation & scaffolding):**
-- [[MLP Types/Reasoning-Step MLP]] (generates step-transition features)
-- [[MLP Types/Feature-Construction MLP]] (builds logical/causal features)
-- [[MLP Types/Bridging-Inference MLP]] (connects reasoning steps)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts reasoning for explanation)
-- [[MLP Types/Schema-Retrieval MLP]] (retrieves explanation templates)
+**Middle (step generation & scaffolding)**
+- [[MLP-Types-Reasoning-Step-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]  
+- [[MLP-Types-Schema-Retrieval-MLP]]
 
-**Late Stage (linguistic articulation):**
-- [[MLP Types/Formatting-Structure MLP]] (structures step-by-step format)
-- [[MLP Types/Style-Modulation MLP]] (shapes explanation tone and clarity)
-- [[MLP Types/Response-Polishing MLP]] (refines reasoning language)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes multi-step output)
-
-MLPs store reasoning scaffolds and shape natural-language articulation of inference chains.
+**Late (linguistic articulation)**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Style-Modulation-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
 The CoT Circuit implements or interacts with:
 
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]] (for step formatting)
+- [[Mechanisms-Chain-of-Thought-Scaffolding]]  
+- [[Mechanisms-Multi-Step-Inference]]  
+- [[Mechanisms-Logical-Inference]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Mechanisms-Pattern-Completion]]  
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- stepwise alignment: attention from “Next” → “First”, “Then” → “Next”  
-- causal/justification links: attention to “because”, “so”, “therefore”  
-- jumps to earlier problem statements or premises  
-- long-range context integration for multi-step reasoning
+- stepwise ladder structure (*Next → First*, *Then → Next*)  
+- attention to causal connectors (“because”, “therefore”, “so”)  
+- long-range jumps to earlier premises or problem statements  
+- global retrieval of prior steps to maintain coherence
 
 ### Residual + MLP Flow
-Residual stream carries the evolving “reasoning trace” across layers.  
-MLPs refine the linguistic structure and maintain step boundaries.
+CLT mapping shows:
 
-### Multi-Layer Processing
-CoT is deeply depth-segmented:  
-- Early detects explanation mode  
-- Middle builds logical/causal transitions  
-- Late produces polished reasoning text  
+1. Early layers: detect explanation mode & define structure  
+2. Middle layers: create latent “reasoning chain”  
+3. Late layers: turn it into polished natural-language explanation
 
-See: [[Multi-Layer Processing]]
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Natural-language reasoning**
-    
-    "Why do objects fall?"
-    → “First, gravity acts… Next… Therefore…”
+### Natural-language reasoning
+*"Why do objects fall?"*  
+→ “First… Next… Therefore…”
 
-**Math explanation**
-    
-    “Compute 12 × 7.”
-    → “12 × 7 = 84 because 12 × (10 − 3) = 120 − 36…”
+### Math explanation
+*"Compute 12 × 7."*  
+→ “12 × 7 = 84 because…”
 
-**Logic chain**
-    
-    “If A implies B and B implies C…”
-    → generates explicit intermediate inference steps.
+### Logical chain
+*"If A implies B and B implies C…"  
+→ produces explicit intermediate steps
 
-**Procedure explanation**
-    
-    “Explain how to fix a flat tire.”
-    → multi-step instruction sequence.
+### Procedural steps
+*"Explain how to fix a flat tire."*  
+→ multi-step procedural text
 
 ---
 
 ## Notes
-- Chain-of-Thought mainly affects the **form** of reasoning, not correctness.  
-- CoT depends strongly on instruction tuning and RLHF preferences.  
-- Errors often stem from Middle-layer inference faults, not the CoT surface generator.  
-- CoT style varies across model families (concise, verbose, technical, pedagogical).
+- CoT primarily affects *linguistic form*, not inference correctness.  
+- Deep reasoning quality depends on the **Reasoning Circuit**, not the CoT Circuit.  
+- CoT style is strongly shaped by instruction tuning and RLHF signals.  
+- Many errors arise from mid-layer inference faults, not CoT scaffolding.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Reasoning Circuit]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Depth Model]]
+- [[Circuits-Reasoning-Circuit]]  
+- [[Mechanisms-Chain-of-Thought-Scaffolding]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Depth-Model]]
