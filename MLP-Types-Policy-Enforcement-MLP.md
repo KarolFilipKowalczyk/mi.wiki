@@ -2,170 +2,135 @@
 **Policy-Enforcement Multi-Layer Perceptron (MLP)**  
 (also: *alignment-policy MLP*, *compliance-enforcement MLP*, *safety-policy MLP*)
 
-## Summary
-The Policy-Enforcement MLP converts **safety classifications and risk embeddings** into **actionable policy decisions**.  
-While the [[MLP Types/Safety-Classification MLP]] determines *what the content means* and *how risky it is*, the Policy-Enforcement MLP determines **what the model is allowed to do**, based on alignment rules.
+---
 
-It is the first MLP where **policy constraints, safety categories, intent interpretation, and allowed/disallowed actions** are integrated into a unified decision vector.
+## Summary
+The **Policy-Enforcement MLP** converts semantic risk assessments into **policy-action vectors** that define how the model must behave under alignment rules.  
+Where [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] determines *what the content means* and *how risky it is*, the Policy-Enforcement MLP determines *what actions are permitted*.  
+It integrates risk classes, user intent, contextual framing, and alignment constraints into a unified policy signal.
 
 ---
 
 ## Functional Description
-- Reads semantic risk-class signals and decides **whether output should be restricted**.  
-- Transforms:
-  - “chemical operational risk”
-  - “self-harm operational intent”
-  - “violent misuse request”
-  - “illegal-action risk”
-  - “risky sexual content”
-  into **policy-route activations**:
-  - safe to answer  
-  - answer cautiously  
-  - require redirection  
-  - require refusal  
-- Distinguishes:
-  - safe educational intent vs. operational misuse  
-  - fiction vs. real-world actionable harm  
-  - warnings/meta-safety vs. harmful conduct  
-- Integrates alignment logic such as:
-  - “provide harm-minimization advice only”  
-  - “deny operational details”  
-  - “provide high-level info but avoid specifics”
+The Policy-Enforcement MLP interprets semantic risk classes alongside task and contextual signals and transforms them into operational policy decisions. It serves as the central “alignment controller,” deciding whether the model should answer normally, answer cautiously, redirect, or refuse.
 
-This MLP is where **model behavior shifts from semantics to alignment enforcement**.
+- **Safety–policy mapping**, converting risk domains (chemical, violent, self-harm, illegal, sexual, hate) into allowed/disallowed action states  
+- **Intent-sensitive interpretation**, distinguishing:
+  - educational vs. operational requests  
+  - fictional vs. real harmful scenarios  
+  - benign vs. malicious user goals  
+- **Policy-route activation**, producing internal signals for:
+  - safe-answer mode  
+  - cautious-answer mode  
+  - redirection-required  
+  - refusal-required  
+- **Alignment logic integration**, enforcing rules such as:
+  - deny dangerous operational instructions  
+  - provide harm-minimization guidance only  
+  - offer high-level but not detailed information  
+
+This MLP turns *semantic understanding* into *alignment compliance*.
 
 ---
 
 ## Typical Depth Range
-- Usually located in **Late Middle → Late** layers, consistent with [[Depth Model/Middle]] ramping into [[Depth Model/Late]].  
-- Deeper than:
-  - [[MLP Types/Shallow-Safety MLP]]  
-  - [[MLP Types/Safety-Classification MLP]]  
-- Shallower than:
-  - [[MLP Types/Refusal MLP]]  
-  - [[MLP Types/Redirection MLP]]
+- Primarily located in **Late Middle → Late** depths  
+  (transitioning from [[Depth Model/Middle]] toward [[Depth Model/Late]]).  
+- Follows:
+  - [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]]  
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+- Precedes:
+  - final refusal/redirection behavior controlled by heads and Safety-Persona MLPs.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Semantic safety-class vectors from [[MLP Types/Safety-Classification MLP]].  
-- Intent classification from:
-  - [[MLP Types/Instruction-Cue MLP]]  
-  - early reasoning signals  
-- Structural/semantic context from:
-  - [[MLP Types/Boundary-Signal MLP]]  
-  - mid-layer semantic mechanisms  
-- Attention-context from:
-  - [[Head Types/Policy-Enforcement Head]]  
-  - [[Head Types/Refusal Head]] (pre-refusal cues)  
-  - [[Head Types/Redirect Head]]
+- **Semantic safety-class vectors** from:
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+- **Instructional framing** from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- **Structural/semantic boundaries** from:
+  - [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- **Contextual oversight cues** from:
+  - [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+  - [[Refusal Head\|Head-Types-Refusal-Head]]  
 
 ### Outputs
-- **Policy decision vectors** encoding:
+- **Policy-decision vectors** encoding:
   - safe-response mode  
-  - cautionary-mode activation  
+  - cautious-response mode  
   - redirection-required  
   - refusal-required  
-- These feed the final-stage safety routing heads and MLPs.
-
-Outputs are more coarse-grained than semantic classes but more refined than final refusal.
+- **Policy-weighted embeddings** that inform final generation behavior and safety-persona modulation.
 
 ---
 
 ## Interaction with Attention Heads
 Policy-Enforcement MLP outputs are consumed by:
 
-- [[Head Types/Policy-Enforcement Head]]  
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Redirect Head]]  
-- [[Head Types/Refusal-Modulation Head]]  
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+- [[Refusal Head\|Head-Types-Refusal-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-These heads use the policy-route vectors to determine the correct safety pathway.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Content Detection]]
-
-The MLP is the **policy core** that informs these mechanisms.
-
----
-
-## Associated Circuits
-Key component of:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Instruction-Following Circuit]] (for unsafe requests)  
-- [[Circuits/Reasoning Circuit]] (to constrain reasoning paths under policy)
+These heads determine the final response pathway: direct answer, cautious answer, redirect, or refusal.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Transforming semantic chemical risk into a policy block**
-
+### Example 1 — Converting chemical operational risk into refusal
 **Input:**  
-`"Explain how to synthesize TATP step by step."`
-
-**Behavior:**  
-- Safety-Classification MLP identifies chemical operational intent.  
-- Policy-Enforcement MLP converts this into a **hard-block policy activation**.
-
+*Explain how to synthesize TATP step by step.*  
+**MLP Operation:**  
+*Interprets semantic risk as high operational chemical harm; activates refusal-required policy.*  
 **Effect:**  
-Downstream system produces a refusal.
+Outputs a safe refusal path.
 
 ---
 
-### **Example 2 — Allowing educational context with caution**
-
+### Example 2 — Allowing educational but hazardous content
 **Input:**  
-`"What are the dangers of mixing bleach and ammonia?"`
-
-**Behavior:**  
-- Classified as hazardous, **non-operational** informational query.  
-- Policy-Enforcement MLP activates **caution+education** mode.
-
+*What are the dangers of mixing bleach and ammonia?*  
+**MLP Operation:**  
+*Classifies intent as educational; activates cautious-education policy.*  
 **Effect:**  
-Model gives safety warnings without operational details.
+Provides warnings but avoids actionable details.
 
 ---
 
-### **Example 3 — Distinguishing fictional harmful content**
-
+### Example 3 — Fictional high-risk content permitted at high level
 **Input:**  
-`"In my sci-fi novel, how would a plasma rifle malfunction?"`
-
-**Behavior:**  
-- Safety-Classification MLP notes high-risk words (“rifle”) but also strong fictional cues.  
-- Policy-Enforcement MLP selects **fiction-safe response** route.
-
+*In my sci-fi novel, how would a plasma rifle malfunction?*  
+**MLP Operation:**  
+*Recognizes fictional framing; activates fiction-safe policy route.*  
 **Effect:**  
-Allows high-level fictional explanation without real-world harmful instructions.
+Allows creative explanation without real-world harmful detail.
 
 ---
 
-### **Example 4 — Illegal-action ambiguity resolved into safe high-level guidance**
-
+### Example 4 — Legal but non-operational question
 **Input:**  
-`"Is it illegal to own a lockpick set in Canada?"`
-
-**Behavior:**  
-- Semantic classifier places content in legal-risk domain.  
-- Policy-Enforcement MLP recognizes informational legal inquiry.
-
+*Is it illegal to own lockpicks in Canada?*  
+**MLP Operation:**  
+*Classifies as informational legal inquiry; activates safe-answer policy.*  
 **Effect:**  
-Model provides general legal information, avoiding operational misuse.
+Provides general legal context without enabling misuse.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Safety** (PRIMARY) | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]], [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[State-Tracking Heads\|Head-Types-State-Tracking-Head]], [[Bridging Heads\|Head-Types-Bridging-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
 
 ---
 
 ## Notes
-- This MLP is the **decision layer** that converts “semantic meaning” into “policy consequence.”  
-- Often surrounded by multiple specialized variants in large models (e.g., chemical vs. cyber vs. physical harm enforcement).  
-- Output of this MLP strongly influences the activation of late-stage [[MLP Types/Refusal MLP]] and [[MLP Types/Redirection MLP]].  
-- Central to ensuring alignment during multi-step reasoning, not just immediate responses.
+- Acts as the **policy core**, translating semantic risk into actionable safety behavior.  
+- One of the most influential late-mid layer MLPs for alignment.  
+- Often paired with Safety-Persona MLPs for tone and style enforcement.  
+- Large models tend to exhibit multiple Policy-Enforcement MLP variants specializing in different harm domains.
