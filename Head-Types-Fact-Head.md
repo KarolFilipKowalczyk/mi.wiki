@@ -1,119 +1,86 @@
 ## Canonical Name
 **Fact Head**  
-(also: *knowledge-feature head*, *fact-activation head*, *semantic-memory head*)
+(also: *factual-activation head*, *knowledge-surface head*, *entity-fact head*)
+
+---
 
 ## Summary
-A **Fact Head** is an attention head that activates, surfaces, or amplifies **latent factual information** stored in the model’s internal representations.  
-Where Entity Heads identify *what* the subject is, Fact Heads help determine *what is true about it* — pulling attributes, properties, relationships, and definitions into the residual stream.
-
-They operate upstream of Name-Mover Heads and Schema-Retrievers, making them core components of the **Factual Recall** mechanism.
+A **Fact Head** activates and surfaces factual knowledge stored in the model’s parameters when an entity or fact-relevant cue appears in the context.  
+It enables the model to recall definitions, properties, attributes, relationships, and real-world information associated with detected entities or concepts.  
+Its defining characteristic is targeted attention to entity-rich or fact-triggering tokens that initiate factual retrieval.
 
 ---
 
 ## Functional Description
-Fact Heads:
+A Fact Head retrieves factual information by attending to tokens that serve as factual triggers—such as entity names, scientific terms, historical concepts, or definitional cues. It amplifies latent factual vectors already present in the residual stream, allowing downstream MLPs and later heads to assemble coherent knowledge statements. This makes it essential for tasks like defining terms, recalling properties, or producing domain-specific information.
 
-- activate fact-relevant semantic features associated with entities or concepts  
-- highlight fact-bearing phrases in the prompt or internal memory  
-- amplify internal representations that contain known relationships (“Paris → capital of France”)  
-- assist in selecting the correct attribute or property for a given query  
-- work with MLPs to load knowledge clusters related to the topic  
-- help route factual information into late retrieval and output pathways  
+Key operations include:
+- **Factual cue detection:** identifies tokens that commonly associate with factual or definitional content.  
+- **Knowledge activation:** amplifies stored semantic vectors related to the triggered entity or concept.  
+- **Relevance conditioning:** emphasizes facts related to the user’s question or context.  
+- **Fact propagation:** passes enhanced factual signals to deeper layers for structured explanation or retrieval.
 
-They provide the early/middle-layer factual “signal” that deeper heads turn into explicit answers.
+Fact Heads typically collaborate with entity heads and schema retriever heads to build structured factual responses.
 
 ---
 
 ## Attention Pattern
-Typical behaviors include:
+Typical behavior:
 
-- attention to entity anchors (“Einstein”, “Amazon River”, “Photosynthesis”)  
-- attention to adjacent or definition-bearing context (“is”, “refers to”, “means”, “the process of…”)  
-- attention to factual cues in the prompt (“What is”, “Who is”, “Where is”, “Define”)  
-- weak long-range attention to fact-supporting context within multi-paragraph inputs  
-- amplification of tokens or spans that represent the core knowledge being retrieved  
-
-Fact Heads often show **semantic clustering** rather than purely structural patterns.
+- strong attention to named entities, scientific terms, historical concepts, and definition cues  
+- moderate attention to context tokens that clarify which facts are relevant  
+- limited attention to purely stylistic or structural tokens  
+- attention maps showing concentrated peaks on domain-relevant words
 
 ---
 
 ## Typical Depth Range
-Fact Heads typically appear in:
+Fact Heads are mainly found in:
 
-- [[Depth Model/Early]] — initial semantic activation and feature-loading  
-- [[Depth Model/Middle]] — strong factual feature amplification and routing  
+- [[Depth Model/Early]]
 
-Late layers perform explicit retrieval and movement of fact tokens.
-
----
-
-## Implementation & MLP Interaction
-MLPs working with Fact Heads:
-
-- encode **fact-cluster embeddings** (geography, biology, history, chemistry, people, definitions, etc.)  
-- sharpen entity representations to make them more recall-ready  
-- suppress irrelevant or confusable facts (e.g., homonyms or related but wrong attributes)  
-- integrate context that modulates which fact is needed  
-- pass fact-state vectors to Name-Mover, Schema-Retriever, and Routing Heads
-
-MLPs supply factual knowledge “content,” while Fact Heads help extract the right components.
-
----
-
-## Associated Mechanisms
-Fact Heads support:
-
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Early Knowledge Activation]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Semantic Disambiguation]]
-
----
-
-## Associated Circuits
-Fact Heads appear prominently in:
-
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Semantic Disambiguation Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Entity Tracking Circuit]]
-
-General directory: [[Circuits]]
+with factual reasoning and structured recall occurring in [[Depth Model/Middle]] and beyond.
 
 ---
 
 ## Behavioral Examples
 
-**Attribute retrieval**
-    
-    “What is the capital of France?”
-    → focuses on “capital” and the entity “France”.
+### Example 1: Factual activation on a scientific term
 
-**Definition recall**
-    
-    “Define osmosis.”
-    → amplifies dictionary-like explanatory features.
+**Input:**  
+*Explain what mitochondria do.*
 
-**Relational facts**
-    
-    “Who wrote 1984?”
-    → head boosts “George Orwell” fact cluster in middle layers.
+**Behavior:**  
+The head attends strongly to *mitochondria*, activating stored biological knowledge.
 
-**Domain activation**
-    
-    Biology query → head activates biological knowledge clusters.
+**Effect:**  
+The model recalls that mitochondria generate ATP and are involved in cellular respiration.
 
-**Ambiguity resolution**
-    
-    “Tell me about Mercury.”
-    → selects fact cluster for “planet” or “element” based on context.
+---
+
+### Example 2: Entity-triggered factual recall
+
+**Input:**  
+*Who was Marie Curie?*
+
+**Behavior:**  
+The head highlights *Marie Curie* as a factual trigger.
+
+**Effect:**  
+The model surfaces biographical facts such as her research on radioactivity and her Nobel Prizes.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Knowledge Retrieval** (PRIMARY) | [[Factual Recall\|Mechanisms-Factual-Recall]] | [[Entity Head\|Head-Types-Entity-Head]], [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Latent Feature Extraction MLP\|MLP-Types-Latent-Feature-Extraction-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Early Knowledge Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Local Pattern Head\|Head-Types-Local-Pattern-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
 
 ## Notes
-- Fact Heads work closely with Entity Heads but operate on deeper semantic features.  
-- They serve as the *bridge* between entity recognition and explicit factual retrieval.  
-- Weak or misaligned Fact Heads often lead to factual drift or hallucinations.  
-- Larger models tend to develop multiple Fact Heads specialized by domain.
-
+- Key contributor to the model’s ability to answer “what is…?” or “who was…?” factual questions.  
+- Works closely with entity heads to anchor factual retrieval to the correct referent.  
+- Forms the early stages of deeper factual reasoning pipelines involving schema retrieval and template filling.
