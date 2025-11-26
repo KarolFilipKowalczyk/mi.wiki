@@ -44,7 +44,7 @@ Pages:
 Methods for identifying and interpreting semantic features within the residual stream.
 
 Pages:
-- [[Methods-Sparse-Autoencoders]]  
+- [[Methods-Sparse-Autoencoders]]
 - [[Methods-Crosscoders]]  (new)
 - [[Methods-Feature-Analysis]]
 - [[Methods-Representation-Clustering]]  (optional future addition)
@@ -127,4 +127,3 @@ This section describes general interpretability workflows, not specific circuits
 - [[Circuits]]
 
 Methods evolve rapidly; each page includes a “Last Verified” field and will be updated as new research emerges.
-
