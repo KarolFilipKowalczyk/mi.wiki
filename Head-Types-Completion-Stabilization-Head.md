@@ -73,8 +73,8 @@ The output terminates without additional unnecessary bullets.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Output Formatting & Rewrite** (PRIMARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]], [[Output-Specification Head\|Head-Types-Output-Specification-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | N/A |
-| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]] | N/A |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Completion Stabilization\|Mechanisms-Completion-Stabilization]] | [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]], [[Output-Specification Head\|Head-Types-Output-Specification-Head]] | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Routing Control MLP\|MLP-Types-Routing-Control-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
 
