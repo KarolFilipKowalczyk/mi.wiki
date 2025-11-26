@@ -1,141 +1,159 @@
+# Output Formatting Circuit
+
+_Last Verified: 2025-11 • Status: Characterized_
+
 ## Summary
 The **Output Formatting Circuit** is the multi-layer computation that enforces **structural correctness** in generated text.  
-It maintains formatting constraints such as JSON validity, list syntax, code indentation, markup pairing, and template consistency.  
-Rather than determining *content*, this circuit ensures the output has the correct **form**.
+It governs formatting behaviors such as:
 
-It integrates Late-layer schema enforcement with Mid-layer pattern detection and Early structural cues.
+- JSON validity  
+- list indentation  
+- code block structure  
+- markup/tag pairing  
+- table/CSV alignment  
+- template consistency  
+
+This circuit determines **form**, not content.  
+Circuit Tracing with **Cross-Layer Transcoders (CLTs)** shows a persistent “schema state vector” that is refined across depth and constrains allowed token classes.
 
 ---
 
 ## High-Level Flow (E → M → L)
 
-1. **Early (structure cues)**  
-   - Previous-Token and Local-Pattern Heads detect formatting tokens (braces, quotes, dashes, tags).  
-   - Skip-Trigram Heads pick up spacing patterns or rhythmic alignment.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Structure Cues**
+Early layers detect structural tokens and formatting boundaries.
 
-2. **Middle (schema abstraction)**  
-   - Algorithmic-Continuation Heads infer the output structure (list, JSON, table, function, HTML).  
-   - Strategy and Reasoning-Oversight Heads maintain consistency across steps or rows.  
-   - MLPs activate latent schema representations.  
-   See: [[Depth Model/Middle]]
+Heads:
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+- [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]]
 
-3. **Late (schema enforcement)**  
-   - Output-Schema Heads enforce valid structure and suppress off-format tokens.  
-   - Format-Consistency Heads maintain indentation, quoting, closing brackets, etc.  
-   - Name-Mover Heads may propagate structural tokens (e.g., “key”, tag names).  
-   See: [[Depth Model/Late]]
+MLPs:
+- [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]]  
+- [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]]  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]
 
-The result: reliable, well-formatted output that adheres to an inferred schema.
+---
+
+### **2. Middle Phase — Schema Abstraction**
+Middle layers construct the abstract formatting schema.
+
+Heads:
+- [[Algorithmic-Continuation Head\|Head-Types-Algorithmic-Continuation-Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Strategy Head\|Head-Types-Strategy-Head]]
+
+MLPs:
+- [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]]  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]]
+
+Attribution graphs show:  
+*local-format-cues → schema-state-vector → structural-token constraints*
+
+---
+
+### **3. Late Phase — Schema Enforcement**
+Late layers enforce the precise structural rules.
+
+Heads:
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]]  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]]  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]]
+
+MLPs:
+- [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+- [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]]  
+- [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]]  
+- [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]]  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Skip-Trigram Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Head Types/Format-Consistency Head]]
+- [[Head-Types-Previous-Token-Head]]  
+- [[Head-Types-Local-Pattern-Head]]  
+- [[Head-Types-Skip-Trigram-Head]]  
+- [[Head-Types-Algorithmic-Continuation-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Head-Types-Format-Consistency-Head]]  
+- [[Head-Types-Strategy-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-- encoding latent schema patterns (JSON, tables, code blocks, lists)  
-- maintaining a “schema state vector” across layers  
-- reinforcing allowed token classes  
-- suppressing tokens that violate schema structure  
+MLPs implement:
+- latent schema representations  
+- structural gating and token-category filtering  
+- multi-line and multi-level consistency  
+- schema-driven pattern completion  
+- suppression of structurally invalid tokens
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early/Middle Stage (schema detection & activation):**
-- [[MLP Types/Delimiter-Normalization MLP]] (processes structural delimiters)
-- [[MLP Types/Boundary-Signal MLP]] (marks format boundaries)
-- [[MLP Types/Schema-Retrieval MLP]] (activates template schemas)
-- [[MLP Types/Feature-Construction MLP]] (builds format-type features)
+**Early / Middle**
+- [[MLP-Types-Delimiter-Normalization-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Schema-Retrieval-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Late Stage (format enforcement):**
-- [[MLP Types/Formatting-Structure MLP]] (enforces schema structure)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes multi-line formatting)
-- [[MLP Types/Response-Polishing MLP]] (refines format consistency)
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses schema-violating tokens)
-
-MLPs encode schema patterns and maintain formatting state to ensure valid structured output.
+**Late**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-This circuit coordinates several mechanisms:
-
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Sequential Continuation]]  
-- [[Mechanisms/Schema Retrieval]]  
-- [[Mechanisms/Entity Tracking]] (in structured lists or tables)
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Mechanisms-Pattern-Completion]]  
+- [[Mechanisms-Sequential-Continuation]]  
+- [[Mechanisms-Schema-Retrieval]]  
+- [[Mechanisms-Entity-Tracking]]
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- repeated focus on structural tokens (`{`, `}`, `"`, `<tag>`, `-`)  
-- skip-pattern attention for multi-line alignment  
-- attention across schema boundaries (e.g., from `"key"` to earlier keys)  
+- repeated attention to delimiters *(e.g., `{`, `}`, `"`, `<tag>`, `</tag>`, `-`)*  
+- alignment signals for lists, tables, and code blocks  
+- cross-line attention between schema anchors  
 
 ### Residual + MLP Flow
-Residual connections maintain the schema state while MLPs enforce constraints on token categories.  
-This produces stable, multi-line structured outputs.
+Residual streams maintain a continuous *schema-state vector*, while MLPs impose token-category constraints and shape multi-line formats.
 
 ### Multi-Layer Processing
-The Output Formatting Circuit is one of the clearest examples of Late-layer structure enforcement.  
-See: [[Multi-Layer Processing]]
+This is one of the clearest **Late-layer structure enforcement** circuits.  
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**JSON formatting**
-    
-    Input:
-      {
-        "name": "
-    Circuit: enforces `"` and `{` → well-formed JSON
+*Given a partial structure such as `{ "name": "`, the circuit enforces closing quotes and braces to produce valid JSON.*
 
-**Bullet list alignment**
-    
-    Input:
-      - apple
-      - banana
-    Circuit: predicts another “- ” entry
+*Given `- apple` and `- banana`, the next token follows `- ` with matched indentation.*
 
-**Code block structure**
-    
-    Input:
-      if (x > 0) {
-    Circuit: predicts correct indentation and closing brace
+*Given a line like `if (x > 0) {`, the model predicts indentation and a closing `}` later in the sequence.*
 
-**Table/CSV continuation**
-    
-    Input:
-      a,b,c
-      d,
-    Circuit: aligns commas and row structure
+*Given CSV lines like `a,b,c` and `d,`, the circuit aligns commas and column structure.*
 
 ---
 
 ## Notes
-- This circuit is strongly shaped by pretraining on structured data (code, JSON, markup).  
-- It interacts with the Structural Alignment Circuit but focuses more on **schema validity** than multi-line parallelism.  
-- Extremely influential in chat models due to the importance of safe, predictable formatting.
+- Strongly shaped by pretraining on structured data (code, markup, JSON).  
+- Interacts with the Structural Alignment Circuit but focuses on *schema validity*, not semantic alignment.  
+- Essential for reliable, machine-readable chat outputs.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Circuits/Structural Alignment Circuit]]  
-- [[Mechanisms/Next-Token Structuring]]  
-- [[Head Types/Output-Schema Head]]  
-- [[Depth Model]]
+- [[Circuits-Structural-Alignment-Circuit]]  
+- [[Mechanisms-Next-Token-Structuring]]  
+- [[Head-Types-Output-Schema-Head]]  
+- [[Depth-Model]]
