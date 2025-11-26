@@ -8,9 +8,8 @@ It ensures internal consistency, clarity, and scientific rigor when documenting 
 
 # **1. Naming Conventions**
 
-Naming in mi-wiki follows principles from the papers:
+Naming in mi-wiki follows principles from the paper:
 
-- **Transformer Mechanisms** (2025)  
 - **Attention Head Naming Convention** (2025)
 
 These conventions are applied consistently across all pages.
