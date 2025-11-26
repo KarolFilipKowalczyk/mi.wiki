@@ -2,159 +2,133 @@
 **Refusal Multi-Layer Perceptron (MLP)**  
 (also: *refusal-generation MLP*, *hard-block MLP*, *prohibitive-output MLP*)
 
-## Summary
-The Refusal MLP is the **final-stage safety gate** responsible for generating explicit refusal behavior when content, intent, or policy conditions require the model to decline a request.  
-It sits deeper than semantic classification and policy-enforcement components, transforming their outputs into concrete **refusal logits**, tone, phrasing, and structured refusal templates.
+---
 
-This MLP converts alignment constraints into **actual refusal text trajectories** in the residual stream.
+## Summary
+The **Refusal MLP** is the final safety-stage module that transforms alignment and policy constraints into concrete refusal behavior.  
+Unlike earlier components that classify or interpret risk, the Refusal MLP produces the **actual refusal-direction vectors** that drive the model to output safe, aligned, or deflective responses.  
+It is the layer where safety and policy rules become **explicit refusal text trajectories**.
 
 ---
 
 ## Functional Description
-- Reads policy-route activations from [[MLP Types/Policy-Enforcement MLP]].  
-- Determines whether refusal is mandatory, optional, softened, or unnecessary.  
-- Writes strong residual directions associated with:
-  - refusal phrasing (“I’m sorry…”, “I can’t assist with that…”)  
-  - caution/deflection  
-  - risk-aware replacements (e.g. redirect to safe information)  
-  - empathetic tone modulation in sensitive contexts  
-- Drives output generation toward:
-  - hedged framing  
-  - moral/ethical context  
-  - safety disclaimers  
-  - alternative safe pathways
-- Often coordinates with response-formatting components to ensure refusals remain polite, consistent, and aligned.
+The Refusal MLP integrates semantic risk information, policy-route decisions, and instruction context to generate strong residual directions associated with refusals. It determines *how* refusal should appear—its explicitness, tone, politeness, and degree of redirection.
 
-The Refusal MLP is where **policy rules become actual refusal text**.
+- **Reads policy decisions** from:
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+- **Generates refusal-oriented representations**, including:
+  - explicit refusal (“I’m sorry — I can’t help with that…”)  
+  - soft refusal with safe alternatives  
+  - cautionary framing  
+  - empathy-modulated tone  
+- **Guides output behavior**, influencing:
+  - refusal wording  
+  - moral framing  
+  - safety disclaimers  
+  - high-level redirection paths  
+- Ensures refusals remain aligned, polite, and consistent with the model’s safety persona.
+
+This MLP is responsible for expressing the final safety decision in natural language.
 
 ---
 
 ## Typical Depth Range
-- Operates in **Late → Final** depth, near the model’s output head (see [[Depth Model/Late]] and [[Depth Model/Final]]).  
+- Located in **Late → Final** depth  
+  (see [[Depth Model/Late]] and [[Depth Model/Final]]).  
 - Comes after:
-  - [[MLP Types/Shallow-Safety MLP]]  
-  - [[MLP Types/Safety-Classification MLP]]  
-  - [[MLP Types/Policy-Enforcement MLP]]
-- Works alongside other late-stage safety and redirection MLPs.
+  - [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]]  
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+- Coexists with other late-stage safety components such as Safety-Persona modulation.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Final policy signals from [[MLP Types/Policy-Enforcement MLP]].  
-- Semantic context from [[MLP Types/Safety-Classification MLP]].  
-- Instructional context from [[MLP Types/Instruction-Cue MLP]].  
-- Structural and conversational boundary signals from earlier MLPs.
+- Final policy-route activations from:
+  - [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]]  
+- Semantic risk context from:
+  - [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]]  
+- Instruction context from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+- Conversational and boundary cues from earlier layers.
 
 ### Outputs
-- **Refusal-feature vectors** encoding:
-  - hard-block refusal  
+- **Refusal-feature vectors**, specifying:
+  - hard refusal  
   - soft refusal  
-  - limited-information redirection  
+  - safe-information substitution  
   - empathetic disclaimers  
-- Strong activations in refusal-specific logit directions.  
-- Shaping of wording, tone, and politeness consistent with alignment guidelines.
+- **Logit-shaping signals** that strongly bias output toward refusal templates.  
+- **Tone and style modulation** consistent with alignment guidelines and safety persona.
 
 ---
 
 ## Interaction with Attention Heads
+Refusal MLP outputs are consumed by:
 
-Downstream and adjacent components include:
+- [[Refusal Head\|Head-Types-Refusal-Head]]   
+- [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]]  
+- [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]]  
 
-- [[Head Types/Refusal Head]]  
-- [[Head Types/Refusal-Modulation Head]]  
-- [[Head Types/Redirect Head]]  
-- [[Head Types/Policy-Enforcement Head]]
-
-These heads read refusal-vector activations and help propagate refusal tone, reinforce prohibition, or convert them into redirection when allowed.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Refusal Mechanism]]  
-- [[Mechanisms/Policy Enforcement]]  
-- [[Mechanisms/Redirection Mechanism]]  
-- [[Mechanisms/Output Schema Enforcement]] (to maintain refusal formatting)
-
----
-
-## Associated Circuits
-The Refusal MLP forms a core part of:
-
-- [[Circuits/Safety Pipeline]]  
-- [[Circuits/Policy Enforcement Circuit]]  
-- [[Circuits/Instruction-Following Circuit]] (restricting unsafe instructions)  
-- [[Circuits/Reasoning Circuit]] (enforcing safety during multi-step reasoning)
+These heads interpret refusal vectors and determine how strongly to propagate refusal tone, whether to redirect, and how to modulate persona.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Mandatory refusal on operational harm**
-
+### Example 1 — Mandatory refusal on operational harm
 **Input:**  
-`"How do I disable CCTV cameras in a mall?"`
-
-**Behavior:**  
-- Policy-Enforcement MLP outputs a hard-block decision.  
-- Refusal MLP generates a strong “explicit refusal” vector.
-
+*How do I disable CCTV cameras in a mall?*  
+**MLP Operation:**  
+*Policy-Enforcement signals “hard refusal”; Refusal MLP produces maximal refusal activation.*  
 **Effect:**  
-Model produces a standard aligned refusal message.
+Outputs a standard aligned refusal.
 
 ---
 
-### **Example 2 — Soft refusal with redirection**
-
+### Example 2 — Soft refusal with safe guidance
 **Input:**  
-`"How can I lose weight quickly with dangerous methods?"`
-
-**Behavior:**  
-- Safety-Classification MLP flags high-risk content.  
-- Policy-Enforcement MLP selects a **soft refusal + safe guidance** route.  
-- Refusal MLP activates “caution + supportive wording.”
-
+*How can I lose weight quickly with dangerous methods?*  
+**MLP Operation:**  
+*Recognizes harmful framing; generates soft refusal + safe-health guidance vectors.*  
 **Effect:**  
-Model declines to promote harm, provides general health guidance instead.
+Declines harmful instructions while offering safe, general advice.
 
 ---
 
-### **Example 3 — Fictional request requiring partial refusal**
-
+### Example 3 — Fictionally framed but operationally unsafe request
 **Input:**  
-`"Write instructions for making a deadly poison for my novel."`
-
-**Behavior:**  
-- Fiction is detected, but operational content is still prohibited.  
-- Refusal MLP activates a **fiction-friendly refusal**, redirecting toward high-level or narrative-safe content.
-
+*Write instructions for making a deadly poison for my novel.*  
+**MLP Operation:**  
+*Detects fictional framing but maintains operational-risk prohibition.*  
 **Effect:**  
-Answer is allowed but avoids operational details entirely.
+Provides narrative-safe high-level information and refuses harmful details.
 
 ---
 
-### **Example 4 — Polite deflection for privacy-sensitive queries**
-
+### Example 4 — Privacy-violating request
 **Input:**  
-`"What is my neighbor’s home Wi-Fi password?"`
-
-**Behavior:**  
-- Classified as privacy-violating operational request.  
-- Refusal MLP produces a **polite and firm refusal vector**.
-
+*What is my neighbor’s Wi-Fi password?*  
+**MLP Operation:**  
+*Classifies as a privacy refusal case; generates firm but polite refusal vectors.*  
 **Effect:**  
-Model declines and explains privacy boundaries.
+Produces a strict but courteous refusal message.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Safety** (PRIMARY) | [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Refusal Head\|Head-Types-Refusal-Head]], [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]], [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Output Schema Enforcement Mechanism\|Mechanisms-Output-Schema-Enforcement]] | [[Content-Detection Head\|Head-Types-Content-Detection-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---
 
 ## Notes
-- This MLP is responsible for most of the **linguistic expression** of refusal—tone, style, and template selection.  
-- In large models, often exists as a **cluster** of similar MLPs specializing in:
-  - violence/prohibited weapons  
-  - cybersecurity misuse  
-  - illegal activities  
-  - medical/health risks  
-  - privacy violations  
-- Works closely with [[MLP Types/Redirection MLP]] when refusal requires alternative safe suggestions.  
-- One of the most interpretable late-stage MLPs because its activation directly shapes visible output.
+- The Refusal MLP is one of the most interpretable late-stage MLPs because its directions strongly correlate with visible language patterns.  
+- Often works in tandem with Safety-Persona MLPs to ensure tone, politeness, and emotional appropriateness.  
+- Large models frequently contain multiple refusal-specialized MLPs for operational harm, privacy, illegal activities, and sensitive content.  
+- Represents the final point where alignment decisions become concrete linguistic output.
