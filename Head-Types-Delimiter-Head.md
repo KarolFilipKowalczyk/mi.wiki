@@ -75,8 +75,8 @@ Later heads and MLPs recognize the nested block structure.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
-| **Output Formatting & Rewrite** (SECONDARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[List-Structure Head\|Head-Types-List-Structure-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | N/A |
+| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Output Formatting & Rewrite** (SECONDARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[List-Structure Head\|Head-Types-List-Structure-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 
 ---
 
