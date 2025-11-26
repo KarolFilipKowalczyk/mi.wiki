@@ -1,12 +1,12 @@
 ## Summary
-**Attention–MLP Composition** is a mechanism where attention outputs and MLP outputs combine to form unified representations that neither subsystem could produce alone.  
+**Attention-MLP Composition** is a mechanism where attention outputs and MLP outputs combine to form unified representations that neither subsystem could produce alone.  
 It enables the model to blend relational information (from attention) with nonlinear feature construction (from MLPs) into cohesive semantic, structural, and reasoning signals.  
 This mechanism underpins virtually every complex behavior in transformers, from coreference resolution to reasoning to safety enforcement.
 
 ---
 
 ## Functional Description
-Attention–MLP Composition describes how attention layers retrieve or route information, which is then transformed or enriched by MLPs before being fed into the next layer’s residual stream. Attention supplies context, relations, dependencies, and token-to-token interactions; MLPs synthesize these signals into new features, abstractions, or constraints. Their outputs are added together, allowing the model to combine structural, semantic, and task-specific cues into progressively richer representations.
+Attention-MLP Composition describes how attention layers retrieve or route information, which is then transformed or enriched by MLPs before being fed into the next layer’s residual stream. Attention supplies context, relations, dependencies, and token-to-token interactions; MLPs synthesize these signals into new features, abstractions, or constraints. Their outputs are added together, allowing the model to combine structural, semantic, and task-specific cues into progressively richer representations.
 
 The mechanism enables:
 - attention retrieving context that MLPs convert into semantic meaning  
@@ -91,5 +91,5 @@ The MLP constructs tone features (friendliness) and summary features, while atte
 ## Open Questions
 - To what extent are composite behaviors linear versus deeply nonlinear interactions?  
 - Can manipulable “composition vectors” be isolated to adjust reasoning or safety behavior?  
-- How do attention–MLP dynamics shift as models scale in depth and width?  
+- How do attention-MLP dynamics shift as models scale in depth and width?  
 - Is there a predictable division of labor between attention and MLPs across tasks?  
