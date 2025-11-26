@@ -1,110 +1,88 @@
 ## Canonical Name
-**Topic-Relevance Head**  
-(also: *relevance head*, *focus head*, *context-selector head*)
+**Topic Relevance Head**  
+(also: *relevance-scoring head*, *topic-focus head*, *context-relevance head*)
+
+---
 
 ## Summary
-A **Topic-Relevance Head** identifies which parts of the context are most relevant to the current token prediction.  
-It filters out irrelevant information and emphasizes tokens that match the ongoing topic, question, entity, or narrative.  
-These heads help the model stay “on topic” and maintain contextual coherence across long spans.
+A **Topic Relevance Head** determines which parts of the input are relevant to the user’s query and which should be ignored or deprioritized.  
+It filters distractors—off-topic entities, unrelated sentences, or tangential details—and highlights content most important for the model’s reasoning.  
+Its defining characteristic is strong, selective attention to topic-bearing tokens that match the user’s intent.
 
 ---
 
 ## Functional Description
-Topic-Relevance Heads:
+A Topic Relevance Head evaluates the semantic match between the user’s request and the surrounding context. It attends strongly to tokens that are topically aligned—such as domain terms, key entities, or structural cues—and suppresses irrelevant or misleading segments. By writing relevance-weighted features into the residual stream, it shapes downstream reasoning, retrieval, and summarization systems toward the parts of the text that matter.
 
-- highlight contextually relevant sentences, entities, or clauses  
-- downweight unrelated or distracting parts of the prompt  
-- reinforce narrative or conversational focus  
-- support question answering by isolating relevant information  
-- help maintain topic continuity in longer outputs  
+Key operations include:
+- **Topic alignment:** identifies which tokens match the subject or domain of the query.  
+- **Distractor suppression:** reduces emphasis on off-topic fragments or secondary narrative details.  
+- **Relevance signaling:** writes latent vectors encoding which content should drive reasoning or retrieval.  
+- **Context prioritization:** improves focus for long inputs, multi-topic prompts, and summarization tasks.
 
-They do not compute new information — they **select** the information that matters.
+These heads appear across early and middle layers, enabling efficient routing of attention and semantic filtering.
 
 ---
 
 ## Attention Pattern
-Typical characteristics:
+Typical behavior:
 
-- broad attention to semantically relevant regions of the prompt  
-- strong preference for tokens defining topic or question  
-- weak or no attention to irrelevant spans  
-- may attend across long distances when the topic is set early in the prompt  
-
-These heads often produce “semantic focus maps.”
+- sharp attention peaks on domain-specific or question-relevant terms  
+- low-magnitude attention toward unrelated narrative or descriptive details  
+- occasional cluster patterns, reflecting category- or topic-level grouping  
+- diagonal reinforcement when summarizing or answering questions about long content
 
 ---
 
 ## Typical Depth Range
-Topic-Relevance Heads commonly appear in:
+Topic Relevance Heads are mainly found in:
 
-- [[Depth Model/Middle]] (semantic selection)  
-- [[Depth Model/Late]] (reinforcing selected topic before output)
+- [[Depth Model/Early]] → [[Depth Model/Middle]]
 
-They rarely appear early.
-
----
-
-## Implementation & MLP Interaction
-MLPs in the same layers often encode:
-
-- topic embeddings  
-- query intent or question type  
-- latent semantic clusters  
-- reinforcement signals for selected content  
-- suppression weights for irrelevant material  
-
-The combination creates a “topic lens” for downstream mechanisms.
-
----
-
-## Associated Mechanisms
-Topic-Relevance Heads contribute to:
-
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Sequential Continuation]] (topic-steering)  
-- [[Mechanisms/Next-Token Structuring]] (topic-consistent tokens)
-
----
-
-## Associated Circuits
-They appear in circuits where **selecting the right information** is critical:
-
-- QA-style circuits (Middle → Late)  
-- [[Circuits/Coreference Circuit]] (focusing on the correct entity)  
-- [[Circuits/Output Formatting Circuit]] (topic-consistent formatting)  
-- long-context retrieval circuits  
-
-More circuits: [[Circuits]]
+where global topic understanding and semantic filtering occur.
 
 ---
 
 ## Behavioral Examples
 
-**Topical filtering**
-    
-    Input: "The Eiffel Tower is in Paris. The Great Wall is in China. Where is the Eiffel Tower?"
-    Head: attends strongly to the first sentence
+### Example 1: Filtering irrelevant story details
 
-**Narrative focus**
-    
-    Input: "Alice met Bob. They talked for hours about her new project."
-    Head: focuses on Alice’s earlier mention
+**Input:**  
+*The castle was surrounded by fields of barley.  
+Marie Curie discovered radium in 1898.  
+Explain how radiation is used in medicine.*
 
-**Conversation focus**
-    
-    Input: "User: I need help with Python.\nAssistant: Sure! What Python topic?"
-    Head: reinforces “Python” tokens
+**Behavior:**  
+The head attends to *radiation*, *medicine*, *radium*, and *Curie*, ignoring the castle sentence.
 
-**Long-range selection**
-    
-    In long contexts, the head often jumps back to the earliest topic-defining sentence.
+**Effect:**  
+The model bases its answer on the scientific content, not the narrative filler.
+
+---
+
+### Example 2: Relevance detection in a multi-topic question
+
+**Input:**  
+*Compare the economic impact of solar power and explain the structure of a solar cell.*
+
+**Behavior:**  
+The head highlights *economic impact* and *solar cell*, distinguishing between two related but separate tasks.
+
+**Effect:**  
+The model responds with appropriately separated and relevant content sections.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Routing & Relevance** (PRIMARY) | [[Relevance Filtering\|Mechanisms-Relevance-Filtering]] | [[Focus Head\|Head-Types-Focus-Head]], [[Copy Suppression Head\|Head-Types-Copy-Suppression-Head]] | [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Semantic Disambiguation\|Mechanisms-Semantic-Disambiguation]] | [[Entity Head\|Head-Types-Entity-Head]], [[Coreference Head\|Head-Types-Coreference-Head]] | [[Entity Integration MLP\|MLP-Types-Entity-Integration-MLP]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 
 ---
 
 ## Notes
-- Topic-Relevance Heads are crucial for answering questions and staying coherent.  
-- They vary widely in specificity — some track entities, others track broader semantic domains.  
-- They often co-occur with Coreference Heads and Reference-Resolution Heads.
-
+- Essential for summarization, Q&A, multi-topic prompts, and long-context reasoning.  
+- Often co-activates with Focus Heads and Copy Suppression Heads to maintain semantic coherence.  
+- Strongly influences which parts of long inputs are preserved or dropped during reasoning.
