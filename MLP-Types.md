@@ -55,8 +55,8 @@ Each MLP appears **exactly once**, in the **stack** it primarily belongs to.
 | [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [Summary TBD when MLP file updated] | [[Response Polishing Mechanism\|Mechanisms-Response-Polishing]] | 8. Output Formatting & Rewrite | [Depth TBD] |
 | [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [Summary TBD when MLP file updated] | [[Completion Stabilization Mechanism\|Mechanisms-Completion-Stabilization]] | 8. Output Formatting & Rewrite | [Depth TBD] |
 | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [Summary TBD when MLP file updated] | [[Style Modulation Mechanism\|Mechanisms-Style-Modulation]] | 9. Stylistic & Persona | [Depth TBD] |
-| [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]] | [Summary TBD when MLP file updated] | [[Superposition Mechanism\|Mechanisms-Superposition]] | 10. Cross-Cutting | [Depth TBD] |
-| [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] | [Summary TBD when MLP file updated] | [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]] | 10. Cross-Cutting | [Depth TBD] |
+| [[Superposition-Support MLP\|MLP-Types-Superposition-Support-MLP]] | [Summary TBD when MLP file updated] | [[Superposition Mechanism\|Mechanisms-Superposition]] | Cross-Cutting | [Depth TBD] |
+| [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] | [Summary TBD when MLP file updated] | [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]] | Cross-Cutting | [Depth TBD] |
 
 ---
 
