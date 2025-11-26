@@ -75,7 +75,7 @@ The model outputs a syntactically valid table with aligned rows and columns.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Output Specification Head\|Head-Types-Output-Specification-Head]], [[List Structure Head\|Head-Types-List-Structure-Head]] | | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
+| **Output Formatting & Rewrite** (PRIMARY) | [[Output Schema Enforcement\|Mechanisms-Output-Schema-Enforcement]] | [[Output Specification Head\|Head-Types-Output-Specification-Head]], [[List Structure Head\|Head-Types-List-Structure-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Output Formatting Circuit\|Circuits-Output-Formatting-Circuit]] |
 | **Knowledge Retrieval** (SECONDARY) | [[Schema Retrieval\|Mechanisms-Schema-Retrieval]] | [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Feature Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
 
 ---
