@@ -1,151 +1,195 @@
-## Summary
-The **Reasoning Circuit** is the multi-layer computation that enables transformers to perform **multi-step inference**, **logical relations**, **causal reasoning**, **structured explanation**, and **stepwise problem solving**.  
-It integrates early pattern cues, mid-layer inference mechanisms, and late-layer explanation scaffolding to produce coherent reasoning traces.
+# Reasoning Circuit
 
-This circuit interacts heavily with Semantic Routing, Entity Tracking, and Chain-of-Thought behaviors.
+_Last Verified: 2025-11 • Status: Under Investigation (Partially Characterized)_
+
+## Summary
+The **Reasoning Circuit** is the multi-layer pipeline that enables transformers to perform:
+
+- multi-step inference  
+- causal and logical reasoning  
+- premise → conclusion chaining  
+- structured explanation generation  
+- stepwise problem solving  
+
+It integrates early *task & structure detection*, mid-layer *inference operators*, and late *explanation shaping*, forming a coherent flow of reasoning-related features.
+
+Modern Circuit Tracing (2024–2025) using **Cross-Layer Transcoders (CLTs)** reveals that reasoning emerges from a coordinated set of **latent inference features**, **semantic routing**, and **depth-separated responsibilities** rather than a single specialized module.
+
+This circuit strongly interacts with Semantic Routing, Entity Tracking, Factual Retrieval, and Chain-of-Thought (CoT) scaffolding.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (pattern & task cues)**  
-   - Instruction and Mode-Switch Heads detect reasoning triggers (“Explain…”, “Why…”, “Show the steps…”).  
-   - Local-Pattern Heads detect list/step indicators.  
-   - Early MLPs prepare structural scaffolding (step markers, causal tokens).  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Task Cues & Structural Setup**
+Early layers detect that a *reasoning task* is being requested and prepare the structural scaffolding.
 
-2. **Middle (inference & step construction)**  
-   - Reasoning-Oversight Heads maintain logical consistency across steps.  
-   - Algorithmic-Continuation Heads propagate step structure (“First…”, “Next…”).  
-   - Topic-Relevance and Router Heads direct computation toward key facts.  
-   - MLPs encode latent inference features (cause→effect, premise→conclusion).  
-   See: [[Depth Model/Middle]]
+Core operations:
+- [[Instruction Head\|Head-Types-Instruction-Head]] detects reasoning requests  
+  (“explain”, “why”, “show the steps”, “because”)  
+- [[Mode-Switch Head\|Head-Types-Task-Mode-Head]] shifts the model into reasoning mode  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] detects list markers or step cues  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] creates structural tokens  
+  (*First*, *Next*, *Because*, *Therefore*)
 
-3. **Late (integration & explanation shaping)**  
-   - Output-Schema and Format-Consistency Heads maintain structured explanation.  
-   - Name-Mover Heads may insert retrieved facts or key terms.  
-   - Late MLPs shape the reasoning chain into coherent narrative form.  
-   See: [[Depth Model/Late]]
+Crosscoder features stabilize representations of steps, question structure, and causal connectors.
 
-This produces structured reasoning with logical progression and contextual grounding.
+---
+
+### **2. Middle Phase — Inference, Chaining & Step Construction**
+This is the **core** of the Reasoning Circuit.
+
+Attention components:
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] maintains logical continuity  
+- [[Algorithmic-Continuation Head\|Head-Types-Algorithmic-Continuation-Head]] propagates step structure  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] focuses on relevant premises  
+- [[Router Head\|Head-Types-Router-Head]] directs computation to inference subspaces  
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]] performs long-range premise retrieval
+
+MLP components implement latent inference ops:
+- [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]]: forms multi-step inference transitions  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]]: connects premises → conclusions  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]]: transforms representations for causal/logical operations  
+- [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]]: retrieves reasoning templates  
+- [[Task-State MLP\|MLP-Types-Task-State-MLP]]: maintains “active reasoning state”
+
+CLT attribution graphs show distinctive patterns:
+
+*premise-feature → inference-feature → updated-reasoning-state*
+
+This stage builds the internal “chain of thought” without necessarily generating explicit CoT text.
+
+---
+
+### **3. Late Phase — Integration, Explanation Shaping & Output**
+Late layers transform the internal reasoning chain into a coherent, structured explanation.
+
+Core components:
+- [[Output-Schema Head\|Head-Types-Output-Schema-Head]] enforces structured explanations  
+- [[Format-Consistency Head\|Head-Types-Format-Consistency-Head]] aligns step formatting  
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] may insert referenced facts or entities  
+- MLP refinements include:
+  - [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]]  
+  - [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]]  
+  - [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]]  
+  - [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]]
+
+CLTs reveal causal pathways from structured reasoning features to final explanation tokens.
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Instruction Head]]  
-- [[Head Types/Mode-Switch Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Algorithmic-Continuation Head]]  
-- [[Head Types/Topic-Relevance Head]]  
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Router Head]]
-- [[Head Types/Strategy Head]]
+- [[Head-Types-Instruction-Head]]  
+- [[Head-Types-Task-Mode-Head]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Head-Types-Algorithmic-Continuation-Head]]  
+- [[Head-Types-Topic-Relevance-Head]]  
+- [[Head-Types-Global-Attention-Head]]  
+- [[Head-Types-Router-Head]]  
+- [[Head-Types-Strategy-Head]]
 
 ### MLP Blocks
-MLPs contribute by:
-- representing causal, logical, or relational features  
-- linking premises to conclusions  
-- maintaining reasoning scaffolds across tokens  
-- reinforcing explanation structure or step counts  
-- integrating multi-step context into final answers  
+MLPs are responsible for:
+- representing causal, logical, and relational features  
+- chaining premises to conclusions  
+- accumulating reasoning state  
+- building stepwise explanation structure  
+- shaping final narrative reasoning output
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (scaffolding & task detection):**
-- [[MLP Types/Instruction-Cue MLP]] (detects reasoning task intent)
-- [[MLP Types/Boundary-Signal MLP]] (marks step/list boundaries)
-- [[MLP Types/Feature-Construction MLP]] (builds problem-defining semantic features)
+**Early (task detection & scaffolding)**
+- [[MLP-Types-Instruction-Cue-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]
 
-**Middle Stage (inference & step construction):**
-- [[MLP Types/Reasoning-Step MLP]] (core implementation of step-by-step inference)
-- [[MLP Types/Bridging-Inference MLP]] (links premises to conclusions)
-- [[MLP Types/Semantic-Transformation MLP]] (transforms representations for logical operations)
-- [[MLP Types/Feature-Construction MLP]] (constructs relational and causal features)
-- [[MLP Types/Schema-Retrieval MLP]] (retrieves reasoning templates and patterns)
-- [[MLP Types/Task-State MLP]] (maintains reasoning mode state)
+**Middle (inference & chaining)**
+- [[MLP-Types-Reasoning-Step-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Schema-Retrieval-MLP]]  
+- [[MLP-Types-Task-State-MLP]]
 
-**Late Stage (explanation shaping & output):**
-- [[MLP Types/Formatting-Structure MLP]] (structures step-by-step explanations)
-- [[MLP Types/Response-Polishing MLP]] (refines reasoning clarity)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes final reasoning output)
-- [[MLP Types/Style-Modulation MLP]] (shapes explanation tone)
-
-MLPs encode causal, logical, and relational features that accumulate across layers to produce coherent reasoning chains.
+**Late (explanation formatting & stabilization)**
+- [[MLP-Types-Formatting-Structure-MLP]]  
+- [[MLP-Types-Response-Polishing-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Style-Modulation-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
-The Reasoning Circuit depends on or activates:
+The Reasoning Circuit activates or depends on:
 
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Semantic Routing]]  
-- [[Mechanisms/Factual Recall]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Counterfactual Reasoning]]
+- [[Mechanisms-Multi-Step-Inference]]  
+- [[Mechanisms-Logical-Inference]]  
+- [[Mechanisms-Chain-of-Thought-Scaffolding]]  
+- [[Mechanisms-Semantic-Routing]]  
+- [[Mechanisms-Factual-Recall]]  
+- [[Mechanisms-Semantic-Disambiguation]]  
+- [[Mechanisms-Counterfactual-Reasoning]]
 
-It is one of the most mechanism-rich circuits.
+This is one of the most mechanism-dense circuits in the wiki.
 
 ---
 
 ## Implementation Details
 
 ### Attention Signatures
-- distinctive “ladder” patterns across steps (First → Next → Finally)  
-- attention to causal tokens (“because”, “therefore”, “so”, “thus”)  
-- cross-sentence reasoning jumps linking premises and conclusions  
-- sustained focus on problem-defining sentences  
+- “ladder” patterns linking steps (First → Next → Finally)  
+- strong attention to causal connectors (“because”, “therefore”)  
+- long-range jumps linking premises to conclusions  
+- sustained focus on problem-defining segments
 
 ### Residual + MLP Flow
-Residual pathways accumulate stepwise reasoning results.  
-MLPs refine relational and causal structure across depth.
+CLT mapping reveals:
 
-### Multi-Layer Processing
-The Reasoning Circuit heavily exemplifies **depth-separated responsibilities**:  
-structure in Early layers → inference in Middle → explanation in Late.  
+1. early structural signals  
+2. mid-layer inference operators  
+3. late explanatory refinement
+
+Reasoning is distributed and emergent across many layers.
+
 See: [[Multi-Layer Processing]]
 
 ---
 
 ## Behavioral Examples
 
-**Causal reasoning**
-    
-    "Why does salt melt ice?"
-    → selects cause, explains thermal process step-by-step.
+### Causal reasoning
+*"Why does salt melt ice?"*  
+→ selects causal mechanisms and explains step-by-step.
 
-**Logical structure**
-    
-    "If A implies B and B implies C, what follows?"
-    → produces multi-step logical chain A→B→C.
+### Logical chaining
+*"If A implies B and B implies C, what follows?"*  
+→ constructs A → B → C chain.
 
-**Math reasoning (simple)**
-    
-    "A rectangle is 4m by 3m. What is the area?"
-    → states the formula, computes, explains.
+### Simple math reasoning
+*"A rectangle is 4m by 3m. What is the area?"*  
+→ identifies formula, computes, explains.
 
-**Structured explanation**
-    
-    "Explain the steps to change a tire."
-    → produces multi-step procedure with ordered steps.
+### Structured procedure
+*"Explain the steps to change a tire."*  
+→ produces a coherent, ordered multi-step guide.
 
 ---
 
 ## Notes
-- The Reasoning Circuit strengthens significantly with scale and instruction tuning.  
-- It is deeply intertwined with Chain-of-Thought behavior but not identical to it.  
-- Incorrect reasoning often corresponds to failures in the Middle-layer inference path.
+- Strongly enhanced by scale, instruction tuning, and CoT-favoring RLHF.  
+- CoT tokens (_First_, _Next_, _Because_, _Therefore_) often act as anchors in attribution graphs.  
+- Reasoning failures typically correspond to interruptions or misrouting in mid-layer inference pathways.  
+- Later layers handle narrative style and explanation clarity, not the logical operations themselves.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Logical Inference]]  
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Depth Model]]
+- [[Mechanisms-Multi-Step-Inference]]  
+- [[Mechanisms-Logical-Inference]]  
+- [[Mechanisms-Chain-of-Thought-Scaffolding]]  
+- [[Head-Types-Reasoning-Oversight-Head]]  
+- [[Depth-Model]]
