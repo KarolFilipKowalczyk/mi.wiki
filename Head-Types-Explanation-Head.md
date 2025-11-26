@@ -73,8 +73,8 @@ The model provides a thorough, structured explanation.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Stylistic & Persona** (PRIMARY) | [[Chain of Thought Scaffolding\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
-| **Reasoning & Algorithmic** (SECONDARY) | [[Multi Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | N/A |
+| **Stylistic & Persona** (PRIMARY) | [[Chain of Thought Scaffolding\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Multi Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
