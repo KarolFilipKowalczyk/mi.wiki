@@ -1,159 +1,116 @@
 ## Canonical Name
 **Reasoning-Step Multi-Layer Perceptron (MLP)**  
-(also: *step-transition MLP*, *logical-progression MLP*, *chain-of-thought-step MLP*)
+(also: *multi-step inference MLP*, *reasoning-core MLP*, *chain-of-thought MLP*)
+
+---
 
 ## Summary
-The Reasoning-Step MLP encodes **the boundaries, progression, and transitions between reasoning steps** inside the model.  
-It tracks *which step the model is currently performing*, *what the next step should be*, and *how reasoning should unfold across depth*.  
-This MLP allows the transformer to maintain coherent multi-step logic even when no chain-of-thought text is shown.
-
-It is central to structured reasoning, mathematical derivations, causal chains, explanations, proofs, and multi-step procedural tasks.
+The **Reasoning-Step** MLP transforms intermediate semantic, numerical, and task-control signals into explicit step-level reasoning representations at each token position.  
+It sits in the core of the reasoning pipeline, turning retrieved facts and context cues into structured intermediate conclusions that later layers can refine or verbalize.  
+Its distinguishing role is to compress complex multi-step computations into stable internal “reasoning state” features that strategy and chain-of-thought components can inspect and extend.
 
 ---
 
 ## Functional Description
-- Establishes and updates **internal reasoning-step markers**, such as:
-  - step 1 → step 2 transitions  
-  - sub-goals and intermediate states  
-  - “we have established X; now infer Y”  
-  - branching vs. linear reasoning  
-- Converts semantic and task-state signals into a **stepwise latent structure**.
-- Works like an internal program counter:
-  - maintains progress across long reasoning chains  
-  - reduces drift or jumping between unrelated steps  
-  - ensures consistent continuation of partially completed logic  
-- Allows the model to reason even without outputting explicit numbered steps.
+The Reasoning-Step MLP applies nonlinear transformations that bind together entities, quantities, logical operators, and task goals into compact step-level state vectors. It tracks which subproblem is active, what partial conclusions have been reached, and which operations should be attempted next, while preserving links back to the underlying context.
 
-It is the MLP that **keeps multi-step chains coherent**.
+- Integrates entity, quantity, and relation features into local reasoning moves  
+- Encodes intermediate conclusions and provisional hypotheses  
+- Represents operation intents such as *compare*, *add*, *substitute*, or *case-split*  
+- Tracks step indices and dependencies between earlier and later reasoning steps  
+- Produces control signals that mark when a chain of reasoning should continue or stop  
+
+These transformed states feed Strategy, Oversight, and Step-by-Step Heads, which read them to plan subsequent moves, monitor coherence, and decide when to surface explicit chain-of-thought tokens or finalize an answer.
 
 ---
 
 ## Typical Depth Range
-- Located in **Middle → Late Middle** depths (see [[Depth Model/Middle]]).  
-- Typically deeper than:
-  - [[MLP Types/Feature-Construction MLP]]  
-  - [[MLP Types/Semantic-Transformation MLP]]  
-- Often parallel with:
-  - [[MLP Types/Task-State MLP]]  
-  - [[MLP Types/Schema-Retrieval MLP]]
+- Mostly active in **Middle → Late** depth regions  
+  (see [[Depth Model/Middle]] and [[Depth Model/Late]]).  
+- It follows semantic-construction MLPs and precedes final formatting and safety layers, forming the core transformation stage where multi-step reasoning trajectories are represented and updated.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Task-state signals from [[MLP Types/Task-State MLP]].  
-- Schema activations from [[MLP Types/Schema-Retrieval MLP]].  
-- Semantic cues from [[MLP Types/Semantic-Transformation MLP]].  
-- Entity and causal cues from:
-  - [[MLP Types/Bridging-Inference MLP]]  
-  - [[MLP Types/Entity-Integration MLP]]  
-- Long-range context from:
-  - [[Head Types/Reasoning-Oversight Head]]  
-  - [[Head Types/Long-Range-Dependency Head]]
+- Task and instruction cues from:
+  - [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]]  
+  - [[Task-State MLP\|MLP-Types-Task-State-MLP]]  
+- Semantic and structural features from:
+  - [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]]  
+  - [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]]  
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+- Retrieved knowledge and schema signals routed via:
+  - [[Entity Head\|Head-Types-Entity-Head]]  
+  - [[Fact Head\|Head-Types-Fact-Head]]  
+  - [[Schema Retriever Head\|Head-Types-Schema-Retriever-Head]]  
+- Reasoning-control and oversight inputs from:
+  - [[Strategy Head\|Head-Types-Strategy-Head]]  
+  - [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]
 
 ### Outputs
-- **Reasoning-step vectors**, encoding:
-  - current reasoning phase  
-  - expected next inference  
-  - step number or implicit step index  
-  - whether a step is complete/incomplete  
-  - which subgoal is active  
-- These vectors guide downstream layers on how to continue the reasoning chain.
+- **Step-level reasoning state**, such as:
+  - representations of current subgoal, active premises, and working conclusions  
+  - markers for unresolved branches or pending checks  
+- **Operation-intent features**, such as:
+  - *compute*, *compare*, *retrieve example*, or *consider counterfactual* flags  
+- **Control and monitoring features**, such as:
+  - confidence and stability estimates for current reasoning path  
+  - “continue vs. conclude” signals that influence later completion behavior  
 
 ---
 
 ## Interaction with Attention Heads
-Consumed by heads responsible for logical progression:
+The outputs are crucial inputs for:
 
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Explanation Head]]  
-- [[Head Types/Task-Mode Head]]  
-- [[Head Types/Completion-Stabilization Head]]  
+- [[Strategy Head\|Head-Types-Strategy-Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]]  
+- [[Explanation Head\|Head-Types-Explanation-Head]]  
 
-These heads ensure the step structure is reflected in the output or internal reasoning trajectory.
-
----
-
-## Associated Mechanisms
-- [[Mechanisms/Multi-Step Inference]]   
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Abstraction Mapping]]
-
----
-
-## Associated Circuits
-The Reasoning-Step MLP is central to:
-
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Factual Retrieval Circuit]]  
-- [[Circuits/Output-Formatting Circuit]] (when steps should be explicit)  
-- [[Circuits/Dialogue-Coherence Circuit]] (maintaining reasoning continuity across turns)
+These heads read the Reasoning-Step MLP’s state vectors to decide which subproblem to tackle next, whether to surface explicit intermediate steps, how detailed explanations should be, and when the reasoning chain is coherent enough to produce a final answer.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Mathematical reasoning progression**
-**Input:**  
-`"Solve 2x + 4 = 10 step by step."`
+### Example 1: Word-problem decomposition
 
-**Behavior:**  
-- Internal step vector transitions: isolate variable → subtract → divide → verify.
+**Input:**  
+*If a train travels 60 km in 1.5 hours, what is its average speed? Explain your reasoning.*
+
+**MLP Operation:**  
+The MLP binds the distance, time, and task directive into a step-level state that encodes the relation *speed = distance ÷ time* and marks that a numerical computation step is required.  
 
 **Effect:**  
-The model produces a clean, linear derivation.
+Strategy and Step-by-Step Heads use this state to lay out an explicit reasoning chain, compute *40 km/h*, and produce a coherent explanation grounded in the intermediate calculations.
 
 ---
 
-### **Example 2 — Logical inference chain**
-**Input:**  
-`"If all mammals breathe air, and dolphins are mammals, what follows?"`
+### Example 2: Multi-step instruction following
 
-**Behavior:**  
-- Step 1: identify rule  
-- Step 2: apply to dolphins  
-- Step 3: produce conclusion  
-These steps are encoded in reasoning-step vectors.
+**Input:**  
+*First summarize the article in two sentences, then list three key takeaways.*
+
+**MLP Operation:**  
+The MLP represents a multi-phase plan with separate “summarize” and “list takeaways” subgoals, tracking when the summary phase is complete and encoding which points are salient enough to promote into the final bullet list.  
 
 **Effect:**  
-Model outputs a structured syllogistic inference.
+Downstream heads can generate a concise summary first, then transition smoothly into a structured list of three takeaways without losing track of the original instruction hierarchy.
 
 ---
 
-### **Example 3 — Procedural reasoning with implicit steps**
-**Input:**  
-`"Outline the process of photosynthesis."`
+## Connected
 
-**Behavior:**  
-- Keeps track of sequential phases: light absorption → electron transport → Calvin cycle.
-
-**Effect:**  
-Output is ordered and does not skip or duplicate stages.
-
----
-
-### **Example 4 — Multi-turn reasoning context**
-**Dialogue:**  
-User: `"Help me design a database schema."`  
-Later: `"Now normalize it."`
-
-**Behavior:**  
-- The MLP retains prior reasoning steps and updates to “normalization phase.”
-
-**Effect:**  
-Model continues the reasoning chain instead of restarting.
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]], [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]] | [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]], [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Step-by-Step Head\|Head-Types-Step-by-Step-Head]], [[Explanation Head\|Head-Types-Explanation-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]], [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
 
 ---
 
 ## Notes
-- Works tightly with [[MLP Types/Task-State MLP]] (what task?) and [[MLP Types/Schema-Retrieval MLP]] (what structure?).  
-- Often polysemantic: overlapping directions encode different reasoning-step types.  
-- Larger models typically have several reasoning-step MLP variants for:
-  - mathematical reasoning  
-  - code reasoning  
-  - scientific explanation  
-  - procedural task decomposition  
-  - logical inference  
-- Critical for maintaining coherent reasoning even when reasoning is *not explicitly written out*.
+- Serves as the primary locus where abstract reasoning trajectories become concrete, inspectable state vectors.  
+- Likely to exhibit strong feature disentangling under sparse autoencoder analysis, separating operations, subgoals, and confidence signals.  
+- Ablating this MLP type typically degrades multi-step problem solving disproportionately compared to single-step factual queries.
