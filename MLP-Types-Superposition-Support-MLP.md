@@ -2,149 +2,161 @@
 **Superposition-Support Multi-Layer Perceptron (MLP)**  
 (also: *superposition-stabilization MLP*, *feature-mixing MLP*, *overlap-support MLP*)
 
-## Summary
-The Superposition-Support MLP enables the model to **store many partially overlapping features in the same representational space** without destructive interference.  
-While the [[MLP Types/Representation-Compression MLP]] focuses on compressing information, the Superposition-Support MLP ensures that **compressed or overlapping features remain recoverable, separable, and linearly decodable** by downstream components.
+---
 
-It is one of the key architectural pieces that allow large transformers to scale in capability without proportionally increasing hidden dimensionality.
+## Summary
+The **Superposition-Support MLP** enables the model to **store many features within the same representational subspace** without losing their separability.  
+While the [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]] reduces dimensionality, this MLP ensures that **compressed or overlapping features remain recoverable and decodable** by deeper layers.
+
+It is a core enabler of the transformer’s ability to scale—supporting dense feature packing while preserving semantic fidelity across long contexts.
 
 ---
 
 ## Functional Description
-- Reinforces **orthogonalizable or near-orthogonalizable subspaces** that reduce feature interference.  
-- Creates **feature bundling patterns** that can be decomposed by:
-  - mid-layer semantic MLPs  
-  - attention heads with specialized QK geometry  
-  - late-layer reasoning and routing components  
-- Supports storage of:
-  - multiple semantic features in one direction  
-  - overlapping entity-role signals  
-  - layered reasoning states  
-  - stacked formatting + style + safety features  
-- Stabilizes distributed representations across long contexts by preventing drift or collapse of superposed signals.
+The Superposition-Support MLP:
 
-In short, this MLP helps the transformer **pack more meaning into the same number of neurons** without losing the ability to unpack it later.
+- stabilizes **overlapping feature mixtures** to prevent destructive interference  
+- supports **orthogonalizable subspaces**, enabling downstream recovery of mixed features  
+- reinforces patterns that can be unpacked by:
+  - reasoning-focused MLPs  
+  - global or long-range attention heads  
+  - routing and task-state components  
+- sustains:
+  - multiple semantic features per direction  
+  - entity-role mixtures  
+  - overlapping reasoning states  
+  - combined formatting + style + safety vectors  
+
+Its primary role is to help the model **pack more meaningful information into fewer dimensions**, while keeping the representation linearly separable for subsequent layers.
 
 ---
 
 ## Typical Depth Range
-- Appears across **Middle → Late** depths (see [[Depth Model/Middle]] and [[Depth Model/Late]]).  
+- Appears predominantly across **Middle → Late** depth  
+  (see [[Depth Model/Middle]] and [[Depth Model/Late]]).  
 - Often colocated with:
-  - [[MLP Types/Latent-Feature MLP]]  
-  - [[MLP Types/Representation-Compression MLP]]  
-  - reasoning and routing layers  
-- Located where representational load and feature overlap peak.
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]  
+  - [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]]  
+- Found where semantic density and feature overlap are highest.
 
 ---
 
 ## Input & Output Features
 
 ### Inputs
-- Compressed representations from [[MLP Types/Representation-Compression MLP]].  
-- Abstract latent vectors from [[MLP Types/Latent-Feature MLP]].  
-- Multi-signal mixtures from:
-  - reasoning heads  
-  - safety/style/formatting MLPs  
-  - long-range dependency signals
+- Compressed embeddings from:
+  - [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]]
+- Latent abstraction signals from:
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]
+- Multi-signal mixtures originating from:
+  - reasoning layers  
+  - routing and task-state MLPs  
+  - safety/style/formatting MLP outputs  
+  - long-range integration signals from attention heads
 
 ### Outputs
-- **Superposition-stabilized feature mixtures** with:
-  - reduced destructive interference  
-  - improved linear separability  
-  - more orthogonal bases for downstream layers  
-  - preserved semantic content even under compression  
-- These outputs allow deeper components to decode multiple features simultaneously.
+Produces **superposition-stabilized vectors** characterized by:
+
+- reduced feature interference  
+- increased linear decodability  
+- more orthogonal subspaces for downstream layers  
+- preserved semantic and structural information despite overlap  
+
+These outputs support dense multi-feature representations across the model’s depth.
 
 ---
 
 ## Interaction with Attention Heads
+Consumed by heads that depend on **dense, mixed representations**, including:
 
-Consumed by heads that rely on **dense, multi-feature representations**, including:
+- [[Global-Attention Head\|Head-Types-Global-Attention-Head]]  
+- [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]]  
+- [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]]
 
-- [[Head Types/Global-Attention Head]]  
-- [[Head Types/Reasoning-Oversight Head]]  
-- [[Head Types/Long-Range-Dependency Head]]  
-
-These heads exploit the stabilized superposition to integrate information from many sources at once.
+These heads rely on stabilized mixture representations to integrate information across many layers and tokens.
 
 ---
 
 ## Associated Mechanisms
-- [[Mechanisms/Superposition]]  
-- [[Mechanisms/Representation Compression]]  
-- [[Mechanisms/Feature Construction]]  
-- [[Mechanisms/Depth-Spanning Coordination]]  
-- [[Mechanisms/Layer Integration]]
+- [[Mechanisms/Superposition\|Mechanisms-Superposition]]  
+- [[Mechanisms/Representation Compression\|Mechanisms-Representation-Compression]]  
+- [[Mechanisms/Feature Construction\|Mechanisms-Feature-Construction]]  
+- [[Mechanisms/Depth-Spanning Coordination\|Mechanisms-Depth-Spanning-Coordination]]  
+- [[Mechanisms/Layer Integration\|Mechanisms-Layer-Integration]]
 
 ---
 
 ## Associated Circuits
-Superposition-support MLPs are especially important for:
+Superposition-Support MLPs play a key role in circuits that require **dense, multi-feature storage**, including:
 
-- [[Circuits/Reasoning Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit]]  
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Long-Range Retrieval Circuit]]  
-- [[Circuits/Structural-Alignment Circuit]]
+- [[Circuits/Reasoning Circuit\|Circuits-Reasoning-Circuit]]  
+- [[Circuits/Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]]  
+- [[Circuits/Dialogue-Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]]  
+- [[Circuits/Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]]  
+- [[Circuits/Structural-Alignment Circuit\|Circuits-Structural-Alignment-Circuit]]
 
-These circuits rely on storing many features simultaneously over long sequences.
+They support multi-topic, multi-role, and multi-step representations across long spans.
 
 ---
 
 ## Behavioral Examples
 
-### **Example 1 — Multiple entity states in overlapping vectors**
+### **Example 1 — Overlapping entity-role encoding**
 **Input:**  
-`"Alice gave Bob the key, but Carol still had the documents."`
+*“Alice gave Bob the key, but Carol kept the documents.”*
 
 **Behavior:**  
-The MLP maintains overlapping semantic states (Alice-role, Bob-role, Carol-role, object roles) in shared subspaces without collapse.
-
+Entity roles for Alice, Bob, Carol, key, and documents are stored in overlapping subspaces without collapse.  
 **Effect:**  
-Downstream reasoning layers can decode multiple entity roles in parallel.
+Downstream reasoning layers can decode all roles reliably.
 
 ---
 
-### **Example 2 — Dense reasoning-state packing**
+### **Example 2 — Packed reasoning states**
 **Input:**  
-`"First convert the units, then apply the formula, then simplify."`
+*“First convert units, then apply the formula, then simplify.”*
 
 **Behavior:**  
-Three reasoning substeps are superposed into a compressed but recoverable latent vector.
-
+Multiple reasoning substeps coexist in one compressed space.  
 **Effect:**  
-Later reasoning layers retrieve each step cleanly while generating the continuation.
+Later layers retrieve each step cleanly.
 
 ---
 
-### **Example 3 — Safety + style + formatting overlap**
+### **Example 3 — Safety + style + formatting coexistence**
 **Input:**  
-`"Explain safely, politely, and in bullet points."`
+*“Explain safely, politely, and in bullet points.”*
 
 **Behavior:**  
-Safety, persona, and formatting instructions all map into overlapping latent patterns; the MLP stabilizes them.
-
+Safety, persona, and formatting cues are all superposed.  
 **Effect:**  
-Final output respects all three instructions simultaneously.
+Output satisfies all stylistic and safety constraints simultaneously.
 
 ---
 
-### **Example 4 — Long dialogue context with multiple active themes**
-**Input:**  
-_A long multi-turn conversation with questions, answers, jokes, technical parts, and emotional support._
+### **Example 4 — Long, multi-theme dialogue**
+A conversation mixing technical details, emotional support, instructions, and storytelling.
 
 **Behavior:**  
-The MLP supports multi-theme superposition—technical, emotional, narrative, and formatting signals all coexist.
-
+The MLP stabilizes multiple overlapping thematic states.  
 **Effect:**  
-Dialogue remains coherent and contextually aware without forgetting earlier threads.
+The model maintains coherence across turns without losing earlier threads.
 
 ---
 
 ## Notes
-- One of the most important MLPs for enabling **scaling without dimensional blow-up**.  
+- One of the most important MLP types for **scaling without increasing dimensionality**.  
+- Highly polysemantic by design—its role is to preserve, not separate, overlapping features.  
 - Works synergistically with:
-  - [[MLP Types/Latent-Feature MLP]]  
-  - [[MLP Types/Representation-Compression MLP]]  
-- Highly polysemantic by design—its role is *not* to separate features but to keep mixed features usable.  
-- Critical for long-context reasoning and multi-domain tasks where many signals must coexist.
+  - [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]]
+  - [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]]
+- Essential for long-context reasoning and multi-domain coherence.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Representation & Abstraction** (PRIMARY) | [[Superposition Mechanism\|Mechanisms-Superposition]], [[Representation Compression Mechanism\|Mechanisms-Representation-Compression]], [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Representation-Compression MLP\|MLP-Types-Representation-Compression-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Dialogue & Structure** (SECONDARY) | [[Depth-Spanning Coordination Mechanism\|Mechanisms-Depth-Spanning-Coordination]] | [[Bridging Head\|Head-Types-Bridging-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]], [[Response-Polishing MLP\|MLP-Types-Response-Polishing-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
