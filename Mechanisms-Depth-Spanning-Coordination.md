@@ -85,7 +85,7 @@ Middle layers construct historical meaning, while late layers apply summary cons
 
 | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------------------------|------------------------|-------------------|----------|
-| [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Attention–MLP Composition Mechanism\|Mechanisms-Attention–MLP-Composition]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
+| [[Long-Range Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Router Head\|Head-Types-Router-Head]], [[Explanation Head\|Head-Types-Explanation-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Layer Integration Mechanism\|Mechanisms-Layer-Integration]], [[Circuit Composition Mechanism\|Mechanisms-Circuit-Composition]], [[Attention-MLP Composition Mechanism\|Mechanisms-Attention-MLP-Composition]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline\|Circuits-Safety-Pipeline]] |
 
 ---
 
