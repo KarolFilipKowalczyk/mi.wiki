@@ -1,136 +1,170 @@
-## Summary
-The **Coreference Circuit** is the multi-layer implementation of coreference resolution: linking a pronoun or repeated mention (e.g., *he*, *she*, *they*, *the man*, *the city*) to the correct entity earlier in the context.  
-It combines Early mention-marking, Middle semantic linking, and Late name/embedding movement.
+# Coreference Circuit
 
-This circuit is the backbone of entity tracking and semantic coherence in transformer models.
+_Last Verified: 2025-11 • Status: Characterized_
+
+## Summary
+The **Coreference Circuit** computes coreference resolution: linking a pronoun or nominal mention (e.g., *he*, *she*, *they*, *the car*, *the city*) to the correct antecedent earlier in the context.
+
+This circuit integrates:
+- Early **mention detection**,  
+- Mid-layer **semantic linking & antecedent selection**, and  
+- Late **entity retrieval / insertion** into the logits.
+
+Modern Circuit Tracing (2024–2025) using **Cross-Layer Transcoders (CLTs)** shows coreference as a depth-spanning attribution graph that combines entity identity, semantic similarity, and latent state features. It forms the backbone of entity tracking, narrative coherence, and multi-sentence reasoning.
 
 ---
 
-## High-Level Flow (E → M → L)
+## High-Level Circuit Flow (Attribution Graph Overview)
 
-1. **Early (mention detection)**  
-   - Previous-Token and Local-Pattern Heads mark beginnings of entities.  
-   - Structural cues (capitalization, delimiters) are captured.  
-   See: [[Depth Model/Early]]
+### **1. Early Phase — Mention Detection & Boundary Encoding**
+Early layers prepare the representations that allow coreference later on:
 
-2. **Middle (semantic resolution)**  
-   - Reference-Resolution and Coreference Heads compute similarity between the pronoun/mention and earlier entities.  
-   - Entity-Tracking features are updated.  
-   See: [[Depth Model/Middle]]
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]] marks token boundaries  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]] identifies entity-like spans  
+- [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] begins clustering mentions  
+- [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] writes entity-category markers  
+- Crosscoders ensure consistent latent identity features across layers
 
-3. **Late (entity movement / insertion)**  
-   - Name-Mover Heads or similar retrieval heads insert the correct entity into the output distribution.  
-   - Competing entities are suppressed.  
-   See: [[Depth Model/Late]]
+These layers encode “this is a mention,” forming the seed for later referential reasoning.
 
-This yields a coherent reference: “he” → the correct person; “the city” → the right location.
+---
+
+### **2. Middle Phase — Semantic Resolution & Antecedent Selection**
+This is the computational core of the circuit.
+
+- [[Coreference Head\|Head-Types-Coreference-Head]] computes similarity between the pronoun/mention and potential antecedents  
+- [[Reference-Resolution Head\|Head-Types-Reference-Resolution-Head]] links compatible mentions  
+- [[Topic-Relevance Head\|Head-Types-Topic-Relevance-Head]] filters candidate entities based on contextual relevance
+
+MLPs refine entity identity and perform cross-sentence binding:
+- [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]] maintains and updates entity states  
+- [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] infers links between semantically related terms (*car* → *vehicle*)  
+- [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] aligns pronoun semantics with antecedent features  
+- [[Context-Selection MLP\|MLP-Types-Context-Selection-MLP]] picks the best antecedent candidates  
+
+CLTs reveal causal edges such as:
+
+*mention-feature(pronoun) → similarity-feature(entity X) → antecedent-selected(entity X)*
+
+---
+
+### **3. Late Phase — Entity Retrieval, Movement & Stabilization**
+Late layers insert the resolved entity into the model’s prediction.
+
+- [[Name-Mover Head\|Head-Types-Name-Mover-Head]] retrieves or copies the correct antecedent  
+- Competing candidates are suppressed through  
+  - [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]]  
+  - [[Completion-Stabilization MLP\|MLP-Types-Completion-Stabilization-MLP]]  
+- [[Cross-Layer Transcoder MLP\|MLP-Types-Cross-Layer-Transcoder]] reveals how entity-state vectors transition into output logits
+
+Attribution graphs often show a final sequence of operations:
+
+*selected-entity-state → amplification → logit insertion*
 
 ---
 
 ## Components Involved
 
 ### Attention Heads
-- [[Head Types/Previous-Token Head]] (entity boundary cues)  
-- [[Head Types/Local-Pattern Head]] (shape of mentions)  
-- [[Head Types/Reference-Resolution Head]] (semantic matching)  
-- [[Head Types/Coreference Head]] (pronoun/entity linkage)  
-- [[Head Types/Name-Mover Head]] (final entity insertion)
+- [[Head-Types-Previous-Token-Head]] — boundary detection  
+- [[Head-Types-Local-Pattern-Head]] — entity/mention pattern cues  
+- [[Head-Types-Reference-Resolution-Head]] — linking early mentions  
+- [[Head-Types-Coreference-Head]] — pronoun ↔ antecedent matching  
+- [[Head-Types-Topic-Relevance-Head]] — filters candidates  
+- [[Head-Types-Name-Mover-Head]] — final entity insertion  
 
 ### MLP Blocks
-MLPs often:
-- encode latent entity features  
-- track states of active mentions  
-- propagate semantic-role information  
-- reinforce the selected antecedent  
+MLPs provide the majority of **entity identity propagation**, **role selection**, and **semantic refinement**:
+
+- store and update entity-state vectors  
+- integrate pronoun semantics with candidate entities  
+- suppress distractor entities  
+- prepare resolved entities for logit projection
 
 ### Associated MLP Types
-Specific MLP types participating in this circuit:
 
-**Early Stage (mention detection):**
-- [[MLP Types/Lexical-Feature MLP]] (processes entity mention tokens)
-- [[MLP Types/Feature-Construction MLP]] (builds entity-category features)
-- [[MLP Types/Boundary-Signal MLP]] (marks mention boundaries)
+**Early (mention detection & feature construction)**
+- [[MLP-Types-Lexical-Feature-MLP]]  
+- [[MLP-Types-Feature-Construction-MLP]]  
+- [[MLP-Types-Boundary-Signal-MLP]]
 
-**Middle Stage (semantic resolution):**
-- [[MLP Types/Entity-Integration MLP]] (maintains and links entity representations)
-- [[MLP Types/Bridging-Inference MLP]] (connects pronoun to antecedent semantically)
-- [[MLP Types/Context-Selection MLP]] (selects relevant candidate entities)
-- [[MLP Types/Semantic-Transformation MLP]] (adapts mention representations)
+**Middle (semantic resolution & linking)**
+- [[MLP-Types-Entity-Integration-MLP]]  
+- [[MLP-Types-Bridging-Inference-MLP]]  
+- [[MLP-Types-Context-Selection-MLP]]  
+- [[MLP-Types-Semantic-Transformation-MLP]]
 
-**Late Stage (entity insertion):**
-- [[MLP Types/Relevance-Filtering MLP]] (suppresses incorrect entity candidates)
-- [[MLP Types/Completion-Stabilization MLP]] (stabilizes resolved reference)
-
-MLPs encode entity identity and propagate semantic features that enable accurate coreference resolution.
+**Late (entity retrieval & stabilization)**
+- [[MLP-Types-Relevance-Filtering-MLP]]  
+- [[MLP-Types-Completion-Stabilization-MLP]]  
+- [[MLP-Types-Cross-Layer-Transcoder]]
 
 ---
 
 ## Associated Mechanisms
 The circuit implements or relies on:
 
-- [[Mechanisms/Coreference]]  
-- [[Mechanisms/Entity Tracking]]  
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Sequential Continuation]] (when the mention appears in list-like structures)  
-- [[Mechanisms/Next-Token Structuring]] (for grammatical consistency)
-
-Main mechanism page:  
-- [[Mechanisms/Coreference]]
+- [[Mechanisms-Coreference]]  
+- [[Mechanisms-Entity-Tracking]]  
+- [[Mechanisms-Semantic-Disambiguation]]  
+- [[Mechanisms-Local-Pattern-Detection]]  
+- [[Mechanisms-Sequential-Continuation]] (list-like references)  
+- [[Mechanisms-Next-Token-Structuring]] (grammatical correctness)
 
 ---
 
 ## Implementation Details
 
 ### Attention Patterns
-Typical signatures:
-- attention from pronouns → correct antecedent  
-- weaker but visible attention to other mentions of the same entity  
-- suppression of incorrect candidates via competing heads/MLPs  
+Typical attribution signatures include:
+
+- **pronoun → antecedent** attention spike  
+- attention to multiple earlier mentions of the same entity  
+- long-range jumps for entity definitions or descriptions  
+- negative attention or suppressive features applied to incorrect entities
 
 ### Residual Pathway & Feature Flow
-Entity features accumulate across layers:
-- Early layers identify mention tokens  
-- Middle layers compute similarity and select an antecedent  
-- Late heads use refined embeddings to insert the correct entity into logits
+CLT-based mapping shows:
 
-For methodology, see: [[Multi-Layer Processing]].
+1. Early layers encode mention boundaries and lexical signals  
+2. Middle layers compute entity similarity and select an antecedent  
+3. Late layers amplify the correct entity-state vector and move it into logits
+
+See: [[Multi-Layer Processing]].
 
 ---
 
 ## Behavioral Examples
 
-**Simple pronoun resolution**
-    
-    "Alice met Bob. She smiled."
-    → “Alice” interpretation supported by middle-layer head attention
+### Simple pronoun resolution
+*"Alice met Bob. She smiled."*  
+→ resolves *She → Alice*
 
-**Repeated entity linking**
-    
-    "The city was quiet at night. The city"
-    → attends to first “The city” and maintains consistent reference
+### Repeated entity linking
+*"The city was quiet at night. The city"*  
+→ links to the earlier mention of *the city*
 
-**Semantic coreference**
-    
-    "John bought a car. The vehicle was red."
-    → links “vehicle” to “car” even though word forms differ
+### Semantic coreference
+*"John bought a car. The vehicle was red."*  
+→ *vehicle* → *car* using Bridging-Inference and Semantic-Transformation MLPs
 
-**Role-dependent reference**
-    
-    "Tom told Bill that he should leave."
-    → attends to the subject of the relevant clause depending on context
+### Role-dependent reference
+*"Tom told Bill that he should leave."*  
+→ attends to the syntactic and semantic structure to resolve *he*
 
 ---
 
 ## Notes
-- Coreference Circuits vary significantly with model scale — larger models show stronger semantic linking.  
-- They interact closely with Induction, Entity Tracking, and Name-Mover behaviors.  
-- Fine-tuning (RLHF, preference training) influences which entities get prioritized in ambiguous cases.
+- Strongly scale-dependent: larger models perform deeper semantic coreference.  
+- Interacts with Entity Tracking, Factual Retrieval, and Induction.  
+- RLHF and instruction tuning influence pronoun resolution priorities.  
+- One of the clearest demonstrations of multi-layer semantic reasoning.
 
 ---
 
-## Related pages
+## Related Pages
 - [[Circuits]]  
-- [[Mechanisms/Coreference]]  
-- [[Head Types/Coreference Head]]  
-- [[Head Types/Reference-Resolution Head]]  
-- [[Depth Model]]
+- [[Mechanisms-Coreference]]  
+- [[Head-Types-Coreference-Head]]  
+- [[Head-Types-Reference-Resolution-Head]]  
+- [[Depth-Model]]
