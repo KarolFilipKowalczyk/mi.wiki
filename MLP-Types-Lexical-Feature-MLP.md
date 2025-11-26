@@ -1,127 +1,142 @@
 ## Canonical Name
 **Lexical-Feature Multi-Layer Perceptron (MLP)**  
-(also: *token-feature MLP*, *surface-form MLP*, *lexical-proximity MLP*)
+(also: *token-feature MLP*, *surface-form MLP*, *lexical-category MLP*)
+
+---
 
 ## Summary
-The Lexical-Feature MLP refines raw token embeddings into stable lexical features: digit-ness, punctuation markers, casing patterns, affix cues, and word/delimiter clustering. These early lexical representations support downstream heads in the Structural & Boundary, Reasoning, and Safety stacks.
+The **Lexical-Feature** MLP sharpens raw token embeddings into disentangled lexical dimensions such as casing, punctuation, numerics, and symbol classes.  
+It operates in the earliest layers to provide a clean, reusable surface-feature basis that downstream pattern, instruction, structural, and safety mechanisms can reliably build on.  
+Its defining role is to create stable lexical feature channels that are shared across multiple stacks rather than encoding task-specific semantics.
 
 ---
 
 ## Functional Description
-- Extracts surface-form features from embedding space.  
-- Detects lexically meaningful dimensions (digits, punctuation, casing, brackets, symbols).  
-- Produces “token-category priors” (word / delimiter / number / special-symbol).  
-- Normalizes noisy embedding directions into reusable representations.  
-- Supports early structural and pattern mechanisms.
-
-## Typical Depth Range
-- **Early layers** (relative depth ≈ 0.00–0.15)  
-- Matches general Early lexical behavior from the depth model (see [[Depth Model/Early]]).  
+- Detects and amplifies lexical regularities already present in the embedding space:
+  - digits vs letters vs whitespace  
+  - punctuation categories (commas, periods, brackets, quotes, list markers)  
+  - casing (upper / lower / title) and simple morphology  
+- Produces token-category features that act like soft type tags:
+  - word-like vs delimiter vs number vs special/control token  
+- Smooths noisy embedding directions into saturated, reusable feature axes:
+  - pushes clearly digit-like tokens toward a *digit* direction  
+  - pushes obviously boundary-like tokens toward a *delimiter* direction  
+- Provides a shared lexical scaffold for:
+  - [[Mechanisms/Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]]  
+  - early structural formatting (e.g. list bullets, markdown markers)  
+  - shallow safety and content filters keyed on lexical cues (e.g. all-caps slurs, repeated punctuation)  
 
 ---
 
-## Input & Output Features
+## Typical Depth Range
+- Mostly active in **Early** depth regions  
+  (see [[Depth Model/Early]]; some weak variants may extend into [[Depth Model/Middle]]).  
+- Typically lives in the first 5–15% of layers, where token identity and local structure are still close to the embedding space but already benefit from nonlinear sharpening.  
+- Forms the lexical front-end of circuits that later hand off to semantic builders (e.g. [[MLP Types/Feature-Construction MLP]]) and control- or safety-focused MLPs.
 
-### **Inputs**
-- Raw token embedding (character, subword, morphological information).  
-- Early attention context from structural heads.
+---
 
-### **Outputs**
-- Lexical feature directions:  
-  - digit-ness  
-  - punctuation category  
-  - uppercase/lowercase patterning  
-  - bracket/quote classes  
-  - token-boundary likelihood  
-- Provides standardized lexical vectors consumed by early structural circuits.
+## Input Features
+The Lexical-Feature MLP primarily consumes:
+
+- Raw **token embeddings**:
+  - tokenizer-level identity (subwords, bytes, special tokens)  
+  - implicit character-level patterns (digits, uppercase letters, punctuation)  
+- Very shallow **early-layer transformations**, including:
+  - weak pattern cues from [[Head Types/Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+  - local neighborhood signals from [[Head Types/Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+  - delimiter attention from [[Head Types/Delimiter Head\|Head-Types-Delimiter-Head]]  
+- Low-level positional and formatting hints:
+  - beginnings and ends of sequences, line breaks, markdown prefix characters  
+  - simple repetition or alternation patterns (e.g. *: - : -*)
+
+These inputs are still mostly *surface-level*, with little explicit semantics; the Lexical-Feature MLP’s job is to make those surface cues crisp and separable.
+
+---
+
+## Output Features
+The Lexical-Feature MLP produces:
+
+- **Token-type channels**  
+  - continuous features that distinguish:
+    - alphabetic vs numeric  
+    - delimiter vs content word  
+    - whitespace / indentation vs visible characters  
+- **Lexical subcategory detectors**
+  - specialized directions for:
+    - bracket-like symbols (parentheses, braces, brackets)  
+    - quotation marks and code string delimiters  
+    - list bullets, markdown markers, heading markers  
+- **Intensity / emphasis indicators**
+  - signals for all-caps tokens, repeated punctuation, or elongated spellings  
+- **Feature hooks for downstream mechanisms**
+  - compact interfaces that [[MLP Types/Feature-Construction MLP]] and [[MLP Types/Latent-Feature MLP]] can use to build semantic features  
+  - boundary-like lexical channels that [[MLP Types/Delimiter-Normalization MLP]] and [[MLP Types/Formatting-Structure MLP]] can refine into structural templates  
+  - lexical risk indicators that [[MLP Types/Shallow-Safety MLP]] and [[MLP Types/Safety-Persona MLP]] can read for safety decisions  
+
+The outputs are intentionally low-dimensional and broadly reusable, so many different mechanisms and stacks can depend on the same lexical scaffolding.
 
 ---
 
 ## Interaction with Attention Heads
+The outputs are crucial inputs for:
 
-The outputs of this MLP are strong feature inputs for:
+- [[Previous-Token Head\|Head-Types-Previous-Token-Head]]  
+- [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]]  
+- [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]]  
+- [[Delimiter Head\|Head-Types-Delimiter-Head]]  
+- [[Content-Detection Head\|Head-Types-Content-Detection-Head]]
 
-- [[Head Types/Delimiter Head]]  
-- [[Head Types/Boundary Head]]  
-- [[Head Types/Local-Pattern Head]]  
-- [[Head Types/Previous-Token Head]]
-
-These heads rely on crisp lexical features to detect boundaries, patterns, and early structure.  
-Lexical-Feature MLPs also indirectly support induction precursors and copy-related heads by improving token identity clarity.
-
----
-
-## Associated Mechanisms
-
-The functions of this MLP contribute to broader mechanisms in:
-
-- [[Mechanisms/Local Pattern Detection]]  
-- [[Mechanisms/Pattern Completion]]  
-- [[Mechanisms/Content Detection]] (via shallow lexical hazard cues)
+These heads use lexical feature channels to recognize short-range token patterns, align attention to delimiters and boundaries, and trigger shallow safety checks based on surface-form cues (e.g. repeated exclamation marks, all-caps profanity, or suspicious symbol clusters).
 
 ---
 
-## Associated Circuits
+## Example Behaviors
 
-This MLP commonly appears in the early stages of:
+**Example 1: Digits and punctuation in natural language**
 
-- [[Circuits/Induction Circuit]] — improves A→B pattern clarity for induction.  
-- [[Circuits/Structural Alignment Circuit]] — supplies punctuation/whitespace structure.  
-- [[Circuits/Template-Filling Circuit]] — stabilizes delimiter and field-boundary signals.
+*Input:* *The price is 1,234.50 USD, payable today.*  
 
----
+**MLP Operation:*  
+- Pushes tokens *1*, *234*, *50* toward a strong *digit / numeric* direction.  
+- Assigns comma and period to specific *punctuation-category* directions (list separator vs decimal point).  
+- Marks *USD* as an all-caps token with a *symbolic / code-like* lexical feature.
 
-## Behavioral Examples
-
-### **Example 1 — Digit-ness sharpening**
-**Input:**  
-`"Room 204 is down the hall."`
-
-**Behavior:**  
-The MLP amplifies digit-like features for `2`, `0`, and `4`.  
-
-**Effect:**  
-Downstream heads (e.g., Local-Pattern, Number-related routing) treat `"204"` as a cohesive numeric entity rather than three unrelated tokens.
+**Effect:*  
+- Pattern-completion heads can extend similar numeric expressions (e.g. continuing a price list).  
+- Delimiter heads can treat the comma as a list/phrase separator rather than sentence terminator.  
+- Shallow safety and formatting mechanisms can treat *USD* as a benign domain-specific code token rather than shouting.
 
 ---
 
-### **Example 2 — Punctuation and boundary cues**
-**Input:**  
-`"Wait... what?!"`
+**Example 2: Code-like structure and brackets**
 
-**Behavior:**  
-Tokens `.`, `?`, `!` are mapped into strong punctuation-feature dimensions.  
+*Input:* *if (a > 10) { return b; }*  
 
-**Effect:**  
-Delimiter and Boundary heads detect clause breaks and emotional emphasis reliably instead of treating punctuation as noise.
+**MLP Operation:*  
+- Assigns strong *bracket / brace* features to *(*, *)*, *{*, *}*.  
+- Marks *;* as a *statement-terminating punctuation* token.  
+- Marks *if*, *return*, *a*, *b* as word-like tokens with neutral punctuation features but code-adjacent lexical flavor.
 
----
-
-### **Example 3 — Uppercase vs. lowercase discrimination**
-**Input:**  
-`"NASA launched a probe."`
-
-**Behavior:**  
-Uppercase tokens receive boosted “uppercase-feature” activation.  
-
-**Effect:**  
-Enhances entity detection for downstream Entity Heads and stabilizes acronym interpretation.
+**Effect:*  
+- Structural & Boundary components can treat braces as block markers and *;* as a reliable statement boundary.  
+- Output-formatting circuits can preserve spacing and brace placement when rewriting or summarizing code.  
+- Safety components can distinguish benign code syntax from dangerous payloads based on lexical templates before deeper semantic checks.
 
 ---
 
-### **Example 4 — Structural symbols and code-like text**
-**Input:**  
-`"if(a > 10){return b;}"`
+## Connected
 
-**Behavior:**  
-Symbols `(` `)` `{` `}` `;` are pushed into structural-symbol lexical bins.  
-
-**Effect:**  
-Helps Boundary and Structural heads interpret code boundaries and maintain syntactic structure.
+| Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
+|-------|-----------|----------------------|----------------------|----------|
+| **Reasoning & Algorithmic** (PRIMARY) | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Local-Pattern Head\|Head-Types-Local-Pattern-Head]], [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Induction Circuit\|Circuits-Induction-Circuit]], [[Template-Filling Circuit\|Circuits-Template-Filling-Circuit]] |
+| **Structural & Boundary** (SECONDARY) | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]], [[Formatting-Structure MLP\|MLP-Types-Formatting-Structure-MLP]] | [[Output-Formatting Circuit\|Circuits-Output-Formatting-Circuit]], [[Structural-Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Safety** (SECONDARY) | [[Content Detection Mechanism\|Mechanisms-Content-Detection]], [[Safety Classification Mechanism\|Mechanisms-Safety-Classification]] | [[Content-Detection Head\|Head-Types-Content-Detection-Head]], [[Safety-Classification Head\|Head-Types-Safety-Classification-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]], [[Policy-Enforcement MLP\|MLP-Types-Policy-Enforcement-MLP]] | [[Safety Pipeline Circuit\|Circuits-Safety-Pipeline]], [[Policy-Enforcement Circuit\|Circuits-Policy-Enforcement-Circuit]] |
 
 ---
 
 ## Notes
-- Often one of the most polysemantic early MLPs; several lexical directions coexist.  
-- More specialized in larger models (digit MLPs, punctuation MLPs, symbol MLPs).  
-- Highly stable across architectures due to universal lexical demands.
+- Lexical-Feature MLPs are among the most *shared* MLPs in a model: many stacks read from their channels, so ablations often have wide but shallow effects.  
+- They are typically highly polysemantic in small models, but larger models often split into more specialized digit, punctuation, and symbol-focused variants.  
+- Depth alignment is stable across architectures: strong lexical-feature MLPs almost always appear in the Early zone, even in very deep transformers.  
+- Understanding this MLP type is often a prerequisite for interpreting early structural, instruction-cue, and safety behaviors, since all three lean heavily on the same lexical scaffolding.
