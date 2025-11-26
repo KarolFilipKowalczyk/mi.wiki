@@ -165,7 +165,7 @@ See: [[Multi-Layer Processing]]
 ## Related Pages
 - [[Circuits]]  
 - [[Circuits-Induction-Circuit]]  
-- [[Circuits-Coreference-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
 - [[Circuits-Entity-Tracking-Circuit]]  
 - [[Depth-Model]]  
 - [[Mechanisms-Induction]]  

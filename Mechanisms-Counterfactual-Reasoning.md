@@ -81,7 +81,7 @@ The mechanism constructs an alternate historical trajectory and propagates socie
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
 | **Reasoning & Algorithmic** (PRIMARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]], [[Global-Attention Head\|Head-Types-Global-Attention-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]], [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
-| **Knowledge Retrieval** (SECONDARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| **Knowledge Retrieval** (SECONDARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]] | [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 

@@ -113,7 +113,7 @@ These heads translate routing vectors into concrete attention shifts and process
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
 | **Routing & Relevance** (PRIMARY) | [[Routing Control Mechanism\|Mechanisms-Routing-Control]] | [[Router Head\|Head-Types-Router-Head]], [[Topic-Relevance Heads\|Head-Types-Topic-Relevance-Head]], [[Focus Heads\|Head-Types-Focus-Head]] | [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Focus-Selection MLP\|MLP-Types-Focus-Selection-MLP]], [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
-| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Instruction-Cue MLP\|MLP-Types-Instruction-Cue-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 

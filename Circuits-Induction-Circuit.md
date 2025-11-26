@@ -164,6 +164,6 @@ Induction generalizes across text styles, symbols, and schemas.
 - [[Circuits]]  
 - [[Mechanisms-Induction]]  
 - [[Head-Types-Induction-Head]]  
-- [[Circuits-Coreference-Circuit]]  
+- [[Circuits-Entity-Tracking-Circuit]]  
 - [[Circuits-Entity-Tracking-Circuit]]  
 - [[Depth-Model]]

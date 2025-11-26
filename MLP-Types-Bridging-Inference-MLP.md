@@ -90,7 +90,7 @@ These heads use the MLP’s bridging vectors to propagate inferred relations acr
 
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
-| **Memory & Dependency** (PRIMARY) | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Heads\|Head-Types-Bridging-Head]], [[Long-Range Dependency Heads\|Head-Types-Long-Range-Dependency-Head]], [[Coreference Heads\|Head-Types-Coreference-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]], [[Coreference-Circuit\|Circuits-Coreference-Circuit]] |
+| **Memory & Dependency** (PRIMARY) | [[Bridging Inference Mechanism\|Mechanisms-Bridging-Inference]] | [[Bridging Heads\|Head-Types-Bridging-Head]], [[Long-Range Dependency Heads\|Head-Types-Long-Range-Dependency-Head]], [[Coreference Heads\|Head-Types-Coreference-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Semantic Disambiguation Circuit\|Circuits-Semantic-Disambiguation-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Entity-Tracking-Circuit\|Circuits-Entity-Tracking-Circuit]] |
 | **Structural & Boundary** (SECONDARY) | [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Explanation Heads\|Head-Types-Explanation-Head]], [[Sectioning Heads\|Head-Types-Sectioning-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
 
 ---

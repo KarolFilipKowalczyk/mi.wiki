@@ -80,7 +80,7 @@ The model activates the wedding-event schema, including typical roles (guests, o
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Knowledge Retrieval** (PRIMARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Early-Knowledge-Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Knowledge Retrieval** (PRIMARY) | [[Schema-Retriever Head\|Head-Types-Schema-Retriever-Head]], [[Entity Head\|Head-Types-Entity-Head]] | [[Schema-Retrieval MLP\|MLP-Types-Schema-Retrieval-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Factual Recall Mechanism\|Mechanisms-Factual-Recall]], [[Semantic Routing Mechanism\|Mechanisms-Semantic-Routing]], [[Early-Knowledge-Activation\|Mechanisms-Early-Knowledge-Activation]] | [[Factual Retrieval Circuit\|Circuits-Factual-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 | **Reasoning & Algorithmic** (SECONDARY) | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | [[Multi-Step Inference Mechanism\|Mechanisms-Multi-Step-Inference]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---

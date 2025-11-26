@@ -113,7 +113,7 @@ These heads use the boundary vectors to maintain structural hierarchy, scope, an
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
 | **Structural & Boundary** (PRIMARY) | [[Formatting Preparation Mechanism\|Mechanisms-Formatting-Preparation]] | [[Boundary Head\|Head-Types-Boundary-Head]], [[Sectioning Head\|Head-Types-Sectioning-Head]], [[Structural-Block Head\|Head-Types-Structural-Block-Head]] | [[Delimiter-Normalization MLP\|MLP-Types-Delimiter-Normalization-MLP]], [[Lexical-Feature MLP\|MLP-Types-Lexical-Feature-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]], [[Template Filling Circuit\|Circuits-Template-Filling-Circuit]] |
-| **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Relative-Position Head\|Head-Types-Relative-Position-Head]] | | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 

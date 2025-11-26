@@ -80,7 +80,7 @@ The model maps *the researcher* to *the scientist* based on semantic role and co
 
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
-| **Memory & Dependency** (PRIMARY) | [[Reference Resolution Head\|Head-Types-Reference-Resolution-Head]], [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Coreference Circuit\|Circuits-Coreference-Circuit]], [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
+| **Memory & Dependency** (PRIMARY) | [[Reference Resolution Head\|Head-Types-Reference-Resolution-Head]], [[Coreference Head\|Head-Types-Coreference-Head]], [[State-Tracking Head\|Head-Types-State-Tracking-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Entity Tracking Mechanism\|Mechanisms-Entity-Tracking]], [[Semantic Disambiguation Mechanism\|Mechanisms-Semantic-Disambiguation]] | [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]], [[Entity Tracking Circuit\|Circuits-Entity-Tracking-Circuit]] |
 | **Reasoning & Algorithmic** (SECONDARY) | [[Induction Head\|Head-Types-Induction-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Pattern Completion Mechanism\|Mechanisms-Pattern-Completion]] | [[Induction Circuit\|Circuits-Induction-Circuit]] |
 
 ---

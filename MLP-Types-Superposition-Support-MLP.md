@@ -90,7 +90,7 @@ These heads rely on stabilized mixture representations to integrate information 
 Superposition-Support MLPs play a key role in circuits that require **dense, multi-feature storage**, including:
 
 - [[Circuits/Reasoning Circuit\|Circuits-Reasoning-Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]]  
+- [[Circuits/Reasoning Circuit\|Circuits-Reasoning-Circuit]]  
 - [[Circuits/Dialogue-Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]]  
 - [[Circuits/Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]]  
 - [[Circuits/Structural-Alignment Circuit\|Circuits-Structural-Alignment-Circuit]]

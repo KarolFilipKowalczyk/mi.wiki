@@ -169,6 +169,7 @@ The Dialogue Coherence Circuit coordinates:
 - [[Mechanisms-Long-Range-Dependency]]  
 - [[Mechanisms-Context-Selection]]  
 - [[Mechanisms-Bridging-Inference]]  
+- [[Mechanisms-Multi-Layer-Processing]]
 
 ---
 

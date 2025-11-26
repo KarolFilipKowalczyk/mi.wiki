@@ -75,7 +75,7 @@ The model outputs a clear, ordered chain-of-thought sequence.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Chain of Thought Circuit\|Circuits-Chain-of-Thought-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
+| **Reasoning & Algorithmic** (PRIMARY) | [[Multi-Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Latent Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Chain of Thought Circuit\|Circuits-Reasoning-Circuit]], [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 | **Instruction & Intent** (SECONDARY) | [[Task Mode Detection\|Mechanisms-Task-Mode-Detection]] | [[Instruction Head\|Head-Types-Instruction-Head]], [[Task-Mode Head\|Head-Types-Task-Mode-Head]] | [[Task State MLP\|MLP-Types-Task-State-MLP]] | [[Instruction Following Circuit\|Circuits-Instruction-Following-Circuit]] |
 
 ---

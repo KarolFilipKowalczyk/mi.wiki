@@ -103,7 +103,7 @@ These heads rely on compressed representations because they must combine many ty
 Compression MLPs are essential to:
 
 - [[Circuits/Reasoning Circuit\|Circuits-Reasoning-Circuit]]  
-- [[Circuits/Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]]  
+- [[Circuits/Reasoning Circuit\|Circuits-Reasoning-Circuit]]  
 - [[Circuits/Dialogue-Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]]  
 - [[Circuits/Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]]  
 - [[Circuits/Structural-Alignment Circuit\|Circuits-Structural-Alignment-Circuit]]

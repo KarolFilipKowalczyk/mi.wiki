@@ -81,7 +81,7 @@ The model aggregates multiple clues across the sequence to form an integrated in
 | Stack | Implementing Head Types | Implementing MLP Types | Related Mechanisms | Circuits |
 |-------|-------------------------|------------------------|-------------------|----------|
 | **Reasoning & Algorithmic** (PRIMARY) | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]], [[Semantic-Transformation MLP\|MLP-Types-Semantic-Transformation-MLP]] | [[Logical Inference Mechanism\|Mechanisms-Logical-Inference]], [[Counterfactual Reasoning Mechanism\|Mechanisms-Counterfactual-Reasoning]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
-| **Stylistic & Persona** (SECONDARY) | [[Explanation Head\|Head-Types-Explanation-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Chain-of-Thought Circuit\|Circuits-Chain-of-Thought-Circuit]] |
+| **Stylistic & Persona** (SECONDARY) | [[Explanation Head\|Head-Types-Explanation-Head]] | [[Style-Modulation MLP\|MLP-Types-Style-Modulation-MLP]] | [[Chain-of-Thought Scaffolding Mechanism\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Reasoning Circuit\|Circuits-Reasoning-Circuit]] |
 
 ---
 

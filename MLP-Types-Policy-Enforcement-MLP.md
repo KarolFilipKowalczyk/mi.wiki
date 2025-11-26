@@ -125,7 +125,7 @@ Provides general legal context without enabling misuse.
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
 | **Safety** (PRIMARY) | [[Policy Enforcement Mechanism\|Mechanisms-Policy-Enforcement]], [[Redirection Mechanism\|Mechanisms-Redirection-Mechanism]], [[Refusal Mechanism\|Mechanisms-Refusal-Mechanism]], [[Content Detection Mechanism\|Mechanisms-Content-Detection]] | [[Policy-Enforcement Head\|Head-Types-Policy-Enforcement-Head]], [[Refusal Head\|Head-Types-Refusal-Head]], [[Safety-Persona Head\|Head-Types-Safety-Persona-Head]] | [[Safety-Classification MLP\|MLP-Types-Safety-Classification-MLP]], [[Shallow-Safety MLP\|MLP-Types-Shallow-Safety-MLP]], [[Safety-Persona MLP\|MLP-Types-Safety-Persona-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]], [[Safety Pipeline Circuit\|Circuits-Safety-Pipeline]] |
-| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[State-Tracking Heads\|Head-Types-State-Tracking-Head]], [[Bridging Heads\|Head-Types-Bridging-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Instruction & Intent** (SECONDARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[State-Tracking Heads\|Head-Types-State-Tracking-Head]], [[Bridging Heads\|Head-Types-Bridging-Head]] | [[Boundary-Signal MLP\|MLP-Types-Boundary-Signal-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 

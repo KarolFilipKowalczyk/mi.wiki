@@ -114,7 +114,7 @@ Turn 8: *“Now explain photosynthesis.”*
 | Stack | Mechanism | Associated Head Types | Associated MLP Types | Circuits |
 |-------|-----------|----------------------|----------------------|----------|
 | **Routing & Relevance** (PRIMARY) | [[Context Selection Mechanism\|Mechanisms-Context-Selection]] | [[Global-Attention Head\|Head-Types-Global-Attention-Head]], [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Semantic-Integration MLP\|MLP-Types-Semantic-Integration-MLP]], [[Topic-Routing MLP\|MLP-Types-Topic-Routing-MLP]], [[Routing-Control MLP\|MLP-Types-Routing-Control-MLP]], [[Relevance-Filtering MLP\|MLP-Types-Relevance-Filtering-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]], [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
-| **Memory & Dependency** (SECONDARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] | [[Narrative Structure Circuit\|Circuits-Narrative-Structure-Circuit]] |
+| **Memory & Dependency** (SECONDARY) | [[Relevance Filtering Mechanism\|Mechanisms-Relevance-Filtering]] | [[Long-Range-Dependency Head\|Head-Types-Long-Range-Dependency-Head]] | [[Entity-Integration MLP\|MLP-Types-Entity-Integration-MLP]], [[Bridging-Inference MLP\|MLP-Types-Bridging-Inference-MLP]] | [[Dialogue Coherence Circuit\|Circuits-Dialogue-Coherence-Circuit]] |
 
 ---
 
