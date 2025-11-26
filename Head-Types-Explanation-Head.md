@@ -1,114 +1,84 @@
 ## Canonical Name
 **Explanation Head**  
-(also: *pedagogy head*, *clarification head*, *reasoning-style head*)
+(also: *simplification head*, *elaboration head*, *scaffolding head*)
+
+---
 
 ## Summary
-An **Explanation Head** is an attention head that shapes the *explanatory style* of the model’s output.  
-It influences how the model clarifies concepts, expands on points, structures reasoning, and adapts explanations to the user’s knowledge level.
-
-Explanation Heads govern *how something is explained*, not what the underlying knowledge is.
+An **Explanation Head** expands on concepts, clarifies reasoning steps, and adjusts explanation depth based on user needs.  
+It enables the model to produce accessible, well-structured explanations tailored to different levels of expertise.  
+Its defining role is injecting elaboration signals that transform minimal answers into coherent instructional narratives.
 
 ---
 
 ## Functional Description
-Explanation Heads:
+Explanation Heads detect explanatory triggers—such as “explain,” “why,” “how,” or “in simple terms”—and generate embeddings that increase elaboration, structure, and pedagogical clarity. They introduce definitions, examples, analogies, and stepwise unpacking of concepts when needed, while avoiding unnecessary verbosity.
 
-- reinforce explanatory phrasing (“This means that…”, “In other words…”)  
-- encourage clearer, more structured reasoning  
-- expand compressed reasoning into readable, pedagogical form  
-- adjust explanation depth to the user’s apparent knowledge level  
-- help maintain coherence in multi-step or chain-of-thought-like outputs  
-- work with persona/tone modules to match explanatory style (friendly, expert, simple)
+Key operations include:
+- **Explanation Trigger Detection**: recognizes when the user requests reasoning or conceptual detail.  
+- **Simplification & Expansion**: adjusts complexity to match user skill level.  
+- **Pedagogical Structuring**: organizes information into coherent, digestible segments.  
+- **Contextual Elaboration**: enriches minimal facts with relevant supporting detail.
 
-They operate at the interface between reasoning and communication.
+These heads operate primarily in late layers, shaping the tone and structure of educational responses.
 
 ---
 
 ## Attention Pattern
-Typical behavior includes:
+Typical behavior:
 
-- attention to key concepts in the user query to structure explanation around them  
-- attention to earlier assistant tokens to maintain explanatory coherence  
-- attention to discourse markers (however, therefore, for example, in summary)  
-- attention to system-prompt or persona instructions that influence the explanatory style  
-- smoothing of long explanations to avoid abrupt topic shifts  
-
-Explanation Heads often show mid/late-layer attention arcs across entire explanatory blocks.
+- strong attention to explanatory cues (e.g., “why”, “explain”, “how does…”)  
+- selective attention to earlier context requiring elaboration  
+- reduced attention to irrelevant details while expanding core concepts  
+- diagonal patterns reflecting multi-token conceptual grouping
 
 ---
 
 ## Typical Depth Range
-Explanation Heads tend to occur in:
+Explanation Heads are mainly found in:
 
-- [[Depth Model/Middle]] — constructing explanatory frames  
-- [[Depth Model/Late]] — polishing and maintaining clarity throughout the explanation  
+- [[Depth Model/Late]]
 
-They are generally inactive in Early layers.
-
----
-
-## Implementation & MLP Interaction
-MLPs collaborating with Explanation Heads:
-
-- encode **explanatory embeddings** (e.g., “define”, “clarify”, “summarize”, “justify”)  
-- expand sparse reasoning traces into readable explanations  
-- insert connective tissue between reasoning steps  
-- suppress overly terse or overly verbose outputs  
-- coordinate with response-polishing and tone modules to ensure clarity  
-
-MLPs supply the explanatory “template,” which the heads project into token selection.
-
----
-
-## Associated Mechanisms
-Explanation Heads support:
-
-- [[Mechanisms/Chain-of-Thought Scaffolding]]  
-- [[Mechanisms/Multi-Step Inference]]  
-- [[Mechanisms/Semantic Disambiguation]]  
-- [[Mechanisms/Response Polishing]]  
-- [[Mechanisms/Style Modulation]]  
-
----
-
-## Associated Circuits
-Explanation Heads appear in:
-
-- [[Circuits/Dialogue-Coherence Circuit]]  
-- [[Circuits/Instruction-Following Circuit]]  
-- [[Circuits/Output Formatting Circuit]]  
-- reasoning circuits where structured explanations are needed  
-
-General reference: [[Circuits]]
+with some interaction with middle-layer reasoning heads.
 
 ---
 
 ## Behavioral Examples
 
-**Concept clarification**
-    
-    “In other words, quantum tunneling occurs when…”
+### Example 1: Beginner-friendly explanation
+**Input:**  
+*Explain neural networks in simple terms.*
 
-**Structure reinforcement**
-    
-    “There are three main reasons: First… Second… Third…”
+**Behavior:**  
+The head amplifies simplification and analogy signals.
 
-**Rewriting in simpler terms**
-    
-    “Let me explain this more simply…”
+**Effect:**  
+The output uses an accessible, intuitive explanation.
 
-**Connecting reasoning steps**
-    
-    “Because of this fact… therefore…”
+---
 
-**Ensuring explanatory completeness**
-    
-    Maintains explanation flow without abrupt jumps or fragment endings.
+### Example 2: Deeper conceptual unpacking
+**Input:**  
+*Why does regularization reduce overfitting?*
+
+**Behavior:**  
+The head expands the answer into a multi-step conceptual rationale.
+
+**Effect:**  
+The model provides a thorough, structured explanation.
+
+---
+
+## Connected
+
+| Stack | Mechanism | Head Types | MLP Types | Circuits |
+|-------|-----------|------------|-----------|----------|
+| **Stylistic & Persona** (PRIMARY) | [[Chain of Thought Scaffolding\|Mechanisms-Chain-of-Thought-Scaffolding]] | [[Tone Head\|Head-Types-Tone-Head]], [[Persona Head\|Head-Types-Persona-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Multi Step Inference\|Mechanisms-Multi-Step-Inference]] | [[Strategy Head\|Head-Types-Strategy-Head]], [[Reasoning-Oversight Head\|Head-Types-Reasoning-Oversight-Head]] | [[Reasoning-Step MLP\|MLP-Types-Reasoning-Step-MLP]] | N/A |
 
 ---
 
 ## Notes
-- Explanation Heads often co-activate with Step-by-Step and Tone Heads.  
-- Larger models tend to develop multiple explanation-specialized heads for different domains (math, coding, humanities).  
-- Weak explanatory heads lead to abrupt, shallow, or poorly structured answers.
-
+- Essential for pedagogical, tutoring, and explanatory tasks.  
+- Works closely with tone and persona heads to adapt explanations to audience needs.  
+- Helps transform raw factual outputs into understandable teaching-style responses.
