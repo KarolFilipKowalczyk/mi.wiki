@@ -75,8 +75,8 @@ The model avoids linking content across sections improperly.
 
 | Stack | Mechanism | Head Types | MLP Types | Circuits |
 |-------|-----------|------------|-----------|----------|
-| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | N/A |
-| **Reasoning & Algorithmic** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | N/A |
+| **Structural & Boundary** (PRIMARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Delimiter Head\|Head-Types-Delimiter-Head]], [[Boundary Head\|Head-Types-Boundary-Head]] | [[Feature-Construction MLP\|MLP-Types-Feature-Construction-MLP]] | [[Structural Alignment Circuit\|Circuits-Structural-Alignment-Circuit]] |
+| **Reasoning & Algorithmic** (SECONDARY) | [[Local Pattern Detection\|Mechanisms-Local-Pattern-Detection]] | [[Previous-Token Head\|Head-Types-Previous-Token-Head]], [[Skip-Trigram Head\|Head-Types-Skip-Trigram-Head]] | [[Latent-Feature MLP\|MLP-Types-Latent-Feature-MLP]] | [[Long-Range Retrieval Circuit\|Circuits-Long-Range-Retrieval-Circuit]] |
 
 ---
 
